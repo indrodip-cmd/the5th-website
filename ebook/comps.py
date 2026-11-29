@@ -28,6 +28,25 @@ def PULL(t, by=''): return f'<div class="pull">{sq(t)}{"<small>"+sq(by)+"</small
 def QUOTE(t, by): return f'<div class="quote">{sq(t)}<b>{sq(by)}</b></div>'
 def STORY(tag, *paras, ic='heart'):
     return f'<div class="story"><div class="ic">{icon(ic, 26, "#C9FF48")}</div><div class="tag">{sq(tag)}</div>{P(*paras)}</div>'
+QUIZ_URL = 'https://the5thglobal.consulting/quiz'
+QUIZ_SHOW = 'the5thglobal.consulting/quiz'
+QUIZ_HOOKS = {
+ 1: ('Your why tells you where you are going.', 'The quiz shows what is standing in the way. Free, about four minutes, and you get a 7-day plan for the one thing holding your income down.'),
+ 2: ('Check your diagnosis in four minutes.', 'You just mapped where you are. The free Income Blocker Quiz names your single biggest blocker, so you know where to start first.'),
+ 3: ('Where are you still trading time for money?', 'Take the free quiz and see which blocker is keeping you from building an asset. It takes about four minutes.'),
+ 4: ('Not sure your message is landing?', 'Find out in four minutes whether audience is your real blocker, or something else entirely. Free, with a 7-day plan.'),
+ 5: ('Stuck between ideas?', 'The free quiz shows whether the offer, the audience or the follow-through is what is really slowing you down.'),
+ 6: ('If an offer does not sell, the offer is rarely the cause.', 'Find the real blocker with the free Income Blocker Quiz, then fix the right thing first.'),
+ 7: ('Posting and getting nothing back?', 'Learn in about four minutes whether content is your blocker or something upstream. Free, no credit card.'),
+ 8: ('Before you set your launch date,', 'find the one thing most likely to slow it down. The free quiz takes about four minutes and ends with a 7-day plan.'),
+ 9: ('Mindset blocks are real. So are the others.', 'The free quiz tells you which blocker is actually yours, so your effort goes where it pays back.'),
+}
+def QUIZ(n):
+    h, t = QUIZ_HOOKS[n]
+    return (f'<div class="call quizbox"><div class="t">Free bonus · Income Blocker Quiz</div>'
+            f'<p class="qh"><strong>{sq(h)}</strong></p><p>{sq(t)}</p>'
+            f'<p class="qurl"><a href="{QUIZ_URL}">{QUIZ_SHOW}</a></p></div>')
+
 def CALL(title, *paras): return f'<div class="call"><div class="t">{sq(title)}</div>{P(*paras)}</div>'
 def NOTE(title, *paras): return f'<div class="note"><div class="t">{sq(title)}</div>{P(*paras)}</div>'
 def FIG(s, cap=''): return f'<div class="fig">{s}{"<div class=cap>"+sq(cap)+"</div>" if cap else ""}</div>'

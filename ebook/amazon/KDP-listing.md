@@ -9,13 +9,13 @@ publishing, because Amazon changes them.
 | --- | --- |
 | `expertise-to-income.epub` | Kindle eBook manuscript (reflowable, 17 sections, 21 diagrams as images) |
 | `kindle-cover-1600x2560.jpg` | Kindle eBook cover (1600 x 2560 px, 1:1.6) |
-| `paperback-interior-7x10.pdf` | Paperback manuscript: 7 x 10 in trim, 98 pages, black and white, no bleed |
+| `paperback-interior-7x10.pdf` | Paperback manuscript: 7 x 10 in trim, 100 pages, black and white, no bleed |
 | `paperback-cover-wrap.pdf` | Paperback cover: back + spine + front, 14.4707 x 10.25 in, 300 dpi, includes 0.125 in bleed |
 | `cover-specs.txt` | Exact cover maths (spine width from page count) |
 
 ## Basic details (same for both formats)
 - **Title:** Expertise to Income
-- **Subtitle:** The 10K Roadmap Workbook
+- **Subtitle:** A Coaching Business Blueprint for New Coaches to Attract Clients and Build Toward Their First $10K Month
 - **Series:** none
 - **Authors:** Indrodip Ghosh, Christinee Mathison (add both as authors)
 - **Publisher:** leave blank, or The5th Global Consulting
@@ -87,10 +87,10 @@ Amazon price-matches the lowest price it can find online. Your site sells the eb
 - **Trim size:** 7 x 10 in
 - **Bleed:** No bleed (the interior has no bleed)
 - **Cover finish:** matte
-- **Page count:** 98
+- **Page count:** 100
 - **ISBN:** take KDP's free ISBN (Amazon appears as publisher of record). If you add the ISBN to the copyright page later, you must re-upload the interior.
 - **Print on demand:** Amazon prints each copy when it is ordered, ships it, and handles customer service and returns. There is no inventory and no printing cost to you.
-- **Royalty:** 60% of list price minus printing cost. For a 98-page black-and-white book, the printing cost is a few dollars (check KDP's calculator), so a $15.00 list price leaves roughly $6 to $7 per copy in the US. KDP will not let you set a price below the minimum, so a sale cannot lose you money.
+- **Royalty:** 60% of list price minus printing cost. For a 100-page black-and-white book, the printing cost is a few dollars (check KDP's calculator), so a $15.00 list price leaves roughly $6 to $7 per copy in the US. KDP will not let you set a price below the minimum, so a sale cannot lose you money.
 - **Suggested list prices** (verify the minimum for each store in KDP):
 
 | Store | Suggested price |

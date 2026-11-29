@@ -49,3 +49,7 @@ h2 { color:#111 !important; } h2 .n { background:#222 !important; color:#fff !im
 .note .t { color:#111 !important; } .quote b { color:#333 !important; }
 .ln { border-bottom-color:#777 !important; } .q b { color:#111 !important; }
 .fig svg { filter:none; }
+
+.quizbox { background:#fff !important; color:#111 !important; border:2px solid #111 !important; }
+.quizbox .t { color:#333 !important; } .quizbox .qh, .quizbox .qh strong { color:#111 !important; }
+.quizbox .qurl a { background:#fff !important; color:#111 !important; border:1.5px solid #111; }

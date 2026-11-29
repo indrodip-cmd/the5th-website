@@ -6,7 +6,7 @@ mods = []
 for name in ['ch1','ch2','ch3','ch4','ch5','ch6','ch7','ch8','ch9','back']:
     try: mods.append(__import__(name))
     except ModuleNotFoundError: pass
-parts = [front.cover_page(), front.title_page(), front.copyright_page(), front.note_page(), front.gratitude_page(), front.contents_page(), front.how_to_page(), front.intro()]
+parts = [front.cover_page(), front.title_page(), front.copyright_page(), front.note_page(), front.gratitude_page(), front.contents_page(), front.how_to_page(), front.bonus_page(), front.intro()]
 for m in mods:
     for fn in [f for f in dir(m) if re.fullmatch(r'ch\d|back', f)]: parts.append(getattr(m, fn)())
 if os.environ.get('PRINT'):

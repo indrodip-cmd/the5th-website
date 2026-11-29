@@ -8,7 +8,7 @@ Design rules for the ebook edition
  - Reflowable text: no fixed page frames, no columns/grids, readers can resize type.
  - Diagrams become PNG images (Kindle does not reliably render inline SVG).
  - Worksheet boxes keep every question but drop the blank writing lines.
- - No external promotions (the print/PDF edition's free-call and bonus pages are not in the Amazon edition).
+ - No sales promotions (the print/PDF edition's free-call and gift pages are not in the Amazon edition); the only outside link is the free Income Blocker Quiz.
 """
 import os, re, sys, uuid, zipfile, html, subprocess, base64, datetime
 from bs4 import BeautifulSoup, NavigableString, Tag
@@ -18,7 +18,7 @@ WORK = '/tmp/epub-build'
 os.makedirs(WORK + '/images', exist_ok=True)
 
 TITLE = 'Expertise to Income'
-SUBTITLE = 'The 10K Roadmap Workbook'
+SUBTITLE = 'A Coaching Business Blueprint for New Coaches to Attract Clients and Build Toward Their First $10K Month'
 AUTHORS = ['Indrodip Ghosh', 'Christinee Mathison']
 
 # ---------------------------------------------------------------- 1. rasterise diagrams
@@ -242,6 +242,12 @@ def main():
             body = ''.join(conv(b, ctx) for b in blocks)
             body += '<div class="note"><p class="label">Using the ebook edition</p><p>Wherever you see a worksheet, write your answers in a notebook or a notes app. The questions are all here; you simply supply the space.</p></div>'
             files.append((f'how.xhtml', 'How to Use This Workbook', page('How to Use This Workbook', body), True))
+        elif k == 'quizb':
+            body = ''.join(conv(b, ctx) for b in blocks)
+            files.append(('bonus.xhtml', 'Free Bonus: The Income Blocker Quiz', page('Free Bonus: The Income Blocker Quiz', body), True))
+        elif k == 'quizend':
+            body = ''.join(conv(b, ctx) for b in blocks)
+            files.append(('bonus-end.xhtml', 'One More Bonus: The Income Blocker Quiz', page('One More Bonus', body), True))
         elif k in ('intro', 'concl'):
             kick, title, sub = section_page(blocks[0])
             head = f'<h1>{esc(title)}</h1><p class="by">{esc(sub)}</p>'

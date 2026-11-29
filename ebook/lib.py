@@ -77,6 +77,12 @@ h3 { font: 800 11.5pt/1.25 'Inter'; color: #0C3A28; margin: 1.2em 0 .4em; break-
 .call { margin: 1.1em 0; padding: 14px 18px; border-radius: 14px; background: #0C3A28; color:#F2FFD0; break-inside: avoid; font-size: 10.2pt; }
 .call .t { font: 800 8pt 'Inter'; letter-spacing:.2em; text-transform:uppercase; color:#C9FF48; margin-bottom: 6px; }
 .call p:last-child { margin-bottom: 0; }
+.quizbox { background: linear-gradient(135deg,#0C3A28,#0A2A1B); border: 2px solid #C9FF48; }
+.quizbox p { margin: 0 0 7px; }
+.quizbox .qh { font: 900 13.5pt/1.22 'Inter Display'; letter-spacing: -.01em; color:#fff; }
+.quizbox .qh strong { color:#fff; }
+.quizbox .qurl { margin: 4px 0 0; }
+.quizbox .qurl a { display:inline-block; background:#C9FF48; color:#0A2A1B; font: 800 10pt 'Inter'; padding: 7px 15px; border-radius: 99px; text-decoration:none; }
 .note { margin: 1.1em 0; padding: 13px 16px; border-radius: 12px; background:#fff; border:1.5px solid #D5E3D9; break-inside: avoid; font-size: 10pt; }
 .note .t { font: 800 8pt 'Inter'; letter-spacing:.2em; text-transform:uppercase; color:#1B7A52; margin-bottom:5px; }
 .note p:last-child { margin-bottom:0; }

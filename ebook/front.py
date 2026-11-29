@@ -54,7 +54,7 @@ def gratitude_page():
 <div class="story" style="margin-top:22px"><div class="ic">{icon('heart', 26)}</div><div class="tag">And to Christinee</div>{P("My co-author. This book would not exist without you. Your clarity, structure, and steady commitment turned ideas into something real and tangible. When things felt overwhelming, you brought focus. When momentum slowed, you kept it moving. This was not just collaboration. It was true co-authorship, built on equal contribution, equal vision, and equal belief in the people we wrote this for.")}</div>
 <p style="font-style:italic;margin-top:18px">— Indrodip</p></div>'''
 
-ENTRIES = [('how', '', 'How to Use This Workbook', ''), ('intro', '', 'Introduction: The Story Behind This Book', 'Indrodip Ghosh')] + \
+ENTRIES = [('how', '', 'How to Use This Workbook', ''), ('quizb', '', 'Free Bonus: The Income Blocker Quiz', ''), ('intro', '', 'Introduction: The Story Behind This Book', 'Indrodip Ghosh')] + \
   [(f'ch{i+1}', str(i+1), CHAPTERS[i], 'Indrodip Ghosh' if (i+1) in (1,2,3,8) else 'Christinee Mathison') for i in range(9)] + \
   [('concl', '', 'Conclusion and Your Next 24 Hours', 'Indrodip Ghosh'), ('letter', '', 'A Letter from Indrodip', 'Indrodip Ghosh'), ('about', '', 'About the Authors', 'Both Authors')] + ([] if os.environ.get('AMAZON') else [('gift', '', 'Free Gift', 'Both Authors')])
 
@@ -64,6 +64,17 @@ def contents_page():
         badge = f'<div style="flex:0 0 32px;height:32px;border-radius:50%;background:#C9FF48;color:#0A2A1B;font:900 13pt/32px \'Inter Display\';text-align:center">{n}</div>' if n else '<div style="flex:0 0 32px;height:32px;border-radius:50%;background:#0C3A28;display:flex;align-items:center;justify-content:center">' + icon('flag', 15, '#C9FF48') + '</div>'
         rows += f'<div style="display:flex;align-items:center;gap:14px;padding:4px 0;border-bottom:1px solid #DCE8E0">{badge}<div style="flex:1"><div style="font:800 11pt \'Inter\';color:#0C3A28">{sq(t)}</div>{"<div style=\"font:500 8.3pt Inter;color:#5C6B62\">"+a+"</div>" if a else ""}</div><div style="font:900 12pt \'Inter Display\';color:#1B7A52">@@pg:{k}@@</div></div>'
     return f'<div class="pg-break"><div class="kicker">Your route</div>{H2("Contents")}{rows}</div>'
+
+def bonus_page():
+    return f'''<div class="pg-break">{tok('quizb')}<div class="kicker">Your free bonus</div>{H2('Find your biggest income blocker')}
+{LEAD("Before you start Chapter 1, take the free Income Blocker Quiz. It takes about four minutes and shows the one thing most likely holding your income down, so you know exactly where to focus as you work through this book.")}
+<div class="grid2" style="margin:18px 0">
+{CARD('target','It finds your blocker','Answer a few honest questions. The quiz points to the single biggest thing standing between you and consistent income.')}
+{CARD('calendar','You get a 7-day plan','You leave with a clear first week of action for that blocker, not a list of ten things to fix.')}
+{CARD('shield','Free, no credit card','There is nothing to buy to take it. Use it alongside this workbook, whichever chapter you are on.')}
+{CARD('rocket','Use it as your compass','Return to it whenever you feel stuck. Each chapter ends with a reminder of where to find it.')}
+</div>
+<div class="call quizbox" style="text-align:center;margin-top:22px"><div class="t">Your free bonus</div><p class="qh"><strong>Take the free Income Blocker Quiz</strong></p><p>About four minutes. Free.</p><p class="qurl"><a href="https://the5thglobal.consulting/quiz">the5thglobal.consulting/quiz</a></p></div></div>'''
 
 def how_to_page():
     return f'''<div class="pg-break">{tok('how')}<div class="kicker">Before you start</div>{H2('How to use this workbook')}

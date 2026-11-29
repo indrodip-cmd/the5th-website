@@ -7,6 +7,8 @@
                CAROLINA_NO_AI_UNTIL=2026-12-05T18:00:00Z   (switches itself off)
    It also kicks in by itself if the AI key is missing or the AI call fails. */
 
+import { kbAnswer } from './carolina-kb'
+
 export type FbCard = { type: string; program?: string }
 export type FbAction = { type: string; url?: string }
 export interface FallbackResult { reply: string; cards: FbCard[]; actions: FbAction[]; intent: string }
@@ -48,6 +50,12 @@ export function fallbackReply(raw: string, opts: { path?: string; saved?: boolea
   }
   if (has(t, /\b(quiz|blocker|assessment|score)\b/)) {
     return { intent: 'quiz', cards: [], actions: [{ type: 'navigate', url: '/quiz' }], reply: 'The free Income Blocker Quiz takes about four minutes and shows the one thing most likely holding your income down. I am opening it for you now.' }
+  }
+  const hit = kbAnswer(raw, { india })
+  if (hit) {
+    const e = hit.entry
+    const lead = e.topic && !/^the5th$/i.test(e.topic) && !e.q.toLowerCase().includes(e.topic.toLowerCase()) ? `About ${e.topic}: ` : ''
+    return { intent: 'kb', cards: e.card ? [e.card] : [], actions: [], reply: `${lead}${e.a}\n\nIf that does not cover it, type your email and a real person will reply.` }
   }
   if (has(t, /\b(price|prices|pricing|cost|costs|how much|fee|fees|rupee|inr|plans?)\b/)) {
     return {

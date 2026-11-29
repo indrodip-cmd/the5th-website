@@ -10,17 +10,17 @@ def cover_page():
 
 def title_page():
     return f'''<section class="full" style="background:radial-gradient(120% 80% at 50% 0%,#14543A,#07200F 70%)">
-  <div style="position:absolute;left:0;right:0;top:96px;text-align:center">
+  <div style="position:absolute;left:0;right:0;top:80px;text-align:center">
     <div style="display:inline-flex;align-items:center;gap:10px"><div style="width:30px;height:30px;border-radius:8px;background:#C9FF48;color:#0A2A1B;font:900 20px/30px 'Inter Display'">5</div><span style="font:800 9pt 'Inter';letter-spacing:.3em;color:#E9FFB0">THE5TH GLOBAL CONSULTING</span></div>
     <div style="font:900 64px/.98 'Inter Display';letter-spacing:-.035em;color:#fff;margin-top:70px">EXPERTISE</div>
     <div style="font:900 18px 'Inter Display';letter-spacing:.5em;color:#C9FF48;margin:12px 0 8px;padding-left:.5em">TO</div>
     <div style="font:900 84px/.98 'Inter Display';letter-spacing:-.035em;color:#C9FF48">INCOME</div>
-    <div style="font:800 10pt 'Inter';letter-spacing:.28em;color:#9BE02A;margin-top:40px">THE 10K ROADMAP WORKBOOK</div>
-    <div style="font:italic 14pt/1.4 'Bitstream Charter',serif;color:#E6F5D0;margin:28px auto 0;max-width:420px">Stop selling your time.<br>Start building an asset.</div>
-    <div style="font:700 10.5pt 'Inter';letter-spacing:.2em;color:#fff;margin-top:70px">INDRODIP GHOSH &nbsp;&amp;&nbsp; CHRISTINEE MATHISON</div>
-    <div style="font:500 8.5pt 'Inter';color:#9FC4AE;margin-top:14px">www.the5th.consulting</div>
+    <div style="font:700 15pt/1.38 'Inter';color:#C9FF48;margin:26px auto 0;max-width:470px;letter-spacing:-.005em">A Coaching Business Blueprint for New Coaches to Attract Clients and Build Toward Their First $10K Month</div>
+    <div style="font:italic 13pt/1.4 'Bitstream Charter',serif;color:#E6F5D0;margin:16px auto 0;max-width:420px">Stop selling your time.<br>Start building an asset.</div>
+    <div style="font:700 10.5pt 'Inter';letter-spacing:.2em;color:#fff;margin-top:44px">INDRODIP GHOSH &nbsp;&amp;&nbsp; CHRISTINEE MATHISON</div>
+    <div style="font:500 8.5pt 'Inter';color:#9FC4AE;margin-top:14px">www.the5thglobal.consulting</div>
   </div>
-  <div style="position:absolute;left:0;right:0;bottom:0;height:290px;overflow:hidden;display:flex;align-items:flex-end">{art.landscape(1, sun=False)}</div></section>'''
+  <div style="position:absolute;left:0;right:0;bottom:0;height:330px;overflow:hidden;display:flex;align-items:flex-end;-webkit-mask-image:linear-gradient(to bottom,transparent 0,rgba(0,0,0,.35) 14%,#000 42%);mask-image:linear-gradient(to bottom,transparent 0,rgba(0,0,0,.35) 14%,#000 42%)">{art.landscape(1, sun=False)}</div></section>'''
 
 def copyright_page():
     return f'''<section class="plain" style="break-before:page">
@@ -32,10 +32,10 @@ def copyright_page():
    <div style="font:italic 12pt/1.4 'Bitstream Charter',serif;color:#E6F5D0;margin-top:12px">Stop selling your time. Start building an asset.</div>
   </div></div>
  <div style="margin-top:.35in;font:500 8.8pt/1.6 'Inter';color:#3E4C44">
- <p><strong>Expertise to Income: The 10K Roadmap Workbook</strong></p>
+ <p><strong>Expertise to Income: A Coaching Business Blueprint for New Coaches to Attract Clients and Build Toward Their First $10K Month</strong></p>
  <p>Copyright © 2026 The5th Consulting. All rights reserved. No part of this workbook may be reproduced by any mechanical, photographic, or electronic process, or stored in a retrieval system, transmitted, or otherwise copied for public or private use without prior written permission of the publisher.</p>
  <p>This publication is designed to provide accurate and authoritative information regarding the subject matter covered. The authors make no guarantees about the results you will achieve by reading this book. All business requires risk and hard work. Your results may vary. Examples and client stories are shared to illustrate ideas and are not a promise or guarantee of income.</p>
- <p>Authors: Indrodip Ghosh and Christinee Mathison &nbsp;|&nbsp; www.the5th.consulting</p></div></section>'''
+ <p>Authors: Indrodip Ghosh and Christinee Mathison &nbsp;|&nbsp; www.the5thglobal.consulting</p></div></section>'''
 
 def note_page():
     return f'''<div class="pg-break">{BY('A NOTE ON THIS BOOK').replace(' &nbsp;·&nbsp; Co-Author, The5th Consulting','')}

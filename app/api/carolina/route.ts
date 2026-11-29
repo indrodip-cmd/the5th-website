@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import Anthropic from '@anthropic-ai/sdk'
+import { noAiActive, findEmail, fallbackReply } from '@/lib/carolina-fallback'
 import { limit, clientIp } from '@/lib/rateLimit'
 import { isValidEmail, sanitizeText } from '@/lib/validation'
 import { getSlots, createBooking } from '@/lib/calcom'
@@ -512,7 +513,26 @@ function visitorBlock(v: unknown): string {
   return lines.join('\n')
 }
 
+/* Rule-based reply used when the AI is off, unavailable or failing. Saves a lead if an email was typed. */
+async function noAiResponse(opts: { text: string; path: string; conversationId: string; visitorId?: string | null; leadName?: string | null; agent: string }) {
+  const email = findEmail(opts.text)
+  let saved = false
+  if (email) {
+    try {
+      await upsertLead(email, { name: opts.leadName || null, notes: `Typed in chat while the AI was off: ${opts.text.slice(0, 400)}`, interest: 'Human follow-up requested' } as LeadPatch)
+      logActivity(email, 'chat', 'Email left in chat (AI off)', opts.text.slice(0, 200))
+      emitEvent('lead_captured', { email, interest: 'Human follow-up requested' })
+      if (opts.visitorId) identify({ visitorId: opts.visitorId, email, name: opts.leadName || undefined, source: 'chat' }).catch(() => {})
+      saved = true
+    } catch (e) { console.error('no-ai lead save failed', e) }
+  }
+  const r = fallbackReply(opts.text, { path: opts.path, saved, name: opts.leadName })
+  logMessage(opts.conversationId, 'ai', r.reply, { email: email || undefined })
+  return NextResponse.json({ reply: r.reply, agent: opts.agent, booked: false, actions: r.actions, cards: r.cards, sources: [], mode: 'no-ai' })
+}
+
 export async function POST(req: NextRequest) {
+  let fb: { text: string; path: string; conversationId: string; visitorId: string | null; leadName: string | null; agent: string } | null = null
   try {
     const ip = clientIp(req)
     const rl = await limit(`carolina:ip:${ip}`, 40, 600)
@@ -559,6 +579,26 @@ export async function POST(req: NextRequest) {
     const context = sanitizeText(body?.context, 300) || null
     const pagePath = sanitizeText(body?.path, 200) || ''
     const visitorSignals = visitorBlock(body?.visitor)
+
+    // ── No-AI mode (switched on by env, or automatic when the AI key is missing) ──
+    // Rule-based answers + email capture, before anything that needs the AI or its helpers.
+    {
+      const lastU = incoming.filter((m) => m.role === 'user').pop()
+      const text0 = lastU ? sanitizeText(lastU.content, 500) : ''
+      const convId0 = sanitizeText(body?.conversationId, 80) || `ip:${ip}`
+      fb = {
+        text: text0, path: pagePath, conversationId: convId0,
+        visitorId: typeof body?.visitor_id === 'string' ? body.visitor_id : null,
+        leadName: sanitizeText(body?.lead?.name, 80) || null, agent: agentKey,
+      }
+      if (noAiActive()) {
+        if (text0) { try { logMessage(convId0, 'visitor', text0) } catch { /* ignore */ } }
+        let human = false
+        try { human = (await getChatStatus(convId0)) === 'human' } catch { /* ignore */ }
+        if (human) return NextResponse.json({ reply: '', agent: 'indrodip', humanControlled: true })
+        return await noAiResponse(fb)
+      }
+    }
 
     const settings = await loadSettings()
     const [magnet, agents] = await Promise.all([loadActiveLeadMagnet(settings), loadAgents()])
@@ -640,6 +680,7 @@ export async function POST(req: NextRequest) {
       const decline = guard.reason === 'emergency'
         ? "I'm briefly offline for maintenance — please email us and we'll help you right away."
         : "Thanks for chatting! I've reached my limit for now — book a call or email us and a human will help you directly."
+      if (guard.reason === 'emergency') return await noAiResponse(fb)
       return NextResponse.json({ reply: decline, agent: agentKey })
     }
 
@@ -688,6 +729,7 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ reply: 'Let me get the team to follow up — what is the best email to reach you?', agent: agentKey, booked: ctx.booked.v, actions: ctx.actions, sources })
   } catch (err) {
     console.error('carolina route error', err)
+    if (fb && fb.text) { try { return await noAiResponse(fb) } catch (e2) { console.error('no-ai fallback failed', e2) } }
     return NextResponse.json({ error: 'Sorry, I hit a snag. Mind trying that again?' }, { status: 500 })
   }
 }

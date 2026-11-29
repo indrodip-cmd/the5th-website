@@ -635,7 +635,7 @@ def build():
         "together on your call, never handed to a sales representative or a junior coach. Indrodip is a "
         "consumer psychologist (University of California, Berkeley) and the founder of The5th Global "
         "Consulting, which has worked with 76 coaches and consultants across 12 nations. Manisha is a business "
-        "consultant who has generated over $10M in sales across multiple businesses, from coaching to retail. "
+        "consultant who has contributed to generating over $10M in sales across multiple businesses, spanning coaching, consulting and retail. "
         "Working from India, outside the US coaching bubble, means the diagnosis you receive is not the same "
         "recycled playbook you may have already bought elsewhere.", s_body))
     flow.append(callout(

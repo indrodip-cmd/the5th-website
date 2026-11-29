@@ -468,20 +468,18 @@ export default function Landing() {
                 </div>
               </div>
               <div style={{ flex: '1 1 380px', padding: 'clamp(24px,4.5vw,44px)', display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
-                <div className="rm-eyebrow" style={{ color: ACCENT, marginBottom: 12 }}>Your second director on the call</div>
+                <div className="rm-eyebrow" style={{ color: ACCENT, marginBottom: 12 }}>A track record built across different businesses</div>
                 <h2 className="rm-serif" style={{ fontSize: 'clamp(24px,4vw,38px)', margin: 0, fontWeight: 800, lineHeight: 1.12 }}>
-                  Meet Manisha. <span style={{ color: ACCENT }}>$10M+ in sales across multiple businesses.</span>
+                  <span style={{ color: ACCENT }}>More than $10 million</span> in business sales generated.
                 </h2>
                 <p style={{ color: TEXT2, fontSize: 16, lineHeight: 1.65, marginTop: 16 }}>
-                  Manisha is a business consultant who has generated over $10M in sales across multiple businesses, from coaching to retail. She has built, fixed and scaled offers in very different markets, so she can tell quickly what is holding your business back and what to do about it.
+                  Manisha Satpute has contributed to generating over $10M in sales across multiple businesses, spanning coaching, consulting and retail.
                 </p>
-                <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, marginTop: 18 }}>
-                  {['Coaching businesses', 'Retail businesses', 'Multiple businesses scaled', 'On every audit call'].map((c) => (
-                    <span key={c} style={{ fontSize: 12.5, fontWeight: 700, color: ACCENT, border: '1px solid rgba(201,255,72,.35)', background: 'rgba(201,255,72,.08)', borderRadius: 999, padding: '6px 12px' }}>{c}</span>
-                  ))}
-                </div>
+                <p style={{ color: TEXT2, fontSize: 16, lineHeight: 1.65, marginTop: 12 }}>
+                  Her experience across different business models gives her a broader perspective on what drives revenue, where businesses lose opportunities, and what needs to change to support growth.
+                </p>
                 <p style={{ color: TEXT3, fontSize: 12.5, lineHeight: 1.55, marginTop: 18 }}>
-                  Sales figures describe Manisha&rsquo;s own business results. Individual results vary and depend on each person&rsquo;s implementation.
+                  The $10M+ figure represents cumulative business sales, not individual client results. Outcomes vary depending on each business and implementation.
                 </p>
               </div>
             </div>

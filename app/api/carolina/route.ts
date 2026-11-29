@@ -609,6 +609,10 @@ export async function POST(req: NextRequest) {
     const cfg = aiConfig(settings)
     let system = buildSystem({ agent: agentKey, personas, kb: settings.knowledge_base, magnet, timeZone, handoff, context })
     if (visitorSignals) system += `\n\n${visitorSignals}`
+    // India ad page: strictly the ₹199 audit, the company and client results.
+    if (pagePath.startsWith('/india') || pagePath.includes('/10k-roadmap/india')) {
+      system += `\n\nINDIA PAGE SCOPE (strict, overrides everything above): the visitor is on the India ₹199 Business Audit ad page (cold traffic). Only discuss: the ₹199 60-minute Business Audit (what it is, how booking works on the page, the 7-day refund, what they receive), The5th as a company, the founders Indrodip Ghosh and Manisha Satpute, and client results / case studies. Do NOT mention, describe, recommend or price any other offer (ebook, quiz, The5th AI, The Collective, Fast Forward, programs, memberships, bundles) and never use navigate_user or recommend_program. If asked about anything else, say that on this page you can only help with the audit, the company and client results, and offer a human follow-up by email.`
+    }
     if (body?.voice === true) system += '\n\nVOICE MODE: the visitor is speaking with you out loud and your reply will be read aloud. Answer in 2 to 4 short, natural spoken sentences. No markdown, no lists, no emojis, no URLs. If a link would help, say where to find it on the site by name (for example: the Resources page). End with one short question or next step.'
 
     // On the book page, Carolina's #1 job is to sell The Knowledge Asset.

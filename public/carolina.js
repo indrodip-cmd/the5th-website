@@ -20,11 +20,13 @@
   // confirmation — stays widget-free so nothing competes with checkout.
   try {
     var _cp = location.pathname.replace(/\/+$/, '') || '/';
-    if (_cp.indexOf('/lp/') === 0 || _cp.indexOf('/event/') === 0 || _cp.indexOf('/india') === 0) return;
+    if (_cp.indexOf('/lp/') === 0 || _cp.indexOf('/event/') === 0) return;
     if (_cp.indexOf('/10k-roadmap') === 0 && _cp !== '/10k-roadmap') return;
     if (_cp.indexOf('/quiz') === 0 && _cp.indexOf('/quiz/thank') !== 0) return;
   } catch (e) {}
   window.__carolinaLoaded = true;
+  // India audit ad page: chat only, and only about the ₹199 audit, the company and client results.
+  var IN_MODE = (location.pathname.replace(/\/+$/, '') || '/').indexOf('/india') === 0;
 
   // ── Keys ──
   var STORE = 'the5th_carolina_store_v2';
@@ -56,6 +58,7 @@
   // Per-page AI context — keeps Carolina on-topic without a server change.
   // (Injected into her system prompt via body.context; server caps it at 300 chars.)
   var PAGE_CTX = {
+    india: 'the India page for the ₹199 Business Audit (60-min 1:1 with Indrodip and Manisha, refundable within 7 days). ONLY discuss that audit, the company, the founders and client results. Never mention or price any other program, book, quiz, membership or AI product.',
     training: 'the free 12-minute training on turning expertise into a $10K-a-month business. Your ONLY goal: get them to start the free training and opt in. Answer questions about it briefly, then guide them to press play. Do not pitch other programs, books, or calls here.',
     casestudies: 'the Client Case Studies page — real, documented client wins across many niches. The visitor wants proof this works for someone like them. Learn their niche, point them to the closest real story, then guide them to the free assessment or a strategy call. Never assume they took the quiz.',
     audit: 'the $29 Private Business Strategy Audit (10k-roadmap). One-time $29, refundable in 7 days. 60-min 1:1 with founder Indrodip: diagnosis, bottleneck, 100-day roadmap, audit PDF, recording if consented, growth calculators, AI prompts. Direct booking to the page’s button, never book free.'
@@ -203,7 +206,7 @@
   function setTheme(t) { theme = t; try { localStorage.setItem('the5th_carolina_theme', t); } catch (e) {} applyTheme(); }
   function setLang(l) { lang = l; try { localStorage.setItem('the5th_carolina_lang', l); } catch (e) {} if (mode === 'panels') showTab(tab); }
 
-  var PLACEHOLDERS = [
+  var PLACEHOLDERS = IN_MODE ? ['Ask about the ₹199 audit…', 'What do I receive?…', 'Is it refundable?…', 'Who will I speak with?…'] : [
     'Ask The5th AI anything…', 'Ask about Fast Forward…', 'Which program fits me?…',
     'Compare Fast Forward vs The5th AI…', 'Explain pricing & fit…', 'Book a strategy call…'
   ];
@@ -1420,6 +1423,7 @@
   // then show the current tab. The nav is NOT rebuilt on tab switches so the
   // active capsule animates rather than jumping.
   function renderPanels() {
+    if (IN_MODE) { clearHomeTimers(); clearPh(); ensureActiveConv(); renderChat(); return; }   // no home/programs/news tabs on /india
     clearHomeTimers(); clearPh();
     mode = 'panels';
     if (els.win) els.win.classList.remove('cw-wide');   // shrink back from reading mode
@@ -2094,6 +2098,10 @@
       + '<div class="cw-drop" id="cw-drop">' + ICON.clip + ' Drop files to attach</div>'
       + '<p class="cw-cred">Powered by <b>The5th AI</b> · type <b>/</b> for commands</p></div></div>';
 
+    if (IN_MODE) {
+      var _bk = els.win.querySelector('#cw-back'); if (_bk) _bk.style.display = 'none';
+      var _cr = els.win.querySelector('.cw-cred'); if (_cr) _cr.innerHTML = 'The5th Global Consulting';
+    }
     els.msgs = els.win.querySelector('#cw-msgs');
     els.in = els.win.querySelector('#cw-in');
     els.send = els.win.querySelector('#cw-send');
@@ -2297,7 +2305,7 @@
         setTimeout(function () { ta.setAttribute('placeholder', PLACEHOLDERS[i]); ta.classList.remove('cw-ph-fade'); }, 200);
       }, 3400);
     }
-    function slashItems(q) { q = q.toLowerCase(); return SLASH.filter(function (s) { return s.cmd.indexOf(q) === 0; }); }
+    function slashItems(q) { if (IN_MODE) return []; q = q.toLowerCase(); return SLASH.filter(function (s) { return s.cmd.indexOf(q) === 0; }); }
     function openSlash(items) {
       slashIndex = 0;
       slash.innerHTML = items.map(function (s, i) { return '<button class="cw-slash-i' + (i === 0 ? ' on' : '') + '" data-cmd="' + s.cmd + '"><b>' + s.cmd + '</b><span>' + esc(s.desc) + '</span></button>'; }).join('');
@@ -2679,12 +2687,22 @@
     wrap.appendChild(av);
     var col = document.createElement('div'); col.className = 'cw-mcol';
     var bub = document.createElement('div'); bub.className = 'cw-bub';
-    bub.innerHTML = renderMd('Hi there 👋\n\nYou are now speaking with Carolina. How can I help?');
+    bub.innerHTML = renderMd(IN_MODE ? 'Hi there 👋\n\nI am Carolina, the automated assistant for The5th. I can answer questions about the ₹199 Business Audit, our company and our client results.' : 'Hi there 👋\n\nYou are now speaking with Carolina. How can I help?');
     col.appendChild(bub);
     var cap = document.createElement('p');
     cap.style.cssText = 'font-size:11.5px;color:var(--mut);margin:6px 0 0 2px;';
-    cap.textContent = 'Carolina · AI Agent · Just now';
+    cap.textContent = IN_MODE ? 'Carolina · Automated assistant · Just now' : 'Carolina · AI Agent · Just now';
     col.appendChild(cap);
+    if (IN_MODE) {
+      var chips = document.createElement('div'); chips.style.cssText = 'display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0;';
+      ['What happens on the audit call?', 'Is the ₹199 refundable?', 'Who will I speak with?', 'Show me client results'].forEach(function (q) {
+        var b = document.createElement('button'); b.type = 'button'; b.textContent = q;
+        b.style.cssText = 'font:600 12.5px inherit;font-family:inherit;color:#C9FF48;background:rgba(201,255,72,.08);border:1px solid rgba(201,255,72,.35);border-radius:999px;padding:8px 13px;cursor:pointer;';
+        b.addEventListener('click', function () { chips.remove(); sendMessage(q); });
+        chips.appendChild(b);
+      });
+      col.appendChild(chips);
+    }
     wrap.appendChild(col);
     els.msgs.appendChild(wrap);
     maybeScroll(false);
@@ -2982,6 +3000,7 @@
   function hasBooked() { try { return localStorage.getItem('cw_booked') === '1'; } catch (e) { return false; } }
   function pageContext() {
     var p = (location.pathname || '/').toLowerCase();
+    if (/^\/india(\/|$)/.test(p)) return 'india';
     // The audit landing page is its own, most-specific context — checked
     // first so a previous booking elsewhere (hasBooked()) never overrides it.
     if (p.replace(/\/+$/, '') === '/10k-roadmap') return 'audit';
@@ -3138,7 +3157,7 @@
         cfg.proactive.enabled = d.proactive.greetings_off ? false : true;
       }
       if (Array.isArray(d.agents)) {
-        d.agents.forEach(function (a) { if (a && a.key) cfg.agents[a.key] = { name: a.name, role: a.role, avatar: a.avatar_url }; });
+        d.agents.forEach(function (a) { if (a && a.key) { var _d = AGENT_DEFAULTS[a.key]; cfg.agents[a.key] = { name: a.name, role: a.role, avatar: (_d && _d.avatar && _d.avatar.indexOf('data:') === 0) ? _d.avatar : a.avatar_url }; } });
       }
       if (d.features) cfg.features = { attachments: d.features.attachments !== false, booking: d.features.booking !== false };
       applyConfig();

@@ -62,9 +62,30 @@ const SEEDS: Seed[] = [
 ]
 
 
+
+/* /india is a cold-traffic ad page for ONE offer. Here the bot talks only about the ₹199 Business Audit,
+   the company, the founders and client results. No other offer, product or price is ever mentioned. */
+const IN_SCOPE_MSG = 'On this page I can only help with the ₹199 Business Audit, our company, the founders and our client results. Ask me about those, or type your email and a real person will reply.'
+function indiaReply(raw: string, opts: { saved?: boolean; name?: string | null }): FallbackResult {
+  const t = (raw || '').toLowerCase()
+  const R = (reply: string): FallbackResult => ({ intent: 'in_scope', reply, cards: [], actions: [] })
+  if (opts.saved) return R(`Thank you${opts.name ? ', ' + opts.name : ''}. I have saved your email and a real person from our team will reply to you.`)
+  if (has(t, /\b(collective|membership|fast ?forward|the5th ai|ai product|ebook|e-book|chapter|workbook|quiz|programmes?|programs?|courses?|webinar|subscription|bundle)\b/)) return R(IN_SCOPE_MSG)
+  if (has(t, /\b(human|real person|someone|talk to|speak to|contact|whatsapp|phone number|reach|email me)\b/) && !has(t, /\bwho will i speak\b/)) return R('Of course. Please type your email address here and a real person from our team will reply to you. You can add a line about what you need.')
+  if (has(t, /\b(what do i get|what (is|are) included|included|deliverables?|what will i receive|what i receive)\b/)) return R('For ₹199 you get a private 60-minute 1:1 session, a written Business Audit PDF covering your offer, positioning, buyer and biggest bottleneck, a 100-day roadmap, and the session recording if you consent.')
+  if (has(t, /\b(price|cost|fee|how much|rupees?|inr|charge)\b/) && !has(t, /\b(refund|refundable|money back|guarantee)\b/)) return R('The Business Audit is ₹199, one time. It is fully refundable within 7 days if it is not worth it to you.')
+  const hit = kbAnswer(raw, { india: true, scoped: true })
+  if (hit) return R(`${hit.entry.a}\n\nIf that does not cover it, type your email and a real person will reply.`)
+  if (has(t, /\b(book|booking|schedule|appointment|reserve|apply|sign ?up|how do i join)\b/)) return R('Use the "Book My Audit" button on this page. You answer a few questions, pay ₹199, then choose a time. Your written audit and 100-day roadmap arrive within 48 hours of the call.')
+  if (has(t, /\b(price|cost|fee|how much|rupees?|inr|pay|payment|charge)\b/)) return R('The Business Audit is ₹199, one time. It is fully refundable within 7 days if it is not worth it to you.')
+  if (has(t, /\b(hi|hello|hey|namaste|good (morning|afternoon|evening))\b/) && t.length < 40) return R('Hello, and welcome. I can answer questions about the ₹199 Business Audit, our company, the founders and our client results. What would you like to know?')
+  return R(IN_SCOPE_MSG)
+}
+
 export function fallbackReply(raw: string, opts: { path?: string; saved?: boolean; name?: string | null } = {}): FallbackResult {
   const t = (raw || '').toLowerCase()
   const india = (opts.path || '').startsWith('/india') || (opts.path || '').includes('/10k-roadmap/india')
+  if (india) return indiaReply(raw, opts)
   const auditLine = india
     ? 'The private 60-minute Business Audit is ₹199 and is fully refundable within 7 days if it is not worth it to you. You can book it on this page.'
     : 'The private 60-minute Business Audit is $29, with a written audit and a 100-day roadmap. You can book it from the audit page.'

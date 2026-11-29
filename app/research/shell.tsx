@@ -17,7 +17,7 @@ const SANS = "'Public Sans', system-ui, -apple-system, sans-serif"
 const SERIF = "Georgia, 'Times New Roman', serif"
 
 /* Author identity, shown in article bylines and on the research home page. */
-export const AUTHOR_IMG = '/images/founder.png'
+export const AUTHOR_IMG = '/images/founder-avatar.webp'
 export const AUTHOR_DEGREE = 'University of California, Berkeley'
 
 /* ── Branded generative card art (deterministic per slug) ──────────────────*/
@@ -77,7 +77,7 @@ export function ResearchHeader() {
         <a href="/" aria-label="The5th Global Consulting" style={{ display: 'inline-flex', flexDirection: 'column', alignItems: 'flex-start', gap: 3, textDecoration: 'none', flexShrink: 0 }}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/images/the5th-logo-purple.png" alt="The5th Global Consulting" style={{ height: 32, width: 'auto', display: 'block' }} />
-          <span style={{ fontSize: 10.5, letterSpacing: '.08em', color: C.goldDeep, fontWeight: 700, lineHeight: 1 }}>Indradip Ghosh™</span>
+          <span style={{ fontSize: 10.5, letterSpacing: '.08em', color: C.goldDeep, fontWeight: 700, lineHeight: 1 }}>Indrodip Ghosh™</span>
         </a>
         <nav className="rs-nav" aria-label="Main" style={{ display: 'flex', alignItems: 'center', gap: 'clamp(12px,2vw,26px)', overflowX: 'auto', scrollbarWidth: 'none' }}>
           {NAV.map(([href, label]) => {
@@ -109,7 +109,7 @@ export function ResearchFooter() {
           <div style={{ maxWidth: 320 }}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src="/images/logo-white.png" alt="The5th Global Consulting" style={{ height: 34, width: 'auto', opacity: 0.9, marginBottom: 6 }} />
-            <div style={{ fontSize: 12, letterSpacing: '.08em', color: '#C9A84C', fontWeight: 700, marginBottom: 14 }}>Indradip Ghosh™</div>
+            <div style={{ fontSize: 12, letterSpacing: '.08em', color: '#C9A84C', fontWeight: 700, marginBottom: 14 }}>Indrodip Ghosh™</div>
             <p style={{ fontSize: 14.5, lineHeight: 1.7, color: 'rgba(255,255,255,.6)', margin: 0 }}>
               Research at the edge of artificial intelligence, neuroscience, and human behaviour.
             </p>

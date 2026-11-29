@@ -352,7 +352,7 @@ export default function Landing() {
           <div style={{ maxWidth: 760, margin: '0 auto', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 14, flexWrap: 'wrap', background: 'rgba(201,255,72,.08)', border: `1px solid rgba(201,255,72,.3)`, borderRadius: 28, padding: '14px 24px' }}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <span style={{ display: 'inline-flex', flexShrink: 0 }}>
-              <img src="/images/founder.png" alt="Indrodip Ghosh" style={{ width: 36, height: 36, borderRadius: '50%', objectFit: 'cover', border: `2px solid ${ACCENT}` }} />
+              <img src="/images/founder-avatar.webp" alt="Indrodip Ghosh" style={{ width: 36, height: 36, borderRadius: '50%', objectFit: 'cover', border: `2px solid ${ACCENT}` }} />
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={MANISHA.avatar} alt={MANISHA.name} style={{ width: 36, height: 36, borderRadius: '50%', objectFit: 'cover', border: `2px solid ${ACCENT}`, marginLeft: -10 }} />
             </span>
@@ -547,7 +547,7 @@ export default function Landing() {
           <Reveal><SectionHead eyebrow={LANDING.founder.eyebrow} heading={LANDING.founder.heading} dark maxW={640} /></Reveal>
           <div style={{ display: 'grid', gap: 20, marginTop: 4 }}>
             {[
-              { photo: '/images/founder.png', ...LANDING.founder },
+              { ...LANDING.founder, photo: '/images/founder-avatar.webp' },
               { ...LANDING.founder2 },
             ].map((p) => (
               <Reveal key={p.name}>

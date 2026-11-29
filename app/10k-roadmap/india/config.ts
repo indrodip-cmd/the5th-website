@@ -113,7 +113,7 @@ export const LANDING = {
     heading: 'Everything you get for ₹199.',
     sub: 'Not just a call. You leave with real things you can use.',
     items: [
-      { t: '60-Minute 1:1 Call', d: 'A private Zoom call with Indradip and Manisha. Not a team member.' },
+      { t: '60-Minute 1:1 Call', d: 'A private Zoom call with Indrodip and Manisha. Not a team member.' },
       { t: 'Your Business Audit PDF', d: 'A written report on your offer, your buyer and your biggest problem.' },
       { t: 'Your 100-Day Roadmap', d: 'What to fix first, second and third. Step by step.' },
       { t: 'Call Recording', d: 'Watch it again any time. Sent only if you agree to recording.' },
@@ -126,7 +126,7 @@ export const LANDING = {
 
   // Hero card: the live 1:1 session details, shown next to the founder photo.
   heroCard: {
-    name: 'Indradip Ghosh',
+    name: 'Indrodip Ghosh',
     role: 'Founder, Business Growth Strategist & AI Researcher',
     credential: 'Consumer Psychologist, University of California, Berkeley',
     recruitedBy: 'Recruited by Google & Anthropic',
@@ -193,7 +193,7 @@ export const LANDING = {
   proof: {
     eyebrow: 'Real Results, Real People',
     heading: 'Real results.',
-    // Figure confirmed directly by the business owner (Indradip), 2026-11-13:
+    // Figure confirmed directly by the business owner (Indrodip), 2026-11-13:
     // total documented client revenue across the full client base, not only
     // the cases shown below (those sum to a conservative $646,000+).
     revenueLine: 'Clients have generated over $15,000,000 in documented business growth.',
@@ -228,7 +228,7 @@ export const LANDING = {
     heading: 'Frequently Asked Questions',
     items: [
       { q: 'What exactly happens during the ₹199 business audit?', a: 'We look at your positioning, offer and client acquisition, find the one bottleneck costing you the most, and map a realistic plan to fix it.' },
-      { q: 'How long is the business audit?', a: 'Sixty minutes, with Indradip and Manisha personally.' },
+      { q: 'How long is the business audit?', a: 'Sixty minutes, with Indrodip and Manisha personally.' },
       { q: 'Is this suitable for beginners?', a: 'Yes, if you already have some expertise or clients. It isn’t built for people with no business or income yet.' },
       { q: 'I’ve already paid for coaching before and it didn’t work. Why would this be different?', a: 'This isn’t a programme pitch. The business audit identifies the specific thing blocking your growth and maps a practical plan. There is no obligation to continue.' },
       { q: 'Do I need an existing business?', a: 'You need real expertise, a skill or a service, and some income already coming in. You don’t need a formal company.' },
@@ -258,7 +258,7 @@ export const LANDING = {
     heading: 'Learn From Someone Building Businesses, Not Just Teaching Them.',
     quote: 'Talented professionals rarely got paid for the value they created. That gap is what built The5th.',
     body: 'I’m also the founder of an AI startup, backed by University of California alumni, at an approximate valuation of $6M. Building that company, not just studying business, is what shapes how I help coaches and consultants position their offer, build a marketing system, and convert leads into clients.',
-    name: 'Indradip Ghosh',
+    name: 'Indrodip Ghosh',
     role: 'Founder, The5th Global Consulting',
     stats: [
       { v: '5+ Yrs', l: 'Marketing & Funnel Strategy' },
@@ -276,7 +276,7 @@ export const LANDING = {
     // `points` below, kept here so the apply section can show them before
     // the click, not only after it.
     points: [
-      'A 60-minute 1:1 call with Indradip and Manisha personally',
+      'A 60-minute 1:1 call with Indrodip and Manisha personally',
       'A clear picture of your current bottleneck',
       'A realistic next step, whether or not you ever work with us again',
     ],
@@ -288,11 +288,11 @@ export const LANDING = {
   pay: {
     eyebrow: 'Last Step',
     headline: 'Reserve your 1:1 Business Audit.',
-    sub: 'A 60-minute business audit with Indradip Ghosh and Manisha Satpute. Leave with a clear view of what is holding your business back and what to do next.',
+    sub: 'A 60-minute business audit with Indrodip Ghosh and Manisha Satpute. Leave with a clear view of what is holding your business back and what to do next.',
     notPitch: 'This is a working business audit, not a sales call for a bigger program.',
     coverLead: 'Your ₹199 business audit includes:',
     points: [
-      'A 60-minute 1:1 business audit with Indradip and Manisha',
+      'A 60-minute 1:1 business audit with Indrodip and Manisha',
       'A clear picture of your current bottleneck',
       'A realistic next step, whether or not you ever work with us again',
     ],

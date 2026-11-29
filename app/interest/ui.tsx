@@ -188,7 +188,7 @@ export function Logo({ variant = 'dark', height = 30 }: { variant?: 'dark' | 'wh
     // eslint-disable-next-line @next/next/no-img-element
     <span style={{ display: 'inline-flex', flexDirection: 'column', alignItems: 'flex-start', gap: 3 }}>
       <img src={src} alt="The5th Global Consulting" style={{ height, width: 'auto', display: 'block' }} />
-      <span style={{ fontSize: 10.5, letterSpacing: '.08em', fontWeight: 700, lineHeight: 1, color: variant === 'white' ? '#E8CF7A' : '#B0902F' }}>Indradip Ghosh™</span>
+      <span style={{ fontSize: 10.5, letterSpacing: '.08em', fontWeight: 700, lineHeight: 1, color: variant === 'white' ? '#E8CF7A' : '#B0902F' }}>Indrodip Ghosh™</span>
     </span>
   )
 }

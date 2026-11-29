@@ -61,7 +61,7 @@ const LANDING = {
   guarantee: '',
   heroCard: {
     ...GLOBAL_LANDING.heroCard,
-    name: 'Indradip Ghosh',
+    name: 'Indrodip Ghosh',
     role: 'Business Consultant & Founder, The5th Global Consulting',
     credential: 'Consumer Psychologist, University of California, Berkeley',
     recruitedBy: 'AI startup founder · ~$6M valuation',
@@ -72,7 +72,7 @@ const LANDING = {
     ],
   },
   ctaStandard: 'Book My 60-Minute Business Audit — ₹199',
-  founderBadge: { ...GLOBAL_LANDING.founderBadge, line: 'Every audit is personally led by Indradip and Manisha, together on your call.' },
+  founderBadge: { ...GLOBAL_LANDING.founderBadge, line: 'Every audit is personally led by Indrodip and Manisha, together on your call.' },
   proof: {
     ...GLOBAL_LANDING.proof,
     eyebrow: 'CLIENT RESULTS',
@@ -92,7 +92,7 @@ const LANDING = {
     ...GLOBAL_LANDING.call,
     eyebrow: 'THE 60-MINUTE BUSINESS AUDIT',
     heading: 'One Audit. A Clearer Growth Plan.',
-    sub: 'Review your offer, positioning and client journey with Indradip and Manisha.',
+    sub: 'Review your offer, positioning and client journey with Indrodip and Manisha.',
     note: 'Your personalized audit and 100-day roadmap arrive within 48 hours.',
     steps: [
       { n: '01', icon: 'search', t: 'Understand your business', d: 'Start with your offer, goals and how clients find you today.' },
@@ -128,7 +128,7 @@ const LANDING = {
     heading: 'Business Consultants Who Build and Improve Systems.',
     quote: INDIA_COPY.founder.quote,
     body: INDIA_COPY.founder.body + ' Every audit is run with director Manisha Satpute, not a sales representative.',
-    name: 'Indradip Ghosh',
+    name: 'Indrodip Ghosh',
     role: 'Business Consultant, The5th Global Consulting',
     stat: { value: '₹199', label: '60-Minute Business Audit' },
     creds: ['Consumer Psychologist, University of California, Berkeley', 'AI Startup Founder', '~$6M Startup Valuation'],
@@ -139,7 +139,7 @@ const LANDING = {
     eyebrow: 'BEFORE YOU BOOK',
     heading: 'Questions Before Your Audit.',
     items: [
-      { q: 'What happens in the ₹199 business audit?', a: 'Indradip and Manisha review your offer, positioning and client journey, then identify practical next steps.' },
+      { q: 'What happens in the ₹199 business audit?', a: 'Indrodip and Manisha review your offer, positioning and client journey, then identify practical next steps.' },
       { q: 'What will I receive?', a: 'A written business audit and 100-day roadmap within 48 hours. A call recording is provided only if you consent.' },
       { q: 'Is this a sales call?', a: 'No. It is a focused business audit. There is no obligation to continue afterward.' },
       { q: 'Can Claude do this for me?', a: 'Claude can assist with tasks. Expert input is still needed to interpret your business, choose priorities and implement the strategy.' },
@@ -151,7 +151,7 @@ const LANDING = {
     eyebrow: 'YOUR NEXT STEP',
     heading: 'Get a Clearer Business Roadmap for ₹199.',
     includes: [
-      'A private 60-minute business audit with Indradip and Manisha',
+      'A private 60-minute business audit with Indrodip and Manisha',
       'Your personalized business audit PDF',
       'A practical 100-day action roadmap',
       'A Claude implementation toolkit',
@@ -677,7 +677,7 @@ export default function Landing() {
           <Reveal><SectionHead eyebrow={LANDING.founder.eyebrow} heading={LANDING.founder.heading} dark maxW={640} /></Reveal>
           <div style={{ display: 'grid', gap: 20, marginTop: 4 }}>
             {[
-              { photo: '/images/founder.png', ...LANDING.founder },
+              { ...LANDING.founder, photo: '/images/founder-avatar.webp' },
               { ...LANDING.founder2 },
             ].map((p) => (
               <Reveal key={p.name}>

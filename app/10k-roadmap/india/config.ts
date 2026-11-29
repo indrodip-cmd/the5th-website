@@ -120,8 +120,8 @@ export const LANDING = {
       { t: 'AI Prompt Toolkit', d: 'Ready ChatGPT and Claude prompts made for your plan.' },
       { t: 'Growth Calculators', d: 'Simple tools to know your numbers: revenue, pricing, clients.' },
     ],
-    sampleCta: 'See A Sample Audit (17 Pages)',
-    sampleNote: 'Sample only. A made-up business, shown in dollars, so you can see the format.',
+    sampleCta: 'See A Sample Audit (16 Pages)',
+    sampleNote: 'Sample only. A made-up Indian business, shown in rupees, so you can see the format.',
   },
 
   // Hero card: the live 1:1 session details, shown next to the founder photo.

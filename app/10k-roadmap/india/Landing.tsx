@@ -110,16 +110,16 @@ const LANDING = {
       { icon: 'map', t: '100-Day Roadmap', d: 'A clear sequence of what to fix first, what to prioritize next and what to stop.' },
       { icon: 'video', t: 'Session Recording', d: 'Revisit the discussion later. Recording is provided only with your consent.' },
       { icon: 'brain', t: 'Claude for Business', d: 'Train your own Claude with professional context and workflows for your business.' },
-      { icon: 'download', t: 'Sample Audit', d: 'Review a 17-page example to see the format before booking.' },
+      { icon: 'download', t: 'Sample Audit', d: 'Review a 16-page example, built for an Indian coach and shown in rupees, to see the format before booking.' },
     ],
-    sampleCta: 'View the 17-Page Sample Audit',
-    sampleNote: 'Illustrative example; figures are shown in USD.',
+    sampleCta: 'View the 16-Page Sample Audit',
+    sampleNote: 'Illustrative example: a fictional law-of-attraction coach in Pune, with every figure in rupees.',
     note: '₹199 covers your business audit and listed deliverables. Ongoing implementation is separate.',
     sampleHighlight: {
       ...GLOBAL_LANDING.deliverables.sampleHighlight,
       eyebrow: 'REVIEW THE FORMAT',
       heading: 'See a Sample Business Audit.',
-      sub: 'A 17-page example shows the level of detail in your personalized report.',
+      sub: 'A 16-page example, built around an Indian coach and shown in rupees, shows the level of detail in your personalised report.',
     },
   },
   founder: {
@@ -576,7 +576,7 @@ export default function Landing() {
                 <h3 className="rm-serif" style={{ fontSize: 'clamp(20px,2.6vw,26px)', fontWeight: 800, margin: '0 0 8px' }}>{LANDING.deliverables.sampleHighlight.heading}</h3>
                 <p style={{ color: TEXT2, fontSize: 14.5, lineHeight: 1.6, margin: 0, maxWidth: 440 }}>{LANDING.deliverables.sampleHighlight.sub}</p>
               </div>
-              <a href="/documents/sample-audit-report.pdf" target="_blank" rel="noopener noreferrer" onClick={() => track('cta_click', { where: 'sample_pdf_banner' })}
+              <a href="/documents/sample-audit-report-india.pdf" target="_blank" rel="noopener noreferrer" onClick={() => track('cta_click', { where: 'sample_pdf_banner' })}
                 className="rm-focus rm-pop" style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', textAlign: 'center', gap: 8, fontSize: 15, fontWeight: 800, color: ACCENT_TEXT, background: ACCENT, borderRadius: 999, padding: '15px 26px', boxShadow: '0 14px 30px -14px rgba(201,255,72,.5)', textDecoration: 'none', maxWidth: '100%', boxSizing: 'border-box' }}>
                 {LANDING.deliverables.sampleCta} <span aria-hidden>→</span>
               </a>

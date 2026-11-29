@@ -451,6 +451,44 @@ export default function Landing() {
         <PressStrip />
       </div>
 
+      {/* ── Meet Manisha: the second director on every audit call, shown
+             before the client testimonials so the people behind the audit
+             are seen first ── */}
+      <section id="manisha" style={{ padding: SECY + ' ' + PADX + ' 0' }}>
+        <div style={{ maxWidth: MAXW, margin: '0 auto' }}>
+          <Reveal>
+            <div style={{ display: 'flex', flexWrap: 'wrap', background: CARD, border: `1px solid ${LINE2}`, borderRadius: 24, overflow: 'hidden', boxShadow: CARD_SHADOW }}>
+              <div style={{ flex: '1 1 340px', minHeight: 300, position: 'relative' }}>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src="/images/manisha-studio.webp" alt={`${MANISHA.name}, ${MANISHA.shortRole} at The5th Global Consulting, in conversation`} width={1400} height={935} loading="lazy" style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', objectPosition: '50% 38%' }} />
+                <div aria-hidden style={{ position: 'absolute', inset: 0, background: 'linear-gradient(180deg, rgba(7,10,6,0) 55%, rgba(7,10,6,.7))' }} />
+                <div style={{ position: 'absolute', left: 18, bottom: 16, right: 18 }}>
+                  <div style={{ fontWeight: 800, fontSize: 17, color: '#fff' }}>{MANISHA.name}</div>
+                  <div style={{ fontSize: 12.5, color: 'rgba(255,255,255,.78)', marginTop: 2 }}>{MANISHA.role}</div>
+                </div>
+              </div>
+              <div style={{ flex: '1 1 380px', padding: 'clamp(24px,4.5vw,44px)', display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
+                <div className="rm-eyebrow" style={{ color: ACCENT, marginBottom: 12 }}>Your second director on the call</div>
+                <h2 className="rm-serif" style={{ fontSize: 'clamp(24px,4vw,38px)', margin: 0, fontWeight: 800, lineHeight: 1.12 }}>
+                  Meet Manisha. <span style={{ color: ACCENT }}>$10M+ in sales across multiple businesses.</span>
+                </h2>
+                <p style={{ color: TEXT2, fontSize: 16, lineHeight: 1.65, marginTop: 16 }}>
+                  Manisha is a business consultant who has generated over $10M in sales across multiple businesses, from coaching to retail. She has built, fixed and scaled offers in very different markets, so she can tell quickly what is holding your business back and what to do about it.
+                </p>
+                <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, marginTop: 18 }}>
+                  {['Coaching businesses', 'Retail businesses', 'Multiple businesses scaled', 'On every audit call'].map((c) => (
+                    <span key={c} style={{ fontSize: 12.5, fontWeight: 700, color: ACCENT, border: '1px solid rgba(201,255,72,.35)', background: 'rgba(201,255,72,.08)', borderRadius: 999, padding: '6px 12px' }}>{c}</span>
+                  ))}
+                </div>
+                <p style={{ color: TEXT3, fontSize: 12.5, lineHeight: 1.55, marginTop: 18 }}>
+                  Sales figures describe Manisha&rsquo;s own business results. Individual results vary and depend on each person&rsquo;s implementation.
+                </p>
+              </div>
+            </div>
+          </Reveal>
+        </div>
+      </section>
+
       {/* ── Client testimonials: written and video reviews directly after
              the real-people hero section ── */}
       <section id="proof2" style={{ background: CARD2, borderTop: `1px solid ${LINE}`, borderBottom: `1px solid ${LINE}`, padding: SECY + ' ' + PADX }}>

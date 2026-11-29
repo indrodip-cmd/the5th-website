@@ -108,6 +108,7 @@ export const MANISHA = {
   shortRole: 'Director',
   avatar: '/images/manisha-avatar.jpg',
   event: '/images/manisha-event.webp',
+  studio: '/images/manisha-studio.webp',
   bio: 'Business consultant who has helped scale multiple companies from $0 to $1M, and on to $10M in revenue.',
 } as const
 

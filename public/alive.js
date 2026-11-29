@@ -23,7 +23,7 @@
   var path = '/';
   try { path = location.pathname.replace(/\/+$/, '') || '/'; } catch (e) {}
 
-  var QUIET = /^\/(admin|api|event|lp|10k-roadmap|workbook\/success|unsubscribed|privacy|terms|refund|disclaimer|data|california|support|ethics|data-usage)(\/|$)|checkout|^\/quiz(\/|$)/;
+  var QUIET = /^\/(admin|api|event|lp|10k-roadmap|india|workbook\/success|unsubscribed|privacy|terms|refund|disclaimer|data|california|support|ethics|data-usage)(\/|$)|checkout|^\/quiz(\/|$)/;
   var quiet = QUIET.test(path);
 
   /* ── offers ─────────────────────────────────────────────────────────── */

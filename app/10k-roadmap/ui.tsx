@@ -238,7 +238,7 @@ export function Btn({ children, onClick, href, variant = 'primary', full, type =
 }
 
 /* ── Minimal funnel header + footer ────────────────────────────────────────*/
-export function Header({ nav, showFounder, homeHref = '/10k-roadmap' }: { nav?: { label: string; href: string }[]; showFounder?: boolean; homeHref?: string }) {
+export function Header({ nav, showFounder, homeHref = '/10k-roadmap', hidePress = false }: { nav?: { label: string; href: string }[]; showFounder?: boolean; homeHref?: string; hidePress?: boolean }) {
   // Always solid, from the very first pixel: the logo and founder credential
   // need a frame behind them on the first screen, not just after the visitor
   // scrolls past a transparent hero. (Scroll state kept only to deepen the
@@ -272,12 +272,12 @@ export function Header({ nav, showFounder, homeHref = '/10k-roadmap' }: { nav?: 
           after scrolling down to the press strip further down the page.
           Mobile keeps the header down to just the logo (see below), so this
           row is hidden there rather than squeezed into a scrolling strip. */}
-      <div className="rm-press-row" style={{ borderTop: `1px solid ${T.line}`, padding: '7px 18px', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8, flexWrap: 'wrap' }}>
+      {!hidePress && <div className="rm-press-row" style={{ borderTop: `1px solid ${T.line}`, padding: '7px 18px', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8, flexWrap: 'wrap' }}>
         <span style={{ fontSize: 10.5, fontWeight: 700, letterSpacing: '.08em', textTransform: 'uppercase', color: T.text3, whiteSpace: 'nowrap' }}>Our Clients Featured In</span>
         <span style={{ display: 'flex', gap: 'clamp(10px,2vw,22px)', flexWrap: 'wrap', justifyContent: 'center' }}>
           {PRESS.items.map((p) => <span key={p} style={{ fontFamily: "Georgia, 'Times New Roman', serif", fontWeight: 700, fontSize: 11.5, color: T.text2, opacity: 0.75, whiteSpace: 'nowrap' }}>{p}</span>)}
         </span>
-      </div>
+      </div>}
       <style>{`@media(max-width:900px){.rm-nav{display:none!important}}@media(max-width:640px){.rm-header-founder,.rm-press-row{display:none!important}}`}</style>
     </header>
   )

@@ -26,7 +26,7 @@
 
   // Pages where we stay out of the way (clean single-path funnels).
   function isQuietPage() {
-    try { var p = location.pathname; return p.indexOf('/lp/') === 0 || p.indexOf('/event/') === 0 || p.indexOf('/checkout') === 0 || /checkout/.test(p); } catch (e) { return false; }
+    try { var p = location.pathname; return p.indexOf('/lp/') === 0 || p.indexOf('/event/') === 0 || p.indexOf('/india') === 0 || p.indexOf('/checkout') === 0 || /checkout/.test(p); } catch (e) { return false; }
   }
   function jget() { try { return JSON.parse(localStorage.getItem(LSKEY) || '{}') || {}; } catch (e) { return {}; } }
   function jset(v) { try { localStorage.setItem(LSKEY, JSON.stringify(v)); } catch (e) {} }

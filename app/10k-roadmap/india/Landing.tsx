@@ -395,7 +395,7 @@ export default function Landing() {
   return (
     <div style={{ background: '#070A06', color: '#F2F6EC', fontFamily: "'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif", overflowX: 'hidden' }}>
       <Fonts />
-      <Header nav={LANDING.nav} showFounder homeHref="/india" />
+      <Header nav={[{ label: 'Book Your Audit', href: '#apply' }]} showFounder homeHref="/india" hidePress />
 
       {/* ── Hero: LOCKED — copy, layout, photo and CTA wording unchanged ── */}
       <div style={{ background: 'radial-gradient(110% 60% at 15% -6%, rgba(201,255,72,0.12) 0%, #070A06 62%)' }}>
@@ -495,23 +495,6 @@ export default function Landing() {
           <Reveal><div style={{ marginBottom: SECY }}><TestimonialCard index={8} /></div></Reveal>
           <Reveal><VideoWall columns={3} limit={9} /></Reveal>
         </div>
-      </section>
-
-      {/* ── Founder-credibility strip: moved up from the Section-08 editorial
-             so "this is run by the founder personally" lands immediately,
-             not only after scrolling most of the page ── */}
-      <section style={{ padding: '28px ' + PADX + ' 0' }}>
-        <Reveal>
-          <div style={{ maxWidth: 760, margin: '0 auto', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 14, flexWrap: 'wrap', background: 'rgba(201,255,72,.08)', border: `1px solid rgba(201,255,72,.3)`, borderRadius: 28, padding: '14px 24px' }}>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <span style={{ display: 'inline-flex', flexShrink: 0 }}>
-              <img src="/images/founder.png" alt="Indrodip Ghosh" style={{ width: 36, height: 36, borderRadius: '50%', objectFit: 'cover', border: `2px solid ${ACCENT}` }} />
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={MANISHA.avatar} alt={MANISHA.name} style={{ width: 36, height: 36, borderRadius: '50%', objectFit: 'cover', border: `2px solid ${ACCENT}`, marginLeft: -10 }} />
-            </span>
-            <span style={{ flex: '1 1 300px', fontSize: 14.5, fontWeight: 700, color: '#F2F6EC', textAlign: 'left', lineHeight: 1.4 }}>{LANDING.founderBadge.line}</span>
-          </div>
-        </Reveal>
       </section>
 
       {/* ── Client results teaser: 3 featured cases, moved up from the full

@@ -78,8 +78,10 @@ function VideoReviewCard({ review, index }: { review: VideoReview; index: number
 }
 
 /** Masonry wall of video testimonials. Provide your own heading around it. */
-export default function VideoWall({ columns = 3, limit }: { columns?: number; limit?: number }) {
-  const reviews = typeof limit === 'number' ? VIDEO_REVIEWS.slice(0, limit) : VIDEO_REVIEWS
+export default function VideoWall({ columns = 3, limit, reliableOnly = false }: { columns?: number; limit?: number; reliableOnly?: boolean }) {
+  // reliableOnly: Wistia clips only (Facebook embeds can stay blank on some browsers).
+  const pool = reliableOnly ? VIDEO_REVIEWS.filter((r) => !r.src.includes('facebook.com')) : VIDEO_REVIEWS
+  const reviews = typeof limit === 'number' ? pool.slice(0, limit) : pool
   return (
     <>
       <style>{`

@@ -493,7 +493,7 @@ export default function Landing() {
         <div style={{ maxWidth: MAXW, margin: '0 auto' }}>
           <Reveal><SectionHead eyebrow="Client Testimonials" heading="Hear it from them directly." sub="Unscripted reactions from clients about their Roadmap experience. Tap any clip to play." maxW={620} /></Reveal>
           <Reveal><div style={{ marginBottom: SECY }}><TestimonialCard index={8} /></div></Reveal>
-          <Reveal><VideoWall columns={3} limit={9} /></Reveal>
+          <Reveal><VideoWall columns={3} limit={9} reliableOnly /></Reveal>
         </div>
       </section>
 

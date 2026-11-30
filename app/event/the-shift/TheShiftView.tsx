@@ -655,7 +655,7 @@ const CSS = `
 /* Nav */
 .ts-nav{position:sticky;top:0;z-index:40;background:rgba(250,246,240,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--border)}
 .ts-nav__in{max-width:1120px;margin:0 auto;padding:14px 24px;display:flex;align-items:center;justify-content:space-between}
-.ts-nav__logo{height:60px;width:auto;display:block}
+.ts-nav__logo{height:76px;width:auto;display:block}
 
 /* Buttons */
 .ts-btn{display:inline-block;box-sizing:border-box;font-family:var(--sans);font-weight:600;font-size:.9375rem;letter-spacing:.02em;padding:1.05rem 2.4rem;border:none;cursor:pointer;text-decoration:none;transition:background .2s ease,color .2s ease,transform .2s ease,box-shadow .2s ease}
@@ -830,8 +830,8 @@ const CSS = `
 .ts-trustrow{display:flex;flex-wrap:wrap;gap:18px;margin-top:26px;padding-top:22px;border-top:1px solid var(--border);font-size:.82rem;color:var(--muted)}
 
 /* Final CTA + footer logos */
-.ts-final__logo{height:68px;width:auto;display:block;margin:0 auto 24px;opacity:.95}
-.ts-footer__logo{height:60px;width:auto;display:block;margin:0 auto 16px}
+.ts-final__logo{height:86px;width:auto;display:block;margin:0 auto 24px;opacity:.95}
+.ts-footer__logo{height:76px;width:auto;display:block;margin:0 auto 16px}
 
 /* FAQ */
 .ts-faq{display:grid;gap:0;border-top:1px solid var(--border)}
@@ -904,7 +904,7 @@ const CSS = `
 @media(max-width:520px){
   .ts-ribbon{font-size:.68rem;padding:8px 12px}
   .ts-nav__in{padding:11px 16px}
-  .ts-nav__logo{height:46px}
+  .ts-nav__logo{height:58px}
   .ts-btn--sm{padding:.6rem 1rem;font-size:.78rem}
   .ts-hero__cta{flex-direction:column;gap:14px}
   .ts-hero__cta .ts-btn{width:100%;text-align:center}
@@ -913,8 +913,8 @@ const CSS = `
   .ts-stack__item{font-size:1.15rem}
   .ts-stack__price{font-size:.95rem}
   .ts-stack__todayVal{font-size:1.75rem}
-  .ts-final__logo{height:52px}
-  .ts-footer__logo{height:48px}
+  .ts-final__logo{height:66px}
+  .ts-footer__logo{height:60px}
   .ts-mini-guarantee{flex-direction:column;gap:12px}
   .ts-quote p{font-size:1.2rem}
   .ts-trustrow{gap:12px;font-size:.76rem}

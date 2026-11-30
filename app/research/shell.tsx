@@ -76,7 +76,7 @@ export function ResearchHeader() {
       <div className="rs-head" style={{ maxWidth: 1240, margin: '0 auto', padding: '12px clamp(16px,4vw,40px)', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 14 }}>
         <a href="/" aria-label="The5th Global Consulting" style={{ display: 'inline-flex', flexDirection: 'column', alignItems: 'flex-start', gap: 3, textDecoration: 'none', flexShrink: 0 }}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/images/the5th-global-logo-plum.png" alt="The5th Global Consulting" style={{ height: 32, width: 'auto', display: 'block' }} />
+          <img src="/images/the5th-global-logo-plum.png" alt="The5th Global Consulting" style={{ height: 44, width: 'auto', display: 'block' }} />
           <span style={{ fontSize: 10.5, letterSpacing: '.08em', color: C.goldDeep, fontWeight: 700, lineHeight: 1 }}>Indradip Ghosh™</span>
         </a>
         <nav className="rs-nav" aria-label="Main" style={{ display: 'flex', alignItems: 'center', gap: 'clamp(12px,2vw,26px)', overflowX: 'auto', scrollbarWidth: 'none' }}>
@@ -108,7 +108,7 @@ export function ResearchFooter() {
         <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', gap: 24, alignItems: 'flex-start' }}>
           <div style={{ maxWidth: 320 }}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/images/the5th-global-logo-white.png" alt="The5th Global Consulting" style={{ height: 34, width: 'auto', opacity: 0.9, marginBottom: 6 }} />
+            <img src="/images/the5th-global-logo-white.png" alt="The5th Global Consulting" style={{ height: 46, width: 'auto', opacity: 0.9, marginBottom: 6 }} />
             <div style={{ fontSize: 12, letterSpacing: '.08em', color: '#C9A84C', fontWeight: 700, marginBottom: 14 }}>Indradip Ghosh™</div>
             <p style={{ fontSize: 14.5, lineHeight: 1.7, color: 'rgba(255,255,255,.6)', margin: 0 }}>
               Research at the edge of artificial intelligence, neuroscience, and human behaviour.

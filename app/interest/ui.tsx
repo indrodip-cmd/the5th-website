@@ -200,7 +200,7 @@ export function Footer() {
     <footer style={{ background: C.plumDeep, color: '#EFE7DA', marginTop: 'auto' }}>
       <div style={{ maxWidth: 900, margin: '0 auto', padding: '44px 24px 36px' }}>
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: 20, alignItems: 'center', justifyContent: 'space-between', marginBottom: 26 }}>
-          <Logo variant="white" height={30} />
+          <Logo variant="white" height={42} />
           <nav style={{ display: 'flex', flexWrap: 'wrap', gap: '10px 22px' }}>
             <a href="/about" style={linkStyle}>About</a>
             <a href="/privacy" style={linkStyle}>Privacy</a>

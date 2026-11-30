@@ -278,7 +278,7 @@ export default function InterestForm() {
 function TopBar() {
   return (
     <div style={{ marginBottom: 26 }}>
-      <Logo variant="dark" height={26} />
+      <Logo variant="dark" height={36} />
     </div>
   )
 }
@@ -425,7 +425,7 @@ function Hero({ onStart }: { onStart: () => void }) {
       {/* Slim brand bar */}
       <div style={{ width: '100%', padding: '20px 22px' }}>
         <div style={{ maxWidth: 760, margin: '0 auto' }}>
-          <Logo variant="dark" height={30} />
+          <Logo variant="dark" height={42} />
         </div>
       </div>
 

@@ -129,7 +129,7 @@ export default function ThankYouView() {
       `}</style>
 
       <header style={{ padding: '22px', display: 'flex', justifyContent: 'center' }}>
-        <a href="/"><img src="/images/the5th-global-logo-onwhite.png" alt="The5th Global Consulting" style={{ height: 34 }} /></a>
+        <a href="/"><img src="/images/the5th-global-logo-onwhite.png" alt="The5th Global Consulting" style={{ height: 46 }} /></a>
       </header>
 
       <main style={{ maxWidth: 640, margin: '0 auto', padding: '18px 22px 70px', animation: 'rise .5s ease' }}>

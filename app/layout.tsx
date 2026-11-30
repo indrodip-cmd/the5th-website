@@ -117,7 +117,7 @@ export default function RootLayout({
         {/* Cookie / privacy consent banner — shown site-wide */}
         <Script src="/cookie-consent.js" strategy="afterInteractive" />
         {/* Carolina — concierge chat widget (sales + booking) */}
-        <Script src="/carolina.js" strategy="lazyOnload" />
+        <Script src="/carolina.js?v=20261130" strategy="lazyOnload" />
         {/* Personalization layer — greets known visitors by name site-wide */}
         <Script src="/personalize.js" strategy="lazyOnload" />
         <Script src="/alive.js" strategy="lazyOnload" />

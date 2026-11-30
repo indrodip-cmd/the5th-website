@@ -16,6 +16,8 @@ export interface SendMessage {
   from?: string; replyTo?: string; contactId?: string; contactEmail?: string
   templateId?: string; campaignId?: string; source?: string
   scheduledAt?: string; priority?: number; tags?: string[]; queueOnly?: boolean
+  /** WhatsApp: { wa_template: { name, language, params, buttonUrlParam } }. Business-initiated WhatsApp must use an approved template. */
+  metadata?: Row
 }
 
 function interp(s: string, vars: Row): string { return String(s || '').replace(/\{\{\s*([\w.]+)\s*\}\}/g, (_m, k) => { const v = vars[k]; return v == null ? '' : String(v) }) }
@@ -34,7 +36,7 @@ async function contactForRecipient(m: SendMessage): Promise<Row | null> {
   // Phone channels: link by phone number.
   if (m.channel === 'sms' || m.channel === 'whatsapp') {
     const digits = m.to.replace(/[^\d]/g, '').slice(-10)
-    if (digits) { const { data } = await db.from('crm_contacts').select('id,name,email').ilike('phone', `%${digits}%`).limit(1).maybeSingle(); return data }
+    if (digits) { const { data } = await db.from('crm_contacts').select('id,name,email,tags').ilike('phone', `%${digits}%`).limit(1).maybeSingle(); return data }
   }
   return null
 }
@@ -53,6 +55,14 @@ export async function sendMessage(m: SendMessage): Promise<{ id: string | null; 
     const { data } = await db.from('comm_messages').insert({ channel, direction: 'outbound', to_addr: m.to, subject: m.subject || null, status: 'suppressed', contact_id: (contact?.id as string) || null, contact_email: recipEmail, source: m.source || 'manual', error: 'recipient unsubscribed' }).select('id').single()
     return { id: (data?.id as string) || null, status: 'suppressed' }
   }
+  // WhatsApp template (business-initiated) messages require a recorded opt-in and no opt-out.
+  if (channel === 'whatsapp' && m.metadata?.wa_template && m.source !== 'system') {
+    const tags = ((contact?.tags as string[]) || [])
+    if (!contact || !tags.includes('wa-optin') || tags.includes('wa-optout')) {
+      const { data } = await db.from('comm_messages').insert({ channel, direction: 'outbound', to_addr: m.to, body: m.text || '', status: 'suppressed', error: 'no WhatsApp opt-in', contact_id: (contact?.id as string) || null, source: m.source || 'manual', metadata: m.metadata || {} }).select('id').single()
+      return { id: (data?.id as string) || null, status: 'suppressed', error: 'no WhatsApp opt-in' }
+    }
+  }
   const sender = m.from ? { from: m.from, replyTo: m.replyTo } : await defaultSender()
   const scheduled = m.scheduledAt && new Date(m.scheduledAt).getTime() > Date.now()
   const toAddr = channel === 'whatsapp' && !m.to.startsWith('whatsapp:') ? `whatsapp:${m.to}` : m.to
@@ -69,7 +79,7 @@ export async function sendMessage(m: SendMessage): Promise<{ id: string | null; 
     subject: m.subject ? interp(m.subject, vars) : null, body,
     status: scheduled ? 'scheduled' : 'queued', contact_id: (contact?.id as string) || m.contactId || null, contact_email: (contact?.email as string) || m.contactEmail || (channel === 'email' ? m.to : null),
     template_id: m.templateId || null, campaign_id: m.campaignId || null, source: m.source || 'manual',
-    priority: m.priority ?? 100, tags: m.tags || [], scheduled_at: m.scheduledAt || null,
+    priority: m.priority ?? 100, tags: m.tags || [], scheduled_at: m.scheduledAt || null, metadata: m.metadata || {},
   }).select('id').single()
   const id = (data?.id as string) || null
   if (!id) return { id: null, status: 'failed', error: 'store failed' }
@@ -86,14 +96,16 @@ export async function deliver(id: string): Promise<{ status: string; error?: str
   if (['sent', 'delivered', 'opened', 'clicked', 'cancelled'].includes(msg.status as string)) return { status: msg.status as string }
   await db.from('comm_messages').update({ status: 'sending', updated_at: new Date().toISOString() }).eq('id', id)
 
-  const providerKind = msg.channel === 'whatsapp' ? 'sms' : (msg.channel as string)   // Twilio handles SMS + WhatsApp
-  const { data: provRows } = await db.from('comm_providers').select('*').eq('enabled', true).eq('kind', providerKind).order('priority', { ascending: true })
+  // WhatsApp: the Meta Cloud API provider first, Twilio (kind 'sms') as a fallback.
+  const isTemplate = !!(msg.metadata as Row | null)?.wa_template
+  const providerKinds = msg.channel === 'whatsapp' ? (isTemplate ? ['whatsapp'] : ['whatsapp', 'sms']) : [msg.channel as string]
+  const { data: provRows } = await db.from('comm_providers').select('*').eq('enabled', true).in('kind', providerKinds).order('priority', { ascending: true })
   const candidates = (provRows || []).map((p) => ({ row: p, adapter: getProvider(p.slug as string) })).filter((c) => c.adapter)
   let lastErr = 'no configured provider'
   for (const c of candidates) {
     if (!(await c.adapter!.isConfigured())) { lastErr = `${c.adapter!.slug} not configured`; continue }
     if (await overLimit(c.row as Row)) { lastErr = `${c.adapter!.slug} rate limit reached`; continue }
-    const r = await c.adapter!.send({ to: msg.to_addr as string, from: msg.from_addr as string, replyTo: (msg.reply_to as string) || undefined, subject: (msg.subject as string) || undefined, html: msg.channel === 'email' ? (msg.body as string) : undefined, text: msg.body as string, tags: (msg.tags as string[]) || [], listUnsubscribe: msg.channel === 'email' && msg.contact_email ? unsubscribeUrl(msg.contact_email as string) : undefined })
+    const r = await c.adapter!.send({ meta: (msg.metadata as Record<string, unknown>) || undefined, to: msg.to_addr as string, from: msg.from_addr as string, replyTo: (msg.reply_to as string) || undefined, subject: (msg.subject as string) || undefined, html: msg.channel === 'email' ? (msg.body as string) : undefined, text: msg.body as string, tags: (msg.tags as string[]) || [], listUnsubscribe: msg.channel === 'email' && msg.contact_email ? unsubscribeUrl(msg.contact_email as string) : undefined })
     if (r.ok) {
       await db.from('comm_messages').update({ status: 'sent', provider: c.adapter!.slug, provider_message_id: r.id || null, sent_at: new Date().toISOString(), attempts: Number(msg.attempts || 0) + 1, error: null, updated_at: new Date().toISOString() }).eq('id', id)
       await logTimeline(msg, c.adapter!.slug)

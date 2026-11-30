@@ -4,12 +4,13 @@
 import crypto from 'crypto'
 import { Resend } from 'resend'
 import { getSecret, hasSecret } from '@/lib/comm/config'
+import { sendTemplate, sendText, type WaTemplate } from '@/lib/whatsapp'
 
-export interface SendInput { to: string; from: string; replyTo?: string; subject?: string; html?: string; text?: string; tags?: string[]; listUnsubscribe?: string }
+export interface SendInput { to: string; from: string; replyTo?: string; subject?: string; html?: string; text?: string; tags?: string[]; listUnsubscribe?: string; meta?: Record<string, unknown> }
 export interface SendResult { ok: boolean; id?: string; error?: string }
 export interface WebhookEvent { providerMessageId?: string; event: string; to?: string }
 export interface Provider {
-  slug: string; name: string; kind: 'email' | 'sms'; capabilities: string[]
+  slug: string; name: string; kind: 'email' | 'sms' | 'whatsapp'; capabilities: string[]
   isConfigured(): Promise<boolean>
   requiredSecrets: string[]
   send(i: SendInput): Promise<SendResult>
@@ -135,5 +136,27 @@ const twilio: Provider = {
   },
 }
 
-export const PROVIDERS: Provider[] = [resend, brevo, twilio]
+// ── WhatsApp Cloud API (Meta, direct) ──
+const whatsappCloud: Provider = {
+  slug: 'whatsapp_cloud', name: 'WhatsApp Cloud API (Meta)', kind: 'whatsapp',
+  requiredSecrets: ['WHATSAPP_CLOUD_TOKEN', 'WHATSAPP_PHONE_NUMBER_ID', 'WHATSAPP_VERIFY_TOKEN', 'META_APP_SECRET'],
+  capabilities: ['whatsapp', 'templates', 'delivery_status', 'webhooks', 'status'],
+  async isConfigured() { return (await hasSecret('WHATSAPP_CLOUD_TOKEN')) && (await hasSecret('WHATSAPP_PHONE_NUMBER_ID')) },
+  async send(i) {
+    const to = i.to.replace(/^whatsapp:/, '')
+    const tpl = (i.meta?.wa_template || null) as WaTemplate | null
+    const r = tpl ? await sendTemplate(to, tpl) : await sendText(to, i.text || i.subject || '')
+    return r.ok ? { ok: true, id: r.id } : { ok: false, error: r.error }
+  },
+  parseWebhook(body) {
+    const out: WebhookEvent[] = []
+    const b = body as { entry?: { changes?: { value?: { statuses?: { id: string; status: string; recipient_id?: string }[] } }[] }[] }
+    for (const e of b?.entry || []) for (const c of e.changes || []) for (const st of c.value?.statuses || []) {
+      out.push({ providerMessageId: st.id, event: st.status === 'read' ? 'opened' : canonicalEvent(st.status), to: st.recipient_id })
+    }
+    return out
+  },
+}
+
+export const PROVIDERS: Provider[] = [resend, brevo, twilio, whatsappCloud]
 export function getProvider(slug: string): Provider | undefined { return PROVIDERS.find((p) => p.slug === slug) }

@@ -238,6 +238,17 @@ export function Btn({ children, onClick, href, variant = 'primary', full, type =
 }
 
 /* ── Minimal funnel header + footer ────────────────────────────────────────*/
+/* One press mark: logo image when we have one, styled wordmark otherwise. */
+export function PressMark({ name, scale = 1, opacity = 0.7, textColor, textSize = 'clamp(13px,2vw,16px)' }: { name: string; scale?: number; opacity?: number; textColor?: string; textSize?: string }) {
+  const l = PRESS.logos[name]
+  if (l) {
+    const h = Math.round(l.ph * scale)
+    // eslint-disable-next-line @next/next/no-img-element
+    return <img src={l.src} alt={name} width={Math.round((l.w / l.h) * h)} height={h} loading="lazy" decoding="async" style={{ height: h, width: 'auto', opacity, display: 'block' }} />
+  }
+  return <span style={{ fontFamily: "Georgia, 'Times New Roman', serif", fontWeight: 700, fontSize: textSize, color: textColor || T.text2, opacity, whiteSpace: 'nowrap' }}>{name}</span>
+}
+
 export function Header({ nav, showFounder, homeHref = '/10k-roadmap', hidePress = false }: { nav?: { label: string; href: string }[]; showFounder?: boolean; homeHref?: string; hidePress?: boolean }) {
   // Always solid, from the very first pixel: the logo and founder credential
   // need a frame behind them on the first screen, not just after the visitor
@@ -275,7 +286,7 @@ export function Header({ nav, showFounder, homeHref = '/10k-roadmap', hidePress 
       {!hidePress && <div className="rm-press-row" style={{ borderTop: `1px solid ${T.line}`, padding: '7px 18px', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8, flexWrap: 'wrap' }}>
         <span style={{ fontSize: 10.5, fontWeight: 700, letterSpacing: '.08em', textTransform: 'uppercase', color: T.text3, whiteSpace: 'nowrap' }}>Our Clients Featured In</span>
         <span style={{ display: 'flex', gap: 'clamp(10px,2vw,22px)', flexWrap: 'wrap', justifyContent: 'center' }}>
-          {PRESS.items.map((p) => <span key={p} style={{ fontFamily: "Georgia, 'Times New Roman', serif", fontWeight: 700, fontSize: 11.5, color: T.text2, opacity: 0.75, whiteSpace: 'nowrap' }}>{p}</span>)}
+          {PRESS.items.map((p) => <PressMark key={p} name={p} scale={0.62} opacity={0.75} textSize="11.5px" />)}
         </span>
       </div>}
       <style>{`@media(max-width:900px){.rm-nav{display:none!important}}@media(max-width:640px){.rm-header-founder,.rm-press-row{display:none!important}}`}</style>

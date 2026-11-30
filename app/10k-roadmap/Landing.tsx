@@ -25,7 +25,7 @@
      One page, no /qualify hop. Sticky mobile CTA always visible. */
 import { useEffect, useRef, useState } from 'react'
 import { LANDING, LEGAL, RATING, PRESS, REAL_PROOF, AUDIT_CHECKOUT_URL, MANISHA } from './config'
-import { Fonts, Header, Footer, Btn, Reveal, useUtm } from './ui'
+import { Fonts, Header, Footer, Btn, Reveal, PressMark, useUtm } from './ui'
 import { track } from './track'
 import VideoWall from '@/components/VideoWall'
 import ExitPopup from './ExitPopup'
@@ -182,7 +182,7 @@ function PressStrip() {
   return (
     <div style={{ padding: '22px ' + PADX + ' 0' }}>
       <div style={{ maxWidth: MAXW, margin: '0 auto', display: 'flex', gap: 'clamp(16px,4vw,40px)', justifyContent: 'center', flexWrap: 'wrap', alignItems: 'center' }}>
-        {PRESS.items.map((p) => <span key={p} style={{ fontFamily: "Georgia, 'Times New Roman', serif", fontWeight: 700, fontSize: 'clamp(13px,2vw,16px)', color: TEXT2, opacity: 0.6, whiteSpace: 'nowrap' }}>{p}</span>)}
+        {PRESS.items.map((p) => <PressMark key={p} name={p} opacity={0.6} textColor={TEXT2} />)}
       </div>
     </div>
   )

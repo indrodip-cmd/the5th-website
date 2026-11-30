@@ -26,7 +26,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { LANDING as GLOBAL_LANDING, RATING, PRESS, REAL_PROOF, MANISHA } from '../config'
 import { LANDING as INDIA_COPY, LEGAL as INDIA_LEGAL } from './config'
-import { Fonts, Header, Footer, Btn, Reveal, useUtm } from '../ui'
+import { Fonts, Header, Footer, Btn, Reveal, PressMark, useUtm } from '../ui'
 import { track } from '../track'
 import VideoWall from '@/components/VideoWall'
 
@@ -297,7 +297,7 @@ function PressStrip() {
       <div style={{ maxWidth: MAXW, margin: '0 auto', display: 'grid', gap: 13, justifyItems: 'center' }}>
         <span style={{ color: TEXT3, fontSize: 10.5, fontWeight: 700, letterSpacing: '.16em', textTransform: 'uppercase' }}>{PRESS.label}</span>
         <div style={{ width: '100%', display: 'flex', gap: 'clamp(16px,4vw,40px)', justifyContent: 'center', flexWrap: 'wrap', alignItems: 'center' }}>
-          {PRESS.items.map((p) => <span key={p} style={{ fontFamily: "Georgia, 'Times New Roman', serif", fontWeight: 700, fontSize: 'clamp(13px,2vw,16px)', color: '#E3E8E0', opacity: 0.68, whiteSpace: 'nowrap' }}>{p}</span>)}
+          {PRESS.items.map((p) => <PressMark key={p} name={p} opacity={0.68} textColor={'#E3E8E0'} />)}
         </div>
       </div>
     </div>

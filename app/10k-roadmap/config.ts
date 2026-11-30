@@ -87,6 +87,15 @@ export const RATING = { score: '4.8', text: 'from 76 coaches across 12 nations' 
 /* "As featured in" press strip (styled wordmarks — same set as the /call page). */
 export const PRESS = {
   label: 'Our clients have been featured in',
+  /* Logo files in /public/images/press (light-on-dark). Missing names fall back to styled text.
+     h = rendered height in px (tuned per mark so they read at equal visual weight). */
+  logos: {
+    'Forbes': { src: '/images/press/forbes.webp', w: 288, h: 72, ph: 22 },
+    'The New York Times': { src: '/images/press/new-york-times.webp', w: 642, h: 85, ph: 18 },
+    'HuffPost': { src: '/images/press/huffpost.webp', w: 900, h: 106, ph: 16 },
+    'Psychology Today': { src: '/images/press/psychology-today.webp', w: 863, h: 191, ph: 18 },
+    'The Sydney Morning Herald': { src: '/images/press/sydney-morning-herald.webp', w: 900, h: 136, ph: 22 },
+  } as Record<string, { src: string; w: number; h: number; ph: number }>,
   items: ['Forbes', 'The New York Times', 'HuffPost', 'Psychology Today', 'The Wall Street Journal', 'The Guardian', 'Yahoo Finance', 'The Sydney Morning Herald'],
 }
 

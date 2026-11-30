@@ -355,7 +355,7 @@
 .qz-rep-id{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:12px}
 .qz-rep-id b{font-size:.9rem;letter-spacing:.2em;color:var(--gs);padding:6px 12px;border-radius:8px;border:1px solid var(--gl);background:rgba(0,0,0,.25)}
 .qz-rep-id span{font-size:.78rem;color:rgba(255,255,255,.7)}
-.qz-rep-actions{margin-top:16px}
+.qz-rep-actions{margin-top:16px;display:flex;flex-wrap:wrap;gap:10px}
 .qz-rep-actions .qz-btn{padding:12px 18px;min-height:46px;font-size:.88rem}
 .qz-dims{display:grid;gap:16px}
 .qz-dim__h{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px;font-size:.95rem}

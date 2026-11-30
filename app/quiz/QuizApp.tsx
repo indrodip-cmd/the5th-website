@@ -184,7 +184,7 @@ export default function QuizApp() {
           {phase === 'intro' && (
             <motion.section key="intro" className="qz-intro" initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -12 }} transition={{ duration: 0.4 }}>
               <div className="qz-intro__txt">
-                <span className="qz-chip"><Ic name="spark" size={16} sw={3} /> The5th Income OS · free assessment</span>
+                <span className="qz-chip"><Ic name="spark" size={16} sw={3} /> Income Blocker Assessment · free</span>
                 <h1>Find out what is <em>really</em> stopping you from making money.</h1>
                 <p className="qz-sub qz-sub--long">This is not a quiz. It is the same kind of diagnostic we start every client with: <b>18 screens, 6 income blockers, 4 money-mindset scales</b> and one personal profile out of 30. You get a full report, a 7-day plan and a profile ID you can track.</p>
                 <p className="qz-sub qz-sub--short">A 4-minute diagnostic: <b>6 income blockers, 4 mindset scales</b>, one personal profile. You get a full report and a 7-day plan.</p>
@@ -194,7 +194,7 @@ export default function QuizApp() {
                   ))}
                 </div>
                 <div className="qz-gets">
-                  {[['chart', 'Live charts as you go', 'Watch your profile take shape'], ['bolt', 'Real client data', 'Compare with published results'], ['crown', 'Badges to unlock', 'One for each part'], ['gift', 'A shareable profile card', 'Your type, your ID']].map(([ic, t, s]) => (
+                  {[['chart', 'Live charts as you go', 'Watch your profile take shape'], ['bolt', 'Real client data', 'Compare with published results'], ['crown', 'A branded PDF report', 'Emailed to you'], ['gift', 'A shareable profile card', 'Your type, your ID']].map(([ic, t, s]) => (
                     <div key={t}><span><Ic name={ic} size={24} /></span><p><b>{t}</b><small>{s}</small></p></div>
                   ))}
                 </div>
@@ -301,7 +301,7 @@ export default function QuizApp() {
               <div className="qz-gate__form">
                 <span className="qz-chip">All 4 badges unlocked</span>
                 <h2>Where should we send your profile?</h2>
-                <p className="qz-sub">You will see it instantly on the next screen, and we will email you a link so you can come back and track your progress.</p>
+                <p className="qz-sub">You will see it instantly on the next screen, and we will email you a branded PDF of your profile so you can keep it, plus a link to come back and track your progress.</p>
                 <form onSubmit={submit} noValidate className="qz-form">
                   <div className="qz-form__row">
                     <Field label="First name" icon="user" value={first} onChange={setFirst} autoComplete="given-name" ok={first.trim().length > 0} />

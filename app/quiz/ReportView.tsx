@@ -183,7 +183,7 @@ export default function ReportView({ r, name, email, auditHref }: { r: Result; n
           <p className="qz-rep-lead">{P.tagline}</p>
           <p className="qz-rep-pair">{r.pair}</p>
           <div className="qz-rep-tags"><span style={{ borderColor: P.color, color: P.color }}>Main blocker: {P.name}</span><span style={{ borderColor: S.color, color: S.color }}>Second: {S.name}</span><span style={{ borderColor: 'rgba(255,255,255,.4)', color: 'rgba(255,255,255,.85)' }}>{ready}</span></div>
-          <div className="qz-rep-actions"><button type="button" className="qz-btn qz-btn--ghost" onClick={share}><Ic name="gift" size={18} />Share my profile card</button></div>
+          <div className="qz-rep-actions"><a href="#audit" className="qz-btn qz-btn--gold" onClick={() => auditClick('hero')}>Book my 60-minute call <i>→</i></a><a className="qz-btn qz-btn--ghost" href={`/api/quiz/pdf?r=${r.code}${first ? `&n=${encodeURIComponent(first)}` : ''}`} download onClick={() => { try { (window as unknown as { gtag?: (...a: unknown[]) => void }).gtag?.('event', 'quiz_pdf_download', { primary: r.primary }) } catch { /* ignore */ } }}>Download my PDF report</a><button type="button" className="qz-btn qz-btn--ghost" onClick={share}><Ic name="gift" size={18} />Share my profile card</button></div>
         </div>
         <div className="qz-rep-hero__vis">
           <Radar r={r} active={pick} onPick={setPick} />
@@ -310,7 +310,7 @@ export default function ReportView({ r, name, email, auditHref }: { r: Result; n
         <div className="qz-audit__in">
           <div className="qz-audit__head">
             <span className="qz-chip">The next step</span>
-            <h2>A report finds the block. <em>A 60-minute audit removes it.</em></h2>
+            <h2>A report finds the block. <em>A 60-minute call removes it.</em></h2>
             <p>You now know your main blocker is <b>{P.name}</b> and your second is <b>{S.name}</b>. On the call, Indrodip and Manisha open your profile <b>({r.profileId})</b>, look at your real numbers and turn it into a plan for your business.</p>
           </div>
           <div className="qz-audit__grid">
@@ -326,7 +326,7 @@ export default function ReportView({ r, name, email, auditHref }: { r: Result; n
             <div className="qz-audit__buy">
               <div className="qz-audit__who"><img src="/images/founder-og.jpg" alt="Indrodip Ghosh" width={52} height={52} /><img src="/images/manisha-avatar.jpg" alt="Manisha Satpute" width={52} height={52} /><span><b>Indrodip Ghosh &amp; Manisha Satpute</b><small>60 minutes, 1:1, on video</small></span></div>
               <div className="qz-audit__price"><b>$29</b><span>Private Business Audit</span></div>
-              <a href={auditHref} className="qz-btn qz-btn--gold qz-btn--xl" onClick={() => auditClick('buy-card')}>Book my $29 audit <i>→</i></a>
+              <a href={auditHref} className="qz-btn qz-btn--gold qz-btn--xl" onClick={() => auditClick('buy-card')}>Book my 60-minute call <i>→</i></a>
               <ul className="qz-audit__trust">
                 <li><Ic name="shield" size={18} />7-day money-back guarantee</li>
                 <li><Ic name="lock" size={18} />Secure checkout, powered by Whop</li>
@@ -351,7 +351,7 @@ export default function ReportView({ r, name, email, auditHref }: { r: Result; n
         <p className="qz-fine">This assessment is educational and based only on the answers you gave. It is not a clinical or validated psychological test, not a guarantee of results, and not therapy, medical, legal or financial advice. Individual results vary.</p>
       </section>
 
-      <div className="qz-sticky"><a href={auditHref} className="qz-btn qz-btn--gold" onClick={() => auditClick('sticky')}>Book my $29 audit →</a></div>
+      <div className="qz-sticky"><a href={auditHref} className="qz-btn qz-btn--gold" onClick={() => auditClick('sticky')}>Book my call, $29 →</a></div>
     </div>
   )
 }

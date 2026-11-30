@@ -627,7 +627,7 @@ export default function Landing() {
       <section id="call" style={{ background: CARD2, borderTop: `1px solid ${LINE}`, borderBottom: `1px solid ${LINE}`, padding: SECY + ' ' + PADX }}>
         <div style={{ maxWidth: MAXW, margin: '0 auto' }}>
           <Reveal><SectionHead eyebrow={LANDING.call.eyebrow} heading={LANDING.call.heading} sub={LANDING.call.sub} maxW={640} /></Reveal>
-          <div className="rm-steps5" style={{ display: 'grid', gridTemplateColumns: 'repeat(5,1fr)', gap: 14, marginTop: 12 }}>
+          <div className="rm-steps5" style={{ display: 'grid', gridTemplateColumns: `repeat(${LANDING.call.steps.length},1fr)`, gap: 'clamp(14px,2.5vw,20px)', marginTop: 12, maxWidth: LANDING.call.steps.length <= 3 ? 980 : undefined, marginLeft: 'auto', marginRight: 'auto' }}>
             {LANDING.call.steps.map((s, i) => (
               <Reveal key={s.n} delay={i * 70}>
                 <div className="rm-lift rm-glass-flat" style={{ borderRadius: 16, padding: 18, height: '100%' }}>

@@ -11,6 +11,7 @@ import { casesFor, SITE_FACTS } from '@/lib/quiz/real'
 import { whopTrack } from '@/lib/whop'
 import { curFor, fmtLocal, bandLabels } from '@/lib/quiz/currency'
 import Ic from './Icons'
+import IntroSections from './IntroSections'
 import ReportView, { Radar, DimBars, fireConfetti } from './ReportView'
 
 type Phase = 'intro' | 'q' | 'break' | 'gate' | 'build' | 'reveal' | 'report'
@@ -355,6 +356,7 @@ export default function QuizApp() {
             </motion.div>
           )}
         </AnimatePresence>
+        {phase === 'intro' && <IntroSections onStart={start} />}
       </main>
     </div>
   )

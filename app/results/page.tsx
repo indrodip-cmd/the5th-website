@@ -225,7 +225,7 @@ export default function ResultsPage() {
 
       {/* top bar — stays fixed at the top while the page scrolls */}
       <header className="rhead" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12, borderBottom: `1px solid ${C.border}`, background: 'rgba(251,248,242,.92)', position: 'sticky', top: 0, zIndex: 50, backdropFilter: 'blur(10px)' }}>
-        <a href="/" style={{ display: 'inline-flex', flexShrink: 1, minWidth: 0 }}><Image src="/images/the5th-logo-purple.png" alt="The5th Global Consulting" width={212} height={83} priority className="rlogo" style={{ objectFit: 'contain' }} /></a>
+        <a href="/" style={{ display: 'inline-flex', flexShrink: 1, minWidth: 0 }}><Image src="/images/the5th-global-logo-plum.png" alt="The5th Global Consulting" width={212} height={83} priority className="rlogo" style={{ objectFit: 'contain' }} /></a>
         <a href="/quiz" className="rcta" style={{ fontWeight: 600, color: C.plum, textDecoration: 'none', border: `1px solid ${C.goldLine}`, borderRadius: 50, flexShrink: 0 }}>
           Take the assessment →
         </a>

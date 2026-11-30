@@ -173,7 +173,7 @@ export default function QuizApp() {
       <div className="qz-bg" aria-hidden="true"><i className="o1" /><i className="o2" /><i className="o3" /></div>
 
       <header className="qz-head">
-        <a href="/" className="qz-logo" aria-label="The5th Global Consulting"><img src="/images/logo-header-white.png" alt="The5th Global Consulting" width={150} height={46} /></a>
+        <a href="/" className="qz-logo" aria-label="The5th Global Consulting"><img src="/images/the5th-global-logo-white-sm.png" alt="The5th Global Consulting" width={150} height={46} /></a>
         {phase === 'q' ? (
           <div className="qz-prog">
             <span><b>Part {part!.n} of 4</b><span className="qz-prog__nm"> · {part!.name}</span></span>

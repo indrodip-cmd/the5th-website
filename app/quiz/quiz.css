@@ -13,7 +13,7 @@
 .qz-bg .o3{width:380px;height:380px;left:20%;bottom:-160px;background:rgba(201,168,76,.16);animation-delay:-11s}
 @keyframes qzFloat{0%,100%{transform:translate(0,0)}50%{transform:translate(30px,-26px)}}
 .qz-head{position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;background:rgba(35,16,41,.82);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--gl)}
-.qz-logo img{height:32px;width:auto;display:block}
+.qz-logo img{height:40px;width:auto;display:block}
 .qz-free{font-size:.66rem;letter-spacing:.2em;text-transform:uppercase;font-weight:700;color:var(--gs)}
 .qz-prog{flex:1;max-width:340px;margin-left:auto}
 .qz-prog span{display:block;font-size:.62rem;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:var(--gs);margin-bottom:5px;text-align:right}

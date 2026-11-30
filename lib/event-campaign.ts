@@ -26,7 +26,7 @@ export const EVENT = {
   reserveUrl: 'https://the5thglobal.consulting/event/the-shift#reserve',
   thankYouUrl: 'https://the5thglobal.consulting/event/the-shift/thank-you',
   whatsappUrl: 'https://chat.whatsapp.com/BDStDEgHpXeC2hNaxfXCpR',
-  logo: 'https://the5thglobal.consulting/images/logo-white.png',
+  logo: 'https://the5thglobal.consulting/images/the5th-global-logo-white.png',
   days: [
     { n: 'Day 1', title: 'Overcome Your Mental & Money Blocks', date: 'Thursday, Aug 7' },
     { n: 'Day 2', title: 'Create Your Offer', date: 'Friday, Aug 8' },

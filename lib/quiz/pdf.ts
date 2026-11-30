@@ -55,8 +55,8 @@ export async function buildReportPdf({ name, result: r, date = new Date(), bookU
   doc.registerFont('serifb', path.join(FONT_DIR, 'Caladea-Bold.ttf'))
   doc.registerFont('serifi', path.join(FONT_DIR, 'Caladea-Italic.ttf'))
 
-  const logoWhite = img('logo-white.png')
-  const logoPurple = img('the5th-logo-purple.png')
+  const logoWhite = img('the5th-global-logo-white.png')
+  const logoPurple = img('the5th-global-logo-plum.png')
 
   let pageNo = 0
   let y = 0

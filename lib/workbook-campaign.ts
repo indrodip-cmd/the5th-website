@@ -30,7 +30,7 @@ export const WB = {
   platform: 'https://platform.the5thglobal.consulting',
   call: 'https://cal.com/indrodip-ghosh-ut1vxh/60min',
   thankyou: `${SITE}/workbook/success`,
-  logo: `${SITE}/images/logo-white.png`,
+  logo: `${SITE}/images/the5th-global-logo-white.png`,
   trialDays: 7,
 }
 

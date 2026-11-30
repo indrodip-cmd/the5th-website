@@ -183,7 +183,7 @@ export function ProgressIndicator({ current, total }: { current: number; total: 
 /* The5th brand logo (mark + wordmark, includes "CONSULTING").
    'dark' = aubergine logo for light surfaces; 'white' = for dark surfaces. */
 export function Logo({ variant = 'dark', height = 30 }: { variant?: 'dark' | 'white'; height?: number }) {
-  const src = variant === 'white' ? '/images/logo-white.png' : '/images/the5th-logo-purple.png'
+  const src = variant === 'white' ? '/images/the5th-global-logo-white.png' : '/images/the5th-global-logo-plum.png'
   return (
     // eslint-disable-next-line @next/next/no-img-element
     <span style={{ display: 'inline-flex', flexDirection: 'column', alignItems: 'flex-start', gap: 3 }}>

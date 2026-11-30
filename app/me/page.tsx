@@ -71,7 +71,7 @@ export default function MePage() {
 
   return (
     <div className="me-wrap">
-      <div className="me-nav"><a href="/"><img src="/images/logo-header-white.png" alt="The5th Global Consulting" /></a><a href="/resources">Resources</a></div>
+      <div className="me-nav"><a href="/"><img src="/images/the5th-global-logo-white-sm.png" alt="The5th Global Consulting" /></a><a href="/resources">Resources</a></div>
       <span className="me-eb">Your space</span>
       <h1 className="me-h1">{first ? <>Welcome back, <em>{first}.</em></> : <>Your progress, <em>in one place.</em></>}</h1>
       <p className="me-sub">This page updates as you explore. It lives on this device only: nothing here is shared, and you can clear it any time.</p>

@@ -1686,7 +1686,7 @@
   function renderHome() {
     // ── Cinematic hero: sticky top bar + greeting + search card ──
     var topbar = '<div class="cw-topbar" id="cw-topbar">'
-      + '<div class="cw-tb-left"><span class="cw-brand"><img src="/logo-white2.png" alt="The5th" onerror="this.style.display=\'none\';this.parentNode.innerHTML=\'the<b>5</b>th\'" /></span></div>'
+      + '<div class="cw-tb-left"><span class="cw-brand"><img src="/the5th-global-logo-white.png" alt="The5th" onerror="this.style.display=\'none\';this.parentNode.innerHTML=\'the<b>5</b>th\'" /></span></div>'
       + '<div class="cw-tb-right">' + teamCluster(true)
       + '<button class="cw-iconbtn cw-hero-x" id="cw-home-close" aria-label="Close">' + ICON.close + '</button></div></div>';
 

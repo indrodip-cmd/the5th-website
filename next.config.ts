@@ -13,8 +13,8 @@ const nextConfig: NextConfig = {
   // The download route reads these PDFs at runtime, so they must ship with the function.
   outputFileTracingIncludes: {
     '/api/book/download': ['./ebook/expertise-to-income.pdf', './public/documents/expertise-to-income-chapter-1.pdf'],
-    '/api/quiz/submit': ['./lib/quiz/fonts/*', './public/images/logo-white.png'],
-    '/api/quiz/pdf': ['./lib/quiz/fonts/*', './public/images/logo-white.png'],
+    '/api/quiz/submit': ['./lib/quiz/fonts/*', './public/images/the5th-global-logo-white.png'],
+    '/api/quiz/pdf': ['./lib/quiz/fonts/*', './public/images/the5th-global-logo-white.png'],
   },
   serverExternalPackages: ['pdfkit'],
   async headers() {

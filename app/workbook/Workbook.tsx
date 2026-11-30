@@ -328,7 +328,7 @@ export default function Workbook({ planId }: { planId: string }) {
       <header style={{ position: 'sticky', top: 0, zIndex: 40, background: `linear-gradient(180deg,${PLUM_DK} 0%,#241229 100%)`, borderBottom: `1px solid ${GOLD_LINE}` }}>
         <div style={{ maxWidth: 1200, margin: '0 auto', padding: '.7rem 1.25rem', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 16 }}>
           <a href="#top" style={{ display: 'flex', alignItems: 'center', gap: 12, textDecoration: 'none' }}>
-            <img src="/images/logo-header-white.png" alt="The5th Global Consulting" style={{ height: 34, width: 'auto' }} />
+            <img src="/images/the5th-global-logo-white-sm.png" alt="The5th Global Consulting" style={{ height: 34, width: 'auto' }} />
           </a>
           <nav className="ka-nav-links" aria-label="Sections">
             {NAV.map(([l, h]) => <a key={h} href={h} style={{ fontSize: '.72rem', fontWeight: 500, letterSpacing: '.15em', textTransform: 'uppercase', color: 'rgba(255,255,255,.8)', textDecoration: 'none', padding: '0 1.1em' }}>{l}</a>)}

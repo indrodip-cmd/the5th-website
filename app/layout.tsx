@@ -12,7 +12,7 @@ const SITE_JSONLD = {
       name: "The5th Global Consulting",
       alternateName: "The5th",
       url: "https://the5thglobal.consulting/",
-      logo: { "@type": "ImageObject", url: "https://the5thglobal.consulting/images/logo.png" },
+      logo: { "@type": "ImageObject", url: "https://the5thglobal.consulting/images/the5th-global-logo-onwhite.png" },
       founder: { "@id": "https://the5thglobal.consulting/#indrodip" },
       sameAs: [
         "https://www.instagram.com/the5thconsulting/",

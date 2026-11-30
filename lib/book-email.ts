@@ -12,7 +12,7 @@ const C = {
   paper: '#EEF2E6', card: '#FFFFFF', tint: '#F4F8EA', line: '#DDE6D2', link: '#1B6B3A',
 }
 export const IMG = {
-  logo: `${SITE}/images/logo-white.png`,
+  logo: `${SITE}/images/the5th-global-logo-white.png`,
   book: `${SITE}/images/book/email-book.png`,
   indrodip: `${SITE}/images/book/email-indrodip.jpg`,
 }

@@ -464,11 +464,11 @@ export const buildPremiumReport = (roadmap: string, m: Meta): string => {
 }
 
 /* Fetch the white wordmark once and inline it as a data URI so the PDF never
-   depends on the renderer reaching an external image (logo-white.png 404s in
-   prod; logo-white2.png is the live white mark). Empty string → text fallback. */
+   depends on the renderer reaching an external image (the5th-global-logo-white.png 404s in
+   prod; the5th-global-logo-white.png is the live white mark). Empty string → text fallback. */
 export const fetchLogo = async (): Promise<string> => {
   try {
-    const r = await fetch(`${SITE}/logo-white2.png`, { signal: AbortSignal.timeout(8000) })
+    const r = await fetch(`${SITE}/images/the5th-global-logo-white.png`, { signal: AbortSignal.timeout(8000) })
     if (!r.ok) return ''
     return `data:image/png;base64,${Buffer.from(await r.arrayBuffer()).toString('base64')}`
   } catch { return '' }

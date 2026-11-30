@@ -72,6 +72,26 @@ const POOL: Q[] = [
     ],
   },
   {
+    id: 'country', part: 'business', type: 'single', icon: 'globe',
+    title: 'Which country are you based in?',
+    sub: 'So your report and your next step fit where you live.',
+    options: [
+      { v: 'us', label: 'United States', icon: 'globe' },
+      { v: 'ca', label: 'Canada', icon: 'globe' },
+      { v: 'uk', label: 'United Kingdom', icon: 'globe' },
+      { v: 'de', label: 'Germany', icon: 'globe' },
+      { v: 'fr', label: 'France', icon: 'globe' },
+      { v: 'it', label: 'Italy', icon: 'globe' },
+      { v: 'in', label: 'India', icon: 'globe' },
+      { v: 'be', label: 'Belgium', icon: 'globe' },
+      { v: 'pt', label: 'Portugal', icon: 'globe' },
+      { v: 'au', label: 'Australia', icon: 'globe' },
+      { v: 'nz', label: 'New Zealand', icon: 'globe' },
+      { v: 'id', label: 'Indonesia', icon: 'globe' },
+      { v: 'other', label: 'Another country', icon: 'globe' },
+    ],
+  },
+  {
     id: 'income', part: 'business', type: 'single', icon: 'coin',
     title: 'What does your expertise bring in each month today?',
     sub: 'Rough is fine. This is private.',
@@ -251,8 +271,8 @@ const POOL: Q[] = [
   },
 ]
 
-/* Final order: four parts, 18 screens. */
-const ORDER = ['stage','niche','income','goal','hours','sources','mind1','mind2','wall','price','comfort','voices','ask','decide','tried','support','invest','urgency']
+/* Final order: four parts, 19 screens. */
+const ORDER = ['stage','niche','country','income','goal','hours','sources','mind1','mind2','wall','price','comfort','voices','ask','decide','tried','support','invest','urgency']
 export const QUESTIONS: Q[] = ORDER.map((id) => POOL.find((q) => q.id === id)!)
 
 /* Legacy keys consumed by lib/qualification (admin lead score). */
@@ -264,4 +284,10 @@ export type Answers = Record<string, string | string[]>
 
 /** Every stored answer key, in order (matrix screens contribute their item ids). */
 export const ANSWER_KEYS: string[] = QUESTIONS.flatMap((q) => (q.type === 'matrix' ? q.items.map((i) => i.id) : [q.id]))
+/** Country values (option `v` of the country question) mapped to display names. */
+export const COUNTRY_NAMES: Record<string, string> = Object.fromEntries(
+  (QUESTIONS.find((q) => q.id === 'country') as Extract<Q, { type: 'single' }>).options.map((o) => [o.v, o.label]),
+)
+/** Answer keys before the country screen existed: lets old share/email links still decode. */
+export const ANSWER_KEYS_V1: string[] = ANSWER_KEYS.filter((k) => k !== 'country')
 export const ITEMS: Item[] = QUESTIONS.flatMap((q) => (q.type === 'matrix' ? q.items : []))

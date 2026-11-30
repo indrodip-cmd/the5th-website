@@ -1,4 +1,5 @@
 'use client'
+import { curFor } from '@/lib/quiz/currency'
 import { useMemo } from 'react'
 import { useSearchParams } from 'next/navigation'
 import { decode, score } from '@/lib/quiz/engine'
@@ -20,7 +21,7 @@ export default function ReportLoader() {
       </header>
       <main className="qz-main">
         {r ? (
-          <ReportView r={r} name={name} auditHref={`/audit-checkout?src=quiz&p=${r.primary}&s=${r.secondary}&c=${r.code}`} />
+          <ReportView r={r} name={name} auditHref={`${curFor(r.country).audit.href}?src=quiz&p=${r.primary}&s=${r.secondary}&c=${r.code}`} />
         ) : (
           <section className="qz-intro" style={{ textAlign: 'center', display: 'block' }}>
             <h1>That link looks incomplete.</h1>

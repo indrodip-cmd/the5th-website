@@ -1,5 +1,6 @@
 /* Line icons for the quiz (48-unit grid, rounded strokes, same family as the site). */
 const P: Record<string, string> = {
+  globe: '<circle cx="24" cy="24" r="17"/><path d="M7 24h34M24 7c-6 5-8 11-8 17s2 12 8 17c6-5 8-11 8-17S30 12 24 7z"/>',
   compass: '<circle cx="24" cy="24" r="17"/><path d="M30 18l-4 10-10 4 4-10z"/>',
   seed: '<path d="M24 40V22"/><path d="M24 26c-8 0-12-5-12-12 8 0 12 5 12 12z"/><path d="M24 22c0-7 4-11 12-11 0 8-5 12-12 11z"/>',
   spark: '<path d="M24 5l5 14 14 5-14 5-5 14-5-14-14-5 14-5z"/>',

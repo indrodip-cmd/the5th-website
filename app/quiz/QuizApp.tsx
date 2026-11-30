@@ -1,7 +1,7 @@
 'use client'
 /* The5th Income OS: the Income Blocker Assessment.
    Game-style, one screen at a time, live charts, real client data, zero AI.
-   intro → 18 screens in 4 parts (with chart breaks) → email gate → reveal → report → $29 audit. */
+   intro → 19 screens in 4 parts (with chart breaks) → email gate → reveal → report → $29 audit. */
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { QUESTIONS, PARTS, DIM_IDS, type Answers, type Opt, type PartId, type Q } from '@/lib/quiz/questions'
@@ -9,6 +9,7 @@ import { BLOCKERS, DIM_COPY } from '@/lib/quiz/content'
 import { score, decode, dimBandOf, type Result } from '@/lib/quiz/engine'
 import { casesFor, SITE_FACTS } from '@/lib/quiz/real'
 import { whopTrack } from '@/lib/whop'
+import { curFor, fmtLocal, bandLabels } from '@/lib/quiz/currency'
 import Ic from './Icons'
 import ReportView, { Radar, DimBars, fireConfetti } from './ReportView'
 
@@ -18,8 +19,7 @@ const TOTAL = QUESTIONS.length
 const STORE = 'a5_quiz_v2'
 const HIST = 'a5_quiz_hist'
 const BADGES: Record<PartId, string> = { business: 'Business Mapper', mindset: 'Mindset Mapper', patterns: 'Pattern Detective', readiness: 'Readiness Scout' }
-const BUILD_STEPS = ['Reading your 18 answers', 'Scoring six income blockers', 'Mapping your money mindset', 'Matching your profile to 30 types', 'Writing your personal plan']
-const money = (n: number) => '$' + Math.round(n).toLocaleString('en-US')
+const BUILD_STEPS = ['Reading your 19 answers', 'Scoring six income blockers', 'Mapping your money mindset', 'Matching your profile to 30 types', 'Writing your personal plan']
 
 function gt(name: string, params?: Record<string, unknown>) {
   try { (window as unknown as { gtag?: (...a: unknown[]) => void }).gtag?.('event', name, params) } catch { /* ignore */ }
@@ -160,7 +160,11 @@ export default function QuizApp() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [phase, idx])
 
-  const auditHref = result ? `/audit-checkout?src=quiz&p=${result.primary}&s=${result.secondary}&c=${result.code}` : '/audit-checkout'
+  const ctry = typeof answers.country === 'string' ? answers.country : ''
+  const cur = curFor(ctry)
+  const labels = useMemo(() => bandLabels(cur), [cur])
+  const optLabel = (qid: string, o: Opt) => (qid === 'income' ? labels.income[o.v] : qid === 'goal' ? labels.goal[o.v] : null) || o.label
+  const auditHref = result ? `${cur.audit.href}?src=quiz&p=${result.primary}&s=${result.secondary}&c=${result.code}` : cur.audit.href
   const part = phase === 'q' ? PARTS[q.part] : null
 
   return (
@@ -186,10 +190,10 @@ export default function QuizApp() {
               <div className="qz-intro__txt">
                 <span className="qz-chip"><Ic name="spark" size={16} sw={3} /> Income Blocker Assessment · free</span>
                 <h1>Find out what is <em>really</em> stopping you from making money.</h1>
-                <p className="qz-sub qz-sub--long">This is not a quiz. It is the same kind of diagnostic we start every client with: <b>18 screens, 6 income blockers, 4 money-mindset scales</b> and one personal profile out of 30. You get a full report, a 7-day plan and a profile ID you can track.</p>
+                <p className="qz-sub qz-sub--long">This is not a quiz. It is the same kind of diagnostic we start every client with: <b>19 screens, 6 income blockers, 4 money-mindset scales</b> and one personal profile out of 30. You get a full report, a 7-day plan and a profile ID you can track.</p>
                 <p className="qz-sub qz-sub--short">A 4-minute diagnostic: <b>6 income blockers, 4 mindset scales</b>, one personal profile. You get a full report and a 7-day plan.</p>
                 <div className="qz-os">
-                  {[['compass', 'Assess', '18 quick screens'], ['target', 'Diagnose', 'Blockers + mindset'], ['map', 'Plan', 'Your 7-day plan'], ['chart', 'Track', 'Retake and compare']].map(([ic, t, s], i) => (
+                  {[['compass', 'Assess', '19 quick screens'], ['target', 'Diagnose', 'Blockers + mindset'], ['map', 'Plan', 'Your 7-day plan'], ['chart', 'Track', 'Retake and compare']].map(([ic, t, s], i) => (
                     <div key={t}><span><Ic name={ic} size={22} /></span><p><b>{t}</b><small>{s}</small></p>{i < 3 && <i>→</i>}</div>
                   ))}
                 </div>
@@ -231,7 +235,7 @@ export default function QuizApp() {
                   {q.options.map((o: Opt, i) => (
                     <button key={o.v} type="button" className={'qz-opt' + (answers[q.id] === o.v ? ' on' : '')} onClick={() => pickOne(q, o.v, o.reflect)}>
                       <span className="qz-opt__ic"><Ic name={o.icon} size={26} /></span>
-                      <span className="qz-opt__t"><b>{o.label}</b>{o.sub && <small>{o.sub}</small>}</span>
+                      <span className="qz-opt__t"><b>{optLabel(q.id, o)}</b>{o.sub && <small>{o.sub}</small>}</span>
                       <span className="qz-opt__k">{i + 1}</span>
                     </button>
                   ))}
@@ -380,9 +384,9 @@ function BreakScreen({ part, r, onNext }: { part: PartId; r: Result; onNext: () 
         <>
           <h2>Here is your starting point.</h2>
           <div className="qz-brk__card">
-            <div className="qz-gap__row"><span>Today</span><div className="qz-gap__track"><i style={{ width: `${Math.max(4, Math.round((r.gap.current / r.gap.target) * 100))}%` }} className="now" /></div><b>{money(r.gap.current)}</b></div>
-            <div className="qz-gap__row"><span>Goal</span><div className="qz-gap__track"><i style={{ width: '100%' }} className="goal" /></div><b>{money(r.gap.target)}</b></div>
-            <p className="qz-brk__big">A gap of <b>{money(r.gap.monthly)}</b> a month</p>
+            <div className="qz-gap__row"><span>Today</span><div className="qz-gap__track"><i style={{ width: `${Math.max(4, Math.round((r.gap.current / r.gap.target) * 100))}%` }} className="now" /></div><b>{fmtLocal(r.local.current, curFor(r.country))}</b></div>
+            <div className="qz-gap__row"><span>Goal</span><div className="qz-gap__track"><i style={{ width: '100%' }} className="goal" /></div><b>{fmtLocal(r.local.target, curFor(r.country))}</b></div>
+            <p className="qz-brk__big">A gap of <b>{fmtLocal(r.local.monthly, curFor(r.country))}</b> a month</p>
           </div>
           <div className="qz-brk__real">
             <span className="qz-kicker">Real data · what experts like you have done</span>

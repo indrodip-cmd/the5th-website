@@ -4,7 +4,8 @@
 import PDFDocument from 'pdfkit'
 import fs from 'node:fs'
 import path from 'node:path'
-import { BLOCKERS, DIM_COPY, GOAL_LABEL } from './content'
+import { BLOCKERS, DIM_COPY } from './content'
+import { curFor, fmtLocal } from './currency'
 import { BAND_LABEL, bandOf, dimBandOf, type Band, type Result } from './engine'
 import { DIM_IDS } from './questions'
 
@@ -21,7 +22,6 @@ const BAND_COLOR: Record<Band, string> = { low: '#4F9A72', moderate: '#D2A02F', 
 const DIM_BAND_COLOR = { strong: '#4F9A72', developing: '#D2A02F', attention: '#D4692F' }
 const W = 612, H = 792, M = 54
 
-const money = (n: number) => '$' + Math.round(n).toLocaleString('en-US')
 const STAGE_LABEL: Record<string, string> = { idea: 'Idea stage', starting: 'Just starting', launched: 'Launched', scaling: 'Scaling' }
 const READY_LABEL = { hot: 'Ready to act', warm: 'Warming up', cool: 'Exploring' }
 
@@ -32,10 +32,13 @@ function img(name: string): Buffer | null {
 export interface PdfInput { name: string; result: Result; date?: Date; bookUrl?: string }
 
 export async function buildReportPdf({ name, result: r, date = new Date(), bookUrl }: PdfInput): Promise<Buffer> {
+  const cur = curFor(r.country)
+  const money = (n: number) => fmtLocal(n, cur)
+  const PRICE = cur.audit.label
   const first = (name || '').trim().split(' ')[0] || 'You'
   const P = BLOCKERS[r.primary]
   const S = BLOCKERS[r.secondary]
-  const book = bookUrl || `${SITE}/audit-checkout?src=quiz-pdf&p=${r.primary}&s=${r.secondary}&c=${r.code}`
+  const book = bookUrl || `${SITE}${cur.audit.href}?src=quiz-pdf&p=${r.primary}&s=${r.secondary}&c=${r.code}`
   const dateStr = date.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })
 
   const doc = new PDFDocument({ size: [W, H], margin: 0, autoFirstPage: false, bufferPages: false,
@@ -72,7 +75,7 @@ export async function buildReportPdf({ name, result: r, date = new Date(), bookU
       // $29 call promo strip on every interior page
       doc.roundedRect(M, H - 88, W - M * 2, 32, 16).fill(C.plum)
       text('Ready to remove your block?', M + 20, H - 77, { font: 'semi', size: 9.5, color: C.white, width: 200 })
-      text('60-minute call  \u00B7  $29  \u00B7  7-day guarantee', M + 196, H - 76.5, { size: 8.2, color: '#CFC6DA', width: W - M * 2 - 196 - 140, align: 'left' })
+      text(`60-minute call  \u00B7  ${PRICE}  \u00B7  7-day guarantee`, M + 196, H - 76.5, { size: 8.2, color: '#CFC6DA', width: W - M * 2 - 196 - 140, align: 'left' })
       doc.roundedRect(W - M - 130, H - 84, 122, 24, 12).fill(C.gold)
       text('Book my call  \u2192', W - M - 130, H - 77, { font: 'bold', size: 9, color: C.night, width: 122, align: 'center' })
       doc.link(M, H - 88, W - M * 2, 32, book)
@@ -130,10 +133,10 @@ export async function buildReportPdf({ name, result: r, date = new Date(), bookU
     text(v, cx + 17, cy + 27, { font: 'semi', size: 11, color: C.white })
     cx += cw + 12
   }
-  text('Book your 60-minute call with both founders: $29, 7-day money-back guarantee.', M, H - 112, { font: 'semi', size: 9.5, color: C.goldLight, width: W - M * 2 })
+  text(`Book your 60-minute call with both founders: ${PRICE}, 7-day money-back guarantee.`, M, H - 112, { font: 'semi', size: 9.5, color: C.goldLight, width: W - M * 2 })
   doc.link(M, H - 114, 420, 16, book)
   text(`Prepared for ${name || first}  ·  ${dateStr}`, M, H - 82, { size: 9, color: '#A99BB8' })
-  text('Based entirely on the 18 answers you gave. Confidential: this report is yours alone.', M, H - 66, { size: 8.5, color: '#8C7FA0' })
+  text('Based entirely on the 19 answers you gave. Confidential: this report is yours alone.', M, H - 66, { size: 8.5, color: '#8C7FA0' })
 
   /* ───────── 2. YOUR PROFILE AT A GLANCE ───────── */
   newPage('light', 'Your profile at a glance')
@@ -251,9 +254,9 @@ export async function buildReportPdf({ name, result: r, date = new Date(), bookU
   card(M, y, W - M * 2, 120)
   const cw3 = (W - M * 2) / 3
   const nums: [string, string, string][] = [
-    ['NOW (per month)', money(r.gap.current), C.ink],
-    ['YOUR TARGET', money(r.gap.target), C.goldDeep],
-    ['MONTHLY GAP', money(r.gap.monthly), '#B0452F'],
+    ['NOW (per month)', money(r.local.current), C.ink],
+    ['YOUR TARGET', money(r.local.target), C.goldDeep],
+    ['MONTHLY GAP', money(r.local.monthly), '#B0452F'],
   ]
   nums.forEach(([k, v, col], i) => {
     const nx = M + i * cw3
@@ -261,7 +264,7 @@ export async function buildReportPdf({ name, result: r, date = new Date(), bookU
     text(v, nx + 22, y + 38, { font: 'serifb', size: 28, color: col, lineGap: 0 })
   })
   doc.rect(M + 22, y + 88, W - M * 2 - 44, 0.6).fill(C.line)
-  text(`Left unchanged, that is about ${money(r.gap.yearly)} a year of income you are capable of earning and are not.`, M + 22, y + 98, { size: 9.5, color: C.body, width: W - M * 2 - 44 })
+  text(`Left unchanged, that is about ${money(r.local.yearly)} a year of income you are capable of earning and are not.`, M + 22, y + 98, { size: 9.5, color: C.body, width: W - M * 2 - 44 })
   y += 140
   para(r.incomeLine, { font: 'med', gap: 12 })
   label(`Your next move (${STAGE_LABEL[r.stage] || r.stage})`)
@@ -275,8 +278,7 @@ export async function buildReportPdf({ name, result: r, date = new Date(), bookU
   text('Built from your urgency, the time you can give it, and your willingness to invest.', M + 18, y + 47, { size: 8.8, color: C.muted, width: W - M * 2 - 36 })
   y += 80
   if (r.gap.target > 0) {
-    const goalLbl = GOAL_LABEL[r.goalKey]
-    if (goalLbl) { para(`You told us you want to reach about ${goalLbl} a month.`, { size: 9.5, color: C.muted }) }
+    para(`You told us you want to reach about ${money(r.local.target)} a month.`, { size: 9.5, color: C.muted })
   }
 
   /* ───────── 7. QUICK WINS + 7-DAY PLAN ───────── */
@@ -329,7 +331,7 @@ export async function buildReportPdf({ name, result: r, date = new Date(), bookU
   doc.roundedRect(M, by, W - M * 2, 146, 12).fill('#2A1736')
   doc.roundedRect(M, by, W - M * 2, 146, 12).lineWidth(1).strokeColor(C.gold).stroke()
   text('PRIVATE BUSINESS AUDIT CALL', M + 26, by + 22, { font: 'semi', size: 8, color: C.gold, spacing: 2 })
-  text('$29', M + 26, by + 40, { font: 'serifb', size: 40, color: C.white, lineGap: 0 })
+  text(PRICE, M + 26, by + 40, { font: 'serifb', size: 40, color: C.white, lineGap: 0 })
   text('60 minutes with both founders.\n7-day money-back guarantee. You keep the written audit either way.', M + 26, by + 92, { size: 9, color: '#BDB1CB', width: 270, lineGap: 4 })
   // button
   const bx = W - M - 232, bY = by + 40, bw = 206, bh = 48

@@ -1,7 +1,8 @@
 /* The5th Income OS: deterministic assessment engine.
    Pure functions, no network, no AI. The same answers always produce the same
    profile, instantly, on the server, in the browser and in the sales brief. */
-import { QUESTIONS, BLOCKER_IDS, DIM_IDS, ITEMS, ANSWER_KEYS, LEGACY, type BlockerId, type DimId, type Answers, type Q, type Opt } from './questions'
+import { QUESTIONS, BLOCKER_IDS, DIM_IDS, ITEMS, ANSWER_KEYS, ANSWER_KEYS_V1, COUNTRY_NAMES, LEGACY, type BlockerId, type DimId, type Answers, type Q, type Opt } from './questions'
+import { curFor, localNum } from './currency'
 import { BLOCKERS, STAGE_MOVES, NICHE_LINES, INCOME_LINES, STRENGTH_LINES, DIM_COPY, BLIND_SPOTS, pairLine, type Stage, type Niche, type IncomeKey } from './content'
 
 const ORDER: BlockerId[] = ['worth', 'pricing', 'clarity', 'visibility', 'selling', 'system'] // tie-break priority
@@ -79,6 +80,9 @@ export interface Result {
   support: string
   tried: string[]
   gap: { current: number; target: number; monthly: number; yearly: number }
+  /** Visitor's country key ('in', 'uk', ...) or '' and the same gap in their own currency. */
+  country: string
+  local: { current: number; target: number; monthly: number; yearly: number }
   signals: string[]
   stageMove: string
   nicheLine: { who: string; line: string }
@@ -140,6 +144,9 @@ export function score(answers: Answers): Result {
   let target = GOAL_MID[goalKey]
   if (target <= current) target = Math.max(Math.round(current * 1.5 / 500) * 500, current + 1000)
   const monthly = Math.max(0, target - current)
+  const country = one(answers.country) in COUNTRY_NAMES ? one(answers.country) : ''
+  const cur = curFor(country)
+  const lc = localNum(current, cur), lt = localNum(target, cur), lm = Math.max(0, lt - lc)
 
   /* The visitor's own words, quoted back. */
   const signals: string[] = []
@@ -176,6 +183,7 @@ export function score(answers: Answers): Result {
     dims, strengths, blindSpots,
     stage, niche, incomeKey, goalKey, urgency, hours, invest, support, tried,
     gap: { current, target, monthly, yearly: monthly * 12 },
+    country, local: { current: lc, target: lt, monthly: lm, yearly: lm * 12 },
     signals: signals.slice(0, 6),
     stageMove: STAGE_MOVES[primary][stage],
     nicheLine: NICHE_LINES[niche],
@@ -198,10 +206,13 @@ export function decode(code: string): Answers | null {
   try {
     if (!code || code.length > 900) return null
     const parts = b64d(code).split('|')
-    if (parts.length !== ANSWER_KEYS.length) return null
+    // Codes made before the country screen existed have one fewer field.
+    const keys = parts.length === ANSWER_KEYS.length ? ANSWER_KEYS : parts.length === ANSWER_KEYS_V1.length ? ANSWER_KEYS_V1 : null
+    if (!keys) return null
     const out: Answers = {}
     const raw: Record<string, string> = {}
-    ANSWER_KEYS.forEach((k, i) => { raw[k] = parts[i] })
+    ANSWER_KEYS.forEach((k) => { raw[k] = '' })
+    keys.forEach((k, i) => { raw[k] = parts[i] })
     for (const q of QUESTIONS) {
       if (q.type === 'matrix') {
         for (const it of q.items) { const n = Number(raw[it.id]); if (n >= 1 && n <= 5) out[it.id] = String(n) }
@@ -231,5 +242,7 @@ export function toLeadAnswers(answers: Answers, r: Result): Record<string, unkno
   out.profile_id = r.profileId
   out.readiness_score = r.readinessScore
   out.report_code = r.code
+  const cv = typeof answers.country === 'string' ? answers.country : ''
+  if (cv) { out.country = cv; out.country_name = COUNTRY_NAMES[cv] || cv }
   return out
 }

@@ -7,9 +7,10 @@ import { BLOCKERS, DIM_COPY, GOAL_LABEL } from '@/lib/quiz/content'
 import { BAND_LABEL, dimBandOf, type Result } from '@/lib/quiz/engine'
 import { casesFor, SITE_FACTS } from '@/lib/quiz/real'
 import { whopTrack } from '@/lib/whop'
+import { curFor, fmtLocal } from '@/lib/quiz/currency'
 import Ic from './Icons'
 
-const money = (n: number) => '$' + Math.round(n).toLocaleString('en-US')
+const usd = (n: number) => '$' + Math.round(n).toLocaleString('en-US')
 const HIST = 'a5_quiz_hist'
 
 /* ── confetti (canvas, self-cleaning) ── */
@@ -112,6 +113,7 @@ async function makeCard(r: Result, first: string): Promise<Blob | null> {
 
 export default function ReportView({ r, name, email, auditHref }: { r: Result; name: string; email?: string; auditHref: string }) {
   const first = (name || '').trim().split(' ')[0]
+  const cur = curFor(r.country)
   const P = BLOCKERS[r.primary]
   const S = BLOCKERS[r.secondary]
   const [pick, setPick] = useState<BlockerId>(r.primary)
@@ -244,9 +246,9 @@ export default function ReportView({ r, name, email, auditHref }: { r: Result; n
       <section className="qz-block qz-gap">
         <div className="qz-sec-h"><span className="qz-kicker">Module 5 · What it is costing you</span><h2>The distance between today and the number you named.</h2></div>
         <div className="qz-gap__card">
-          <div className="qz-gap__row"><span>Today</span><div className="qz-gap__track"><i style={{ width: `${pct(r.gap.current)}%` }} className="now" /></div><b>{money(r.gap.current)}</b></div>
-          <div className="qz-gap__row"><span>Your goal</span><div className="qz-gap__track"><i style={{ width: '100%' }} className="goal" /></div><b>{money(r.gap.target)}</b></div>
-          <div className="qz-gap__big"><div><small>Monthly gap</small><b>{money(r.gap.monthly)}</b></div><div><small>Over 12 months</small><b>{money(r.gap.yearly)}</b></div></div>
+          <div className="qz-gap__row"><span>Today</span><div className="qz-gap__track"><i style={{ width: `${pct(r.gap.current)}%` }} className="now" /></div><b>{fmtLocal(r.local.current, cur)}</b></div>
+          <div className="qz-gap__row"><span>Your goal</span><div className="qz-gap__track"><i style={{ width: '100%' }} className="goal" /></div><b>{fmtLocal(r.local.target, cur)}</b></div>
+          <div className="qz-gap__big"><div><small>Monthly gap</small><b>{fmtLocal(r.local.monthly, cur)}</b></div><div><small>Over 12 months</small><b>{fmtLocal(r.local.yearly, cur)}</b></div></div>
           <p>{r.incomeLine}</p>
           <p className="qz-fine">Simple arithmetic from the income you entered and the goal you chose ({GOAL_LABEL[r.goalKey] ? `about ${GOAL_LABEL[r.goalKey]}` : ''}). It is not a forecast or a promise of results.</p>
         </div>
@@ -255,7 +257,7 @@ export default function ReportView({ r, name, email, auditHref }: { r: Result; n
           <h3>What others in {r.nicheLine.who.split(' ').slice(0, 3).join(' ')} and nearby fields reported</h3>
           <div className="qz-real__bars">
             {cases.map((c) => (
-              <div key={c.name} className="qz-real__row"><span><b>{c.name}</b><small>{c.role}</small></span><div><i style={{ width: `${Math.max(6, (c.amount / maxAmt) * 100)}%` }} /></div><strong>{money(c.amount)}{c.plus ? '+' : ''}<em>{c.when}</em></strong></div>
+              <div key={c.name} className="qz-real__row"><span><b>{c.name}</b><small>{c.role}</small></span><div><i style={{ width: `${Math.max(6, (c.amount / maxAmt) * 100)}%` }} /></div><strong>{usd(c.amount)}{c.plus ? '+' : ''}<em>{c.when}</em></strong></div>
             ))}
           </div>
           <p className="qz-fine">Published client results from the5thglobal.consulting/results. Across {SITE_FACTS.clients} experts in {SITE_FACTS.nations} nations the average client lands a first paying client in about {SITE_FACTS.avgDaysToFirstClient} days. Individual results vary and are not a promise.</p>
@@ -325,7 +327,7 @@ export default function ReportView({ r, name, email, auditHref }: { r: Result; n
             </div>
             <div className="qz-audit__buy">
               <div className="qz-audit__who"><img src="/images/founder-og.jpg" alt="Indrodip Ghosh" width={52} height={52} /><img src="/images/manisha-avatar.jpg" alt="Manisha Satpute" width={52} height={52} /><span><b>Indrodip Ghosh &amp; Manisha Satpute</b><small>60 minutes, 1:1, on video</small></span></div>
-              <div className="qz-audit__price"><b>$29</b><span>Private Business Audit</span></div>
+              <div className="qz-audit__price"><b>{cur.audit.label}</b><span>Private Business Audit</span></div>
               <a href={auditHref} className="qz-btn qz-btn--gold qz-btn--xl" onClick={() => auditClick('buy-card')}>Book my 60-minute call <i>→</i></a>
               <ul className="qz-audit__trust">
                 <li><Ic name="shield" size={18} />7-day money-back guarantee</li>
@@ -339,7 +341,7 @@ export default function ReportView({ r, name, email, auditHref }: { r: Result; n
             <h3>Why a call, and not another course?</h3>
             <div>
               <p><b>Because the block is personal.</b> Two people with the same score can need different next steps. The audit is where your numbers, your offer and your profile come together.</p>
-              <p><b>Because it costs less than one coffee a week.</b> It is a $29 decision with a 7-day guarantee, so the risk is small and the clarity is immediate.</p>
+              <p><b>Because it costs less than one coffee a week.</b> It is a {cur.audit.label} decision with a 7-day guarantee, so the risk is small and the clarity is immediate.</p>
               <p><b>Because it is not a sales pitch.</b> It is a working session. You keep the written audit and roadmap whatever you decide next.</p>
             </div>
           </div>
@@ -351,7 +353,7 @@ export default function ReportView({ r, name, email, auditHref }: { r: Result; n
         <p className="qz-fine">This assessment is educational and based only on the answers you gave. It is not a clinical or validated psychological test, not a guarantee of results, and not therapy, medical, legal or financial advice. Individual results vary.</p>
       </section>
 
-      <div className="qz-sticky"><a href={auditHref} className="qz-btn qz-btn--gold" onClick={() => auditClick('sticky')}>Book my call, $29 →</a></div>
+      <div className="qz-sticky"><a href={auditHref} className="qz-btn qz-btn--gold" onClick={() => auditClick('sticky')}>Book my call, {cur.audit.label} →</a></div>
     </div>
   )
 }

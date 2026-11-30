@@ -8,6 +8,7 @@ import { isUnsubscribed, unsubscribeUrl } from '@/lib/comm/unsubscribe'
 import { subscribeToBeehiiv } from '@/lib/beehiiv'
 import { FROM, REPLY_TO } from '@/lib/event-campaign'
 import { decode, score, toLeadAnswers } from '@/lib/quiz/engine'
+import { COUNTRY_NAMES } from '@/lib/quiz/questions'
 import { reportEmail } from '@/lib/quiz/email'
 import { buildReportPdf } from '@/lib/quiz/pdf'
 import { REPORT_KEY } from '@/lib/quiz/audit-emails'
@@ -33,6 +34,8 @@ export async function POST(req: NextRequest) {
 
     const result = score(answers)
     const first = name.split(' ')[0]
+    const cv = typeof answers.country === 'string' ? answers.country : ''
+    const countryName = cv && cv !== 'other' ? COUNTRY_NAMES[cv] || '' : ''
 
     try {
       const { error } = await getSupabaseAdmin().from('quiz_leads').upsert({ email, name, answers: toLeadAnswers(answers, result) }, { onConflict: 'email', ignoreDuplicates: false })
@@ -41,7 +44,7 @@ export async function POST(req: NextRequest) {
 
     after(async () => {
       try {
-        await upsertContact(email, { name, source: 'quiz', business_stage: result.stage, tags: ['quiz', `blocker-${result.primary}`] })
+        await upsertContact(email, { name, source: 'quiz', business_stage: result.stage, ...(countryName ? { country: countryName } : {}), tags: ['quiz', `blocker-${result.primary}`, ...(cv ? [`country-${cv}`] : [])] })
         await logActivity(email, 'lead', 'Completed the Income Blocker Quiz', `${result.profileId} ${result.archetype}: ${result.primary} + ${result.secondary}, intensity ${result.overall}, readiness ${result.readinessScore} (${result.readiness}), invest: ${result.invest}, monthly gap ${result.gap.monthly}`)
       } catch (e) { console.error('quiz submit: CRM mirror failed', e) }
       try { await subscribeToBeehiiv(email, { name, stage: result.stage, source: 'quiz' }) } catch { /* optional */ }

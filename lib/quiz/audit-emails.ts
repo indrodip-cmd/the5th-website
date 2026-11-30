@@ -15,7 +15,9 @@ import { casesFor } from './real'
 const SITE = (process.env.NEXT_PUBLIC_SITE_URL || 'https://the5thglobal.consulting').replace(/\/$/, '')
 const ADDRESS = 'The5th Global Consulting · 15 Central Park West, New York, NY 10023'
 const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c] as string))
-const money = (n: number) => '$' + Math.round(n).toLocaleString('en-US')
+import { curFor, fmtLocal } from './currency'
+const usdMoney = (n: number) => '$' + Math.round(n).toLocaleString('en-US')
+const priceOf = (r: Result) => curFor(r.country).audit.label
 
 export interface Step { n: number; day: number; key: string; label: string }
 export const STEPS: Step[] = [
@@ -40,7 +42,7 @@ export const STOP_KEY = 'qa_stop'
 export interface Rendered { subject: string; html: string; text: string }
 interface Ctx { first: string; r: Result; unsub: string }
 
-const link = (r: Result, n: number) => `${SITE}/audit-checkout?src=quiz-email&e=${n}&p=${r.primary}&s=${r.secondary}&c=${r.code}&utm_source=email&utm_medium=sequence&utm_campaign=quiz-audit&utm_content=step${n}`
+const link = (r: Result, n: number) => `${SITE}${curFor(r.country).audit.href}?src=quiz-email&e=${n}&p=${r.primary}&s=${r.secondary}&c=${r.code}&utm_source=email&utm_medium=sequence&utm_campaign=quiz-audit&utm_content=step${n}`
 const reportLink = (r: Result, first: string) => `${SITE}/quiz/report?r=${r.code}&n=${encodeURIComponent(first)}`
 
 /* ── layout ── */
@@ -56,7 +58,7 @@ function layout(c: Ctx, o: { pre: string; kicker: string; head: string; body: st
 <p style="${pst}">${c.first ? `Hi ${esc(c.first)},` : 'Hi,'}</p>
 <p style="${pst}"><b>${o.head}</b></p>
 ${p}
-<p style="${pst}"><a href="${link(r, o.n)}" style="color:#1a55c4">${esc(o.cta || 'Book my $29 audit')}</a><br><span style="font-size:13px;color:#777">$29 · 60 minutes · 7-day money-back guarantee</span></p>
+<p style="${pst}"><a href="${link(r, o.n)}" style="color:#1a55c4">${esc(o.cta || `Book my ${priceOf(r)} audit`)}</a><br><span style="font-size:13px;color:#777">${priceOf(r)} · 60 minutes · 7-day money-back guarantee</span></p>
 ${o.ps ? `<p style="${pst}">P.S. ${o.ps}</p>` : ''}
 <p style="${pst}">Indrodip<br><span style="font-size:13px;color:#777">The5th Global Consulting</span></p>
 <p style="margin:26px 0 0;font-size:12px;line-height:1.6;color:#888">You are getting this because you took the Income Blocker Assessment. Just reply if you have a question, I read every reply.<br>${esc(ADDRESS)} · <a href="${c.unsub}" style="color:#888">Unsubscribe</a></p>
@@ -69,6 +71,9 @@ const box = (t: string) => `<p style="margin:0 0 14px;padding-left:12px;border-l
 
 export function renderStep(n: number, c: Ctx): Rendered {
   const { r, first } = c
+  const PRICE = priceOf(r)
+  const cur = curFor(r.country)
+  const money = (v: number) => fmtLocal(v, cur)
   const P = BLOCKERS[r.primary], S = BLOCKERS[r.secondary]
   const hi = first ? `${first}, ` : ''
   const kase = casesFor(r.niche, 1)[0]
@@ -90,17 +95,17 @@ export function renderStep(n: number, c: Ctx): Rendered {
       ps = `Your full report is still here: <a href="${reportLink(r, first)}" style="color:#8A6D1F">open it</a>.`
       break
     case 2:
-      subject = `The ${money(r.gap.monthly)} gap in your report`
+      subject = `The ${money(r.local.monthly)} gap in your report`
       pre = `Simple arithmetic from your own answers.`
-      head = `The distance between ${money(r.gap.current)} and ${money(r.gap.target)}.`
+      head = `The distance between ${money(r.local.current)} and ${money(r.local.target)}.`
       kicker = 'Your gap, in numbers'
-      body = [`You told us you earn about ${money(r.gap.current)} a month from your expertise and that a breakthrough would be ${money(r.gap.target)}.`, box(`That is a gap of <b>${money(r.gap.monthly)} a month</b>, or <b>${money(r.gap.yearly)} over 12 months</b>. This is simple arithmetic from your answers, not a forecast.`), `Most experts try to close a gap like that by working harder. The data in your profile says the lever is different: your main block is ${esc(P.name.toLowerCase())}, and until that moves, more effort mostly produces more of the same month.`, `A $29 audit call is the smallest possible step to find what is actually holding that number down, with a 7-day money-back guarantee if it does not give you a usable next step.`]
+      body = [`You told us you earn about ${money(r.local.current)} a month from your expertise and that a breakthrough would be ${money(r.local.target)}.`, box(`That is a gap of <b>${money(r.local.monthly)} a month</b>, or <b>${money(r.local.yearly)} over 12 months</b>. This is simple arithmetic from your answers, not a forecast.`), `Most experts try to close a gap like that by working harder. The data in your profile says the lever is different: your main block is ${esc(P.name.toLowerCase())}, and until that moves, more effort mostly produces more of the same month.`, `A ${PRICE} audit call is the smallest possible step to find what is actually holding that number down, with a 7-day money-back guarantee if it does not give you a usable next step.`]
       break
     case 3:
       subject = `What happens in the 60 minutes (and what you keep)`
       pre = `So you know exactly what you are booking.`
       head = `No mystery. Here is the call.`
-      kicker = 'The $29 audit, step by step'
+      kicker = `The ${PRICE} audit, step by step`
       body = [`People tell me they hesitate because they do not know what the call actually is. Here it is:`, li([`<b>Minutes 0 to 10:</b> we open your profile (${esc(r.profileId)}) and confirm what is really behind your ${esc(P.name.toLowerCase())} block.`, `<b>Minutes 10 to 40:</b> we go through your real numbers, your offer and your price, and find where income leaks.`, `<b>Minutes 40 to 60:</b> we turn it into a written next step you can start the same day.`]), `You leave with a <b>written audit and a 100-day roadmap</b>. After the call you also receive the 104-page <i>Expertise to Income</i> workbook and access to The5th AI.`, `To get the most from it, have your last 90 days of revenue, your current offer and price, and one sentence about your biggest bottleneck ready.`]
       break
     case 4:
@@ -108,7 +113,7 @@ export function renderStep(n: number, c: Ctx): Rendered {
       pre = `A real expert, a real result.`
       head = `${esc(kase.name)} started like you.`
       kicker = 'A real client, published result'
-      body = [`${esc(kase.name)} is a ${esc(kase.role.toLowerCase())}. ${esc(kase.name)} reported <b>${money(kase.amount)}${kase.plus ? '+' : ''}</b> in ${esc(kase.when)} after working with us.`, `I am not sharing this to promise you the same. Individual results vary and depend on what you do. I am sharing it because the starting point is familiar: skilled, committed, and held back by one or two blockers that were not obvious from the inside.`, `Your profile names yours: ${esc(P.name.toLowerCase())} first, then ${esc(S.name.toLowerCase())}. The audit is where we turn that into a plan for your business.`, `<span style="font-size:12.5px;color:#8A8075">Published client result from the5thglobal.consulting/results. Individual results vary.</span>`]
+      body = [`${esc(kase.name)} is a ${esc(kase.role.toLowerCase())}. ${esc(kase.name)} reported <b>${usdMoney(kase.amount)}${kase.plus ? '+' : ''}</b> in ${esc(kase.when)} after working with us.`, `I am not sharing this to promise you the same. Individual results vary and depend on what you do. I am sharing it because the starting point is familiar: skilled, committed, and held back by one or two blockers that were not obvious from the inside.`, `Your profile names yours: ${esc(P.name.toLowerCase())} first, then ${esc(S.name.toLowerCase())}. The audit is where we turn that into a plan for your business.`, `<span style="font-size:12.5px;color:#8A8075">Published client result from the5thglobal.consulting/results. Individual results vary.</span>`]
       break
     case 5: {
       const myth: Record<string, string> = {
@@ -139,7 +144,7 @@ export function renderStep(n: number, c: Ctx): Rendered {
       pre = `Maybe you should. Here is how to decide.`
       head = `You can do this yourself. Here is when not to.`
       kicker = 'An honest answer'
-      body = [`Many people finish the assessment and think: I have my plan, I will take it from here. Sometimes that is exactly right.`, `It is the wrong call when any of these is true:`, li([`You have started and stalled before (${r.tried.length ? `you told us you have tried ${r.tried.length} thing${r.tried.length === 1 ? '' : 's'} already` : 'it is a common pattern'}).`, `Your main block is something you cannot see from inside, which is true of ${esc(P.name.toLowerCase())} for most people.`, `You would rather save three months than save $29.`]), `If you are going alone, use the 7-day plan in your report. If you want an outside view of your numbers first, the audit is built for that, and you keep the written roadmap either way.`]
+      body = [`Many people finish the assessment and think: I have my plan, I will take it from here. Sometimes that is exactly right.`, `It is the wrong call when any of these is true:`, li([`You have started and stalled before (${r.tried.length ? `you told us you have tried ${r.tried.length} thing${r.tried.length === 1 ? '' : 's'} already` : 'it is a common pattern'}).`, `Your main block is something you cannot see from inside, which is true of ${esc(P.name.toLowerCase())} for most people.`, `You would rather save three months than save ${PRICE}.`]), `If you are going alone, use the 7-day plan in your report. If you want an outside view of your numbers first, the audit is built for that, and you keep the written roadmap either way.`]
       break
     case 7:
       subject = `Is the audit a sales pitch? Straight answer.`
@@ -164,18 +169,18 @@ export function renderStep(n: number, c: Ctx): Rendered {
       body = [`I grew up surrounded by talented professionals who spent years helping families, communities, workplaces and businesses, yet rarely got paid for the value they created.`, `Later, as a marketer and funnel strategist, I saw the same pattern everywhere. People with 20, 30, even 40 years of experience believed they had nothing worth selling, while people with far less expertise built successful online businesses.`, `That disconnect is why The5th exists, and why the assessment you took looks at the beliefs behind the numbers, not only the tactics. Your knowledge is not a hobby. It is an asset.`, `The audit is the fastest way I know to start treating it like one.`]
       break
     case 10:
-      subject = `Your questions about the $29 audit, answered`
+      subject = `Your questions about the ${PRICE} audit, answered`
       pre = `Time, price, guarantee, fit.`
       head = `The five questions people ask.`
       kicker = 'Quick answers'
-      body = [li([`<b>How long is it?</b> 60 minutes, 1:1, on video.`, `<b>What does it cost?</b> $29, one time. No upsell is required to get your written audit and roadmap.`, `<b>What if it is not useful?</b> Email us within 7 days for a full refund, no conditions.`, `<b>What if I am not a fit?</b> We will tell you honestly, and you still keep what we produce.`, `<b>Do I need to prepare?</b> Have your last 90 days of revenue, your current offer and price, and one sentence about your biggest bottleneck.`]), `Anything else? Just reply to this email and I will answer personally.`]
+      body = [li([`<b>How long is it?</b> 60 minutes, 1:1, on video.`, `<b>What does it cost?</b> ${PRICE}, one time. No upsell is required to get your written audit and roadmap.`, `<b>What if it is not useful?</b> Email us within 7 days for a full refund, no conditions.`, `<b>What if I am not a fit?</b> We will tell you honestly, and you still keep what we produce.`, `<b>Do I need to prepare?</b> Have your last 90 days of revenue, your current offer and price, and one sentence about your biggest bottleneck.`]), `Anything else? Just reply to this email and I will answer personally.`]
       break
     case 11:
       subject = `What you leave the call with`
-      pre = `Four things, one hour, $29.`
+      pre = `Four things, one hour, ${PRICE}.`
       head = `Four things you walk away with.`
       kicker = 'What the audit delivers'
-      body = [li([`<b>A written audit</b> of where your offer, price and positioning leak income.`, `<b>A 100-day roadmap</b> built around your two blockers: ${esc(P.name.toLowerCase())} and ${esc(S.name.toLowerCase())}.`, `<b>The 104-page <i>Expertise to Income</i> workbook</b>, sent after your session.`, `<b>Access to The5th AI</b>, your coaching copilot, sent after your session.`]), `Most people spend more than $29 on a single course that never gets finished. This is one hour with two people who look at your actual business, and a plan you keep.`]
+      body = [li([`<b>A written audit</b> of where your offer, price and positioning leak income.`, `<b>A 100-day roadmap</b> built around your two blockers: ${esc(P.name.toLowerCase())} and ${esc(S.name.toLowerCase())}.`, `<b>The 104-page <i>Expertise to Income</i> workbook</b>, sent after your session.`, `<b>Access to The5th AI</b>, your coaching copilot, sent after your session.`]), `Most people spend more than ${PRICE} on a single course that never gets finished. This is one hour with two people who look at your actual business, and a plan you keep.`]
       break
     case 12: {
       const spot = r.blindSpots[0]
@@ -193,14 +198,14 @@ export function renderStep(n: number, c: Ctx): Rendered {
       pre = `Both are fine. Here is the honest difference.`
       head = `Two ways forward.`
       kicker = 'A simple choice'
-      body = [`You have two honest options from here.`, `<b>Option one:</b> keep going alone. Use your report and 7-day plan, retake the assessment in a few weeks, and see how much moves. Many people do this and do well.`, `<b>Option two:</b> spend $29 and 60 minutes to have two people look at your real numbers and give you a written roadmap, with a 7-day money-back guarantee if it is not useful.`, `The only choice I would not recommend is the third one: reading this and doing nothing, because that guarantees the gap of ${money(r.gap.monthly)} a month stays exactly where it is.`]
+      body = [`You have two honest options from here.`, `<b>Option one:</b> keep going alone. Use your report and 7-day plan, retake the assessment in a few weeks, and see how much moves. Many people do this and do well.`, `<b>Option two:</b> spend ${PRICE} and 60 minutes to have two people look at your real numbers and give you a written roadmap, with a 7-day money-back guarantee if it is not useful.`, `The only choice I would not recommend is the third one: reading this and doing nothing, because that guarantees the gap of ${money(r.local.monthly)} a month stays exactly where it is.`]
       break
     case 14:
       subject = `Should I close your file, ${first || 'friend'}?`.replace(' , ', ' ')
       pre = `This is my last note about the audit.`
       head = `Should I close your file?`
       kicker = 'My last note'
-      body = [`This is the last email in this series, so I will be brief.`, `Your profile (${esc(r.profileId)}) says your main block is ${esc(P.name.toLowerCase())} and your second is ${esc(S.name.toLowerCase())}. Nothing about that has changed, and the offer stands: $29, 60 minutes, a written audit and a 100-day roadmap, with a 7-day money-back guarantee.`, `If it is not the right time, no problem at all. Just reply "later" and I will leave it there. If you would rather book it, the button below goes straight to checkout.`, `Either way, thank you for taking the assessment. I hope it showed you something useful.`]
+      body = [`This is the last email in this series, so I will be brief.`, `Your profile (${esc(r.profileId)}) says your main block is ${esc(P.name.toLowerCase())} and your second is ${esc(S.name.toLowerCase())}. Nothing about that has changed, and the offer stands: ${PRICE}, 60 minutes, a written audit and a 100-day roadmap, with a 7-day money-back guarantee.`, `If it is not the right time, no problem at all. Just reply "later" and I will leave it there. If you would rather book it, the button below goes straight to checkout.`, `Either way, thank you for taking the assessment. I hope it showed you something useful.`]
       cta = 'Yes, book my audit'
       ps = `Your report and 7-day plan stay available any time at <a href="${reportLink(r, first)}" style="color:#8A6D1F">your link</a>.`
       break

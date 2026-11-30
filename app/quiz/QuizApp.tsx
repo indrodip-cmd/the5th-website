@@ -198,7 +198,7 @@ export default function QuizApp() {
                     <div key={t}><span><Ic name={ic} size={24} /></span><p><b>{t}</b><small>{s}</small></p></div>
                   ))}
                 </div>
-                <p className="qz-basis"><b>Built on patterns from 10,000+ coaches</b> across 14 countries and 200+ niches, from our own community and our partners’ communities and clients.</p>
+                <p className="qz-basis"><b>A proprietary algorithm built on parameters from 10,000+ coaches</b> across 14 countries and 200+ niches, from our own community and our partners’ communities and clients. Designed to uncover the hidden blockers your answers reveal and your income pays for.</p>
                 <div className="qz-cta">
                   <button type="button" className="qz-btn qz-btn--gold qz-btn--xl" onClick={start}>Start my free assessment <i>→</i></button>
                   <p className="qz-micro">No credit card · Instant result · About 4 minutes</p>

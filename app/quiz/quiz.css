@@ -419,3 +419,5 @@
 
 .qz-basis{margin:18px 0 6px;padding:12px 16px;border:1px solid rgba(201,168,76,.35);border-radius:12px;background:rgba(201,168,76,.07);color:#d8cfe3;font-size:.92rem;line-height:1.5;max-width:560px}.qz-basis b{color:#E8CF7A}
 .qz-basis span{display:block;margin-top:8px;color:#f1ecf7}
+.qz-intro .qz-basis{display:block;box-sizing:border-box;margin:30px 0 30px!important;padding:18px 22px!important;width:100%;max-width:560px}
+@media(max-width:759px){.qz-intro .qz-basis{margin:30px 0 32px!important;padding:16px 18px!important;font-size:.88rem;line-height:1.55;border-radius:14px}.qz-intro .qz-basis b{display:inline}.qz-intro .qz-basis span{margin-top:10px;font-size:.88rem}}

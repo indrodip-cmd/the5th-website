@@ -42,6 +42,7 @@ QUIZ_HOOKS = {
  9: ('Mindset blocks are real. So are the others.', 'The free quiz tells you which blocker is actually yours, so your effort goes where it pays back.'),
 }
 def QUIZ(n):
+    if os.environ.get('NOQUIZ'): return ''
     h, t = QUIZ_HOOKS[n]
     return (f'<div class="call quizbox"><div class="t">Free bonus · Income Blocker Quiz</div>'
             f'<p class="qh"><strong>{sq(h)}</strong></p><p>{sq(t)}</p>'

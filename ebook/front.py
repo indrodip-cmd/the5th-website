@@ -54,7 +54,7 @@ def gratitude_page():
 <div class="story" style="margin-top:22px"><div class="ic">{icon('heart', 26)}</div><div class="tag">And to Christinee</div>{P("My co-author. This book would not exist without you. Your clarity, structure, and steady commitment turned ideas into something real and tangible. When things felt overwhelming, you brought focus. When momentum slowed, you kept it moving. This was not just collaboration. It was true co-authorship, built on equal contribution, equal vision, and equal belief in the people we wrote this for.")}</div>
 <p style="font-style:italic;margin-top:18px">— Indrodip</p></div>'''
 
-ENTRIES = [('how', '', 'How to Use This Workbook', ''), ('quizb', '', 'Free Bonus: The Income Blocker Quiz', ''), ('intro', '', 'Introduction: The Story Behind This Book', 'Indrodip Ghosh')] + \
+ENTRIES = [('how', '', 'How to Use This Workbook', ''), *([] if os.environ.get('NOQUIZ') else [('quizb', '', 'Free Bonus: The Income Blocker Quiz', '')]), ('intro', '', 'Introduction: The Story Behind This Book', 'Indrodip Ghosh')] + \
   [(f'ch{i+1}', str(i+1), CHAPTERS[i], 'Indrodip Ghosh' if (i+1) in (1,2,3,8) else 'Christinee Mathison') for i in range(9)] + \
   [('concl', '', 'Conclusion and Your Next 24 Hours', 'Indrodip Ghosh'), ('letter', '', 'A Letter from Indrodip', 'Indrodip Ghosh'), ('about', '', 'About the Authors', 'Both Authors')] + ([] if os.environ.get('AMAZON') else [('gift', '', 'Free Gift', 'Both Authors')])
 
@@ -66,6 +66,7 @@ def contents_page():
     return f'<div class="pg-break"><div class="kicker">Your route</div>{H2("Contents")}{rows}</div>'
 
 def bonus_page():
+    if os.environ.get('NOQUIZ'): return ''
     return f'''<div class="pg-break">{tok('quizb')}<div class="kicker">Your free bonus</div>{H2('Find your biggest income blocker')}
 {LEAD("Before you start Chapter 1, take the free Income Blocker Quiz. It takes about four minutes and shows the one thing most likely holding your income down, so you know exactly where to focus as you work through this book.")}
 <div class="grid2" style="margin:18px 0">

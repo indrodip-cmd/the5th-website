@@ -47,7 +47,7 @@ def back():
 {LEAD("You have the roadmap. Now find out what is most likely to slow you down on it. The free Income Blocker Quiz takes about four minutes and ends with a 7-day plan for your biggest blocker.")}
 {BUL(['It is free. There is nothing to buy to take it.', 'It points to one blocker, so you know what to work on first.', 'It works whichever chapter you finished on.'])}
 <div class="call quizbox" style="text-align:center;margin-top:26px"><div class="t">Free bonus</div><p class="qh"><strong>Take the free Income Blocker Quiz</strong></p><p>About four minutes. Start now.</p><p class="qurl"><a href="https://the5thglobal.consulting/quiz">the5thglobal.consulting/quiz</a></p></div></div>'''
-    return pre + body + letter + letter2 + quizend + about_wrap(about) + ('' if AMAZON else gift)
+    return pre + body + letter + letter2 + ('' if os.environ.get('NOQUIZ') else quizend) + about_wrap(about) + ('' if AMAZON else gift)
 
 def tok_gift(): return '<span style="font-size:1px;color:transparent;position:absolute">@@gift@@</span>'
 

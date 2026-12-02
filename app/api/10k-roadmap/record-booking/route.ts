@@ -9,6 +9,7 @@ import { upsertContact, addTag, removeTag, logActivity } from '@/lib/crm'
 import { getSupabaseAdmin } from '@/lib/supabase'
 import { normalizePhone } from '@/lib/whatsapp'
 import { scheduleReminders } from '@/lib/wa-reminders'
+import { cleanAttribution } from '@/lib/ad-attribution'
 
 export const runtime = 'nodejs'
 export const dynamic = 'force-dynamic'
@@ -56,7 +57,7 @@ export async function POST(req: NextRequest) {
         await saveApplication({
           name, email, city, country,
           visitorId: typeof body?.audit_id === 'string' ? body.audit_id : null,
-          utm: body?.utm && typeof body.utm === 'object' ? body.utm : {},
+          utm: cleanAttribution(body?.utm),
           qualification, verdict, reject_reason: reason,
         }).catch(() => {})
       }

@@ -24,7 +24,7 @@
      booking card → footer.
      One page, no /qualify hop. Sticky mobile CTA always visible. */
 import { useEffect, useRef, useState } from 'react'
-import { LANDING as GLOBAL_LANDING, RATING, PRESS, REAL_PROOF, MANISHA } from '../config'
+import { LANDING as GLOBAL_LANDING, RATING, PRESS, REAL_PROOF } from '../config'
 import { LANDING as INDIA_COPY, LEGAL as INDIA_LEGAL } from './config'
 import { Fonts, Header, Footer, Btn, Reveal, PressMark, useUtm } from '../ui'
 import { track } from '../track'
@@ -521,42 +521,6 @@ export default function Landing() {
             <div style={{ textAlign: 'center', marginTop: 30 }}>
               <p style={{ fontWeight: 700, fontSize: 16.5, lineHeight: 1.55, maxWidth: 660, margin: '0 auto 18px' }}>{CHALLENGES.close}</p>
               {CTA('challenges_cta')}
-            </div>
-          </Reveal>
-        </div>
-      </section>
-
-      {/* ── Meet Manisha: the second director on every audit call, shown
-             before the client testimonials so the people behind the audit
-             are seen first ── */}
-      <section id="manisha" style={{ padding: SECY + ' ' + PADX + ' 0' }}>
-        <div style={{ maxWidth: MAXW, margin: '0 auto' }}>
-          <Reveal>
-            <div style={{ display: 'flex', flexWrap: 'wrap', background: CARD, border: `1px solid ${LINE2}`, borderRadius: 24, overflow: 'hidden', boxShadow: CARD_SHADOW }}>
-              <div style={{ flex: '1 1 340px', minHeight: 300, position: 'relative' }}>
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src="/images/manisha-studio.webp" alt={`${MANISHA.name}, ${MANISHA.shortRole} at The5th Global Consulting, in conversation`} width={1400} height={935} loading="lazy" style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', objectPosition: '50% 38%' }} />
-                <div aria-hidden style={{ position: 'absolute', inset: 0, background: 'linear-gradient(180deg, rgba(7,10,6,0) 55%, rgba(7,10,6,.7))' }} />
-                <div style={{ position: 'absolute', left: 18, bottom: 16, right: 18 }}>
-                  <div style={{ fontWeight: 800, fontSize: 17, color: '#fff' }}>{MANISHA.name}</div>
-                  <div style={{ fontSize: 12.5, color: 'rgba(255,255,255,.78)', marginTop: 2 }}>Co-Founder &amp; Life Coach, The5th Global Consulting</div>
-                </div>
-              </div>
-              <div style={{ flex: '1 1 380px', padding: 'clamp(24px,4.5vw,44px)', display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
-                <div className="rm-eyebrow" style={{ color: ACCENT, marginBottom: 12 }}>A track record built across different businesses</div>
-                <h2 className="rm-serif" style={{ fontSize: 'clamp(24px,4vw,38px)', margin: 0, fontWeight: 800, lineHeight: 1.12 }}>
-                  <span style={{ color: ACCENT }}>More than $10 million</span> in business sales generated.
-                </h2>
-                <p style={{ color: TEXT2, fontSize: 16, lineHeight: 1.65, marginTop: 16 }}>
-                  Manisha Satpute has contributed to generating over $10M in sales across multiple businesses, spanning coaching, consulting and retail.
-                </p>
-                <p style={{ color: TEXT2, fontSize: 16, lineHeight: 1.65, marginTop: 12 }}>
-                  Her experience across different business models gives her a broader perspective on what drives revenue, where businesses lose opportunities, and what needs to change to support growth.
-                </p>
-                <p style={{ color: TEXT3, fontSize: 12.5, lineHeight: 1.55, marginTop: 18 }}>
-                  The $10M+ figure represents cumulative business sales, not individual client results. Outcomes vary depending on each business and implementation.
-                </p>
-              </div>
             </div>
           </Reveal>
         </div>

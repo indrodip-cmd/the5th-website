@@ -836,11 +836,14 @@ export default function Landing() {
             <p style={{ color: TEXT2, fontSize: 16, lineHeight: 1.7, margin: '0 0 14px' }}>
               He started in digital marketing and ran an agency working with international clients across Southeast Asia. Along the way he saw the same pattern again and again: talented professionals who rarely got paid for the value they created. That gap is what built The5th.
             </p>
+            <p style={{ color: TEXT2, fontSize: 16, lineHeight: 1.7, margin: '0 0 14px' }}>
+              He built The5th AI from scratch, and you will get access to it. It is an AI startup backed by University of California alumni, at an approximate valuation of $6M.
+            </p>
             <p style={{ color: TEXT2, fontSize: 16, lineHeight: 1.7, margin: '0 0 20px' }}>
               Today he combines business strategy, consumer psychology and AI to help trainers, coaches and consultants find the bottleneck in their offer, buyer and sales process, and build a system that pays. He personally leads every audit call, together with Manisha.
             </p>
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10, marginBottom: 24 }}>
-              {['Consumer Psychologist, University of California, Berkeley', 'AI startup founder', 'Featured in ClickFunnels and Mastermind.com'].map((c) => (
+              {['Consumer Psychologist, University of California, Berkeley', 'Built The5th AI from scratch', 'AI startup, ~$6M valuation', 'Featured in ClickFunnels and Mastermind.com'].map((c) => (
                 <span key={c} style={{ border: `1px solid ${LINE2}`, background: 'rgba(255,255,255,.04)', color: '#DBE3D6', borderRadius: 999, padding: '8px 14px', fontSize: 13, fontWeight: 600 }}>{c}</span>
               ))}
             </div>

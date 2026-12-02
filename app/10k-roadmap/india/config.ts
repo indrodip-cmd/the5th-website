@@ -32,7 +32,8 @@ export function auditTypeformId(): string {
   return process.env.NEXT_PUBLIC_AUDIT_INDIA_TYPEFORM_ID || process.env.NEXT_PUBLIC_AUDIT_TYPEFORM_ID || 'u9maum7Y'
 }
 export function auditCalUrl(): string {
-  return process.env.NEXT_PUBLIC_AUDIT_INDIA_CAL_URL || process.env.NEXT_PUBLIC_AUDIT_CAL_URL || 'https://cal.com/indrodip-ghosh-ut1vxh/60min'
+  /* India funnel is pinned to the 1-1 consultation event (not env-overridable). */
+  return 'https://cal.com/indrodip-ghosh-ut1vxh/1-1-consultation'
 }
 
 /* Social-proof rating (kept honest + non-numeric-country to avoid inventing

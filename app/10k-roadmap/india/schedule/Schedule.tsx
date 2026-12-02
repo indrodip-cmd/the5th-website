@@ -25,10 +25,12 @@ export default function Schedule() {
     try { return { name: sessionStorage.getItem('audit_name') || '', email: (new URLSearchParams(window.location.search).get('email') || '').toLowerCase() || sessionStorage.getItem('audit_email') || '' } } catch { return { name: '', email: '' } }
   })
   const [calReady, setCalReady] = useState(false)
+  const [waConsent, setWaConsent] = useState(false)
+  const [waPhone, setWaPhone] = useState('')
   const [recordingConsent, setRecordingConsent] = useState(false)
   const [aiTrainingConsent, setAiTrainingConsent] = useState(false)
-  const consentRef = useRef({ recording: false, aiTraining: false })
-  useEffect(() => { consentRef.current = { recording: recordingConsent, aiTraining: aiTrainingConsent } }, [recordingConsent, aiTrainingConsent])
+  const consentRef = useRef({ recording: false, aiTraining: false, wa: false, phone: '' })
+  useEffect(() => { consentRef.current = { recording: recordingConsent, aiTraining: aiTrainingConsent, wa: waConsent, phone: waPhone } }, [recordingConsent, aiTrainingConsent, waConsent, waPhone])
 
   useEffect(() => { track('calendar_viewed') }, [])
 
@@ -59,6 +61,7 @@ export default function Schedule() {
               fetch('/api/10k-roadmap/record-booking', {
                 method: 'POST', headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ email, name, start, qualification: loadQualAnswers(), audit_id: getAuditId(), utm,
+                  whatsapp_consent: consentRef.current.wa && consentRef.current.phone.replace(/\D/g, '').length >= 10, whatsapp_phone: consentRef.current.phone, booking_uid: String(b.uid || ''),
                   india_meeting_consent: { recording: consentRef.current.recording, ai_training: consentRef.current.recording && consentRef.current.aiTraining } }),
               }).catch(() => {})
               try { sessionStorage.setItem('audit_email', email); if (name) sessionStorage.setItem('audit_name', name) } catch { /* noop */ }
@@ -77,6 +80,17 @@ export default function Schedule() {
         <div className="rm-eyebrow" style={{ marginBottom: 10 }}>{SCHEDULE.eyebrow}</div>
         <h1 className="rm-serif" style={{ fontSize: 'clamp(26px,4vw,38px)', margin: '0 0 10px', fontWeight: 700 }}>{SCHEDULE.headline}</h1>
         <p style={{ color: T.text2, fontSize: 15.5, lineHeight: 1.55, maxWidth: 520, margin: '0 auto' }}>{SCHEDULE.sub}</p>
+      </Reveal>
+      <Reveal>
+        <div style={{ maxWidth: 760, margin: '0 auto 18px', padding: '16px 18px', border: `1px solid ${T.line}`, borderRadius: 14, background: T.surface }}>
+          <label style={{ display: 'flex', gap: 10, alignItems: 'flex-start', fontSize: 14, lineHeight: 1.5, color: T.text }}>
+            <input type="checkbox" checked={waConsent} onChange={(e) => setWaConsent(e.target.checked)} style={{ marginTop: 4 }} />
+            <span><strong>Send my call confirmation and reminders on WhatsApp.</strong> You will get your join link and reminders before the call. Reply STOP any time to opt out.</span>
+          </label>
+          {waConsent && (
+            <input type="tel" inputMode="tel" autoComplete="tel" value={waPhone} onChange={(e) => setWaPhone(e.target.value)} placeholder="WhatsApp number, e.g. +91 98765 43210" aria-label="WhatsApp number" style={{ marginTop: 10, width: '100%', boxSizing: 'border-box', padding: '12px 14px', borderRadius: 10, border: `1px solid ${T.line}`, fontSize: 15, background: '#fff', color: '#111' }} />
+          )}
+        </div>
       </Reveal>
       <Reveal>
         <fieldset style={{ maxWidth: 760, margin: '0 auto 18px', padding: '16px 18px', border: `1px solid ${T.line}`, borderRadius: 14, background: T.surface }}>

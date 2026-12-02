@@ -5,6 +5,10 @@ import { Resend } from 'resend'
 import { bookingConfirmationEmail } from '@/lib/audit-emails'
 import { markBooked, getAuditStatus, saveApplication, saveMeetingConsent } from '@/lib/roadmap-audit'
 import { QUALIFICATION } from '@/app/10k-roadmap/config'
+import { upsertContact, addTag, removeTag, logActivity } from '@/lib/crm'
+import { getSupabaseAdmin } from '@/lib/supabase'
+import { normalizePhone } from '@/lib/whatsapp'
+import { scheduleReminders } from '@/lib/wa-reminders'
 
 export const runtime = 'nodejs'
 export const dynamic = 'force-dynamic'
@@ -66,6 +70,22 @@ export async function POST(req: NextRequest) {
 
     const end = new Date(new Date(start).getTime() + AUDIT_MINUTES * 60000).toISOString()
     await markBooked(email, { start, end, meetingUrl: null })
+
+    // WhatsApp reminders: only with explicit consent + a valid number.
+    if (body?.whatsapp_consent === true && typeof body?.whatsapp_phone === 'string') {
+      const phone = normalizePhone(body.whatsapp_phone)
+      if (phone.length >= 10 && phone.length <= 15) {
+        try {
+          await upsertContact(email, { phone: `+${phone}`, whatsapp: `+${phone}`, source: 'india-schedule' })
+          const { data: c } = await getSupabaseAdmin().from('crm_contacts').select('id').eq('email', email).maybeSingle()
+          if (c) {
+            await addTag(c.id as string, 'wa-optin'); await removeTag(c.id as string, 'wa-optout')
+            await logActivity(email, 'whatsapp', 'Opted in to WhatsApp reminders', `source: india-schedule, ip: ${clientIp(req)}, at: ${new Date().toISOString()}`)
+          }
+          await scheduleReminders({ email, name, phone, start, uid: typeof body?.booking_uid === 'string' ? body.booking_uid.slice(0, 64) : null })
+        } catch (e) { console.error('wa reminders failed', e) }
+      }
+    }
 
     // Buyer confirmation (cal.com also sends its own invite; this is the branded one).
     const key = process.env.RESEND_API_KEY

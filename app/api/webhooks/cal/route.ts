@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import crypto from 'crypto'
 import { stopSelling, resumeSelling } from '@/lib/quiz/audit-mail'
+import { cancelReminders, scheduleReminders } from '@/lib/wa-reminders'
 
 export const dynamic = 'force-dynamic'
 
@@ -27,6 +28,16 @@ export async function POST(req: NextRequest) {
       if (ev === 'BOOKING_CREATED' || ev === 'BOOKING_RESCHEDULED' || ev === 'BOOKING_PAID') await stopSelling(e, 'cal_booking')
       else if (ev === 'BOOKING_CANCELLED' || ev === 'BOOKING_REJECTED') await resumeSelling(e, 'cal_booking')
     }
+    // WhatsApp reminders: cancelled bookings stop; rescheduled bookings are re-planned
+    // from the new start time (the new booking has a new uid, the old one is rescheduleUid).
+    const pl = j?.payload || {}
+    try {
+      if (ev === 'BOOKING_CANCELLED' || ev === 'BOOKING_REJECTED') { if (pl.uid) await cancelReminders({ uid: String(pl.uid) }) }
+      else if (ev === 'BOOKING_RESCHEDULED' && pl.rescheduleUid && pl.startTime) {
+        const old = await cancelReminders({ uid: String(pl.rescheduleUid) })
+        if (old.cancelled && old.to) await scheduleReminders({ email: old.email || emails[0] || '', name: String(pl.attendees?.[0]?.name || ''), phone: old.to, start: String(pl.startTime), uid: String(pl.uid || '') || null })
+      }
+    } catch (e) { console.error('wa reminders webhook failed', e) }
     return NextResponse.json({ ok: true, event: ev, emails: emails.length })
   } catch { return NextResponse.json({ ok: true }) }
 }

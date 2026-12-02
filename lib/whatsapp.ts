@@ -77,4 +77,11 @@ export const WA_TEMPLATES = {
   audit_reminder_1h: { category: 'UTILITY', body: 'Hi {{1}}, your Business Audit starts in 1 hour at {{2}}. Join link: {{3}}. Reply STOP to opt out.' },
   audit_book_slot: { category: 'UTILITY', body: 'Hi {{1}}, thank you for your payment. Pick your audit time here: {{2}}. Reply STOP to opt out.' },
   audit_followup: { category: 'MARKETING', body: 'Hi {{1}}, thank you for your audit call. Your written audit and 100-day roadmap are ready: {{2}}. Reply STOP to opt out.' },
+  /* India 1-1 consultation reminder series (lib/wa-reminders.ts). {{1}} first name, {{2}} date and time IST, {{N}} join link. */
+  consult_confirmed: { category: 'UTILITY', body: 'Hi {{1}}, your 60-minute 1-1 consultation with Indrodip is confirmed for {{2}} IST.\nOn this call you will see what is really stopping you from closing high ticket clients, and leave with a clear next step you have not seen before.\nPlease block this hour and keep it free of other calls and work.\nJoin link: {{3}}\nReply STOP to opt out.' },
+  consult_daily: { category: 'UTILITY', body: 'Hi {{1}}, your consultation is on {{2}} IST, {{3}} to go.\nThis call will show you something new about your offer, your buyer and your sales process.\nPlease keep ready: what you sell, your price, your current monthly income, and where clients get stuck.\nJoin link: {{4}}\nReply STOP to opt out.' },
+  consult_24h: { category: 'UTILITY', body: 'Hi {{1}}, your consultation is tomorrow at {{2}} IST.\nPlease choose a quiet room where no one will disturb you for the full 60 minutes, and use a laptop with stable internet if possible.\nJoin link: {{3}}' },
+  consult_1h: { category: 'UTILITY', body: 'Hi {{1}}, your consultation starts in 1 hour, at {{2}} IST.\nPlease settle in a quiet place, tell family or team not to disturb you, put your phone on silent and close other apps.\nJoin link: {{3}}' },
+  consult_5m: { category: 'UTILITY', body: 'Hi {{1}}, your consultation starts in 5 minutes.\nPlease join now with your camera on and your phone on silent so we can use the full hour without interruptions.\nJoin here: {{2}}' },
+  consult_now: { category: 'UTILITY', body: 'Hi {{1}}, we are starting now. I am in the room waiting for you.\nJoin here: {{2}}\nIf you are facing any issue joining, reply to this message right away.' },
 } as const

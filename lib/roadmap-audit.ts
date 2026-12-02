@@ -78,6 +78,8 @@ export type AuditPayload = {
   // only by the admin send-assets action; nothing else ever sets it.
   followup?: { reminder24_at?: string; reminder1h_at?: string; attended?: boolean; attended_at?: string; attended_by?: string; assets_sent_at?: string }
   meeting_consent?: { recording: boolean; ai_training: boolean; recorded_at: string; notice_version: string }
+  /** Set once the admin has been emailed the pre-call answers, so a resubmit never double-notifies. */
+  deep_notified_at?: string
 }
 
 const SEGMENT_TAG: Record<Stage, string> = {
@@ -225,13 +227,69 @@ export async function saveDeep(email: string, answers: Record<string, unknown>):
   const e = normEmail(email)
   if (!e) return { ok: false }
   const db = getSupabaseAdmin()
-  const { data: lead } = await db.from('vsl_leads').select('typeform_payload,name').eq('email', e).maybeSingle()
+  const { data: lead } = await db.from('vsl_leads').select('typeform_payload,name,phone,city,country').eq('email', e).maybeSingle()
   if (!lead) return { ok: false }
+  const already = Boolean(((lead.typeform_payload || {}) as AuditPayload).deep_notified_at)
   const audit = mergeAudit(lead.typeform_payload, { deep: answers })
   await db.from('vsl_leads').update({ typeform_payload: audit }).eq('email', e)
   await logActivity(e, 'note', 'Completed the pre-call deep diagnostic', undefined, { funnel: AUDIT_SOURCE }).catch(() => {})
   emitEvent('deep_application_completed', { email: e, source: AUDIT_SOURCE }).catch(() => {})
+  // Email the admin everything the lead answered, with the booked date and time (once per lead).
+  if (!already) {
+    const sent = await sendAnswersEmail(e, lead as Row, audit).catch(() => false)
+    if (sent) await db.from('vsl_leads').update({ typeform_payload: mergeAudit(audit, { deep_notified_at: new Date().toISOString() }) }).eq('email', e).then(() => {}, () => {})
+  }
   return { ok: true }
+}
+
+/* Labels for the India pre-call questions (keys come from the questions form). */
+const DEEP_LABELS: Record<string, string> = {
+  what_you_do: 'What do you do, and who do you help?',
+  revenue: 'Average monthly revenue right now',
+  goal: 'Monthly revenue they want to reach',
+  offer_price: 'What they charge for their main offer',
+  blocker: 'Biggest thing stopping them from closing high ticket clients',
+  anything_else: 'Anything else before the call',
+}
+const escHtml = (v: unknown) => String(v ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c] as string))
+
+export function buildAnswersEmail(email: string, lead: Row, audit: AuditPayload): { subject: string; html: string; text: string } {
+  const name = (lead.name as string) || null
+  const start = audit.booking?.start ? new Date(String(audit.booking.start)) : null
+  const ist = start && !Number.isNaN(start.getTime()) ? new Intl.DateTimeFormat('en-IN', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', hour: 'numeric', minute: '2-digit', hour12: true, timeZone: 'Asia/Kolkata' }).format(start) + ' IST' : ''
+  const utc = start && !Number.isNaN(start.getTime()) ? new Intl.DateTimeFormat('en-GB', { weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', hour12: false, timeZone: 'UTC' }).format(start) + ' UTC' : ''
+  const rows: Array<[string, string]> = []
+  const seen = new Set<string>()
+  for (const [k, label] of Object.entries(DEEP_LABELS)) { const v = (audit.deep || {})[k]; if (v != null && String(v).trim()) { rows.push([label, String(v)]); seen.add(k) } }
+  for (const [k, v] of Object.entries(audit.deep || {})) { if (!seen.has(k) && String(v ?? '').trim()) rows.push([k.replace(/_/g, ' '), Array.isArray(v) ? v.join(', ') : String(v)]) }
+  const where = [lead.city, lead.country].filter(Boolean).join(', ')
+  const crmLink = `${SITE_URL}/admin/crm?q=${encodeURIComponent(email)}`
+  const answers = rows.map(([q, a]) => `<tr><td style="padding:14px 0;border-top:1px solid #262626;"><div style="color:#C9A84C;font-size:11px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;margin-bottom:6px;">${escHtml(q)}</div><div style="color:#f5f5f5;font-size:15px;line-height:1.55;white-space:pre-wrap;">${escHtml(a)}</div></td></tr>`).join('')
+  const html = `<!DOCTYPE html><html><body style="margin:0;background:#0b0b0b;font-family:Arial,sans-serif;padding:28px 16px;">
+  <table width="620" align="center" cellpadding="0" cellspacing="0" style="max-width:620px;width:100%;background:#141414;border:1px solid #262626;border-radius:14px;overflow:hidden;">
+    <tr><td style="background:#0f0f0f;padding:18px 28px;border-bottom:1px solid #262626;"><span style="color:#f5f5f5;font-weight:800;font-size:12px;letter-spacing:2px;">THE5TH · INDIA AUDIT</span><span style="color:#C9A84C;font-size:10px;font-weight:800;letter-spacing:1px;float:right;">QUESTIONS ANSWERED</span></td></tr>
+    <tr><td style="padding:26px 28px 8px;">
+      <h1 style="color:#f5f5f5;font-size:20px;margin:0 0 14px;font-weight:600;">${escHtml(name || email)} answered the pre-call questions</h1>
+      ${ist ? `<p style="margin:0 0 4px;color:#a3a3a3;font-size:14px;"><b style="color:#f5f5f5;">Call:</b> ${escHtml(ist)}${utc ? ` <span style="color:#6f6f6f;">(${escHtml(utc)})</span>` : ''}</p>` : `<p style="margin:0 0 4px;color:#a3a3a3;font-size:14px;"><b style="color:#f5f5f5;">Call:</b> date and time not recorded</p>`}
+      <p style="margin:0 0 4px;color:#a3a3a3;font-size:14px;"><b style="color:#f5f5f5;">Email:</b> ${escHtml(email)}</p>
+      ${lead.phone ? `<p style="margin:0 0 4px;color:#a3a3a3;font-size:14px;"><b style="color:#f5f5f5;">Phone:</b> ${escHtml(lead.phone)}</p>` : ''}
+      ${where ? `<p style="margin:0 0 4px;color:#a3a3a3;font-size:14px;"><b style="color:#f5f5f5;">Location:</b> ${escHtml(where)}</p>` : ''}
+    </td></tr>
+    <tr><td style="padding:6px 28px 8px;"><table width="100%" cellpadding="0" cellspacing="0">${answers}</table></td></tr>
+    <tr><td style="padding:12px 28px 28px;"><a href="${crmLink}" style="display:inline-block;background:#C9A84C;color:#111;font-weight:800;font-size:14px;padding:12px 24px;border-radius:8px;text-decoration:none;">Open in CRM</a></td></tr>
+  </table></body></html>`
+  const text = `${name || email} answered the pre-call questions\nCall: ${ist || 'not recorded'}\nEmail: ${email}${lead.phone ? `\nPhone: ${lead.phone}` : ''}\n\n` + rows.map(([q, a]) => `${q}\n${a}`).join('\n\n')
+  return { subject: `Questions answered: ${name || email}${ist ? ' · ' + ist : ''}`, html, text }
+}
+
+async function sendAnswersEmail(email: string, lead: Row, audit: AuditPayload): Promise<boolean> {
+  const key = process.env.RESEND_API_KEY
+  if (!key) return false
+  const m = buildAnswersEmail(email, lead, audit)
+  try {
+    await new Resend(key).emails.send({ from: FROM, to: ADMIN_EMAIL, replyTo: email, subject: m.subject, html: m.html, text: m.text })
+    return true
+  } catch (e) { console.error('audit sendAnswersEmail failed', e); return false }
 }
 
 /* ── 4. Booked ─────────────────────────────────────────────────────────────*/

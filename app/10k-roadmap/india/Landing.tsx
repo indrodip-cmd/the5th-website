@@ -50,6 +50,33 @@ const CARD_SHADOW = '0 10px 50px -8px rgba(0,0,0,0.4)'
 const CARD_PAD = 'clamp(22px,4vw,32px)'
 const AUDIT_CHECKOUT_URL = '/10k-roadmap/india/pay'
 
+/* Hero headline split test. A = the original, B = the new copy. Visitors are
+   assigned once (cookie `hv`, 30 days) by an inline script that runs before the
+   hero paints, so there is no flicker. Both versions are in the HTML; CSS shows
+   one. Force a version with ?hv=a or ?hv=b. To send everyone to B, set
+   HERO_SPLIT_B to 1 (everyone to A: 0). */
+const HERO_SPLIT_B = 0.5
+const HERO_B = {
+  eyebrow: 'FOR TRAINERS, COACHES AND CONSULTANTS',
+  headline: 'You’ve Tried Every Coach, Course And AI. So Why Are You Still Not Able To Achieve ₹5–₹10 Lakh Per Month Consistently?',
+  sub: 'Before you spend another rupee on coaching, courses or tools, book a 60-minute call with us. We go through your offer, your buyer and your sales process, and show you what’s actually holding your business back.',
+}
+const CHALLENGES = {
+  eyebrow: 'WHAT YOU’RE UP AGAINST',
+  heading: 'What Challenges Are You Facing?',
+  sub: 'Most trainers, coaches and consultants in India who reach out to us are stuck on the same few problems. Which of these sound like you?',
+  items: [
+    { t: 'Income that swings', d: 'A strong month, then a quiet one, then guessing again. Revenue you cannot plan around.' },
+    { t: 'An offer people don’t fully get', d: 'They say it sounds good, but cannot say exactly what they would be buying or why now.' },
+    { t: 'Too reliant on referrals', d: 'Most clients come from your own circle. When referrals slow down, so does the business.' },
+    { t: 'Content that doesn’t convert', d: 'You post consistently and get views and likes, but few real enquiries become paying clients.' },
+    { t: 'Unsure what to charge', d: 'You price from doubt, discount early and wonder if you are leaving money on the table.' },
+    { t: 'Tried everything, nothing connected', d: 'Courses, coaches, ChatGPT and ads: plenty of activity, but no clear system tying it together.' },
+  ],
+  close: 'These are symptoms. The cause is usually one bottleneck in your offer, your buyer or your sales process. Finding it is exactly what the 60-minute call is for.',
+}
+const HERO_SPLIT_SCRIPT = `(function(){try{var m=document.cookie.match(/(?:^|; )hv=([ab])/);var v=m&&m[1];var q=new URLSearchParams(location.search).get('hv');if(q==='a'||q==='b')v=q;if(!v){v=Math.random()<${HERO_SPLIT_B}?'b':'a'}document.cookie='hv='+v+';path=/;max-age=2592000;SameSite=Lax';document.documentElement.setAttribute('data-hv',v)}catch(e){}})()`
+
 const LANDING = {
   ...GLOBAL_LANDING,
   eyebrow: 'FOR BUSINESS OWNERS AND CONSULTANTS IN INDIA',
@@ -62,7 +89,7 @@ const LANDING = {
   heroCard: {
     ...GLOBAL_LANDING.heroCard,
     name: 'Indrodip Ghosh',
-    role: 'Business Consultant & Founder, The5th Global Consulting',
+    role: 'Founder & AI Coach, The5th Global Consulting',
     credential: 'Consumer Psychologist, University of California, Berkeley',
     recruitedBy: 'AI startup founder · ~$6M valuation',
     featuredIn: 'Recruited by Google & Anthropic',
@@ -102,24 +129,39 @@ const LANDING = {
   },
   deliverables: {
     ...GLOBAL_LANDING.deliverables,
-    eyebrow: 'WHAT YOU RECEIVE',
-    heading: 'A Business Audit You Can Put to Work.',
-    sub: 'Get a focused review, written priorities and practical tools for implementation.',
-    items: [
-      { icon: 'file', t: 'Business Audit PDF', d: 'A written review of your offer, positioning, buyer and biggest bottleneck.' },
-      { icon: 'map', t: '100-Day Roadmap', d: 'A clear sequence of what to fix first, what to prioritize next and what to stop.' },
-      { icon: 'video', t: 'Session Recording', d: 'Revisit the discussion later. Recording is provided only with your consent.' },
-      { icon: 'brain', t: 'Claude for Business', d: 'Train your own Claude with professional context and workflows for your business.' },
-      { icon: 'download', t: 'Sample Audit', d: 'Review a 16-page example, built for an Indian coach and shown in rupees, to see the format before booking.' },
-    ],
+    eyebrow: 'WHAT YOU GET',
+    heading: 'What You Get In Your 60‑Minute Business Consultation.',
+    sub: 'A focused 1:1 call with both founders, then a written plan you can act on. No generic advice, no pitch.',
+    onCall: {
+      title: 'On the call, we work through',
+      items: [
+        'Your offer and positioning: what you sell, who it is for and why it should be an easy yes',
+        'Your buyer: who actually pays you and what makes them decide',
+        'Your pricing and how your offer is packaged',
+        'Your sales process, from first enquiry to paid client',
+        'How clients find you today, and what is not working',
+        'The one bottleneck limiting your growth right now',
+      ],
+    },
+    youLeave: {
+      title: 'After the call, you receive',
+      items: [
+        'Your personalised Business Audit PDF, within 48 hours',
+        'A 100-day roadmap: what to fix first, what to do next and what to stop',
+        'The session recording to revisit later (only with your consent)',
+        'A Claude setup for your business: your own Claude with your professional context and workflows',
+        'A digital copy of Expertise to Income, worth ₹425',
+      ],
+    },
+    protection: '₹199 is fully refundable within 7 days if it isn’t worth it to you, and it is credited toward any program you book within 14 days.',
     sampleCta: 'View the 16-Page Sample Audit',
     sampleNote: 'Illustrative example: a fictional law-of-attraction coach in Pune, with every figure in rupees.',
-    note: '₹199 covers your business audit and listed deliverables. Ongoing implementation is separate.',
+    note: '₹199 covers your business audit and the deliverables listed above. Ongoing implementation is separate.',
     sampleHighlight: {
       ...GLOBAL_LANDING.deliverables.sampleHighlight,
-      eyebrow: 'REVIEW THE FORMAT',
-      heading: 'See a Sample Business Audit.',
-      sub: 'A 16-page example, built around an Indian coach and shown in rupees, shows the level of detail in your personalised report.',
+      eyebrow: 'SEE WHAT YOU WILL GET',
+      heading: 'Read a Sample Business Audit.',
+      sub: 'A 16-page example built around an Indian coach and shown in rupees. It shows the level of detail in your personalised report.',
     },
   },
   founder: {
@@ -129,11 +171,12 @@ const LANDING = {
     quote: INDIA_COPY.founder.quote,
     body: INDIA_COPY.founder.body + ' Every audit is run with director Manisha Satpute, not a sales representative.',
     name: 'Indrodip Ghosh',
-    role: 'Business Consultant, The5th Global Consulting',
+    role: 'Founder & AI Coach, The5th Global Consulting',
     stat: { value: '₹199', label: '60-Minute Business Audit' },
     creds: ['Consumer Psychologist, University of California, Berkeley', 'AI Startup Founder', '~$6M Startup Valuation'],
     credsNote: INDIA_COPY.founderCredsNote,
   },
+  founder2: { ...GLOBAL_LANDING.founder2, role: 'Co-Founder & Life Coach, The5th Global Consulting' },
   faq: {
     ...GLOBAL_LANDING.faq,
     eyebrow: 'BEFORE YOU BOOK',
@@ -242,10 +285,8 @@ function DeliverableIcon({ kind }: { kind: string }) {
 }
 
 function IncludedExtras() {
-  const sidebar = ['Home', 'The5th AI', 'My Journey', 'My Leads', 'Client Acquisition', 'My Content', 'Buyer Persona', 'Design Studio']
-  const prompts = ['What should I post today?', 'Help me write a DM outreach script', "My discovery call isn't closing, why?", 'How do I raise my prices confidently?']
   return (
-    <div className="rm-grid2" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 'clamp(16px,2.5vw,26px)', marginBottom: 'clamp(20px,3vw,32px)' }}>
+    <div className="rm-grid2" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 'clamp(16px,2.5vw,26px)', marginBottom: 'clamp(20px,3vw,32px)', alignItems: 'stretch' }}>
       <article className="rm-lift rm-glass-flat-accent rm-extra-card" style={{ borderRadius: CARD_RADIUS, overflow: 'hidden', minWidth: 0 }}>
         <div className="rm-book-stage" aria-label="Digital book cover preview">
           <div className="rm-book-object">
@@ -253,7 +294,7 @@ function IncludedExtras() {
               <div className="rm-book-series">THE 10K ROADMAP SERIES</div>
               <div className="rm-book-nine"><span>9</span><small>CHAPTERS</small></div>
               <div className="rm-book-title">EXPERTISE<br /><i>TO</i><br /><strong>INCOME</strong></div>
-              <div className="rm-book-tagline">STOP SELLING YOUR TIME.<br /><b>START BUILDING AN ASSET.</b></div>
+              <div className="rm-book-tagline">A COACHING BUSINESS BLUEPRINT<br /><b>FIRST $10K MONTH</b></div>
               <div className="rm-book-authors">INDRODIP GHOSH &amp; CHRISTINE MATHISON</div>
             </div>
             <div className="rm-book-pages" aria-hidden="true" />
@@ -267,24 +308,18 @@ function IncludedExtras() {
         </div>
       </article>
 
-      <article className="rm-lift rm-glass-flat-accent rm-extra-card" style={{ borderRadius: CARD_RADIUS, overflow: 'hidden', minWidth: 0 }}>
-        <div className="rm-ai-preview" aria-label="Preview of The5th AI dashboard">
-          <div className="rm-ai-sidebar">
-            <div className="rm-ai-brand"><span>5</span><b>The5th AI</b></div>
-            {sidebar.map((item, i) => <div key={item} className={'rm-ai-nav' + (i === 1 ? ' is-active' : '')}><span>{['⌂', '✧', '◉', '♧', '◎', '▱', '⊙', '▦'][i]}</span>{item}</div>)}
+      <article className="rm-lift rm-glass-flat-accent rm-extra-card" style={{ borderRadius: CARD_RADIUS, overflow: 'hidden', minWidth: 0, display: 'flex', flexDirection: 'column' }}>
+        <div style={{ padding: 'clamp(22px,3vw,30px)', display: 'flex', flexDirection: 'column', gap: 14, flex: 1, justifyContent: 'center' }}>
+          <div className="rm-eyebrow" style={{ color: ACCENT }}>{LANDING.deliverables.sampleHighlight.eyebrow}</div>
+          <h3 className="rm-serif" style={{ fontSize: 'clamp(21px,2.6vw,26px)', margin: 0 }}>{LANDING.deliverables.sampleHighlight.heading}</h3>
+          <p style={{ color: TEXT2, fontSize: 14.5, lineHeight: 1.6, margin: 0 }}>{LANDING.deliverables.sampleHighlight.sub}</p>
+          <p style={{ color: TEXT3, fontSize: 12.5, lineHeight: 1.55, margin: 0 }}>{LANDING.deliverables.sampleNote}</p>
+          <div>
+            <a href="/documents/sample-audit-report-india.pdf" target="_blank" rel="noopener noreferrer" onClick={() => track('cta_click', { where: 'sample_pdf_card' })}
+              className="rm-focus rm-pop" style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 8, fontSize: 15, fontWeight: 800, color: ACCENT_TEXT, background: ACCENT, borderRadius: 999, padding: '14px 24px', boxShadow: '0 14px 30px -14px rgba(201,255,72,.5)', textDecoration: 'none', maxWidth: '100%', boxSizing: 'border-box' }}>
+              {LANDING.deliverables.sampleCta} <span aria-hidden>→</span>
+            </a>
           </div>
-          <div className="rm-ai-main">
-            <div className="rm-ai-top"><span className="rm-ai-mark">5</span><b>The5th AI</b><span className="rm-ai-session">Session · 0%</span></div>
-            <div className="rm-ai-welcome"><span className="rm-ai-spark">✦</span><h4>Back to business.</h4><p>What would move your business forward today?</p></div>
-            <div className="rm-ai-composer">What are you working on today? Paste a link or file to dig in.<div><span>＋ &nbsp; Attach</span><span className="rm-ai-send">↑</span></div></div>
-            <div className="rm-ai-prompts">{prompts.map((prompt) => <span key={prompt}>{prompt}</span>)}</div>
-          </div>
-        </div>
-        <div style={{ padding: '24px clamp(20px,3vw,30px) 28px' }}>
-          <div className="rm-eyebrow" style={{ color: ACCENT, marginBottom: 8 }}>Included with your business audit</div>
-          <h3 className="rm-serif" style={{ fontSize: 21, margin: '0 0 8px' }}>The5th AI, inside your workspace</h3>
-          <p style={{ color: TEXT2, fontSize: 14, lineHeight: 1.6, margin: '0 0 16px' }}>Plan your next post, draft an outreach message, troubleshoot a sales conversation, or think through a price increase. Open The5th AI in the same workspace where you manage your journey, leads, content, and ideal buyer.</p>
-          <div className="rm-value-chip"><span>Included with your audit</span><strong>Included</strong></div>
         </div>
       </article>
     </div>
@@ -372,7 +407,14 @@ export default function Landing() {
   const [showSticky, setShowSticky] = useState(false)
   const [showAllProof, setShowAllProof] = useState(false)
   useUtm()
-  useEffect(() => { track('page_view') }, [])
+  useEffect(() => {
+    // Which hero headline this visitor saw (split test). Sent with the page view and kept with the
+    // applicant's attribution so bookings can be compared by version.
+    let v = 'a'
+    try { v = document.documentElement.getAttribute('data-hv') || 'a' } catch { /* noop */ }
+    track('page_view', { hero_variant: v })
+    try { const u = JSON.parse(sessionStorage.getItem('audit_utm') || '{}'); u.hero_variant = v; sessionStorage.setItem('audit_utm', JSON.stringify(u)) } catch { /* noop */ }
+  }, [])
   useEffect(() => { const on = () => setShowSticky(window.scrollY > 620); on(); window.addEventListener('scroll', on, { passive: true }); return () => window.removeEventListener('scroll', on) }, [])
   // Every CTA on this page links straight to the Whop product page for the
   // ₹199 audit — no internal qualification/schedule hop in between.
@@ -397,14 +439,22 @@ export default function Landing() {
       <Fonts />
       <Header nav={[{ label: 'Book Your Audit', href: '#apply' }]} showFounder homeHref="/india" hidePress />
 
-      {/* ── Hero: LOCKED — copy, layout, photo and CTA wording unchanged ── */}
+      {/* ── Hero: headline is split-tested (see HERO_B above); layout, photo and CTAs unchanged ── */}
       <div style={{ background: 'radial-gradient(110% 60% at 15% -6%, rgba(201,255,72,0.12) 0%, #070A06 62%)' }}>
         <section style={{ maxWidth: MAXW, margin: '0 auto', padding: 'clamp(30px,6vw,56px) ' + PADX + ' 20px', display: 'flex', gap: 'clamp(24px,5vw,56px)', alignItems: 'center', flexWrap: 'wrap' }} className="rm-hero">
           <div style={{ flex: '1 1 440px', minWidth: 300 }}>
             <Reveal>
-              <div className="rm-eyebrow" style={{ marginBottom: 14 }}>{LANDING.eyebrow}</div>
-              <h1 className="rm-serif" style={{ fontSize: 'clamp(32px,5.6vw,54px)', margin: 0, fontWeight: 800, lineHeight: 1.04 }}>{LANDING.headline}</h1>
-              <p style={{ color: TEXT2, fontSize: 'clamp(15.5px,1.8vw,18px)', lineHeight: 1.55, maxWidth: 520, margin: '16px 0 0', fontWeight: 500 }}>{LANDING.headlineSub}</p>
+              <script dangerouslySetInnerHTML={{ __html: HERO_SPLIT_SCRIPT }} />
+              <div className="hv-a">
+                <div className="rm-eyebrow" style={{ marginBottom: 14 }}>{LANDING.eyebrow}</div>
+                <h1 className="rm-serif" style={{ fontSize: 'clamp(32px,5.6vw,54px)', margin: 0, fontWeight: 800, lineHeight: 1.04 }}>{LANDING.headline}</h1>
+                <p style={{ color: TEXT2, fontSize: 'clamp(15.5px,1.8vw,18px)', lineHeight: 1.55, maxWidth: 520, margin: '16px 0 0', fontWeight: 500 }}>{LANDING.headlineSub}</p>
+              </div>
+              <div className="hv-b">
+                <div className="rm-eyebrow" style={{ marginBottom: 14 }}>{HERO_B.eyebrow}</div>
+                <h1 className="rm-serif" style={{ fontSize: 'clamp(28px,4.9vw,46px)', margin: 0, fontWeight: 800, lineHeight: 1.08 }}>{HERO_B.headline}</h1>
+                <p style={{ color: TEXT2, fontSize: 'clamp(15.5px,1.8vw,18px)', lineHeight: 1.55, maxWidth: 540, margin: '16px 0 0', fontWeight: 500 }}>{HERO_B.sub}</p>
+              </div>
             </Reveal>
             <Reveal delay={100} style={{ marginTop: 24 }}>
               <div className="rm-hero-ctas" style={{ display: 'flex', gap: 12, flexWrap: 'wrap' }}>
@@ -451,6 +501,30 @@ export default function Landing() {
         <PressStrip />
       </div>
 
+      {/* ── What challenges they are facing (problem first, right after the hero) ── */}
+      <section id="challenges" style={{ padding: SECY + ' ' + PADX + ' 0' }}>
+        <div style={{ maxWidth: MAXW, margin: '0 auto' }}>
+          <Reveal><SectionHead eyebrow={CHALLENGES.eyebrow} heading={CHALLENGES.heading} sub={CHALLENGES.sub} maxW={720} /></Reveal>
+          <div className="rm-grid3" style={{ display: 'grid', gridTemplateColumns: 'repeat(3,1fr)', gap: 'clamp(14px,2.5vw,20px)' }}>
+            {CHALLENGES.items.map((c, i) => (
+              <Reveal key={c.t} delay={(i % 3) * 80}>
+                <div className="rm-lift rm-glass-flat" style={{ borderRadius: CARD_RADIUS, padding: CARD_PAD, height: '100%' }}>
+                  <span aria-hidden style={{ display: 'inline-flex', width: 34, height: 34, borderRadius: 10, background: 'rgba(232,128,111,.14)', color: '#E8806F', fontWeight: 800, fontSize: 15, alignItems: 'center', justifyContent: 'center', marginBottom: 14 }}>{i + 1}</span>
+                  <h3 style={{ fontSize: 17, fontWeight: 800, margin: '0 0 8px' }}>{c.t}</h3>
+                  <p style={{ color: TEXT2, fontSize: 14, lineHeight: 1.6, margin: 0 }}>{c.d}</p>
+                </div>
+              </Reveal>
+            ))}
+          </div>
+          <Reveal>
+            <div style={{ textAlign: 'center', marginTop: 30 }}>
+              <p style={{ fontWeight: 700, fontSize: 16.5, lineHeight: 1.55, maxWidth: 660, margin: '0 auto 18px' }}>{CHALLENGES.close}</p>
+              {CTA('challenges_cta')}
+            </div>
+          </Reveal>
+        </div>
+      </section>
+
       {/* ── Meet Manisha: the second director on every audit call, shown
              before the client testimonials so the people behind the audit
              are seen first ── */}
@@ -464,7 +538,7 @@ export default function Landing() {
                 <div aria-hidden style={{ position: 'absolute', inset: 0, background: 'linear-gradient(180deg, rgba(7,10,6,0) 55%, rgba(7,10,6,.7))' }} />
                 <div style={{ position: 'absolute', left: 18, bottom: 16, right: 18 }}>
                   <div style={{ fontWeight: 800, fontSize: 17, color: '#fff' }}>{MANISHA.name}</div>
-                  <div style={{ fontSize: 12.5, color: 'rgba(255,255,255,.78)', marginTop: 2 }}>{MANISHA.role}</div>
+                  <div style={{ fontSize: 12.5, color: 'rgba(255,255,255,.78)', marginTop: 2 }}>Co-Founder &amp; Life Coach, The5th Global Consulting</div>
                 </div>
               </div>
               <div style={{ flex: '1 1 380px', padding: 'clamp(24px,4.5vw,44px)', display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
@@ -546,40 +620,48 @@ export default function Landing() {
         </div>
       </section>
 
-      {/* ── Section 05: everything you receive ── */}
+      {/* ── Section 05: what you get in the consultation ── */}
       <section id="deliverables" style={{ padding: SECY + ' ' + PADX }}>
         <div style={{ maxWidth: MAXW, margin: '0 auto' }}>
-          <Reveal><SectionHead eyebrow={LANDING.deliverables.eyebrow} heading={LANDING.deliverables.heading} sub={LANDING.deliverables.sub} maxW={680} /></Reveal>
-          <Reveal>
-            <div className="rm-lift rm-glass-accent" style={{ borderRadius: CARD_RADIUS, padding: CARD_PAD, display: 'flex', gap: 24, alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', marginBottom: 'clamp(20px,3vw,32px)' }}>
-              <div style={{ flex: '1 1 320px', minWidth: 260 }}>
-                <div className="rm-eyebrow" style={{ color: ACCENT, marginBottom: 8 }}>{LANDING.deliverables.sampleHighlight.eyebrow}</div>
-                <h3 className="rm-serif" style={{ fontSize: 'clamp(20px,2.6vw,26px)', fontWeight: 800, margin: '0 0 8px' }}>{LANDING.deliverables.sampleHighlight.heading}</h3>
-                <p style={{ color: TEXT2, fontSize: 14.5, lineHeight: 1.6, margin: 0, maxWidth: 440 }}>{LANDING.deliverables.sampleHighlight.sub}</p>
-              </div>
-              <a href="/documents/sample-audit-report-india.pdf" target="_blank" rel="noopener noreferrer" onClick={() => track('cta_click', { where: 'sample_pdf_banner' })}
-                className="rm-focus rm-pop" style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', textAlign: 'center', gap: 8, fontSize: 15, fontWeight: 800, color: ACCENT_TEXT, background: ACCENT, borderRadius: 999, padding: '15px 26px', boxShadow: '0 14px 30px -14px rgba(201,255,72,.5)', textDecoration: 'none', maxWidth: '100%', boxSizing: 'border-box' }}>
-                {LANDING.deliverables.sampleCta} <span aria-hidden>→</span>
-              </a>
-            </div>
-          </Reveal>
-          <Reveal><IncludedExtras /></Reveal>
-          <div className="rm-grid3" style={{ display: 'grid', gridTemplateColumns: 'repeat(3,1fr)', gap: 'clamp(14px,2.5vw,20px)' }}>
-            {LANDING.deliverables.items.map((d, i) => (
-              <Reveal key={d.t} delay={(i % 3) * 80}>
-                <div className={"rm-lift " + (i < 2 ? 'rm-glass-flat-accent' : 'rm-glass-flat')} style={{ borderRadius: CARD_RADIUS, padding: CARD_PAD, height: '100%' }}>
-                  <div style={{ width: 54, height: 54, borderRadius: 14, background: CARD2, border: `1px solid ${LINE}`, display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: 16 }}>
-                    <DeliverableIcon kind={d.icon} />
-                  </div>
-                  <h3 style={{ fontSize: 16, fontWeight: 800, margin: '0 0 8px' }}>{d.t}</h3>
-                  <p style={{ color: TEXT2, fontSize: 13.5, lineHeight: 1.55, margin: 0 }}>{d.d}</p>
+          <Reveal><SectionHead eyebrow={LANDING.deliverables.eyebrow} heading={LANDING.deliverables.heading} sub={LANDING.deliverables.sub} maxW={720} /></Reveal>
+          <div className="rm-grid2" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 'clamp(16px,2.5vw,26px)', marginBottom: 'clamp(20px,3vw,32px)' }}>
+            <Reveal>
+              <div className="rm-lift rm-glass" style={{ borderRadius: CARD_RADIUS, padding: CARD_PAD, height: '100%' }}>
+                <div className="rm-eyebrow" style={{ color: ACCENT, marginBottom: 10 }}>ON THE 60-MINUTE CALL</div>
+                <h3 className="rm-serif" style={{ fontSize: 'clamp(20px,2.4vw,24px)', fontWeight: 800, margin: '0 0 18px' }}>{LANDING.deliverables.onCall.title}</h3>
+                <div style={{ display: 'grid', gap: 14 }}>
+                  {LANDING.deliverables.onCall.items.map((it, i) => (
+                    <div key={it} style={{ display: 'flex', gap: 12, alignItems: 'flex-start', fontSize: 15, lineHeight: 1.5, color: '#DBE3D6' }}>
+                      <span aria-hidden style={{ flexShrink: 0, width: 26, height: 26, borderRadius: '50%', background: 'rgba(201,255,72,.14)', color: ACCENT, fontWeight: 800, fontSize: 13, display: 'inline-flex', alignItems: 'center', justifyContent: 'center' }}>{i + 1}</span>
+                      <span>{it}</span>
+                    </div>
+                  ))}
                 </div>
-              </Reveal>
-            ))}
+              </div>
+            </Reveal>
+            <Reveal delay={90}>
+              <div className="rm-lift rm-glass-accent" style={{ borderRadius: CARD_RADIUS, padding: CARD_PAD, height: '100%' }}>
+                <div className="rm-eyebrow" style={{ color: ACCENT, marginBottom: 10 }}>YOU LEAVE WITH</div>
+                <h3 className="rm-serif" style={{ fontSize: 'clamp(20px,2.4vw,24px)', fontWeight: 800, margin: '0 0 18px' }}>{LANDING.deliverables.youLeave.title}</h3>
+                <div style={{ display: 'grid', gap: 14 }}>
+                  {LANDING.deliverables.youLeave.items.map((it) => (
+                    <div key={it} style={{ display: 'flex', gap: 12, alignItems: 'flex-start', fontSize: 15, lineHeight: 1.5, color: '#DBE3D6' }}>
+                      <span aria-hidden style={{ flexShrink: 0, color: ACCENT, fontWeight: 800, fontSize: 17, lineHeight: 1.3 }}>✓</span>
+                      <span>{it}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </Reveal>
           </div>
+          <Reveal><IncludedExtras /></Reveal>
           <Reveal>
-            <p style={{ textAlign: 'center', color: TEXT3, fontSize: 12.5, lineHeight: 1.6, maxWidth: 560, margin: '18px auto 0' }}>{LANDING.deliverables.sampleNote}</p>
-            <p style={{ textAlign: 'center', color: TEXT2, fontSize: 13.5, lineHeight: 1.6, maxWidth: 620, margin: '10px auto 0', fontWeight: 600 }}>{LANDING.deliverables.note}</p>
+            <div className="rm-glass-flat" style={{ borderRadius: CARD_RADIUS, padding: 'clamp(16px,2.5vw,22px) clamp(18px,3vw,28px)', display: 'flex', gap: 14, alignItems: 'center', justifyContent: 'center', textAlign: 'center', flexWrap: 'wrap' }}>
+              <span aria-hidden style={{ color: ACCENT, fontWeight: 800 }}>✓</span>
+              <p style={{ margin: 0, color: '#DBE3D6', fontSize: 14.5, lineHeight: 1.55, fontWeight: 600, maxWidth: 640 }}>{LANDING.deliverables.protection}</p>
+            </div>
+            <p style={{ textAlign: 'center', color: TEXT3, fontSize: 12.5, lineHeight: 1.6, maxWidth: 620, margin: '14px auto 0' }}>{LANDING.deliverables.note}</p>
+            <div style={{ textAlign: 'center', marginTop: 22 }}>{CTA('deliverables_cta')}</div>
           </Reveal>
         </div>
       </section>
@@ -735,6 +817,38 @@ export default function Landing() {
         </div>
       </section>
 
+      {/* ── About the founder (second-last section, before the final booking card) ── */}
+      <section id="about-founder" style={{ background: CARD2, borderTop: `1px solid ${LINE}`, borderBottom: `1px solid ${LINE}`, padding: SECY + ' ' + PADX }}>
+        <div style={{ maxWidth: MAXW, margin: '0 auto', display: 'flex', gap: 'clamp(24px,5vw,56px)', alignItems: 'center', flexWrap: 'wrap' }}>
+          <Reveal style={{ flex: '1 1 320px', minWidth: 280 }}>
+            <div className="rm-photo-frame" style={{ borderRadius: 22, overflow: 'hidden', boxShadow: '0 28px 56px -28px rgba(0,0,0,.7)' }}>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/images/founder-golden-gate.webp" alt="Indrodip Ghosh, Founder and AI Coach at The5th Global Consulting" width={900} height={1100} loading="lazy" style={{ width: '100%', height: 'auto', display: 'block', aspectRatio: '4/5', objectFit: 'cover' }} />
+            </div>
+          </Reveal>
+          <Reveal delay={80} style={{ flex: '1 1 380px', minWidth: 280 }}>
+            <div className="rm-eyebrow" style={{ color: ACCENT, marginBottom: 12 }}>ABOUT THE FOUNDER</div>
+            <h2 className="rm-serif" style={{ fontSize: 'clamp(26px,4.4vw,40px)', margin: '0 0 6px', fontWeight: 800, lineHeight: 1.1 }}>Meet Indrodip Ghosh</h2>
+            <div style={{ color: TEXT3, fontSize: 14, fontWeight: 600, marginBottom: 18 }}>Founder &amp; AI Coach, The5th Global Consulting</div>
+            <p style={{ color: TEXT2, fontSize: 16, lineHeight: 1.7, margin: '0 0 14px' }}>
+              Indrodip is the founder of The5th Global Consulting and a consumer psychologist trained at the University of California, Berkeley.
+            </p>
+            <p style={{ color: TEXT2, fontSize: 16, lineHeight: 1.7, margin: '0 0 14px' }}>
+              He started in digital marketing and ran an agency working with international clients across Southeast Asia. Along the way he saw the same pattern again and again: talented professionals who rarely got paid for the value they created. That gap is what built The5th.
+            </p>
+            <p style={{ color: TEXT2, fontSize: 16, lineHeight: 1.7, margin: '0 0 20px' }}>
+              Today he combines business strategy, consumer psychology and AI to help trainers, coaches and consultants find the bottleneck in their offer, buyer and sales process, and build a system that pays. He personally leads every audit call, together with Manisha.
+            </p>
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10, marginBottom: 24 }}>
+              {['Consumer Psychologist, University of California, Berkeley', 'AI startup founder', 'Featured in ClickFunnels and Mastermind.com'].map((c) => (
+                <span key={c} style={{ border: `1px solid ${LINE2}`, background: 'rgba(255,255,255,.04)', color: '#DBE3D6', borderRadius: 999, padding: '8px 14px', fontSize: 13, fontWeight: 600 }}>{c}</span>
+              ))}
+            </div>
+            {CTA('about_founder_cta')}
+          </Reveal>
+        </div>
+      </section>
+
       <section id="apply" style={{ background: INK2, padding: SECY + ' ' + PADX }}>
         <div style={{ maxWidth: 820, margin: '0 auto' }}>
           <Reveal>
@@ -793,6 +907,7 @@ export default function Landing() {
         .rm-ai-prompts{display:flex;justify-content:center;flex-wrap:wrap;gap:5px;margin-top:10px;max-width:450px}.rm-ai-prompts span{padding:6px 8px;border:1px solid #e5e0d5;border-radius:999px;background:#fff;color:#49564b;font-size:7px;line-height:1.2}
         .rm-value-chip{display:inline-flex;align-items:center;gap:10px;border:1px solid rgba(201,255,72,.3);border-radius:999px;background:rgba(201,255,72,.08);padding:8px 12px;color:#c8d2c1;font-size:11px}.rm-value-chip strong{color:#c9ff48;font-size:12px}
         @media(max-width:768px){.rm-book-stage,.rm-ai-preview{min-height:252px;height:252px}.rm-ai-sidebar{width:104px;flex-basis:104px;padding:12px 6px}.rm-ai-nav{font-size:7px;gap:5px;padding:0 4px}.rm-ai-main{padding:10px 9px}.rm-ai-welcome{margin:19px 0 13px}.rm-ai-welcome h4{font-size:21px}.rm-ai-prompts span{font-size:6.3px}.rm-book-cover{transform:scale(.93)}}
+        html:not([data-hv="b"]) .hv-b{display:none!important}html[data-hv="b"] .hv-a{display:none!important}
         .rm-sticky-cta{display:none}
         @media(max-width:768px){.rm-sticky-cta{display:block}footer{padding-bottom:100px!important}}
         @media(max-width:900px){.rm-hero{flex-direction:column;text-align:center}.rm-hero > div:first-child{text-align:center}.rm-hero p{margin-left:auto;margin-right:auto}.rm-hero-ctas,.rm-hero-rating>div{justify-content:center!important}}

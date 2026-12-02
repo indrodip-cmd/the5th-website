@@ -34,6 +34,8 @@ type Meta = Record<string, unknown>
 
 export function track(event: AuditEvent, meta: Meta = {}): void {
   if (typeof window === 'undefined') return
+  // /india hero headline split test: tag every funnel event with the version the visitor saw.
+  try { const hv = document.documentElement.getAttribute('data-hv'); if (hv && !('hero_variant' in meta)) meta = { ...meta, hero_variant: hv } } catch { /* noop */ }
   const w = window as unknown as {
     gtag?: (...a: unknown[]) => void
     dataLayer?: unknown[]

@@ -64,7 +64,7 @@ export default function Schedule() {
                   whatsapp_consent: consentRef.current.wa && consentRef.current.phone.replace(/\D/g, '').length >= 10, whatsapp_phone: consentRef.current.phone, booking_uid: String(b.uid || ''),
                   india_meeting_consent: { recording: consentRef.current.recording, ai_training: consentRef.current.recording && consentRef.current.aiTraining } }),
               }).catch(() => {})
-              try { sessionStorage.setItem('audit_email', email); if (name) sessionStorage.setItem('audit_name', name) } catch { /* noop */ }
+              try { sessionStorage.setItem('audit_booking_start', start); sessionStorage.setItem('audit_email', email); if (name) sessionStorage.setItem('audit_name', name) } catch { /* noop */ }
             }
             router.push(`/10k-roadmap/india/questions${email ? `?email=${encodeURIComponent(email)}` : ''}`)
           },

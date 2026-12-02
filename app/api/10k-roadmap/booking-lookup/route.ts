@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { limit, clientIp } from '@/lib/rateLimit'
 import { getBookingByUid, getBookingsOverview } from '@/lib/calcom'
+import { getAuditLead } from '@/lib/audit-followup'
 
 export const runtime = 'nodejs'
 export const dynamic = 'force-dynamic'
@@ -24,6 +25,14 @@ export async function GET(req: NextRequest) {
       const ov = await getBookingsOverview()
       const mine = ov.upcoming.filter((x) => x.email === email).sort((a, z) => a.start.localeCompare(z.start))
       b = mine[0] || null
+    }
+    if (!b && email && /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
+      // Fall back to the appointment we recorded on the lead when the booking was made.
+      const lead = await getAuditLead(email).catch(() => null)
+      const bk = lead?.typeform_payload?.booking
+      if (bk?.start && new Date(bk.start).getTime() > Date.now() - 3 * 3600000) {
+        return NextResponse.json({ booking: { name: lead?.name, start: bk.start, end: bk.end || new Date(new Date(bk.start).getTime() + 3600000).toISOString(), timeZone: 'Asia/Kolkata', meetingUrl: bk.meetingUrl || null } }, { headers: { 'Cache-Control': 'no-store' } })
+      }
     }
     if (!b) return NextResponse.json({ booking: null })
     return NextResponse.json({

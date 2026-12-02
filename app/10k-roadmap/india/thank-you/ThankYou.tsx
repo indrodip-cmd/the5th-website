@@ -25,7 +25,7 @@ function outlookUrl(b: Required<Pick<Booking, 'start' | 'end'>> & Booking) {
   return `https://outlook.live.com/calendar/0/deeplink/compose?${p.toString()}`
 }
 function icsBlobUrl(b: Required<Pick<Booking, 'start' | 'end'>> & Booking) {
-  const ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//The5th//Business Roadmap Audit//EN', 'BEGIN:VEVENT', `UID:${Date.now()}@the5thglobal.consulting`, `DTSTAMP:${icsDate(new Date().toISOString())}`, `DTSTART:${icsDate(b.start)}`, `DTEND:${icsDate(b.end)}`, `SUMMARY:${THANKYOU.event.title}`, `DESCRIPTION:${THANKYOU.event.description.replace(/\n/g, '\\n')}${b.meetingUrl ? `\\n\\nJoin: ${b.meetingUrl}` : ''}`, `LOCATION:${b.meetingUrl || 'Online'}`, 'END:VEVENT', 'END:VCALENDAR'].join('\r\n')
+  const ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//The5th//Business Roadmap Audit//EN', 'BEGIN:VEVENT', `UID:${icsDate(b.start)}-consult@the5thglobal.consulting`, `DTSTAMP:${icsDate(new Date().toISOString())}`, `DTSTART:${icsDate(b.start)}`, `DTEND:${icsDate(b.end)}`, `SUMMARY:${THANKYOU.event.title}`, `DESCRIPTION:${THANKYOU.event.description.replace(/\n/g, '\\n')}${b.meetingUrl ? `\\n\\nJoin: ${b.meetingUrl}` : ''}`, `LOCATION:${b.meetingUrl || 'Online'}`, 'END:VEVENT', 'END:VCALENDAR'].join('\r\n')
   return URL.createObjectURL(new Blob([ics], { type: 'text/calendar' }))
 }
 
@@ -94,6 +94,13 @@ export default function ThankYou() {
         const end = param(sp, ['end', 'endTime']) || new Date(new Date(start).getTime() + 60 * 60000).toISOString()
         setB({ start, end, timeZone: tz, meetingUrl: sp.get('meetingUrl') }); setTried(true); return
       }
+      // Instant fallback: the start time saved in this browser when the call was booked.
+      try {
+        const saved = sessionStorage.getItem('audit_booking_start') || ''
+        if (saved && !Number.isNaN(Date.parse(saved)) && new Date(saved).getTime() > Date.now() - 3 * 3600000) {
+          setB({ start: saved, end: new Date(new Date(saved).getTime() + 60 * 60000).toISOString(), timeZone: 'Asia/Kolkata', meetingUrl: null }); setTried(true)
+        }
+      } catch { /* noop */ }
       if (!query) { setTried(true); return }
       runPoll(query)
     })()
@@ -173,8 +180,8 @@ export default function ThankYou() {
                 <div className="rm-eyebrow" style={{ marginBottom: 14 }}>{THANKYOU.addHeading}</div>
                 <div style={{ display: 'flex', gap: 10, justifyContent: 'center', flexWrap: 'wrap' }}>
                   <Btn href={googleUrl(full)} variant="ghost" onClick={() => track('calendar_google_clicked')}>Google Calendar</Btn>
-                  <a href={icsBlobUrl(full)} download="business-roadmap-audit.ics" onClick={() => track('calendar_apple_clicked')} className="rm-focus" style={{ display: 'inline-flex', alignItems: 'center', padding: '17px 30px', borderRadius: 999, border: `1px solid ${T.lineStrong}`, background: T.surface, color: T.text, textDecoration: 'none', fontWeight: 700, fontSize: 16 }}>Apple Calendar</a>
-                  <Btn href={outlookUrl(full)} variant="ghost" onClick={() => track('calendar_outlook_clicked')}>Outlook / Microsoft</Btn>
+                  <a href={icsBlobUrl(full)} download="business-roadmap-audit.ics" onClick={() => track('calendar_apple_clicked')} className="rm-focus" style={{ display: 'inline-flex', alignItems: 'center', padding: '17px 30px', borderRadius: 999, border: `1px solid ${T.lineStrong}`, background: T.surface, color: T.text, textDecoration: 'none', fontWeight: 700, fontSize: 16 }}>Apple Calendar (iPhone / Mac)</a>
+                  <Btn href={outlookUrl(full)} variant="ghost" onClick={() => track('calendar_outlook_clicked')}>Outlook / Microsoft 365</Btn>
                 </div>
               </Reveal>
             )}

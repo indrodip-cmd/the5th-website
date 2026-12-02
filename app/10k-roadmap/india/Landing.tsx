@@ -851,6 +851,35 @@ export default function Landing() {
             {CTA('about_founder_cta')}
           </Reveal>
         </div>
+        {/* Co-founder bio, directly below the founder bio */}
+        <div id="about-cofounder" style={{ maxWidth: MAXW, margin: 'clamp(40px,6vw,72px) auto 0', display: 'flex', gap: 'clamp(24px,5vw,56px)', alignItems: 'center', flexWrap: 'wrap' }}>
+          <Reveal style={{ flex: '1 1 320px', minWidth: 280 }}>
+            <div className="rm-eyebrow" style={{ color: ACCENT, marginBottom: 12 }}>ABOUT THE CO-FOUNDER</div>
+            <h2 className="rm-serif" style={{ fontSize: 'clamp(26px,4.4vw,40px)', margin: '0 0 6px', fontWeight: 800, lineHeight: 1.1 }}>Meet Manisha Satpute</h2>
+            <div style={{ color: TEXT3, fontSize: 14, fontWeight: 600, marginBottom: 18 }}>Co-Founder &amp; Life Coach, The5th Global Consulting</div>
+            <p style={{ color: TEXT2, fontSize: 16, lineHeight: 1.7, margin: '0 0 14px' }}>
+              Manisha is the co-founder of The5th Global Consulting. She has contributed to generating over $10M in sales across multiple businesses, spanning coaching, consulting and retail.
+            </p>
+            <p style={{ color: TEXT2, fontSize: 16, lineHeight: 1.7, margin: '0 0 14px' }}>
+              Her experience across different business models gives her a broader perspective on what drives revenue, where businesses lose opportunities, and what needs to change to support growth.
+            </p>
+            <p style={{ color: TEXT2, fontSize: 16, lineHeight: 1.7, margin: '0 0 20px' }}>
+              She joins Indrodip on every audit call, so your offer, your buyer and your sales process are reviewed from both a business and a coaching angle.
+            </p>
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10, marginBottom: 14 }}>
+              {['Co-Founder & Life Coach', '$10M+ cumulative business sales', 'Coaching, consulting and retail'].map((c) => (
+                <span key={c} style={{ border: `1px solid ${LINE2}`, background: 'rgba(255,255,255,.04)', color: '#DBE3D6', borderRadius: 999, padding: '8px 14px', fontSize: 13, fontWeight: 600 }}>{c}</span>
+              ))}
+            </div>
+            <p style={{ color: TEXT3, fontSize: 12.5, lineHeight: 1.55, margin: 0 }}>The $10M+ figure represents cumulative business sales, not individual client results. Outcomes vary depending on each business and implementation.</p>
+          </Reveal>
+          <Reveal delay={80} style={{ flex: '1 1 320px', minWidth: 280 }}>
+            <div className="rm-photo-frame" style={{ borderRadius: 22, overflow: 'hidden', boxShadow: '0 28px 56px -28px rgba(0,0,0,.7)' }}>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/images/manisha-studio.webp" alt="Manisha Satpute, Co-Founder and Life Coach at The5th Global Consulting" width={1400} height={935} loading="lazy" style={{ width: '100%', height: 'auto', display: 'block', aspectRatio: '4/3', objectFit: 'cover', objectPosition: '50% 38%' }} />
+            </div>
+          </Reveal>
+        </div>
       </section>
 
       <section id="apply" style={{ background: INK2, padding: SECY + ' ' + PADX }}>

@@ -90,15 +90,15 @@ export const PRESS = {
   /* Logo files in /public/images/press (light-on-dark). Missing names fall back to styled text.
      h = rendered height in px (tuned per mark so they read at equal visual weight). */
   logos: {
-    'Forbes': { src: '/images/press/forbes.webp', w: 288, h: 72, ph: 22 },
-    'The New York Times': { src: '/images/press/new-york-times.webp', w: 642, h: 85, ph: 18 },
-    'HuffPost': { src: '/images/press/huffpost.webp', w: 900, h: 106, ph: 16 },
-    'Psychology Today': { src: '/images/press/psychology-today.webp', w: 863, h: 191, ph: 18 },
-    'The Wall Street Journal': { src: '/images/press/wall-street-journal.webp', w: 900, h: 77, ph: 14 },
-    'The Guardian': { src: '/images/press/guardian.webp', w: 900, h: 296, ph: 25 },
-    'Yahoo Finance': { src: '/images/press/yahoo-finance.webp', w: 900, h: 127, ph: 16 },
-    'The Sydney Morning Herald': { src: '/images/press/sydney-morning-herald.webp', w: 900, h: 136, ph: 22 },
-  } as Record<string, { src: string; w: number; h: number; ph: number }>,
+    'Forbes': { src: '/images/press/forbes.webp', w: 288, h: 72, ph: 0, adj: 1.0 },
+    'The New York Times': { src: '/images/press/new-york-times.webp', w: 642, h: 85, ph: 0, adj: 1.05 },
+    'HuffPost': { src: '/images/press/huffpost.webp', w: 900, h: 106, ph: 0, adj: 0.98 },
+    'Psychology Today': { src: '/images/press/psychology-today.webp', w: 863, h: 191, ph: 0, adj: 1.0 },
+    'The Wall Street Journal': { src: '/images/press/wall-street-journal.webp', w: 900, h: 77, ph: 0, adj: 1.05 },
+    'The Guardian': { src: '/images/press/guardian.webp', w: 900, h: 296, ph: 0, adj: 0.95 },
+    'Yahoo Finance': { src: '/images/press/yahoo-finance.webp', w: 900, h: 127, ph: 0, adj: 0.95 },
+    'The Sydney Morning Herald': { src: '/images/press/sydney-morning-herald.webp', w: 900, h: 136, ph: 0, adj: 1.12 },
+  } as Record<string, { src: string; w: number; h: number; ph: number; adj?: number }>,
   items: ['Forbes', 'The New York Times', 'HuffPost', 'Psychology Today', 'The Wall Street Journal', 'The Guardian', 'Yahoo Finance', 'The Sydney Morning Herald'],
 }
 

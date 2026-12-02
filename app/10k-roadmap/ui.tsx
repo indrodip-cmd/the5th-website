@@ -239,10 +239,13 @@ export function Btn({ children, onClick, href, variant = 'primary', full, type =
 
 /* ── Minimal funnel header + footer ────────────────────────────────────────*/
 /* One press mark: logo image when we have one, styled wordmark otherwise. */
+const PRESS_AREA = 1950
 export function PressMark({ name, scale = 1, opacity = 0.7, textColor, textSize = 'clamp(13px,2vw,16px)' }: { name: string; scale?: number; opacity?: number; textColor?: string; textSize?: string }) {
   const l = PRESS.logos[name]
   if (l) {
-    const h = Math.round(l.ph * scale)
+    // Equal visual area for every mark (a wide wordmark and a stacked one end up looking the same size),
+    // then a small per-logo optical adjustment (heavy marks a touch smaller, light/tagline marks a touch larger).
+    const h = Math.round(Math.sqrt(PRESS_AREA / (l.w / l.h)) * (l.adj ?? 1) * scale)
     // eslint-disable-next-line @next/next/no-img-element
     return <img src={l.src} alt={name} width={Math.round((l.w / l.h) * h)} height={h} loading="lazy" decoding="async" style={{ height: h, width: 'auto', opacity, display: 'block' }} />
   }

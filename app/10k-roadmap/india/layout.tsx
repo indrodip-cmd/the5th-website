@@ -4,16 +4,16 @@ import type { Metadata } from 'next'
    The 1200x630 og:image is a current screenshot of this landing page's hero
    (public/og/10k-roadmap-india-hero.png).
    Indexable so search + AI assistants can fetch and cite it. */
-const TITLE = 'You’ve Tried Coaches, ChatGPT And Claude. So Why Aren’t You Making Consistent Money? | The5th'
-const OG_TITLE = 'You’ve Tried Coaches, ChatGPT And Claude. So Why Aren’t You Making Consistent Money?'
+const TITLE = 'How To Close High Ticket Clients: You’ve Tried Coaches, ChatGPT And Claude. Why Aren’t You Closing Them? | The5th'
+const OG_TITLE = 'How To Close High Ticket Clients: You’ve Tried Coaches, ChatGPT And Claude. Why Aren’t You Closing Them?'
 const DESC =
-  'Before you spend another rupee on coaching, courses, or marketing tools, get a ₹199 business audit. Fully refundable within 7 days if it isn’t worth it.'
+  'Learn how to close high ticket clients. Before you spend another rupee on coaching, courses, or marketing tools, get a ₹199 business audit of your high ticket offer and sales process. Fully refundable within 7 days if it isn’t worth it.'
 const URL = 'https://the5thglobal.consulting/india'
 
 export const metadata: Metadata = {
   title: TITLE,
   description: DESC,
-  keywords: ['coaching business India', 'consultant growth India', 'predictable income', 'strategy audit', 'business roadmap', 'side business India', 'The5th Global Consulting'],
+  keywords: ['how to close high ticket clients', 'high ticket coaching India', 'high ticket sales', 'coaching business India', 'consultant growth India', 'predictable income', 'strategy audit', 'business roadmap', 'side business India', 'The5th Global Consulting'],
   alternates: { canonical: '/india' },
   robots: {
     index: true, follow: true,

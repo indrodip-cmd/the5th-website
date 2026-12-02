@@ -57,31 +57,31 @@ const AUDIT_CHECKOUT_URL = '/10k-roadmap/india/pay'
    HERO_SPLIT_B to 1 (everyone to A: 0). */
 const HERO_SPLIT_B = 0.5
 const HERO_B = {
-  eyebrow: 'FOR TRAINERS, COACHES AND CONSULTANTS',
-  headline: 'You’ve Tried Every Coach, Course And AI. So Why Are You Still Not Able To Achieve ₹5–₹10 Lakh Per Month Consistently?',
-  sub: 'Before you spend another rupee on coaching, courses or tools, book a 60-minute call with us. We go through your offer, your buyer and your sales process, and show you what’s actually holding your business back.',
+  eyebrow: 'HOW TO CLOSE HIGH TICKET CLIENTS · FOR TRAINERS, COACHES AND CONSULTANTS',
+  headline: 'You’ve Tried Every Coach, Course And AI. So Why Are You Still Not Able To Close High Ticket Clients And Reach ₹5–₹10 Lakh Per Month Consistently?',
+  sub: 'Before you spend another rupee on coaching, courses or tools, book a 60-minute call with us. We go through your high ticket offer, your buyer and your sales process, and show you what’s actually stopping you from closing high ticket clients.',
 }
 const CHALLENGES = {
   eyebrow: 'WHAT YOU’RE UP AGAINST',
   heading: 'What Challenges Are You Facing?',
-  sub: 'Most trainers, coaches and consultants in India who reach out to us are stuck on the same few problems. Which of these sound like you?',
+  sub: 'Most trainers, coaches and consultants in India who want to close high ticket clients are stuck on the same few problems. Which of these sound like you?',
   items: [
     { t: 'Income that swings', d: 'A strong month, then a quiet one, then guessing again. Revenue you cannot plan around.' },
-    { t: 'An offer people don’t fully get', d: 'They say it sounds good, but cannot say exactly what they would be buying or why now.' },
+    { t: 'A high ticket offer people don’t fully get', d: 'They say it sounds good, but cannot say exactly what they would be buying or why it is worth a high ticket price.' },
     { t: 'Too reliant on referrals', d: 'Most clients come from your own circle. When referrals slow down, so does the business.' },
-    { t: 'Content that doesn’t convert', d: 'You post consistently and get views and likes, but few real enquiries become paying clients.' },
-    { t: 'Unsure what to charge', d: 'You price from doubt, discount early and wonder if you are leaving money on the table.' },
+    { t: 'Sales calls that don’t close', d: 'Enquiries come in, but high ticket conversations stall, go quiet or end with “let me think about it”.' },
+    { t: 'Afraid to charge high ticket prices', d: 'You price from doubt, discount early and wonder if anyone will pay a high ticket price for what you do.' },
     { t: 'Tried everything, nothing connected', d: 'Courses, coaches, ChatGPT and ads: plenty of activity, but no clear system tying it together.' },
   ],
-  close: 'These are symptoms. The cause is usually one bottleneck in your offer, your buyer or your sales process. Finding it is exactly what the 60-minute call is for.',
+  close: 'These are symptoms. The cause is usually one bottleneck in your offer, your buyer or your high ticket sales process. Finding it is exactly what the 60-minute call is for.',
 }
 const HERO_SPLIT_SCRIPT = `(function(){try{var m=document.cookie.match(/(?:^|; )hv=([ab])/);var v=m&&m[1];var q=new URLSearchParams(location.search).get('hv');if(q==='a'||q==='b')v=q;if(!v){v=Math.random()<${HERO_SPLIT_B}?'b':'a'}document.cookie='hv='+v+';path=/;max-age=2592000;SameSite=Lax';document.documentElement.setAttribute('data-hv',v)}catch(e){}})()`
 
 const LANDING = {
   ...GLOBAL_LANDING,
-  eyebrow: 'FOR BUSINESS OWNERS AND CONSULTANTS IN INDIA',
-  headline: 'You’ve Tried Coaches, ChatGPT And Claude. So Why Aren’t You Making Consistent Money?',
-  headlineSub: 'Before you spend another rupee on coaching, courses, or marketing tools, let’s find out what’s actually holding your business back.',
+  eyebrow: 'HOW TO CLOSE HIGH TICKET CLIENTS · FOR BUSINESS OWNERS AND CONSULTANTS IN INDIA',
+  headline: 'You’ve Tried Coaches, ChatGPT And Claude. So Why Aren’t You Closing High Ticket Clients Consistently?',
+  headlineSub: 'Before you spend another rupee on coaching, courses, or marketing tools, let’s find out what’s actually stopping you from closing high ticket clients.',
   ctaPrimary: 'Apply for a Business Audit — ₹199',
   ctaSecondary: { label: 'See Real Client Results', href: '#proof' },
   ctaMicro: '₹199, fully refundable if it isn’t worth it to you. Credited toward any program booked within 14 days.',
@@ -112,7 +112,7 @@ const LANDING = {
     heading: 'More Advice Won’t Fix a Business System.',
     sub: 'Expert input helps turn business data into priorities. Claude can assist; it cannot interpret your business or implement strategy for you.',
     moreAdvice: { title: 'More Information', items: ['Another course', 'Another generic funnel', 'Another AI-generated plan', 'More activity without clear priorities'] },
-    diagnosis: { title: 'A Business Audit', items: ['Review your offer and positioning', 'Understand your buyer and sales process', 'Find the bottleneck limiting growth', 'Set practical implementation priorities'] },
+    diagnosis: { title: 'A Business Audit', items: ['Review your high ticket offer and positioning', 'Understand your buyer and high ticket sales process', 'Find the bottleneck stopping you closing high ticket clients', 'Set practical implementation priorities'] },
     close: 'Get expert input, interpret the signals and put the right systems to work.',
   },
   call: {
@@ -123,8 +123,8 @@ const LANDING = {
     note: 'Your personalized audit and 100-day roadmap arrive within 48 hours.',
     steps: [
       { n: '01', icon: 'search', t: 'Understand your business', d: 'Start with your offer, goals and how clients find you today.' },
-      { n: '02', icon: 'tag', t: 'Find the key bottleneck', d: 'Review your positioning, buyer and sales process with both partners.' },
-      { n: '03', icon: 'compass', t: 'Choose what to implement', d: 'Leave with clear priorities and a practical 100-day roadmap.' },
+      { n: '02', icon: 'tag', t: 'Find the key bottleneck', d: 'Review your positioning, buyer and high ticket sales process with both partners.' },
+      { n: '03', icon: 'compass', t: 'Choose what to implement', d: 'Leave with clear priorities and a practical 100-day roadmap to close high ticket clients.' },
     ],
   },
   deliverables: {
@@ -135,19 +135,19 @@ const LANDING = {
     onCall: {
       title: 'On the call, we work through',
       items: [
-        'Your offer and positioning: what you sell, who it is for and why it should be an easy yes',
+        'Your high ticket offer and positioning: what you sell, who it is for and why it should be an easy yes',
         'Your buyer: who actually pays you and what makes them decide',
-        'Your pricing and how your offer is packaged',
-        'Your sales process, from first enquiry to paid client',
+        'Your pricing and how to package a high ticket offer',
+        'Your high ticket sales process, from first enquiry to signed client',
         'How clients find you today, and what is not working',
-        'The one bottleneck limiting your growth right now',
+        'The one bottleneck stopping you from closing high ticket clients right now',
       ],
     },
     youLeave: {
       title: 'After the call, you receive',
       items: [
         'Your personalised Business Audit PDF, within 48 hours',
-        'A 100-day roadmap: what to fix first, what to do next and what to stop',
+        'A 100-day roadmap to close high ticket clients: what to fix first, what to do next and what to stop',
         'The session recording to revisit later (only with your consent)',
         'A Claude setup for your business: your own Claude with your professional context and workflows',
         'A digital copy of Expertise to Income, worth ₹425',
@@ -182,7 +182,8 @@ const LANDING = {
     eyebrow: 'BEFORE YOU BOOK',
     heading: 'Questions Before Your Audit.',
     items: [
-      { q: 'What happens in the ₹199 business audit?', a: 'Indrodip and Manisha review your offer, positioning and client journey, then identify practical next steps.' },
+      { q: 'What happens in the ₹199 business audit?', a: 'Indrodip and Manisha review your high ticket offer, positioning and client journey, then identify practical next steps.' },
+      { q: 'Will this help me close high ticket clients?', a: 'That is the focus of the call. We look at your offer, your price, your buyer and your sales process to find what is stopping high ticket clients from saying yes, and give you a roadmap to fix it. We cannot promise results, and your outcomes depend on how you implement.' },
       { q: 'What will I receive?', a: 'A written business audit and 100-day roadmap within 48 hours. A call recording is provided only if you consent.' },
       { q: 'Is this a sales call?', a: 'No. It is a focused business audit. There is no obligation to continue afterward.' },
       { q: 'Can Claude do this for me?', a: 'Claude can assist with tasks. Expert input is still needed to interpret your business, choose priorities and implement the strategy.' },
@@ -192,11 +193,11 @@ const LANDING = {
   apply: {
     ...GLOBAL_LANDING.apply,
     eyebrow: 'YOUR NEXT STEP',
-    heading: 'Get a Clearer Business Roadmap for ₹199.',
+    heading: 'Get a Clearer Roadmap To Close High Ticket Clients for ₹199.',
     includes: [
       'A private 60-minute business audit with Indrodip and Manisha',
       'Your personalized business audit PDF',
-      'A practical 100-day action roadmap',
+      'A practical 100-day roadmap to close high ticket clients',
       'A Claude implementation toolkit',
     ],
     priceNote: '₹199 one-time payment. No subscription.',
@@ -840,7 +841,7 @@ export default function Landing() {
               He built The5th AI from scratch, and you will get access to it. It is an AI startup backed by University of California alumni, at an approximate valuation of $6M.
             </p>
             <p style={{ color: TEXT2, fontSize: 16, lineHeight: 1.7, margin: '0 0 20px' }}>
-              Today he combines business strategy, consumer psychology and AI to help trainers, coaches and consultants find the bottleneck in their offer, buyer and sales process, and build a system that pays. He personally leads every audit call, together with Manisha.
+              Today he combines business strategy, consumer psychology and AI to help trainers, coaches and consultants find the bottleneck in their offer, buyer and high ticket sales process, and build a system that closes high ticket clients. He personally leads every audit call, together with Manisha.
             </p>
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10, marginBottom: 24 }}>
               {['Consumer Psychologist, University of California, Berkeley', 'Built The5th AI from scratch', 'AI startup, ~$6M valuation', 'Featured in ClickFunnels and Mastermind.com'].map((c) => (

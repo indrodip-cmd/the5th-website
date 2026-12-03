@@ -58,6 +58,20 @@ export default function Directory() {
         </div>
       )}
 
+      {unlocked && (
+        <a
+          href="/api/resources/facebook-groups/pdf"
+          download
+          style={{
+            display: 'inline-flex', alignItems: 'center', gap: 8, marginBottom: 20,
+            background: `linear-gradient(180deg, ${GOLD_DEEP}, ${GOLD})`, color: PLUM_DARK, fontWeight: 800,
+            fontSize: 14.5, borderRadius: 12, padding: '12px 20px', textDecoration: 'none', fontFamily: 'inherit',
+          }}
+        >
+          Download the full PDF →
+        </a>
+      )}
+
       <div style={{ display: 'grid', gap: 10, position: 'relative' }}>
         {rows.slice(0, unlocked ? rows.length : 6).map((g, i) => (
           <div key={`${g.name}-${i}`} style={{ background: '#fff', border: `1px solid ${BORDER}`, borderRadius: 14, padding: '18px 20px' }}>

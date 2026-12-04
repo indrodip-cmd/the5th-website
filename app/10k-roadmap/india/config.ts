@@ -44,6 +44,9 @@ export const RATING = { score: '4.8', text: 'from the founders and professionals
    a small, refundable commitment fee that filters tire-kickers and raises
    show-up rate, not a real price for the advisory itself. Requires a real
    INR plan created in Whop; see auditIndiaPlanId() below. */
+/* Razorpay Payment Page for the India ₹199 deposit (India pay page only; Whop stays elsewhere). */
+export const RAZORPAY_PAY_URL = 'https://rzp.io/rzp/3dgvNEs'
+
 export const DEPOSIT_INDIA = { amount: 199, label: '₹199', currency: 'INR' } as const
 export function auditIndiaPlanId(): string {
   return process.env.NEXT_PUBLIC_WHOP_AUDIT_PLAN_ID_INDIA || ''

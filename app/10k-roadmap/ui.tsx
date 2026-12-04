@@ -119,6 +119,7 @@ export function Fonts({ external = true }: { external?: boolean } = {}) {
 }
 
 /* ── UTM persistence (survives the whole funnel via sessionStorage) ────────*/
+import { captureAttribution } from '@/lib/ad-attribution'
 const UTM_KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term']
 export function useUtm(): Record<string, string> {
   // Lazy-read once (URL params + anything already persisted this session).
@@ -129,7 +130,8 @@ export function useUtm(): Record<string, string> {
       const params = new URLSearchParams(window.location.search)
       const fresh: Record<string, string> = { ...stored }
       for (const k of UTM_KEYS) { const v = params.get(k); if (v) fresh[k] = v.slice(0, 160) }
-      return fresh
+      // Persistent 90-day first/last-touch attribution (+ fbclid, _fbc, _fbp, ad ids).
+      return { ...fresh, ...captureAttribution() }
     } catch { return {} }
   })
   // Persist to the session store (external system) so later steps inherit it.

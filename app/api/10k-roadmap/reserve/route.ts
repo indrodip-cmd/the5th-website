@@ -3,6 +3,7 @@ import { limit, clientIp } from '@/lib/rateLimit'
 import { isValidEmail, sanitizeName, sanitizeAnswers } from '@/lib/validation'
 import { saveApplication } from '@/lib/roadmap-audit'
 import { QUALIFICATION } from '@/app/10k-roadmap/config'
+import { cleanAttribution } from '@/lib/ad-attribution'
 
 export const runtime = 'nodejs'
 export const dynamic = 'force-dynamic'
@@ -42,7 +43,7 @@ export async function POST(req: NextRequest) {
     const res = await saveApplication({
       name, email, phone, city, country,
       visitorId: typeof body?.audit_id === 'string' ? body.audit_id : null,
-      utm: body?.utm && typeof body.utm === 'object' ? body.utm : {},
+      utm: cleanAttribution(body?.utm),
       qualification, verdict, reject_reason: reason,
     })
     if (!res.ok) return NextResponse.json({ error: 'Could not save. Please try again.' }, { status: 400 })

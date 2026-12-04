@@ -8,7 +8,7 @@
    is set, this renders a plain "booking is being set up" fallback straight to
    the free scheduler instead of a broken checkout widget. */
 import { useEffect, useRef, useState } from 'react'
-import { LANDING, DEPOSIT_INDIA, T } from '../config'
+import { LANDING, DEPOSIT_INDIA, RAZORPAY_PAY_URL, T } from '../config'
 
 const PAY = LANDING.pay
 import { Fonts, Header, Btn, Reveal, StepLegal } from '../../ui'
@@ -58,7 +58,7 @@ export default function Pay({ planId }: { planId: string }) {
                 <span className="rm-serif" style={{ fontSize: 44, color: T.accentInk, fontWeight: 800 }}>{DEPOSIT_INDIA.label}</span>
                 <span style={{ color: T.text2, fontSize: 14, marginLeft: 6 }}>business audit</span>
               </div>
-              {planId ? <WhopCheckout planId={planId} email={email} /> : <PendingSetup />}
+              <RazorpayPay />
               <p style={{ textAlign: 'center', fontSize: 11.5, color: T.text3, marginTop: 12, lineHeight: 1.5 }}>{PAY.micro}</p>
             </div>
           </Reveal>
@@ -79,6 +79,16 @@ function PendingSetup() {
         Online payment for this page is being set up. Book your business audit directly and we’ll confirm the ₹199 payment with you personally.
       </p>
       <Btn href="/10k-roadmap/india/schedule" full>Book My Audit Call →</Btn>
+    </div>
+  )
+}
+
+function RazorpayPay() {
+  return (
+    <div style={{ textAlign: 'center', padding: '6px 4px' }}>
+      <Btn href={RAZORPAY_PAY_URL} full>Pay {DEPOSIT_INDIA.label} securely →</Btn>
+      <p style={{ fontSize: 13, color: T.text2, lineHeight: 1.55, margin: '14px 0 0' }}>UPI, cards, netbanking and wallets. After payment you will pick your audit time.</p>
+      <p style={{ fontSize: 13, color: T.text2, margin: '10px 0 0' }}>Already paid? <a href="/10k-roadmap/india/schedule" style={{ color: T.accentInk, fontWeight: 700, textDecoration: 'underline' }}>Pick your time</a></p>
     </div>
   )
 }

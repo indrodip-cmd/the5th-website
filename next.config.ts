@@ -76,8 +76,9 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
-      // India funnel no longer has a qualification step: landing -> pay -> pick a time -> a few questions -> thank you.
-      { source: '/10k-roadmap/india/qualify', destination: '/10k-roadmap/india/pay', permanent: false },
+      // India funnel no longer has a qualification step: landing -> Razorpay payment page -> pick a time -> a few questions -> thank you.
+      { source: '/10k-roadmap/india/qualify', destination: 'https://rzp.io/rzp/the5thglobal', permanent: false },
+      { source: '/10k-roadmap/india/pay', destination: 'https://rzp.io/rzp/the5thglobal', permanent: false },
       { source: '/10k-coaching', destination: '/fast-forward', permanent: true },
       { source: '/help', destination: '/support', permanent: true },
       { source: '/code-of-ethics', destination: '/ethics', permanent: true },

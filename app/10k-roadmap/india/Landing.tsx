@@ -25,7 +25,7 @@
      One page, no /qualify hop. Sticky mobile CTA always visible. */
 import { useEffect, useRef, useState } from 'react'
 import { LANDING as GLOBAL_LANDING, RATING, PRESS, REAL_PROOF } from '../config'
-import { LANDING as INDIA_COPY, LEGAL as INDIA_LEGAL } from './config'
+import { LANDING as INDIA_COPY, LEGAL as INDIA_LEGAL, RAZORPAY_PAY_URL } from './config'
 import { Fonts, Header, Footer, Btn, Reveal, PressMark, useUtm } from '../ui'
 import { track } from '../track'
 import VideoWall from '@/components/VideoWall'
@@ -48,7 +48,7 @@ const TEXT3 = '#6F7D6F'
 const CARD_RADIUS = 18
 const CARD_SHADOW = '0 10px 50px -8px rgba(0,0,0,0.4)'
 const CARD_PAD = 'clamp(22px,4vw,32px)'
-const AUDIT_CHECKOUT_URL = '/10k-roadmap/india/pay'
+const AUDIT_CHECKOUT_URL = RAZORPAY_PAY_URL
 
 /* Hero headline split test. A = the original, B = the new copy. Visitors are
    assigned once (cookie `hv`, 30 days) by an inline script that runs before the

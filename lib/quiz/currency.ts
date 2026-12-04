@@ -15,7 +15,7 @@ export interface Cur {
 }
 
 const GLOBAL_AUDIT = { label: '$29', amount: '$29', note: 'charged in US dollars', href: '/audit-checkout', global: true }
-const INDIA_AUDIT = { label: '₹199', amount: '₹199', note: 'one-time', href: '/10k-roadmap/india/pay', global: false }
+const INDIA_AUDIT = { label: '₹199', amount: '₹199', note: 'one-time', href: 'https://rzp.io/rzp/the5thglobal', global: false }
 
 const USD: Cur = { code: 'USD', symbol: '$', rate: 1, locale: 'en-US', audit: GLOBAL_AUDIT }
 const BY_COUNTRY: Record<string, Cur> = {

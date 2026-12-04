@@ -82,6 +82,10 @@ export default function Schedule() {
         <p style={{ color: T.text2, fontSize: 15.5, lineHeight: 1.55, maxWidth: 520, margin: '0 auto' }}>{SCHEDULE.sub}</p>
       </Reveal>
       <Reveal>
+        <div role="status" style={{ maxWidth: 760, margin: '0 auto 14px', padding: '14px 18px', border: '1px solid rgba(74,222,128,0.45)', borderRadius: 14, background: 'rgba(74,222,128,0.08)', display: 'flex', gap: 12, alignItems: 'center' }}>
+          <span aria-hidden="true" style={{ flex: '0 0 auto', width: 28, height: 28, borderRadius: '50%', background: '#22c55e', color: '#fff', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', fontSize: 16, fontWeight: 800 }}>✓</span>
+          <span style={{ fontSize: 15, lineHeight: 1.45, color: T.text }}><strong>Your payment is done.</strong> Your audit is reserved. Pick your time below.</span>
+        </div>
         <div style={{ maxWidth: 760, margin: '0 auto 18px', padding: '16px 18px', border: `1px solid ${T.line}`, borderRadius: 14, background: T.surface }}>
           <label style={{ display: 'flex', gap: 10, alignItems: 'flex-start', fontSize: 14, lineHeight: 1.5, color: T.text }}>
             <input type="checkbox" checked={waConsent} onChange={(e) => setWaConsent(e.target.checked)} style={{ marginTop: 4 }} />

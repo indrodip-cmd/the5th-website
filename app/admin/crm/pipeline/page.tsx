@@ -8,8 +8,17 @@ import {
 } from '@/components/admin/ui'
 
 type Row = Record<string, unknown>
-interface Stage { id: string; name: string; color: string; opportunities: Opp[]; count: number; value: number; is_won?: boolean; is_lost?: boolean }
+interface Stage { id: string; name: string; color: string; opportunities: Opp[]; count: number; value: number; valueByCurrency?: Record<string, number>; is_won?: boolean; is_lost?: boolean }
 interface Opp { id: string; name: string; value: number; currency: string; products: string[]; stage_id: string; contact: Row | null; next_task: Row | null }
+
+const CURRENCIES = ['USD', 'INR', 'GBP', 'EUR', 'AUD', 'NZD']
+/* Render a stage's value — one amount per currency present, so a mixed
+   USD+INR stage never collapses into one meaningless summed number. */
+function stageValueLabel(s: Stage): string {
+  const byCur = s.valueByCurrency
+  if (!byCur || Object.keys(byCur).length === 0) return money(s.value)
+  return Object.entries(byCur).filter(([, v]) => v).map(([cur, v]) => money(v, cur)).join(' · ') || money(0)
+}
 
 const SOURCE_ICON: Record<string, string> = { meta_ads: '📣', facebook: '📣', instagram: '📸', google: '🅖', organic: '🌱', referral: '🤝', direct: '🔗' }
 function sourceIcon(s: string | null | undefined): string { if (!s) return ''; const k = s.toLowerCase(); return SOURCE_ICON[k] || (k.includes('fb') || k.includes('meta') ? '📣' : k.includes('ig') ? '📸' : '🌐') }
@@ -59,7 +68,13 @@ export default function PipelinePage() {
       if (idx < 0) return b
       const [card] = from.opportunities.splice(idx, 1)
       card.stage_id = toStage; to.opportunities.push(card)
-      for (const s of stages) { s.count = s.opportunities.length; s.value = s.opportunities.reduce((sum, o) => sum + Number(o.value || 0), 0) }
+      for (const s of stages) {
+        s.count = s.opportunities.length
+        s.value = s.opportunities.reduce((sum, o) => sum + Number(o.value || 0), 0)
+        const byCur: Record<string, number> = {}
+        for (const o of s.opportunities) { const cur = o.currency || 'USD'; byCur[cur] = (byCur[cur] || 0) + Number(o.value || 0) }
+        s.valueByCurrency = byCur
+      }
       return { ...b, stages }
     })
     try { await adminSend(`/api/admin/crm/opportunities/${oppId}`, 'PATCH', { stage_id: toStage, position: 9999 }) }
@@ -116,7 +131,7 @@ export default function PipelinePage() {
                   <span style={{ fontSize: 13, fontWeight: 700, color: T.ink }}>{s.name}</span>
                   <span style={{ fontSize: 12, color: T.muted }}>{s.count}</span>
                 </div>
-                <span style={{ fontSize: 12, fontWeight: 600, color: T.sub }}>{money(s.value)}</span>
+                <span style={{ fontSize: 12, fontWeight: 600, color: T.sub }}>{stageValueLabel(s)}</span>
               </div>
               <div style={{ padding: 10, overflowY: 'auto', display: 'flex', flexDirection: 'column', gap: 9, flex: 1 }}>
                 {s.opportunities.length === 0 ? <div style={{ padding: '18px 8px', textAlign: 'center', color: T.muted, fontSize: 12 }}>Drop here</div>
@@ -179,6 +194,7 @@ function NewOpportunityModal({ open, stages, onClose, onCreated }: { open: boole
   const [picked, setPicked] = useState<Row | null>(null)
   const [name, setName] = useState('')
   const [value, setValue] = useState('')
+  const [currency, setCurrency] = useState('USD')
   const [stageId, setStageId] = useState('')
   const [busy, setBusy] = useState(false)
   const { data } = useAdminFetch<{ contacts: Row[] }>(q.trim().length >= 2 ? `/api/admin/crm/search?q=${encodeURIComponent(q)}` : null, [q])
@@ -186,7 +202,7 @@ function NewOpportunityModal({ open, stages, onClose, onCreated }: { open: boole
     if (!picked) return
     setBusy(true)
     try {
-      await adminSend('/api/admin/crm/opportunities', 'POST', { contact_id: picked.id, name: name || undefined, value: Number(value) || 0, stage_id: stageId || undefined })
+      await adminSend('/api/admin/crm/opportunities', 'POST', { contact_id: picked.id, name: name || undefined, value: Number(value) || 0, currency, stage_id: stageId || undefined })
       onCreated()
     } finally { setBusy(false) }
   }
@@ -214,7 +230,8 @@ function NewOpportunityModal({ open, stages, onClose, onCreated }: { open: boole
           </div>
           <Field label="Opportunity name"><Input value={name} onChange={(e) => setName(e.target.value)} /></Field>
           <div style={{ display: 'flex', gap: 12 }}>
-            <div style={{ flex: 1 }}><Field label="Value ($)"><Input type="number" value={value} onChange={(e) => setValue(e.target.value)} /></Field></div>
+            <div style={{ flex: 1 }}><Field label="Value"><Input type="number" value={value} onChange={(e) => setValue(e.target.value)} /></Field></div>
+            <div style={{ width: 90 }}><Field label="Currency"><Select value={currency} onChange={(e) => setCurrency(e.target.value)}>{CURRENCIES.map((c) => <option key={c} value={c}>{c}</option>)}</Select></Field></div>
             <div style={{ flex: 1 }}><Field label="Stage"><Select value={stageId} onChange={(e) => setStageId(e.target.value)}><option value="">First stage</option>{stages.map((s) => <option key={s.id} value={s.id}>{s.name}</option>)}</Select></Field></div>
           </div>
           <div style={{ display: 'flex', gap: 10, justifyContent: 'flex-end' }}>
@@ -262,7 +279,8 @@ function OppDrawer({ id, stages, onClose, onChanged }: { id: string; stages: Sta
       <Field label="Name"><Input value={(form.name as string) || ''} onChange={(e) => set('name', e.target.value)} /></Field>
       <Field label="Stage"><Select value={(form.stage_id as string) || ''} onChange={(e) => set('stage_id', e.target.value)}>{stages.map((s) => <option key={s.id} value={s.id}>{s.name}</option>)}</Select></Field>
       <div style={{ display: 'flex', gap: 12 }}>
-        <div style={{ flex: 1 }}><Field label="Value ($)"><Input type="number" value={String(form.value ?? 0)} onChange={(e) => set('value', e.target.value)} /></Field></div>
+        <div style={{ flex: 1 }}><Field label="Value"><Input type="number" value={String(form.value ?? 0)} onChange={(e) => set('value', e.target.value)} /></Field></div>
+        <div style={{ width: 90 }}><Field label="Currency"><Select value={(form.currency as string) || 'USD'} onChange={(e) => set('currency', e.target.value)}>{CURRENCIES.map((c) => <option key={c} value={c}>{c}</option>)}</Select></Field></div>
         <div style={{ flex: 1 }}><Field label="Probability %"><Input type="number" value={String(form.probability ?? '')} onChange={(e) => set('probability', e.target.value)} /></Field></div>
       </div>
       <Field label="Expected close"><Input type="date" value={(form.expected_close_date as string) || ''} onChange={(e) => set('expected_close_date', e.target.value)} /></Field>

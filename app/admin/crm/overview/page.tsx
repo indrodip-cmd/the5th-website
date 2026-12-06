@@ -7,8 +7,16 @@ import { T, Card, Button, Input, Avatar, EmptyState, PageHeader, useAdminFetch, 
 
 type Row = Record<string, unknown>
 interface Dash {
-  newLeads: number; callsToday: number; callsThisWeek: number; pipelineValue: number; openCount: number
+  newLeads: number; callsToday: number; callsThisWeek: number; pipelineValue: number; pipelineValueByCurrency?: Record<string, number>; openCount: number
   upcomingMeetings: Row[]; overdueTasks: Row[]; recentlyWon: Row[]; recentlyLost: Row[]; hotLeads: Row[]
+}
+
+/* One amount per currency present — summing across currencies (e.g. a USD
+   deal + an INR deal) would silently produce a meaningless total. */
+function pipelineValueLabel(d: Dash): string {
+  const byCur = d.pipelineValueByCurrency
+  if (!byCur || Object.keys(byCur).length === 0) return money(d.pipelineValue)
+  return Object.entries(byCur).filter(([, v]) => v).map(([cur, v]) => money(v, cur)).join(' · ') || money(0)
 }
 
 export default function CrmOverview() {
@@ -25,7 +33,7 @@ export default function CrmOverview() {
         <Metric label="New leads · 7d" value={String(d.newLeads)} />
         <Metric label="Calls today" value={String(d.callsToday)} />
         <Metric label="Calls this week" value={String(d.callsThisWeek)} />
-        <Metric label="Open pipeline" value={money(d.pipelineValue)} hint={`${d.openCount} opportunities`} accent />
+        <Metric label="Open pipeline" value={pipelineValueLabel(d)} hint={`${d.openCount} opportunities`} accent />
       </div>
 
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(320px,1fr))', gap: 18 }}>
@@ -75,7 +83,7 @@ export default function CrmOverview() {
               <div key={o.id as string} style={rowLink}>
                 <span>🏆</span>
                 <div style={{ flex: 1, minWidth: 0 }}><div style={rowTitle}>{(o.name as string) || (c.name as string)}</div><div style={rowSub}>{c.name as string}</div></div>
-                <span style={{ ...rowMeta, color: T.green, fontWeight: 700 }}>{money(Number(o.value || 0))}</span>
+                <span style={{ ...rowMeta, color: T.green, fontWeight: 700 }}>{money(Number(o.value || 0), o.currency as string)}</span>
               </div>
             )
           })}

@@ -229,7 +229,11 @@ export async function listBoard(pipelineId?: string) {
     pipeline,
     stages: (stages || []).map((s) => {
       const items = byStage.get(s.id as string) || []
-      return { ...s, opportunities: items, count: items.length, value: items.reduce((sum, o) => sum + Number(o.value || 0), 0) }
+      // Per-currency subtotals — summing raw numbers across currencies (e.g.
+      // a USD deal + an INR deal) would silently produce a meaningless total.
+      const valueByCurrency: Row = {}
+      for (const o of items) { const cur = String(o.currency || 'USD'); valueByCurrency[cur] = Number(valueByCurrency[cur] || 0) + Number(o.value || 0) }
+      return { ...s, opportunities: items, count: items.length, value: items.reduce((sum, o) => sum + Number(o.value || 0), 0), valueByCurrency }
     }),
   }
 }

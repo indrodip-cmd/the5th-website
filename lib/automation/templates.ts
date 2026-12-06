@@ -70,6 +70,17 @@ export const TEMPLATES: Template[] = [
       n('end', 'end'),
     ] },
   },
+  {
+    key: 'quiz_lead_followup', name: 'Quiz Lead → Instant Follow-up Task', category: 'sales', icon: '🧩',
+    description: 'When a new contact comes in tagged from the quiz funnel, create a same-day follow-up task — swap the "source" condition to target any channel (ad, typeform, referral…).',
+    trigger: { type: 'contact_created', config: { conditions: [{ field: 'source', op: 'eq', value: 'quiz' }], match: 'all' } },
+    graph: { nodes: [
+      n('t', 'trigger'),
+      n('cond', 'condition', { conditions: [{ field: 'source', op: 'eq', value: 'quiz' }], match: 'all' }),
+      n('task', 'action', { action: 'create_task', params: { title: 'Follow up with {{name}} — came in via quiz', due_in_days: 0 } }),
+      n('end', 'end'),
+    ] },
+  },
 ]
 
 export function templateByKey(key: string): Template | undefined { return TEMPLATES.find((t) => t.key === key) }

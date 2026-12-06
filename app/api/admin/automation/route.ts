@@ -9,7 +9,7 @@ import { TEMPLATES, templateByKey } from '@/lib/automation/templates'
 export const dynamic = 'force-dynamic'
 export const maxDuration = 60
 
-const CONDITION_FIELDS = ['email', 'name', 'lead_score', 'pipeline_stage', 'lifecycle_stage', 'country', 'interest', 'value', 'amount', 'title']
+const CONDITION_FIELDS = ['email', 'name', 'source', 'tags', 'lead_score', 'pipeline_stage', 'lifecycle_stage', 'country', 'interest', 'value', 'amount', 'title']
 const SAVE_FIELDS = ['name', 'description', 'category', 'status', 'trigger', 'graph', 'enabled']
 
 /* GET — workflows + catalogs + templates for the Studio. */

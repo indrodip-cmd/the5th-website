@@ -75,6 +75,20 @@ export async function audit(
   } catch (e) { console.error('crm audit failed', e) }
 }
 
+/* Sources that describe internal bookkeeping, not an actual lead channel —
+   never surfaced as a tag (every logActivity call resolves with source
+   'activity', which would otherwise tag every contact with every touch). */
+const SOURCE_TAG_SKIP = new Set(['manual', 'activity', 'automation'])
+/* Auto-tag a contact with its acquisition channel (quiz, razorpay, newsletter,
+   meta_ads, …) so "which lead came from where" is visible as a CRM tag on
+   every contact, with no per-entry-point wiring required. */
+async function tagBySource(contactId: string, source?: unknown) {
+  if (typeof source !== 'string') return
+  const s = source.trim().toLowerCase()
+  if (!s || SOURCE_TAG_SKIP.has(s)) return
+  await addTag(contactId, s)
+}
+
 // ── Contact resolution / creation (the heart of dedup) ──
 export async function resolveContact(input: { email?: unknown; phone?: unknown; id?: unknown }): Promise<Row | null> {
   const db = getSupabaseAdmin()
@@ -129,12 +143,13 @@ export async function resolveOrCreateContact(
     const changed = Object.keys(merged).length > 0
     if (changed) await db.from('crm_contacts').update(merged).eq('id', id)
     if (tags) await setTags(id, tags)
+    await tagBySource(id, opts.source)
     const after = { ...existing, ...merged }
     // Only record an update when something actually changed (activity logging
     // resolves contacts with an empty patch on every call).
     if (changed || tags) {
       await audit(opts.actor || null, 'contact.updated', 'contact', id, id, existing, after)
-      emitEvent('contact_updated', { email: after.email, contact_id: id, source: opts.source })
+      emitEvent('contact_updated', { email: after.email, contact_id: id, source: opts.source, tags: tags || (existing.tags as string[] | undefined) })
     }
     return after
   }
@@ -148,8 +163,9 @@ export async function resolveOrCreateContact(
   if (error || !created) { console.error('crm create contact failed', error); return null }
   const id = created.id as string
   if (tags) await setTags(id, tags)
+  await tagBySource(id, insert.source)
   await audit(opts.actor || null, 'contact.created', 'contact', id, id, null, created)
-  emitEvent('contact_created', { email: created.email, contact_id: id, source: insert.source })
+  emitEvent('contact_created', { email: created.email, contact_id: id, source: insert.source, tags })
   return created
 }
 

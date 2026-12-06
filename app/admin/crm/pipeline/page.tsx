@@ -4,7 +4,7 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
 import {
   T, Card, Button, Input, Select, Textarea, Field, Avatar, TagPill, Badge, EmptyState, Modal, Drawer,
-  PageHeader, useAdminFetch, adminSend, fmtDate, money, leadBand, bandColor,
+  PageHeader, useAdminFetch, adminSend, fmtDate, money, leadBand, bandColor, sourceIcon,
 } from '@/components/admin/ui'
 
 type Row = Record<string, unknown>
@@ -20,8 +20,6 @@ function stageValueLabel(s: Stage): string {
   return Object.entries(byCur).filter(([, v]) => v).map(([cur, v]) => money(v, cur)).join(' · ') || money(0)
 }
 
-const SOURCE_ICON: Record<string, string> = { meta_ads: '📣', facebook: '📣', instagram: '📸', google: '🅖', organic: '🌱', referral: '🤝', direct: '🔗' }
-function sourceIcon(s: string | null | undefined): string { if (!s) return ''; const k = s.toLowerCase(); return SOURCE_ICON[k] || (k.includes('fb') || k.includes('meta') ? '📣' : k.includes('ig') ? '📸' : '🌐') }
 function meetingWhen(iso: string): string {
   const d = new Date(iso); const now = new Date()
   const sameDay = d.toDateString() === now.toDateString()

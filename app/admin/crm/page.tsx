@@ -5,8 +5,10 @@ import { useRouter } from 'next/navigation'
 import Link from 'next/link'
 import {
   T, Card, Button, Input, Select, TagPill, Avatar, EmptyState, Modal, Field,
-  PageHeader, useAdminFetch, adminSend, fmtDate,
+  PageHeader, useAdminFetch, adminSend, fmtDate, SourcePill,
 } from '@/components/admin/ui'
+
+const SOURCES = ['quiz', 'website', 'razorpay', 'newsletter', 'research', 'results_page', 'whatsapp', 'typeform', 'meta_ads', 'google', 'organic', 'referral', 'direct']
 
 const PIPELINE = ['new', 'qualified', 'discovery', 'call_booked', 'call_completed', 'proposal', 'won', 'closed', 'lost', 'customer']
 const LIFECYCLE = ['lead', 'mql', 'sql', 'opportunity', 'customer', 'evangelist']
@@ -30,6 +32,7 @@ export default function CrmContactsPage() {
   const [q, setQ] = useState(initialQ)
   const [lifecycle, setLifecycle] = useState('')
   const [pipeline, setPipeline] = useState('')
+  const [source, setSource] = useState('')
   const [tag, setTag] = useState('')
   const [bookedOnly, setBookedOnly] = useState(false)
   const [page, setPage] = useState(1)
@@ -40,12 +43,13 @@ export default function CrmContactsPage() {
     if (q.trim()) p.set('q', q.trim())
     if (lifecycle) p.set('lifecycle', lifecycle)
     if (pipeline) p.set('pipeline', pipeline)
+    if (source) p.set('source', source)
     if (tag) p.set('tag', tag)
     if (bookedOnly) p.set('bookedCall', '1')
     p.set('page', String(page))
     p.set('pageSize', '50')
     return p.toString()
-  }, [q, lifecycle, pipeline, tag, bookedOnly, page])
+  }, [q, lifecycle, pipeline, source, tag, bookedOnly, page])
 
   const { data, loading, reload } = useAdminFetch<{ contacts: Contact[]; total: number; page: number; pageSize: number }>(`/api/admin/crm?${qs}`, [qs])
   const contacts = data?.contacts || []
@@ -94,6 +98,10 @@ export default function CrmContactsPage() {
           <Select value={pipeline} onChange={(e) => { setPipeline(e.target.value); setPage(1) }} style={{ width: 160 }}>
             <option value="">All stages</option>
             {PIPELINE.map((s) => <option key={s} value={s}>{s.replace(/_/g, ' ')}</option>)}
+          </Select>
+          <Select value={source} onChange={(e) => { setSource(e.target.value); setPage(1) }} style={{ width: 150 }}>
+            <option value="">All sources</option>
+            {SOURCES.map((s) => <option key={s} value={s}>{s.replace(/_/g, ' ')}</option>)}
           </Select>
           <Input placeholder="Tag" value={tag} onChange={(e) => { setTag(e.target.value); setPage(1) }} style={{ width: 120 }} />
           <label style={{ display: 'flex', alignItems: 'center', gap: 7, fontSize: 13, color: T.sub, cursor: 'pointer' }}>
@@ -149,7 +157,7 @@ export default function CrmContactsPage() {
                       {(c.tags || []).length > 3 && <span style={{ fontSize: 12, color: T.muted }}>+{c.tags.length - 3}</span>}
                     </div>
                   </td>
-                  <td style={{ color: T.sub, fontSize: 13 }}>{c.source || '—'}</td>
+                  <td><SourcePill source={c.source} /></td>
                   <td style={{ color: T.sub, fontSize: 13, whiteSpace: 'nowrap' }}>{fmtDate(c.last_activity_at)}</td>
                 </tr>
               ))}

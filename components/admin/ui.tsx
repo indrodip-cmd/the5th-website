@@ -264,5 +264,27 @@ export function bandColor(b: string): string {
   return b === 'Very Hot' ? '#dc2626' : b === 'Hot' ? '#ea580c' : b === 'Warm' ? '#d97706' : '#6b7280'
 }
 
+// Lead-source → icon, shared by the pipeline board and contacts list so every
+// view of "where did this lead come from" reads the same way.
+const SOURCE_ICON: Record<string, string> = {
+  meta_ads: '📣', facebook: '📣', instagram: '📸', google: '🅖', organic: '🌱',
+  referral: '🤝', direct: '🔗', quiz: '🧩', razorpay: '💳', newsletter: '✉️',
+  research: '🔬', results_page: '📊', 'india-schedule': '🗓️', whatsapp: '💬',
+  typeform: '📝', website: '🌐',
+}
+export function sourceIcon(s: string | null | undefined): string {
+  if (!s) return ''
+  const k = s.toLowerCase()
+  if (SOURCE_ICON[k]) return SOURCE_ICON[k]
+  if (k.includes('fb') || k.includes('meta') || k.includes('ad')) return '📣'
+  if (k.includes('ig')) return '📸'
+  if (k.includes('quiz')) return '🧩'
+  return '🌐'
+}
+export function SourcePill({ source }: { source: string | null | undefined }) {
+  if (!source) return <span style={{ color: T.muted, fontSize: 13 }}>—</span>
+  return <span className="a-pill" style={{ background: '#f3f4f6', color: T.sub, fontSize: 11.5 }}>{sourceIcon(source)} {source.replace(/_/g, ' ')}</span>
+}
+
 // re-export token bag for convenience
 export { T }

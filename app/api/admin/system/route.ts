@@ -31,11 +31,34 @@ export async function GET(req: NextRequest) {
     return NextResponse.json({ cost, perf, settings, org })
   }
   if (panel === 'webhooks') {
-    const { data } = await db.from('integration_webhooks').select('*').order('received_at', { ascending: false }).limit(100)
-    const rows = data || []
+    // Per-provider health, over a wider window than the raw feed shown below,
+    // so a provider that only fires a few times a day still gets an accurate
+    // pass/fail rate instead of being crowded out by a chatty one.
+    const KNOWN_PROVIDERS = ['razorpay', 'whatsapp_cloud', 'calcom', 'zoom', 'typeform', 'resend', 'twilio:inbound:sms', 'twilio:inbound:whatsapp']
+    const [{ data: recent }, { data: wide }] = await Promise.all([
+      db.from('integration_webhooks').select('*').order('received_at', { ascending: false }).limit(100),
+      db.from('integration_webhooks').select('provider,status,received_at').order('received_at', { ascending: false }).limit(1000),
+    ])
+    const rows = recent || []
     const byStatus: Record<string, number> = {}
     for (const w of rows) byStatus[w.status as string] = (byStatus[w.status as string] || 0) + 1
-    return NextResponse.json({ webhooks: rows, byStatus })
+
+    const byProvider = new Map<string, { total: number; ok: number; fail: number; last_received_at: string | null; last_status: string | null }>()
+    for (const w of wide || []) {
+      const p = w.provider as string
+      const e = byProvider.get(p) || { total: 0, ok: 0, fail: 0, last_received_at: null, last_status: null }
+      e.total++
+      if (w.status === 'rejected' || w.status === 'error') e.fail++; else e.ok++
+      if (!e.last_received_at) { e.last_received_at = w.received_at as string; e.last_status = w.status as string }
+      byProvider.set(p, e)
+    }
+    for (const p of KNOWN_PROVIDERS) if (!byProvider.has(p)) byProvider.set(p, { total: 0, ok: 0, fail: 0, last_received_at: null, last_status: null })
+    const health = [...byProvider.entries()].map(([provider, e]) => ({
+      provider, total: e.total, success_rate: e.total ? Math.round((e.ok / e.total) * 100) : null,
+      last_received_at: e.last_received_at, last_status: e.last_status,
+    })).sort((a, b) => (b.last_received_at || '').localeCompare(a.last_received_at || ''))
+
+    return NextResponse.json({ webhooks: rows, byStatus, health })
   }
   if (panel === 'jobs') {
     const [syncs, autos] = await Promise.all([

@@ -2,7 +2,12 @@
 /* System — the operator observability workspace (3I.5). Health, AI cost,
    webhooks, jobs, security, database, logs, cost protection. */
 import { useState } from 'react'
-import { T, Card, Button, Input, Select, EmptyState, PageHeader, useAdminFetch, adminSend, money, fmtDate } from '@/components/admin/ui'
+import { T, Card, Button, Input, Select, EmptyState, PageHeader, useAdminFetch, adminSend, money, fmtDate, StatTile, Badge } from '@/components/admin/ui'
+
+const PROVIDER_LABEL: Record<string, string> = {
+  razorpay: 'Razorpay', whatsapp_cloud: 'WhatsApp', calcom: 'Cal.com', zoom: 'Zoom', typeform: 'Typeform',
+  resend: 'Resend', 'twilio:inbound:sms': 'Twilio (SMS in)', 'twilio:inbound:whatsapp': 'Twilio (WhatsApp in)',
+}
 
 type Row = Record<string, unknown>
 const TABS = ['Health', 'AI Cost', 'Webhooks', 'Jobs', 'Security', 'Database', 'Logs', 'Cost Protection', 'Backups'] as const
@@ -10,6 +15,7 @@ const DOT: Record<string, string> = { online: '#16a34a', degraded: '#d97706', of
 
 function bytes(n: number): string { if (n > 1e9) return `${(n / 1e9).toFixed(2)} GB`; if (n > 1e6) return `${(n / 1e6).toFixed(1)} MB`; if (n > 1e3) return `${(n / 1e3).toFixed(0)} KB`; return `${n} B` }
 function ago(iso?: string | null): string { if (!iso) return 'never'; const s = Math.floor((Date.now() - +new Date(iso)) / 1000); if (s < 60) return `${s}s ago`; if (s < 3600) return `${Math.floor(s / 60)}m ago`; if (s < 86400) return `${Math.floor(s / 3600)}h ago`; return `${Math.floor(s / 86400)}d ago` }
+function isStale(iso?: string | null): boolean { return !!iso && Date.now() - +new Date(iso) > 7 * 86400000 }
 
 export default function SystemPage() {
   const [tab, setTab] = useState<typeof TABS[number]>('Health')
@@ -124,21 +130,42 @@ function AiPanel() {
   )
 }
 
+interface WebhookHealth { provider: string; total: number; success_rate: number | null; last_received_at: string | null; last_status: string | null }
+
 function WebhooksPanel() {
-  const { data, loading } = useAdminFetch<{ webhooks: Row[]; byStatus: Record<string, number> }>('/api/admin/system?panel=webhooks')
+  const { data, loading } = useAdminFetch<{ webhooks: Row[]; byStatus: Record<string, number>; health: WebhookHealth[] }>('/api/admin/system?panel=webhooks')
   if (loading && !data) return <div className="skeleton" style={{ height: 160, borderRadius: 14 }} />
   const rows = data?.webhooks || []
+  const health = data?.health || []
   return (
-    <Card pad={0} style={{ overflow: 'hidden' }}>
-      {rows.length === 0 ? <EmptyState title="No webhooks received" /> : rows.map((w) => (
-        <div key={w.id as string} style={{ display: 'flex', alignItems: 'center', gap: 12, padding: '11px 16px', borderBottom: '1px solid #f4f5f4' }}>
-          <StatusPill status={w.status as string} />
-          <div style={{ flex: 1 }}><div style={{ fontSize: 13.5, fontWeight: 600, color: T.ink }}>{(w.provider as string)} · {(w.event_type as string) || 'event'}</div><div style={{ fontSize: 12, color: T.muted }}>{ago(w.received_at as string)}{w.processed_at ? ` · ${(+new Date(w.processed_at as string) - +new Date(w.received_at as string))}ms` : ''}</div></div>
-          {w.error ? <span style={{ fontSize: 12, color: T.danger }}>{String(w.error).slice(0, 40)}</span> : null}
-          {!w.signature_valid ? <span className="a-pill" style={{ background: '#fee2e2', color: '#dc2626' }}>bad sig</span> : null}
-        </div>
-      ))}
-    </Card>
+    <>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill,minmax(230px,1fr))', gap: 14, marginBottom: 18 }}>
+        {health.map((h) => {
+          const silent = !h.last_received_at
+          const stale = isStale(h.last_received_at)
+          return (
+            <Card key={h.provider} pad={16}>
+              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 8 }}>
+                <span style={{ fontSize: 13.5, fontWeight: 700, color: T.ink }}>{PROVIDER_LABEL[h.provider] || h.provider}</span>
+                {silent ? <Badge label="Never received" tone="neutral" /> : stale ? <Badge label="Quiet 7d+" tone="warn" /> : h.last_status === 'rejected' || h.last_status === 'error' ? <Badge label="Failing" tone="bad" /> : <Badge label="Healthy" tone="good" />}
+              </div>
+              <StatTile label="Last received" value={ago(h.last_received_at)} sub={h.total ? `${h.total} in last 1000 events` : 'no recent activity'} />
+              {h.success_rate != null && <div style={{ marginTop: 8, fontSize: 12, color: h.success_rate < 90 ? T.danger : T.sub }}>{h.success_rate}% processed OK</div>}
+            </Card>
+          )
+        })}
+      </div>
+      <Card pad={0} style={{ overflow: 'hidden' }}>
+        {rows.length === 0 ? <EmptyState title="No webhooks received" /> : rows.map((w) => (
+          <div key={w.id as string} style={{ display: 'flex', alignItems: 'center', gap: 12, padding: '11px 16px', borderBottom: '1px solid #f4f5f4' }}>
+            <StatusPill status={w.status as string} />
+            <div style={{ flex: 1 }}><div style={{ fontSize: 13.5, fontWeight: 600, color: T.ink }}>{PROVIDER_LABEL[w.provider as string] || (w.provider as string)} · {(w.event_type as string) || 'event'}</div><div style={{ fontSize: 12, color: T.muted }}>{ago(w.received_at as string)}{w.processed_at ? ` · ${(+new Date(w.processed_at as string) - +new Date(w.received_at as string))}ms` : ''}</div></div>
+            {w.error ? <span style={{ fontSize: 12, color: T.danger }}>{String(w.error).slice(0, 40)}</span> : null}
+            {!w.signature_valid ? <span className="a-pill" style={{ background: '#fee2e2', color: '#dc2626' }}>bad sig</span> : null}
+          </div>
+        ))}
+      </Card>
+    </>
   )
 }
 

@@ -5,24 +5,30 @@ import { getSupabaseAdmin } from '@/lib/supabase'
 
 export const dynamic = 'force-dynamic'
 
+function logReceipt(eventType: string, status: string, signatureValid: boolean) {
+  getSupabaseAdmin().from('integration_webhooks').insert({ provider: 'zoom', event_type: eventType || 'unknown', status, signature_valid: signatureValid, received_at: new Date().toISOString() }).then(() => {}, (e) => console.error('zoom webhook log failed', e))
+}
+
 /* Zoom event webhook. Handles the URL-validation handshake and ingests
    meeting/recording events. No-ops safely if Zoom isn't configured. */
 export async function POST(req: NextRequest) {
   const raw = await req.text()
   let body: Record<string, unknown>
-  try { body = JSON.parse(raw) } catch { return NextResponse.json({ error: 'bad json' }, { status: 400 }) }
+  try { body = JSON.parse(raw) } catch { logReceipt('unknown', 'rejected', false); return NextResponse.json({ error: 'bad json' }, { status: 400 }) }
   const event = String(body.event || '')
   const object = (body.payload as { object?: Record<string, unknown> })?.object || {}
 
   // 1) URL validation handshake (no signature yet).
   if (event === 'endpoint.url_validation') {
+    logReceipt(event, 'processed', true)
     const plainToken = String((body.payload as { plainToken?: string })?.plainToken || '')
     return NextResponse.json(urlValidationResponse(plainToken))
   }
 
   // 2) Verify signature for all other events.
   const ok = verifyWebhook(raw, req.headers.get('x-zm-signature'), req.headers.get('x-zm-request-timestamp'))
-  if (!ok) return NextResponse.json({ error: 'invalid signature' }, { status: 401 })
+  if (!ok) { logReceipt(event, 'rejected', false); return NextResponse.json({ error: 'invalid signature' }, { status: 401 }) }
+  logReceipt(event, 'processed', true)
 
   try {
     const externalId = String(object.uuid || object.id || '')
@@ -53,6 +59,7 @@ export async function POST(req: NextRequest) {
     }
   } catch (e) {
     console.error('zoom webhook failed', e)
+    logReceipt(event, 'error', true)
     // Log but 200 so Zoom does not retry-storm.
     await getSupabaseAdmin().from('notifications').insert({ type: 'zoom_webhook_error', title: 'Zoom webhook error', body: String(e) }).then(() => {}, () => {})
   }

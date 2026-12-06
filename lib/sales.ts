@@ -57,6 +57,15 @@ export async function createStage(pipelineId: string, patch: Patch) {
   }).select('*').single()
   return data
 }
+/* Find a stage by key in a pipeline, creating it (appended at the end) if it
+   doesn't exist yet. Safe to call on every webhook — never duplicates. */
+export async function ensureStage(pipelineId: string, key: string, name: string, opts: { is_won?: boolean; is_lost?: boolean; color?: string } = {}) {
+  const db = getSupabaseAdmin()
+  const { data: existing } = await db.from('crm_pipeline_stages').select('*').eq('pipeline_id', pipelineId).eq('key', key).maybeSingle()
+  if (existing) return existing
+  return createStage(pipelineId, { key, name, ...opts })
+}
+
 export async function updateStage(id: string, patch: Patch) {
   const clean: Patch = {}
   for (const k of ['name', 'color', 'position', 'is_won', 'is_lost', 'archived']) if (k in patch) clean[k] = patch[k]

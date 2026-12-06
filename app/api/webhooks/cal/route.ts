@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server'
 import crypto from 'crypto'
 import { stopSelling, resumeSelling } from '@/lib/quiz/audit-mail'
 import { cancelReminders, scheduleReminders } from '@/lib/wa-reminders'
+import { upsertMeeting, setMeetingStatusByExternalId } from '@/lib/meetings'
 
 export const dynamic = 'force-dynamic'
 
@@ -38,6 +39,26 @@ export async function POST(req: NextRequest) {
         if (old.cancelled && old.to) await scheduleReminders({ email: old.email || emails[0] || '', name: String(pl.attendees?.[0]?.name || ''), phone: old.to, start: String(pl.startTime), uid: String(pl.uid || '') || null })
       }
     } catch (e) { console.error('wa reminders webhook failed', e) }
+
+    // CRM pipeline: move the booking into the board instantly instead of
+    // waiting on the cron poll (lib/meetings.syncCalcomBookings). Dedup by
+    // provider+external_id (cal.com uid), so a reschedule just updates the row.
+    try {
+      if (pl.uid && (ev === 'BOOKING_CREATED' || ev === 'BOOKING_RESCHEDULED')) {
+        const attendee = pl.attendees?.[0] || {}
+        await upsertMeeting({
+          provider: 'calcom', external_id: String(pl.uid),
+          contactEmail: attendee.email || pl.responses?.email?.value || emails[0] || undefined,
+          contactName: attendee.name || undefined,
+          title: pl.title || 'Strategy call', starts_at: pl.startTime || undefined, ends_at: pl.endTime || undefined,
+          status: 'upcoming', timezone: attendee.timeZone || undefined,
+          attendees: pl.attendees || [], source: 'cal.com', advanceStageKey: 'discovery_scheduled',
+        })
+      } else if (pl.uid && (ev === 'BOOKING_CANCELLED' || ev === 'BOOKING_REJECTED')) {
+        await setMeetingStatusByExternalId('calcom', String(pl.uid), 'cancelled')
+      }
+    } catch (e) { console.error('cal webhook pipeline sync failed', e) }
+
     return NextResponse.json({ ok: true, event: ev, emails: emails.length })
   } catch { return NextResponse.json({ ok: true }) }
 }

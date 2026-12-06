@@ -167,6 +167,14 @@ export async function getMeeting(id: string) {
   const { data: tasks } = await db.from('crm_tasks').select('*').eq('meeting_id', id).order('due_date', { ascending: true, nullsFirst: false })
   return { meeting, tasks: tasks || [] }
 }
+/* Status-only update by (provider, external_id), used by webhooks that fire
+   before the full meeting context (contact/title/times) is known or needed —
+   e.g. a cancellation. Never touches other columns, unlike upsertMeeting's
+   full-row upsert. No-op if the row doesn't exist yet. */
+export async function setMeetingStatusByExternalId(provider: string, externalId: string, status: string) {
+  const { data } = await getSupabaseAdmin().from('crm_meetings').update({ status }).eq('provider', provider).eq('external_id', externalId).select('id').maybeSingle()
+  return data
+}
 export async function setMeetingNotes(id: string, notes: string) {
   const { data } = await getSupabaseAdmin().from('crm_meetings').update({ notes }).eq('id', id).select('*').single()
   return data

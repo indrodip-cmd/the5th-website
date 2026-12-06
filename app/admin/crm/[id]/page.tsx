@@ -19,7 +19,7 @@ interface Bundle {
   business: Row | null; relationships: Row[]; customValues: Row[]; attachments: Row[]
 }
 
-const TABS = ['Timeline', 'Comms', 'AI', 'Attribution', 'Notes', 'Tasks', 'Purchases', 'Business', 'Relationships', 'Tags', 'Files', 'Custom'] as const
+const TABS = ['Timeline', 'Journey', 'Comms', 'AI', 'Attribution', 'Notes', 'Tasks', 'Purchases', 'Business', 'Relationships', 'Tags', 'Files', 'Custom'] as const
 
 export default function ContactProfile() {
   const params = useParams<{ id: string }>()
@@ -75,6 +75,7 @@ export default function ContactProfile() {
       </div>
 
       {tab === 'Timeline' && <Card><JourneyStrip activities={data.activities} /><ActivityTimeline activities={data.activities} /></Card>}
+      {tab === 'Journey' && <JourneyTab id={id} />}
       {tab === 'Comms' && <CommsTab base={base} contactId={id} />}
       {tab === 'AI' && <AiTab contactId={id} />}
       {tab === 'Attribution' && <AttributionTab id={id} />}
@@ -272,6 +273,93 @@ function AttributionTab({ id }: { id: string }) {
   )
 }
 const secLabel: React.CSSProperties = { fontSize: 12, fontWeight: 700, letterSpacing: '.05em', color: T.green, textTransform: 'uppercase', marginBottom: 12 }
+
+// ── Journey: every funnel fact (FB ad → qualification → payment → booking)
+//    for this contact, pulled live from the systems that wrote it. ──
+function humanize(k: string): string { return k.replace(/_/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase()) }
+function QARows({ data: qa }: { data: Record<string, unknown> | null }) {
+  if (!qa || !Object.keys(qa).length) return null
+  return (
+    <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+      {Object.entries(qa).map(([k, v]) => (
+        <div key={k}>
+          <div style={{ fontSize: 11, color: T.muted, textTransform: 'uppercase', letterSpacing: '.04em' }}>{humanize(k)}</div>
+          <div style={{ fontSize: 14, color: T.ink, marginTop: 2 }}>{Array.isArray(v) ? v.join(', ') : String(v ?? '—')}</div>
+        </div>
+      ))}
+    </div>
+  )
+}
+function JourneyTab({ id }: { id: string }) {
+  const { data, loading } = useAdminFetch<{
+    contact_utm: Row; funnels: Row[]; meetings: Row[]
+  }>(`/api/admin/crm/contacts/${id}/journey`)
+  if (loading && !data) return <Card><div className="skeleton" style={{ height: 160 }} /></Card>
+  const d = data!
+  const utm = d.contact_utm || {}
+  return (
+    <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
+      {Boolean(utm.source || utm.lead_source) && (
+        <Card>
+          <h3 style={secLabel}>Where this lead came from</h3>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 14 }}>
+            <div><div style={{ fontSize: 11, color: T.muted, textTransform: 'uppercase' }}>Lead source</div><div style={{ fontSize: 14, fontWeight: 600, color: T.ink }}>{(utm.lead_source as string) || '—'}</div></div>
+            <div><div style={{ fontSize: 11, color: T.muted, textTransform: 'uppercase' }}>UTM source</div><div style={{ fontSize: 14, color: T.ink }}>{(utm.source as string) || '—'}</div></div>
+            <div><div style={{ fontSize: 11, color: T.muted, textTransform: 'uppercase' }}>UTM medium</div><div style={{ fontSize: 14, color: T.ink }}>{(utm.medium as string) || '—'}</div></div>
+            <div><div style={{ fontSize: 11, color: T.muted, textTransform: 'uppercase' }}>UTM campaign</div><div style={{ fontSize: 14, color: T.ink }}>{(utm.campaign as string) || '—'}</div></div>
+          </div>
+        </Card>
+      )}
+
+      {(d.meetings || []).length > 0 && (
+        <Card>
+          <h3 style={secLabel}>Appointments</h3>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+            {d.meetings.map((m) => (
+              <div key={m.id as string} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '10px 0', borderBottom: `1px solid ${T.border}` }}>
+                <div>
+                  <div style={{ fontSize: 14, fontWeight: 600, color: T.ink }}>{(m.title as string) || 'Call'} <span style={{ fontWeight: 400, color: T.muted }}>· {m.provider as string}</span></div>
+                  <div style={{ fontSize: 13, color: T.sub }}>{m.starts_at ? fmtDate(m.starts_at as string) : 'No time set'}{m.duration_min ? ` · ${m.duration_min}m` : ''}</div>
+                </div>
+                <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+                  <span className="a-pill" style={{ background: m.status === 'completed' ? '#f0fdf4' : m.status === 'cancelled' || m.status === 'no_show' ? '#fef2f2' : '#eff6ff', color: m.status === 'completed' ? T.green : m.status === 'cancelled' || m.status === 'no_show' ? T.danger : '#1d4ed8' }}>{m.status as string}</span>
+                  {m.join_url ? <a href={m.join_url as string} target="_blank" rel="noreferrer" style={{ fontSize: 13, color: T.green2, fontWeight: 600 }}>Join link</a> : null}
+                </div>
+              </div>
+            ))}
+          </div>
+        </Card>
+      )}
+
+      {(d.funnels || []).length === 0 && (d.meetings || []).length === 0 && (
+        <Card><EmptyState title="No funnel data for this contact" hint="Qualification answers and bookings will show here once they come through a funnel." /></Card>
+      )}
+
+      {(d.funnels || []).map((f, i) => (
+        <Card key={i}>
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', marginBottom: 14 }}>
+            <h3 style={{ ...secLabel, marginBottom: 0 }}>{(f.source as string) || 'Funnel'}</h3>
+            <div style={{ display: 'flex', gap: 8 }}>
+              <span className="a-pill" style={{ background: '#f0fdf4', color: T.green }}>{f.status as string}</span>
+              {Boolean(f.verdict) && <span className="a-pill" style={{ background: f.verdict === 'qualified' ? '#f0fdf4' : '#fef2f2', color: f.verdict === 'qualified' ? T.green : T.danger }}>{f.verdict as string}{f.reject_reason ? `: ${f.reject_reason as string}` : ''}</span>}
+              {Boolean(f.payment) && <span className="a-pill" style={{ background: '#fffbeb', color: '#92400e' }}>Paid{(f.payment as Row).at ? ` · ${fmtDate((f.payment as Row).at as string)}` : ''}</span>}
+            </div>
+          </div>
+          {f.booking ? (
+            <div style={{ marginBottom: 16, padding: 12, background: '#f8faf9', borderRadius: 10 }}>
+              <div style={{ fontSize: 11, color: T.muted, textTransform: 'uppercase', letterSpacing: '.04em' }}>Booked appointment</div>
+              <div style={{ fontSize: 14, fontWeight: 600, color: T.ink, marginTop: 2 }}>{(f.booking as Row).start ? fmtDate((f.booking as Row).start as string) : 'Time not recorded'}</div>
+            </div>
+          ) : null}
+          {f.qualification ? (<><div style={{ fontSize: 11, color: T.muted, textTransform: 'uppercase', marginBottom: 8 }}>Qualification answers</div><QARows data={f.qualification as Record<string, unknown>} /></>) : null}
+          {f.deep ? (<div style={{ marginTop: f.qualification ? 18 : 0 }}><div style={{ fontSize: 11, color: T.muted, textTransform: 'uppercase', marginBottom: 8 }}>Pre-call questionnaire</div><QARows data={f.deep as Record<string, unknown>} /></div>) : null}
+          {f.answers ? (<div style={{ marginTop: 10 }}><QARows data={f.answers as Record<string, unknown>} /></div>) : null}
+          {!f.qualification && !f.deep && !f.answers && !f.booking && <div style={{ fontSize: 13, color: T.muted }}>No questionnaire answers recorded for this run.</div>}
+        </Card>
+      ))}
+    </div>
+  )
+}
 
 // ── Notes ──
 function NotesTab({ base, notes, reload }: { base: string; notes: Row[]; reload: () => void }) {

@@ -5,6 +5,7 @@ export const T = {
   ink: '#0a1a0f',
   green: '#225840',
   green2: '#2d6a4f',
+  gold: '#b8860b',
   bg: '#f4f5f4',
   card: '#ffffff',
   border: '#eef0ee',
@@ -12,7 +13,16 @@ export const T = {
   sub: '#6b7280',
   muted: '#9ca3af',
   danger: '#b91c1c',
+  warning: '#b45309',
   radius: 14,
+  /* Elevation scale — one source of truth for "how far off the page" a
+     surface sits. Use shadow.sm for resting cards, .md for hover/active,
+     .lg for drawers/modals. Keeps every module's depth consistent. */
+  shadow: {
+    sm: '0 1px 2px rgba(16,24,40,.04), 0 6px 18px rgba(16,24,40,.05)',
+    md: '0 4px 12px rgba(16,24,40,.06), 0 12px 28px rgba(16,24,40,.08)',
+    lg: '0 20px 60px rgba(16,24,40,.16)',
+  },
 } as const
 
 /* Global admin CSS — injected once by AdminShell. Extends the original
@@ -71,7 +81,10 @@ a, button { -webkit-tap-highlight-color: transparent; }
 }
 
 /* ── Reusable primitives ── */
-.a-card { background: ${T.card}; border: 1px solid ${T.border}; border-radius: ${T.radius}px; box-shadow: 0 1px 2px rgba(16,24,40,.04), 0 6px 18px rgba(16,24,40,.05); transition: box-shadow .2s, border-color .2s; }
+.a-card { background: ${T.card}; border: 1px solid ${T.border}; border-radius: ${T.radius}px; box-shadow: ${T.shadow.sm}; transition: box-shadow .2s, border-color .2s, transform .2s; }
+/* Opt-in: add to a Card that is itself a clickable row (pipeline cards, list rows) — lifts on hover so it reads as interactive without making every resting card feel floaty. */
+.a-card-interactive { cursor: pointer; }
+.a-card-interactive:hover { box-shadow: ${T.shadow.md}; border-color: #dfe3df; transform: translateY(-1px); }
 .a-input { width: 100%; padding: 10px 14px; border: 1.5px solid #e2e4e2; border-radius: 9px; font-size: 14px; font-family: inherit; outline: none; background: #fff; color: ${T.text}; transition: border-color .16s, box-shadow .16s; }
 .a-input:focus { border-color: ${T.green2}; box-shadow: 0 0 0 3px rgba(45,106,79,.12); }
 .a-input::placeholder { color: ${T.muted}; }
@@ -90,7 +103,7 @@ a, button { -webkit-tap-highlight-color: transparent; }
 .a-pill { display: inline-flex; align-items: center; gap: 5px; padding: 3px 10px; border-radius: 20px; font-size: 12px; font-weight: 600; white-space: nowrap; }
 .a-overlay { position: fixed; inset: 0; background: rgba(10,26,15,0.4); z-index: 200; animation: fadeIn .15s ease; }
 .a-drawer { position: fixed; top: 0; right: 0; height: 100vh; width: min(560px, 94vw); background: #fff; z-index: 201; overflow-y: auto; box-shadow: -8px 0 40px rgba(0,0,0,0.14); }
-.a-modal { position: fixed; top: 50%; left: 50%; transform: translate(-50%,-50%); background: #fff; border-radius: 14px; z-index: 201; width: min(520px, 94vw); max-height: 88vh; overflow-y: auto; box-shadow: 0 20px 60px rgba(0,0,0,0.24); }
+.a-modal { position: fixed; top: 50%; left: 50%; transform: translate(-50%,-50%); background: #fff; border-radius: 14px; z-index: 201; width: min(520px, 94vw); max-height: 88vh; overflow-y: auto; box-shadow: ${T.shadow.lg}; animation: riseIn .18s cubic-bezier(.22,1,.36,1) both; }
 
 /* ── Dashboard grid ── */
 .dash-grid { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 14px; align-items: start; }

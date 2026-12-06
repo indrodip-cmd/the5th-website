@@ -218,6 +218,36 @@ export function JourneyStrip({ activities }: { activities: Activity[] }) {
   )
 }
 
+/* Shared KPI tile — every module was hand-rolling its own ("fontSize: 28" one
+   place, "30" another, five different colors for the same metric). One
+   component, one typographic scale, used everywhere a number needs to look
+   like it matters. */
+export function StatTile({ label, value, sub, accent, tone }: { label: string; value: React.ReactNode; sub?: React.ReactNode; accent?: string; tone?: 'default' | 'good' | 'bad' }) {
+  const color = accent || (tone === 'good' ? '#16a34a' : tone === 'bad' ? T.danger : T.ink)
+  return (
+    <div>
+      <div style={{ fontSize: 11.5, fontWeight: 700, color: T.muted, textTransform: 'uppercase', letterSpacing: '.06em' }}>{label}</div>
+      <div style={{ fontSize: 30, fontWeight: 800, color, letterSpacing: '-.02em', fontVariantNumeric: 'tabular-nums', lineHeight: 1.15, marginTop: 5 }}>{value}</div>
+      {sub != null && <div style={{ fontSize: 12.5, color: T.sub, marginTop: 3 }}>{sub}</div>}
+    </div>
+  )
+}
+
+/* Status badge — the recurring "colored pill with a dot" pattern, standardized
+   so every module's status pill reads the same way instead of five near-identical
+   one-off spans. */
+export function Badge({ label, tone = 'neutral' }: { label: React.ReactNode; tone?: 'good' | 'bad' | 'warn' | 'info' | 'neutral' }) {
+  const map: Record<string, { bg: string; fg: string }> = {
+    good: { bg: '#dcfce7', fg: '#16a34a' },
+    bad: { bg: '#fee2e2', fg: '#dc2626' },
+    warn: { bg: '#fef3c7', fg: T.warning },
+    info: { bg: '#e0f2fe', fg: '#0369a1' },
+    neutral: { bg: '#f3f4f6', fg: T.sub },
+  }
+  const c = map[tone]
+  return <span className="a-pill" style={{ background: c.bg, color: c.fg }}>{label}</span>
+}
+
 export function money(n: number, currency = 'USD'): string {
   try { return new Intl.NumberFormat('en-US', { style: 'currency', currency, maximumFractionDigits: 0 }).format(n || 0) }
   catch { return `$${Math.round(n || 0).toLocaleString()}` }

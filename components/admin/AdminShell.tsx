@@ -10,42 +10,47 @@ import NotificationBell from './NotificationBell'
 import CommandPalette from './CommandPalette'
 
 interface NavItem { href: string; label: string; icon: string; match: (p: string) => boolean; flag?: string }
-const NAV: Array<{ section?: string; items: NavItem[] }> = [
-  { items: [
-    { href: '/admin/executive', label: 'Command Center', icon: '◈', match: (p) => p.startsWith('/admin/executive') || p.startsWith('/admin/launch') },
-    { href: '/admin/hq', label: 'Business HQ', icon: '◈', match: (p) => p.startsWith('/admin/hq') },
+/* Groups are ordered by how often a day-to-day sales/ops person needs them —
+   "Workspace" is what you live in; everything after it collapses by default
+   (state remembered per-browser) so the 35 modules this Workspace actually
+   has don't read as 35 equally-important menu items. Nothing is removed —
+   every module below still exists and is one click away. */
+const NAV: Array<{ section?: string; collapsible?: boolean; defaultOpen?: boolean; items: NavItem[] }> = [
+  { section: 'Workspace', items: [
     { href: '/admin', label: 'Dashboard', icon: '◉', match: (p) => p === '/admin' },
-    { href: '/admin/ai', label: 'Command AI', icon: '🤖', match: (p) => p === '/admin/ai' || p.startsWith('/admin/ai/'), flag: 'command_ai' },
-    { href: '/admin/agents', label: 'Agent Platform', icon: '⚙︎', match: (p) => p.startsWith('/admin/agents'), flag: 'agent_platform' },
-    { href: '/admin/automation', label: 'Automation', icon: '⚡', match: (p) => p.startsWith('/admin/automation'), flag: 'automation_studio' },
-    { href: '/admin/memory', label: 'Business Memory', icon: '🧠', match: (p) => p.startsWith('/admin/memory'), flag: 'business_memory' },
-    { href: '/admin/coaching-intelligence', label: 'Coaching Intelligence', icon: '🎯', match: (p) => p.startsWith('/admin/coaching-intelligence'), flag: 'coaching_intelligence' },
-  ] },
-  { section: 'CRM', items: [
-    { href: '/admin/crm', label: 'Contacts', icon: '⧉', match: (p) => p === '/admin/crm' || /^\/admin\/crm\/[0-9a-f-]{8,}/.test(p) },
-    { href: '/admin/improvements', label: 'Overnight improvements', icon: '🌙', match: (p) => p.startsWith('/admin/improvements') },
-    { href: '/admin/quiz', label: 'Quiz Leads', icon: '📝', match: (p) => p.startsWith('/admin/quiz') },
     { href: '/admin/crm/pipeline', label: 'Pipeline', icon: '▤', match: (p) => p.startsWith('/admin/crm/pipeline') || p.startsWith('/admin/crm/opportunities') },
+    { href: '/admin/crm', label: 'Contacts', icon: '⧉', match: (p) => p === '/admin/crm' || /^\/admin\/crm\/[0-9a-f-]{8,}/.test(p) },
     { href: '/admin/crm/meetings', label: 'Meetings', icon: '◷', match: (p) => p.startsWith('/admin/crm/meetings') },
     { href: '/admin/crm/tasks', label: 'Tasks', icon: '✓', match: (p) => p.startsWith('/admin/crm/tasks') },
-    { href: '/admin/crm/members', label: 'Members', icon: '👥', match: (p) => p.startsWith('/admin/crm/members') },
-    { href: '/admin/crm/products', label: 'Products', icon: '📦', match: (p) => p.startsWith('/admin/crm/products') },
-  ] },
-  { section: 'Business', items: [
-    { href: '/admin/communications', label: 'Communications', icon: '✉', match: (p) => p.startsWith('/admin/communications'), flag: 'communication_os' },
     { href: '/admin/inbox', label: 'Live Inbox', icon: '💬', match: (p) => p.startsWith('/admin/inbox') },
-    { href: '/admin/tickets', label: 'Tickets', icon: '🎫', match: (p) => p.startsWith('/admin/tickets') },
+    { href: '/admin/automation', label: 'Automation', icon: '⚡', match: (p) => p.startsWith('/admin/automation'), flag: 'automation_studio' },
     { href: '/admin/revenue', label: 'Revenue', icon: '＄', match: (p) => p.startsWith('/admin/revenue') },
+  ] },
+  { section: 'Growth & Marketing', collapsible: true, items: [
+    { href: '/admin/communications', label: 'Communications', icon: '✉', match: (p) => p.startsWith('/admin/communications'), flag: 'communication_os' },
+    { href: '/admin/tickets', label: 'Tickets', icon: '🎫', match: (p) => p.startsWith('/admin/tickets') },
     { href: '/admin/funnel', label: 'Book funnel', icon: '▽', match: (p) => p.startsWith('/admin/funnel') },
     { href: '/admin/book', label: 'Book customers', icon: '✉', match: (p) => p.startsWith('/admin/book') },
     { href: '/admin/events', label: 'Event Campaign', icon: '🎟', match: (p) => p.startsWith('/admin/events') },
     { href: '/admin/workbook', label: 'Workbook Buyers', icon: '📕', match: (p) => p.startsWith('/admin/workbook') },
     { href: '/admin/journeys', label: 'Journeys', icon: '🧭', match: (p) => p.startsWith('/admin/journeys'), flag: 'journey_engine' },
+    { href: '/admin/quiz', label: 'Quiz Leads', icon: '📝', match: (p) => p.startsWith('/admin/quiz') },
     { href: '/admin/analytics', label: 'Analytics', icon: '📈', match: (p) => p.startsWith('/admin/analytics') },
     { href: '/admin/cms', label: 'CMS', icon: '▦', match: (p) => p.startsWith('/admin/cms') },
     { href: '/admin/knowledge', label: 'Knowledge', icon: '📚', match: (p) => p.startsWith('/admin/knowledge') },
+    { href: '/admin/crm/members', label: 'Members', icon: '👥', match: (p) => p.startsWith('/admin/crm/members') },
+    { href: '/admin/crm/products', label: 'Products', icon: '📦', match: (p) => p.startsWith('/admin/crm/products') },
+    { href: '/admin/improvements', label: 'Overnight improvements', icon: '🌙', match: (p) => p.startsWith('/admin/improvements') },
   ] },
-  { section: 'Platform', items: [
+  { section: 'Command & AI', collapsible: true, items: [
+    { href: '/admin/executive', label: 'Command Center', icon: '◈', match: (p) => p.startsWith('/admin/executive') || p.startsWith('/admin/launch') },
+    { href: '/admin/hq', label: 'Business HQ', icon: '◈', match: (p) => p.startsWith('/admin/hq') },
+    { href: '/admin/ai', label: 'Command AI', icon: '🤖', match: (p) => p === '/admin/ai' || p.startsWith('/admin/ai/'), flag: 'command_ai' },
+    { href: '/admin/agents', label: 'Agent Platform', icon: '⚙︎', match: (p) => p.startsWith('/admin/agents'), flag: 'agent_platform' },
+    { href: '/admin/memory', label: 'Business Memory', icon: '🧠', match: (p) => p.startsWith('/admin/memory'), flag: 'business_memory' },
+    { href: '/admin/coaching-intelligence', label: 'Coaching Intelligence', icon: '🎯', match: (p) => p.startsWith('/admin/coaching-intelligence'), flag: 'coaching_intelligence' },
+  ] },
+  { section: 'Platform & Owner tools', collapsible: true, items: [
     { href: '/admin/platform', label: 'Platform Control', icon: '⚙', match: (p) => p.startsWith('/admin/platform') },
     { href: '/admin/integrations', label: 'Integrations', icon: '🔌', match: (p) => p.startsWith('/admin/integrations') },
     { href: '/admin/whop-recover', label: 'Whop Recovery', icon: '↺', match: (p) => p.startsWith('/admin/whop-recover') },
@@ -63,12 +68,23 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
   const [authed, setAuthed] = useState(false)
   const [sideOpen, setSideOpen] = useState(false)
   const [flags, setFlags] = useState<string[] | null>(null)
+  // Collapsible nav groups: closed by default, remembered per-browser. A
+  // section the current page lives in is also shown open (computed at render,
+  // not stored) so navigating never hides where you are.
+  const [openSections, setOpenSections] = useState<Record<string, boolean>>(() => {
+    try { return JSON.parse(localStorage.getItem('ws-nav-open') || '{}') } catch { return {} }
+  })
 
   useEffect(() => {
     fetch('/api/admin/me').then((r) => setAuthed(r.ok)).catch(() => setAuthed(false)).finally(() => setReady(true))
   }, [])
   useEffect(() => { if (authed) fetch('/api/admin/flags?keys=1').then((r) => r.ok ? r.json() : null).then((d) => setFlags(d?.enabled || [])).catch(() => setFlags([])) }, [authed])
   useEffect(() => { setSideOpen(false) }, [pathname]) // close the mobile drawer on navigation
+  const toggleSection = (section: string) => setOpenSections((prev) => {
+    const next = { ...prev, [section]: !prev[section] }
+    try { localStorage.setItem('ws-nav-open', JSON.stringify(next)) } catch { /* ignore */ }
+    return next
+  })
   // Hide nav for disabled feature flags (fail-open while flags are loading).
   const flagOn = (f?: string) => !f || flags == null || flags.includes(f)
 
@@ -90,17 +106,28 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
           <span style={{ fontSize: 11, fontWeight: 600, color: 'rgba(255,255,255,0.45)', letterSpacing: '.08em', textTransform: 'uppercase' }}>Workspace</span>
         </div>
         <nav style={{ marginTop: 8, flex: 1, overflowY: 'auto' }}>
-          {NAV.map((group, gi) => (
+          {NAV.map((group, gi) => {
+            const isOpen = !group.collapsible || !!openSections[group.section || ''] || group.items.some((n) => n.match(pathname))
+            return (
             <div key={gi} style={{ marginBottom: 6 }}>
-              {group.section && <div style={{ padding: '12px 24px 5px', fontSize: 10, fontWeight: 700, letterSpacing: '.1em', color: 'rgba(255,255,255,0.3)', textTransform: 'uppercase' }}>{group.section}</div>}
-              {group.items.filter((n) => flagOn(n.flag)).map((n) => (
+              {group.section && (
+                group.collapsible ? (
+                  <button onClick={() => toggleSection(group.section as string)} style={{ width: '100%', display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '12px 24px 5px', background: 'none', border: 'none', cursor: 'pointer', fontFamily: 'inherit' }}>
+                    <span style={{ fontSize: 10, fontWeight: 700, letterSpacing: '.1em', color: 'rgba(255,255,255,0.3)', textTransform: 'uppercase' }}>{group.section}</span>
+                    <span style={{ fontSize: 9, color: 'rgba(255,255,255,0.3)', transform: isOpen ? 'rotate(90deg)' : 'none', transition: 'transform .15s' }}>▶</span>
+                  </button>
+                ) : (
+                  <div style={{ padding: '12px 24px 5px', fontSize: 10, fontWeight: 700, letterSpacing: '.1em', color: 'rgba(255,255,255,0.3)', textTransform: 'uppercase' }}>{group.section}</div>
+                )
+              )}
+              {isOpen && group.items.filter((n) => flagOn(n.flag)).map((n) => (
                 <Link key={n.href} href={n.href} onClick={() => setSideOpen(false)} className={`ws-nav-item ${n.match(pathname) ? 'active' : ''}`}>
                   <span className="ws-nav-ico" style={{ fontSize: 15, textAlign: 'center' }}>{n.icon}</span>
                   {n.label}
                 </Link>
               ))}
             </div>
-          ))}
+          )})}
         </nav>
         <button onClick={logout} style={{ margin: 14, padding: '10px 14px', background: 'rgba(255,255,255,0.07)', border: '1px solid rgba(255,255,255,0.12)', borderRadius: 9, color: '#fff', fontSize: 13, fontWeight: 600, cursor: 'pointer', fontFamily: 'inherit' }}>Log out</button>
       </aside>

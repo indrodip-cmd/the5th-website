@@ -189,10 +189,40 @@ export async function listBoard(pipelineId?: string) {
       .in('opportunity_id', oppIds).neq('status', 'done').order('due_date', { ascending: true, nullsFirst: false })
     for (const t of tasks || []) if (t.opportunity_id && !nextTask.has(t.opportunity_id as string)) nextTask.set(t.opportunity_id as string, t)
   }
+
+  // Journey signals — so a card shows where the lead came from, whether they
+  // qualified/paid, and their next meeting WITHOUT opening the drawer, instead
+  // of that detail being buried on the contact's Journey tab only.
+  const contactIds = (opps || []).map((o) => (o.contact as Row | null)?.id).filter(Boolean) as string[]
+  const emails = (opps || []).map((o) => (o.contact as Row | null)?.email).filter(Boolean) as string[]
+  const signal = new Map<string, Row>()
+  if (emails.length) {
+    const { data: leads } = await db.from('vsl_leads').select('email,source,typeform_payload,created_at')
+      .in('email', emails.map((e) => e.toLowerCase())).order('created_at', { ascending: false })
+    for (const l of leads || []) {
+      const email = String(l.email).toLowerCase()
+      if (signal.has(email)) continue
+      const audit = (l.typeform_payload as Row)?.audit as Row | undefined
+      signal.set(email, { source: l.source, verdict: (audit?.verdict as string) || null, paid: !!(audit?.payment as Row)?.status })
+    }
+  }
+  const nextMeeting = new Map<string, Row>()
+  if (contactIds.length) {
+    const { data: meetings } = await db.from('crm_meetings').select('contact_id,starts_at,title')
+      .in('contact_id', contactIds).eq('status', 'upcoming').gte('starts_at', new Date().toISOString()).order('starts_at', { ascending: true })
+    for (const m of meetings || []) if (m.contact_id && !nextMeeting.has(m.contact_id as string)) nextMeeting.set(m.contact_id as string, m)
+  }
+
   const byStage = new Map<string, Row[]>()
   for (const o of opps || []) {
+    const contact = o.contact as Row | null
+    const contactWithSignal = contact ? {
+      ...contact,
+      signal: signal.get(String(contact.email || '').toLowerCase()) || null,
+      next_meeting: nextMeeting.get(contact.id as string) || null,
+    } : null
     const arr = byStage.get(o.stage_id as string) || []
-    arr.push({ ...o, next_task: nextTask.get(o.id as string) || null })
+    arr.push({ ...o, contact: contactWithSignal, next_task: nextTask.get(o.id as string) || null })
     byStage.set(o.stage_id as string, arr)
   }
   return {

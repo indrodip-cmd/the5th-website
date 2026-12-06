@@ -3,13 +3,21 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
 import {
-  T, Card, Button, Input, Select, Textarea, Field, Avatar, TagPill, EmptyState, Modal, Drawer,
+  T, Card, Button, Input, Select, Textarea, Field, Avatar, TagPill, Badge, EmptyState, Modal, Drawer,
   PageHeader, useAdminFetch, adminSend, fmtDate, money, leadBand, bandColor,
 } from '@/components/admin/ui'
 
 type Row = Record<string, unknown>
 interface Stage { id: string; name: string; color: string; opportunities: Opp[]; count: number; value: number; is_won?: boolean; is_lost?: boolean }
 interface Opp { id: string; name: string; value: number; currency: string; products: string[]; stage_id: string; contact: Row | null; next_task: Row | null }
+
+const SOURCE_ICON: Record<string, string> = { meta_ads: '📣', facebook: '📣', instagram: '📸', google: '🅖', organic: '🌱', referral: '🤝', direct: '🔗' }
+function sourceIcon(s: string | null | undefined): string { if (!s) return ''; const k = s.toLowerCase(); return SOURCE_ICON[k] || (k.includes('fb') || k.includes('meta') ? '📣' : k.includes('ig') ? '📸' : '🌐') }
+function meetingWhen(iso: string): string {
+  const d = new Date(iso); const now = new Date()
+  const sameDay = d.toDateString() === now.toDateString()
+  return (sameDay ? 'Today ' : d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' }) + ' ') + d.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' })
+}
 interface Board { pipeline: Row | null; stages: Stage[] }
 
 export default function PipelinePage() {
@@ -136,8 +144,10 @@ function OppCard({ opp, onDown, dragging }: { opp: Opp; onDown: (e: React.Pointe
   const c = opp.contact || {}
   const score = Number((c as Row).lead_score || 0)
   const b = leadBand(score)
+  const signal = (c as Row).signal as Row | null
+  const nextMeeting = (c as Row).next_meeting as Row | null
   return (
-    <div onPointerDown={onDown}
+    <div onPointerDown={onDown} className="a-card-interactive"
       style={{ background: '#fff', borderRadius: 10, border: `1px solid ${T.border}`, padding: 12, cursor: 'grab', boxShadow: '0 1px 3px rgba(0,0,0,0.05)', opacity: dragging ? 0.4 : 1, touchAction: 'none', userSelect: 'none' }}>
       <div style={{ display: 'flex', alignItems: 'center', gap: 9, marginBottom: 8 }}>
         <Avatar name={(c as Row).name as string} email={(c as Row).email as string} size={30} />
@@ -149,8 +159,15 @@ function OppCard({ opp, onDown, dragging }: { opp: Opp; onDown: (e: React.Pointe
       </div>
       <div style={{ fontSize: 13, fontWeight: 700, color: T.green }}>{money(opp.value, opp.currency)}</div>
       {opp.products?.length ? <div style={{ display: 'flex', gap: 5, flexWrap: 'wrap', marginTop: 7 }}>{opp.products.slice(0, 2).map((p) => <TagPill key={p} label={p} />)}</div> : null}
-      <div style={{ display: 'flex', justifyContent: 'space-between', marginTop: 9, fontSize: 11.5, color: T.muted }}>
-        <span>{(c as Row).call_booked ? '📅 booked' : ''}</span>
+      {(signal?.source || signal?.verdict || signal?.paid) ? (
+        <div style={{ display: 'flex', gap: 5, flexWrap: 'wrap', marginTop: 7 }}>
+          {signal?.source ? <span className="a-pill" style={{ background: '#f3f4f6', color: T.sub, fontSize: 10.5 }}>{sourceIcon(signal.source as string)} {String(signal.source)}</span> : null}
+          {signal?.verdict ? <Badge label={String(signal.verdict)} tone={String(signal.verdict).toLowerCase().includes('qualif') || String(signal.verdict).toLowerCase() === 'pass' ? 'good' : 'warn'} /> : null}
+          {signal?.paid ? <Badge label="Paid" tone="good" /> : null}
+        </div>
+      ) : null}
+      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: 9, fontSize: 11.5, color: T.muted }}>
+        <span>{nextMeeting ? `📅 ${meetingWhen(nextMeeting.starts_at as string)}` : (c as Row).call_booked ? '📅 booked' : ''}</span>
         <span>{opp.next_task ? `✓ ${(opp.next_task as Row).title as string}` : fmtDate((c as Row).last_activity_at as string)}</span>
       </div>
     </div>

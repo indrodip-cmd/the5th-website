@@ -193,6 +193,8 @@ export async function emitEvent(type: string, data: Ctx = {}): Promise<void> {
       // Also dispatch to the Automation Studio (3I.6) graph workflows. Dynamic
       // import breaks the events↔engine↔crm load cycle.
       try { const { dispatchEvent } = await import('@/lib/automation/engine'); await dispatchEvent(type, ctx) } catch (e) { console.error('studio dispatch failed', e) }
+      // Push to any external software subscribed to this event (3I.9).
+      try { const { dispatchWebhooks } = await import('@/lib/webhooks-out'); await dispatchWebhooks(type, ctx) } catch (e) { console.error('webhook dispatch failed', e) }
       // Smart stop rules (3I.8A.3): booked/purchased/unsubscribed → stop drips.
       if (['appointment_booked', 'purchase_recorded', 'opportunity_won', 'revenue_recorded'].includes(type) && ctx.email) {
         try { const { stopSequencesFor } = await import('@/lib/comm/campaigns'); await stopSequencesFor(String(ctx.email)) } catch (e) { console.error('smart-stop failed', e) }

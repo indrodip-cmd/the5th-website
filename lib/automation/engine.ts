@@ -203,7 +203,7 @@ async function finalize(runId: string, status: string, steps: Row[], vars: Row, 
   if (!opts.test && wf.id) {
     const inc = status === 'error' ? { fail_count: 1 } : { success_count: 1 }
     const { data: cur } = await db.from('automation_workflows').select('runs,success_count,fail_count').eq('id', wf.id).single()
-    await db.from('automation_workflows').update({ runs: Number(cur?.runs || 0) + 1, success_count: Number(cur?.success_count || 0) + (inc.success_count || 0), fail_count: Number(cur?.fail_count || 0) + (inc.fail_count || 0), last_run_at: new Date().toISOString(), last_status: status }).eq('id', wf.id)
+    await db.from('automation_workflows').update({ runs: Number(cur?.runs || 0) + 1, success_count: Number(cur?.success_count || 0) + (inc.success_count || 0), fail_count: Number(cur?.fail_count || 0) + (inc.fail_count || 0), last_run_at: new Date().toISOString(), last_status: status, last_error: status === 'error' ? (error || null) : null }).eq('id', wf.id)
   }
   return { runId, status, steps, costUsd: round(cost), error }
 }

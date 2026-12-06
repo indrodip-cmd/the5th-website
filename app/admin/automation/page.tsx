@@ -23,6 +23,27 @@ const statusColor: Record<string, string> = { published: '#16a34a', draft: '#6b7
 const pill = (s: string) => <span className="a-pill" style={{ background: `${statusColor[s] || '#6b7280'}1a`, color: statusColor[s] || '#6b7280' }}>{String(s).replace(/_/g, ' ')}</span>
 const uid = () => 'n' + Math.random().toString(36).slice(2, 8)
 
+/* Plain-English failure reasons — engine.ts returns raw action strings
+   ("no contact", "unknown action: x") or a stringified JS/Supabase error.
+   Translate the common ones so a non-technical reader knows what to fix,
+   instead of staring at "Error: duplicate key value violates...". */
+function humanizeError(raw: string): string {
+  const s = (raw || '').toLowerCase()
+  if (!s) return 'This step failed with no further detail.'
+  if (s === 'no contact' || s === 'no email') return 'No matching contact — the trigger data had no email to look up.'
+  if (s === 'no url') return 'This action needs a webhook URL and none was set.'
+  if (s.includes('missing sequence_id')) return 'Pick an email sequence for this step — none is set yet.'
+  if (s.startsWith('unknown action')) return `"${raw.split(':')[1]?.trim() || raw}" isn't a recognized action — check spelling in the step.`
+  if (s.includes('duplicate key') || s.includes('already exists')) return 'That record already exists — nothing to create.'
+  if (s.includes('foreign key') || s.includes('violates')) return 'The data this step needs doesn’t exist yet (a linked record is missing).'
+  if (s.includes('fetch failed') || s.includes('econnrefused') || s.includes('enotfound')) return 'Could not reach the destination URL — check it’s correct and online.'
+  if (s.includes('timeout') || s.includes('timed out')) return 'The step took too long and timed out — try again or simplify it.'
+  if (s.includes('rate limit') || s.includes('429')) return 'Hit a rate limit calling an external service — it will likely work on retry.'
+  if (s.includes('invalid json') || s.includes('unexpected token')) return 'A field has malformed data (invalid JSON) — check the step’s params.'
+  if (s.includes('permission') || s.includes('unauthorized') || s.includes('401') || s.includes('403')) return 'Not authorized to do this — check the connection/credentials for this action.'
+  return raw.replace(/^error:\s*/i, '').slice(0, 160)
+}
+
 const TABS = ['Workflows', 'Templates', 'Runs', 'Approvals'] as const
 type Tab = typeof TABS[number]
 
@@ -54,6 +75,7 @@ function newWorkflow(): Row { return { name: 'Untitled workflow', description: '
 function WorkflowsTab({ data, reload, onEdit }: { data?: { workflows: Row[] } | null; reload: () => void; onEdit: (w: Row) => void }) {
   const [desc, setDesc] = useState('')
   const [gen, setGen] = useState(false)
+  const [testResult, setTestResult] = useState<{ workflowName: string; run: Row } | null>(null)
   const wfs = data?.workflows || []
   const stat = (f: (w: Row) => boolean) => wfs.filter(f).length
   const runsTotal = wfs.reduce((s, w) => s + Number(w.runs || 0), 0)
@@ -68,7 +90,7 @@ function WorkflowsTab({ data, reload, onEdit }: { data?: { workflows: Row[] } | 
     catch (e) { alert(String(e instanceof Error ? e.message : e)) } finally { setGen(false) }
   }
   const toggle = async (w: Row) => { await adminSend('/api/admin/automation', 'POST', { action: 'toggle', id: w.id, status: w.status === 'published' ? 'paused' : 'published' }); reload() }
-  const test = async (w: Row) => { const r = await adminSend('/api/admin/automation', 'POST', { action: 'test', id: w.id, sample: { email: 'test@example.com', name: 'Test Lead', lead_score: 80, amount: 1500 } }) as Row; const run = r?.run as Row; alert(`Test: ${run?.status}\n${(run?.steps as Row[] || []).map((s) => `• ${s.type}: ${s.output || s.error || ''}`).join('\n').slice(0, 800)}`) }
+  const test = async (w: Row) => { const r = await adminSend('/api/admin/automation', 'POST', { action: 'test', id: w.id, sample: { email: 'test@example.com', name: 'Test Lead', lead_score: 80, amount: 1500 } }) as Row; setTestResult({ workflowName: w.name as string, run: r?.run as Row }) }
   const del = async (w: Row) => { if (!confirm(`Delete "${w.name}"?`)) return; await adminSend('/api/admin/automation', 'POST', { action: 'delete', id: w.id }); reload() }
 
   return (
@@ -102,6 +124,11 @@ function WorkflowsTab({ data, reload, onEdit }: { data?: { workflows: Row[] } | 
                   {wsucc + wfail > 0 ? <span>· {Math.round((wsucc / (wsucc + wfail)) * 100)}% ok</span> : null}
                   {w.last_run_at ? <span style={{ marginLeft: 'auto' }}>{fmtDate(w.last_run_at as string)}</span> : null}
                 </div>
+                {w.last_status === 'error' ? (
+                  <div style={{ fontSize: 12, color: T.danger, background: '#fef2f2', border: '1px solid #fecaca', borderRadius: 8, padding: '7px 10px', marginBottom: 10 }}>
+                    Last run failed — {humanizeError(String(w.last_error || ''))}
+                  </div>
+                ) : null}
                 <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
                   <Button onClick={() => onEdit(w)}>Edit</Button>
                   <Button variant="ghost" onClick={() => toggle(w)}>{w.status === 'published' ? 'Pause' : 'Publish'}</Button>
@@ -113,7 +140,36 @@ function WorkflowsTab({ data, reload, onEdit }: { data?: { workflows: Row[] } | 
           })}
         </div>
       )}
+      {testResult && <TestResultModal workflowName={testResult.workflowName} run={testResult.run} onClose={() => setTestResult(null)} />}
     </>
+  )
+}
+
+/* Inline test-run result — replaces the old alert() dump with the same
+   step-by-step view RunModal gives real executions, errors translated to
+   plain English, so "Test" actually tells you what to fix. */
+function TestResultModal({ workflowName, run, onClose }: { workflowName: string; run: Row; onClose: () => void }) {
+  const steps = (run?.steps as Row[]) || []
+  return (
+    <Modal open onClose={onClose} title={`Test run — ${workflowName}`}>
+      <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 14 }}>
+        {pill((run?.status as string) || 'test')}
+        <span style={{ fontSize: 12, color: T.muted }}>{money(Number(run?.cost_usd || 0))} · ran against sample data, nothing real was sent.</span>
+      </div>
+      {steps.length === 0 ? <EmptyState title="No steps ran" /> : (
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+          {steps.map((s, i) => (
+            <div key={i} style={{ borderLeft: `2px solid ${s.ok === false ? '#dc2626' : (NODE_META[s.type as string]?.color || T.border)}`, paddingLeft: 10 }}>
+              <div style={{ fontSize: 12.5, fontWeight: 600, color: T.ink }}>{NODE_META[s.type as string]?.icon} {s.type as string}{s.action ? ` · ${s.action}` : ''}</div>
+              <div style={{ fontSize: 12.5, color: s.ok === false ? T.danger : T.sub, marginTop: 2 }}>
+                {s.ok === false ? humanizeError(String(s.error || '')) : String(s.output || '').slice(0, 300)}
+              </div>
+            </div>
+          ))}
+        </div>
+      )}
+      <div style={{ marginTop: 16, textAlign: 'right' }}><Button variant="ghost" onClick={onClose}>Close</Button></div>
+    </Modal>
   )
 }
 
@@ -122,6 +178,7 @@ function Builder({ workflow, catalogs, onClose, onSaved }: { workflow: Row; cata
   const [wf, setWf] = useState<Row>(JSON.parse(JSON.stringify(workflow)))
   const [busy, setBusy] = useState('')
   const [openNode, setOpenNode] = useState<string | null>(null)
+  const [testResult, setTestResult] = useState<Row | null>(null)
   const nodes = ((wf.graph as Row)?.nodes as Row[]) || []
   const setNodes = (ns: Row[]) => setWf({ ...wf, graph: { nodes: ns } })
   const trigger = (wf.trigger as Row) || { type: 'manual', config: {} }
@@ -147,7 +204,8 @@ function Builder({ workflow, catalogs, onClose, onSaved }: { workflow: Row; cata
   const test = async () => {
     if (!wf.id) { await save(); return }
     setBusy('test')
-    try { const r = await adminSend('/api/admin/automation', 'POST', { action: 'test', id: wf.id, sample: { email: 'test@example.com', name: 'Test Lead', lead_score: 80, amount: 1500, interest: 'coaching' } }) as Row; const run = r?.run as Row; alert(`Test: ${run?.status}\n${(run?.steps as Row[] || []).map((s) => `• ${s.type}: ${String(s.output || s.error || '').slice(0, 120)}`).join('\n')}`) }
+    try { const r = await adminSend('/api/admin/automation', 'POST', { action: 'test', id: wf.id, sample: { email: 'test@example.com', name: 'Test Lead', lead_score: 80, amount: 1500, interest: 'coaching' } }) as Row; setTestResult(r?.run as Row) }
+    catch (e) { alert(String(e instanceof Error ? e.message : e)) }
     finally { setBusy('') }
   }
 
@@ -197,6 +255,22 @@ function Builder({ workflow, catalogs, onClose, onSaved }: { workflow: Row; cata
           ))}
         </div>
       </div>
+      {testResult && (
+        <div style={{ marginTop: 14, borderTop: `1px solid ${T.border}`, paddingTop: 14 }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 10 }}>
+            <span style={{ fontSize: 12.5, fontWeight: 700, color: T.ink }}>Test result</span>{pill((testResult.status as string) || 'test')}
+            <button onClick={() => setTestResult(null)} style={{ marginLeft: 'auto', background: 'none', border: 'none', color: T.muted, cursor: 'pointer', fontSize: 16 }}>×</button>
+          </div>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 8, maxHeight: 180, overflowY: 'auto' }}>
+            {((testResult.steps as Row[]) || []).map((s, i) => (
+              <div key={i} style={{ borderLeft: `2px solid ${s.ok === false ? '#dc2626' : (NODE_META[s.type as string]?.color || T.border)}`, paddingLeft: 9 }}>
+                <div style={{ fontSize: 12, fontWeight: 600, color: T.ink }}>{NODE_META[s.type as string]?.icon} {s.type as string}{s.action ? ` · ${s.action}` : ''}</div>
+                <div style={{ fontSize: 12, color: s.ok === false ? T.danger : T.sub }}>{s.ok === false ? humanizeError(String(s.error || '')) : String(s.output || '').slice(0, 220)}</div>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
       <div style={{ display: 'flex', gap: 8, marginTop: 16, borderTop: `1px solid ${T.border}`, paddingTop: 14 }}>
         <Button disabled={!!busy} onClick={() => save(false)}>{busy === 'save' ? 'Saving…' : 'Save draft'}</Button>
         <Button disabled={!!busy} onClick={() => save(true)}>{busy === 'publish' ? 'Publishing…' : 'Save & publish'}</Button>
@@ -362,7 +436,7 @@ function RunModal({ id, onClose }: { id: string; onClose: () => void }) {
           {(r.steps as Row[] || []).map((s, i) => (
             <div key={i} style={{ borderLeft: `2px solid ${s.ok === false ? '#dc2626' : (NODE_META[s.type as string]?.color || T.border)}`, paddingLeft: 10 }}>
               <div style={{ fontSize: 12.5, fontWeight: 600, color: T.ink }}>{NODE_META[s.type as string]?.icon} {s.type as string}{s.action ? ` · ${s.action}` : ''}</div>
-              <div style={{ fontSize: 12, color: s.ok === false ? '#dc2626' : T.sub, whiteSpace: 'pre-wrap' }}>{String(s.output || s.error || '').slice(0, 600)}</div>
+              <div style={{ fontSize: 12, color: s.ok === false ? T.danger : T.sub, whiteSpace: 'pre-wrap' }}>{s.ok === false ? humanizeError(String(s.error || '')) : String(s.output || '').slice(0, 600)}</div>
             </div>
           ))}
         </div>

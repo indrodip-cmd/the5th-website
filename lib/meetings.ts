@@ -11,6 +11,7 @@ import { resolveOrCreateContact, logActivity, createTask } from '@/lib/crm'
 import { ensurePrimaryOpportunity, moveOpportunityToStageKey } from '@/lib/sales'
 import { getBookingsOverview, type CalBooking } from '@/lib/calcom'
 import { fathomConfigured, listRecent } from '@/lib/fathom'
+import { scheduleEmailReminders, cancelEmailReminders, scheduleWhatsappReminders, cancelWhatsappReminders } from '@/lib/meeting-reminders'
 
 type Row = Record<string, unknown>
 
@@ -53,7 +54,9 @@ export async function upsertMeeting(m: MeetingInput): Promise<Row | null> {
     }
   }
 
-  // 3) upsert the meeting row
+  // 3) upsert the meeting row (track prior status, so a fresh booking can fire
+  //    appointment_booked exactly once — on creation or un-cancellation)
+  const { data: before } = await db.from('crm_meetings').select('status').eq('provider', m.provider).eq('external_id', m.external_id).maybeSingle()
   const durationMin = m.starts_at && m.ends_at ? Math.round((+new Date(m.ends_at) - +new Date(m.starts_at)) / 60000) : null
   const { data: meeting } = await db.from('crm_meetings').upsert({
     provider: m.provider, external_id: m.external_id, contact_id: contactId, opportunity_id: opportunityId,
@@ -84,6 +87,25 @@ export async function upsertMeeting(m: MeetingInput): Promise<Row | null> {
         reminderAt: m.starts_at, priority: 'high', owner: 'system',
       })
     }
+  }
+
+  // 6) attendee-facing reminders — email for every meeting with a starts_at;
+  //    WhatsApp only when the contact already has a phone and is opted in.
+  if (contactId && m.contactEmail && m.starts_at) {
+    if (m.status === 'upcoming') {
+      await scheduleEmailReminders(meetingId, m.contactEmail, m.contactName || null, m.title || 'your meeting', m.starts_at, m.join_url || null, m.timezone || null)
+      const phone = (contact?.whatsapp as string) || (contact?.phone as string) || ''
+      const tags = (contact?.tags as string[]) || []
+      if (phone && tags.includes('wa-optin')) await scheduleWhatsappReminders(meetingId, m.contactEmail, m.contactName || '', phone, m.starts_at)
+    } else {
+      await cancelEmailReminders(meetingId)
+      await cancelWhatsappReminders(meetingId)
+    }
+  }
+
+  // 7) fire appointment_booked exactly once — on creation, or re-booking after a cancellation
+  if (contactId && m.status === 'upcoming' && (!before || before.status !== 'upcoming')) {
+    emitEvent('appointment_booked', { contact_id: contactId, meeting_id: meetingId, provider: m.provider, starts_at: m.starts_at })
   }
 
   emitEvent('meeting_synced', { provider: m.provider, meeting_id: meetingId, contact_id: contactId })

@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import MetaPixel from './MetaPixel'
 
 /* India audit page: full share/SEO metadata (title, desc, OG, Twitter).
    The 1200x630 og:image is a current screenshot of this landing page's hero
@@ -52,6 +53,7 @@ export default function RoadmapAuditIndiaLayout({ children }: { children: React.
     <>
       <meta name="theme-color" content="#070A06" />
       <style dangerouslySetInnerHTML={{ __html: FUNNEL_CSS }} />
+      <MetaPixel />
       {children}
     </>
   )

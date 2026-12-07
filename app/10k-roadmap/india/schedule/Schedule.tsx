@@ -9,6 +9,7 @@ import Cal, { getCalApi } from '@calcom/embed-react'
 import { auditCalUrl, SCHEDULE, T } from '../config'
 import { Reveal, loadQualAnswers, getAuditId, useUtm } from '../../ui'
 import { track } from '../../track'
+import { pixelTrack } from '@/lib/meta-pixel'
 
 function parseCal(url: string): { calLink: string; namespace: string } {
   const calLink = url.replace(/^https?:\/\/(www\.)?cal\.com\//, '').replace(/\/+$/, '')
@@ -26,6 +27,8 @@ export default function Schedule() {
   })
   const [calReady, setCalReady] = useState(false)
   const [waConsent, setWaConsent] = useState(false)
+  // Meta Pixel: the schedule step is reached after the Razorpay payment, so this is the Purchase event (once per tab session).
+  useEffect(() => { pixelTrack('Purchase', { currency: 'INR', value: 199.0 }, 'purchase') }, [])
   const [waPhone, setWaPhone] = useState('')
   const [recordingConsent, setRecordingConsent] = useState(false)
   const [aiTrainingConsent, setAiTrainingConsent] = useState(false)

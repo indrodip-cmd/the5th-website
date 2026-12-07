@@ -7,6 +7,7 @@ import { useEffect, useState } from 'react'
 import { THANKYOU, LEGAL, T } from '../config'
 import { Fonts, Header, Footer, Btn, Reveal } from '../../ui'
 import { track } from '../../track'
+import { pixelTrack } from '@/lib/meta-pixel'
 
 type Booking = { start?: string; end?: string; timeZone?: string; meetingUrl?: string | null; name?: string }
 
@@ -56,6 +57,8 @@ function Countdown({ start }: { start: string }) {
 }
 
 export default function ThankYou() {
+  // Meta Pixel: booking confirmed (once per tab session).
+  useEffect(() => { pixelTrack('Schedule', undefined, 'schedule') }, [])
   const [b, setB] = useState<Booking | null>(null)
   const [tried, setTried] = useState(false)
   const [emailInput, setEmailInput] = useState('')

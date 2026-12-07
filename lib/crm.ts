@@ -78,11 +78,12 @@ export async function audit(
 /* Sources that describe internal bookkeeping, not an actual lead channel —
    never surfaced as a tag (every logActivity call resolves with source
    'activity', which would otherwise tag every contact with every touch). */
-const SOURCE_TAG_SKIP = new Set(['manual', 'activity', 'automation'])
+const SOURCE_TAG_SKIP = new Set(['manual', 'activity', 'automation', 'direct', 'none'])
 /* Auto-tag a contact with its acquisition channel (quiz, razorpay, newsletter,
    meta_ads, …) so "which lead came from where" is visible as a CRM tag on
-   every contact, with no per-entry-point wiring required. */
-async function tagBySource(contactId: string, source?: unknown) {
+   every contact, with no per-entry-point wiring required. Exported so the
+   identity engine (lib/identity.ts) can tag by real ad-click utm_source too. */
+export async function tagBySource(contactId: string, source?: unknown) {
   if (typeof source !== 'string') return
   const s = source.trim().toLowerCase()
   if (!s || SOURCE_TAG_SKIP.has(s)) return

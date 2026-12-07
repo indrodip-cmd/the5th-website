@@ -270,7 +270,7 @@ const SOURCE_ICON: Record<string, string> = {
   meta_ads: '📣', facebook: '📣', instagram: '📸', google: '🅖', organic: '🌱',
   referral: '🤝', direct: '🔗', quiz: '🧩', razorpay: '💳', newsletter: '✉️',
   research: '🔬', results_page: '📊', 'india-schedule': '🗓️', whatsapp: '💬',
-  typeform: '📝', website: '🌐',
+  typeform: '📝', website: '🌐', tiktok: '🎵', youtube: '▶️', linkedin: '💼', email: '✉️',
 }
 export function sourceIcon(s: string | null | undefined): string {
   if (!s) return ''

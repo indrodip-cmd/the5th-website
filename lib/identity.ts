@@ -11,7 +11,7 @@
    ───────────────────────────────────────────────────────────────────────── */
 import { getSupabaseAdmin } from '@/lib/supabase'
 import { emitEvent } from '@/lib/events'
-import { resolveOrCreateContact, logActivity, audit } from '@/lib/crm'
+import { resolveOrCreateContact, logActivity, audit, tagBySource } from '@/lib/crm'
 
 type Row = Record<string, unknown>
 
@@ -114,6 +114,9 @@ export async function applyTouchToContact(contactId: string, contact: Row | null
     if (!c?.utm_source && t.source) { patch.utm_source = t.source; patch.utm_medium = t.medium || null; patch.utm_campaign = t.campaign || null }
   }
   await db.from('crm_contacts').update(patch).eq('id', contactId)
+  // Tag the real ad/marketing channel (facebook, google, …) so it's visible
+  // and filterable in the CRM, not just buried in the utm_* columns.
+  if (t.source) await tagBySource(contactId, t.source)
   await db.from('crm_touchpoints').insert({
     contact_id: contactId, source: t.source || null, medium: t.medium || null, campaign: t.campaign || null,
     content: t.content || null, term: t.term || null, landing_page: t.landing_page || null, referrer: t.referrer || null,

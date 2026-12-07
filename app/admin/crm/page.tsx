@@ -8,7 +8,7 @@ import {
   PageHeader, useAdminFetch, adminSend, fmtDate, SourcePill,
 } from '@/components/admin/ui'
 
-const SOURCES = ['quiz', 'website', 'razorpay', 'newsletter', 'research', 'results_page', 'whatsapp', 'typeform', 'meta_ads', 'google', 'organic', 'referral', 'direct']
+const SOURCES = ['quiz', 'website', 'razorpay', 'newsletter', 'research', 'results_page', 'whatsapp', 'typeform', 'facebook', 'instagram', 'google', 'tiktok', 'youtube', 'linkedin', 'email', 'organic', 'referral']
 
 const PIPELINE = ['new', 'qualified', 'discovery', 'call_booked', 'call_completed', 'proposal', 'won', 'closed', 'lost', 'customer']
 const LIFECYCLE = ['lead', 'mql', 'sql', 'opportunity', 'customer', 'evangelist']

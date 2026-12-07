@@ -27,6 +27,7 @@ export const ACTION_TYPES = [
   'move_stage', 'add_tag', 'update_score', 'recommend_product', 'notify', 'log', 'trigger_webhook',
   'send_email', 'send_sms',   // via the Communication Engine (Tool Registry)
   'enroll_sequence',          // drip: enroll the contact into an email sequence
+  'whop_lookup_member',       // first real external-app action — reads our Whop sync, no apps-marketplace required
 ]
 
 // ── Variable interpolation: {{path.to.value}} ──
@@ -116,6 +117,18 @@ async function runAction(name: string, params: Row, vars: Row): Promise<string> 
       const { enrollContact } = await import('@/lib/comm/campaigns')
       const r = await enrollContact(String(p.sequence_id), { email })
       return r.ok ? 'enrolled' : (r.error || 'enroll failed')
+    }
+    case 'whop_lookup_member': {
+      if (!email) return 'no email'
+      const { whopConfigured } = await import('@/lib/connectors/whop')
+      if (!whopConfigured()) return 'whop not connected'
+      const id = await contactIdByEmail(email)
+      let member: Row | null = null
+      if (id) { const { data } = await db.from('whop_members').select('*').eq('contact_id', id).order('synced_at', { ascending: false }).limit(1).maybeSingle(); member = data || null }
+      if (!member) { const { data } = await db.from('whop_members').select('*').eq('email', email.toLowerCase()).order('synced_at', { ascending: false }).limit(1).maybeSingle(); member = data || null }
+      const outKey = String(p.output || 'whop_member')
+      vars[outKey] = member ? { status: member.derived_status, access_level: member.access_level, ltv: member.usd_total_spent } : { status: 'not_found' }
+      return member ? `Whop status: ${member.derived_status}` : 'No Whop membership found for this email'
     }
     default: {
       const tool = getRegistered(name)

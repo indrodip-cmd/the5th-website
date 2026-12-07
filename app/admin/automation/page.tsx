@@ -38,6 +38,7 @@ const ACTION_META: Record<string, { icon: string; label: string }> = {
   send_email: { icon: '📧', label: 'Send email' },
   send_sms: { icon: '💬', label: 'Send SMS' },
   enroll_sequence: { icon: '📬', label: 'Enroll in sequence' },
+  whop_lookup_member: { icon: '🟣', label: 'Look up Whop membership' },
 }
 function actionMeta(name: string) { return ACTION_META[name] || { icon: '▶', label: name ? name.replace(/_/g, ' ') : 'Choose an action' } }
 const statusColor: Record<string, string> = { published: '#16a34a', draft: '#6b7280', paused: '#d97706', success: '#16a34a', error: '#dc2626', awaiting_approval: '#d97706', scheduled: '#0369a1', running: '#0369a1', test: '#7c3aed' }

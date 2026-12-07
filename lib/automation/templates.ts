@@ -71,6 +71,17 @@ export const TEMPLATES: Template[] = [
     ] },
   },
   {
+    key: 'refund_whop_check', name: 'Refund → Check Whop Membership', category: 'revenue', icon: '🟣',
+    description: 'On a refund, look up the customer\'s current Whop membership status and notify you — so you can decide whether to revoke access.',
+    trigger: { type: 'refund_recorded', config: {} },
+    graph: { nodes: [
+      n('t', 'trigger'),
+      n('lookup', 'action', { action: 'whop_lookup_member', params: { output: 'whop_member' } }),
+      n('notify', 'notify', { title: 'Refund — check Whop access', body: '{{email}} was refunded. Whop status: {{whop_member.status}}. Revoke their access if still active.' }),
+      n('end', 'end'),
+    ] },
+  },
+  {
     key: 'quiz_lead_followup', name: 'Quiz Lead → Instant Follow-up Task', category: 'sales', icon: '🧩',
     description: 'When a new contact comes in tagged from the quiz funnel, create a same-day follow-up task — swap the "source" condition to target any channel (ad, typeform, referral…).',
     trigger: { type: 'contact_created', config: { conditions: [{ field: 'source', op: 'eq', value: 'quiz' }], match: 'all' } },

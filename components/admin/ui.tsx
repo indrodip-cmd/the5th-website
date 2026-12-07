@@ -119,12 +119,12 @@ export function Drawer({ open, onClose, children, width }: { open: boolean; onCl
 }
 
 // ── Modal ──
-export function Modal({ open, onClose, title, children }: { open: boolean; onClose: () => void; title?: string; children: React.ReactNode }) {
+export function Modal({ open, onClose, title, children, width }: { open: boolean; onClose: () => void; title?: string; children: React.ReactNode; width?: string }) {
   if (!open) return null
   return (
     <>
       <div className="a-overlay" onClick={onClose} />
-      <div className="a-modal">
+      <div className="a-modal" style={width ? { width } : undefined}>
         {title && <div style={{ padding: '18px 22px', borderBottom: `1px solid ${T.border}`, fontWeight: 700, fontSize: 16, color: T.ink }}>{title}</div>}
         <div style={{ padding: 22 }}>{children}</div>
       </div>

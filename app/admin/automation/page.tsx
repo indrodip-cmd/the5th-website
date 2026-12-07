@@ -12,16 +12,38 @@ interface Catalogs { triggers: string[]; actions: string[]; conditionFields: str
 const NODE_META: Record<string, { icon: string; label: string; color: string }> = {
   trigger: { icon: '⚡', label: 'Trigger', color: '#C9A84C' },
   condition: { icon: '⑃', label: 'Condition', color: '#0369a1' },
-  ai: { icon: '✦', label: 'AI', color: '#7c3aed' },
+  ai: { icon: '✦', label: 'AI step', color: '#7c3aed' },
   action: { icon: '▶', label: 'Action', color: '#16a34a' },
   notify: { icon: '🔔', label: 'Notify', color: '#d97706' },
   delay: { icon: '⏱', label: 'Delay', color: '#6b7280' },
   approval: { icon: '✋', label: 'Approval', color: '#dc2626' },
   end: { icon: '■', label: 'End', color: '#9ca3af' },
 }
+// Every workflow here runs directly against our own CRM/data — there's no app
+// marketplace to connect to, so each concrete action gets its own icon instead
+// (the closest thing we have to Zapier's per-app icon on a step card).
+const ACTION_META: Record<string, { icon: string; label: string }> = {
+  create_contact: { icon: '👤', label: 'Create contact' },
+  update_contact: { icon: '✏️', label: 'Update contact' },
+  create_task: { icon: '✅', label: 'Create task' },
+  add_note: { icon: '📝', label: 'Add note' },
+  create_opportunity: { icon: '💰', label: 'Create opportunity' },
+  move_stage: { icon: '🔀', label: 'Move pipeline stage' },
+  add_tag: { icon: '🏷️', label: 'Add tag' },
+  update_score: { icon: '📈', label: 'Update lead score' },
+  recommend_product: { icon: '🛍️', label: 'Recommend product' },
+  notify: { icon: '🔔', label: 'Notify' },
+  log: { icon: '🧾', label: 'Log' },
+  trigger_webhook: { icon: '🔗', label: 'Call a webhook' },
+  send_email: { icon: '📧', label: 'Send email' },
+  send_sms: { icon: '💬', label: 'Send SMS' },
+  enroll_sequence: { icon: '📬', label: 'Enroll in sequence' },
+}
+function actionMeta(name: string) { return ACTION_META[name] || { icon: '▶', label: name ? name.replace(/_/g, ' ') : 'Choose an action' } }
 const statusColor: Record<string, string> = { published: '#16a34a', draft: '#6b7280', paused: '#d97706', success: '#16a34a', error: '#dc2626', awaiting_approval: '#d97706', scheduled: '#0369a1', running: '#0369a1', test: '#7c3aed' }
 const pill = (s: string) => <span className="a-pill" style={{ background: `${statusColor[s] || '#6b7280'}1a`, color: statusColor[s] || '#6b7280' }}>{String(s).replace(/_/g, ' ')}</span>
 const uid = () => 'n' + Math.random().toString(36).slice(2, 8)
+function prettyTrigger(t: string): string { return (t || '').replace(/_/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase()) }
 
 /* Plain-English failure reasons — engine.ts returns raw action strings
    ("no contact", "unknown action: x") or a stringified JS/Supabase error.
@@ -174,6 +196,49 @@ function TestResultModal({ workflowName, run, onClose }: { workflowName: string;
 }
 
 // ── Visual builder ──
+function Rail() { return <div style={{ display: 'flex', justifyContent: 'center' }}><div style={{ width: 2, height: 16, background: T.border }} /></div> }
+function AddMenu({ atIdx, onAdd }: { atIdx: number; onAdd: (type: string, atIdx: number) => void }) {
+  return (
+    <div style={{ display: 'flex', justifyContent: 'center' }}>
+      <details style={{ position: 'relative' }}>
+        <summary style={{ listStyle: 'none', cursor: 'pointer', width: 30, height: 30, borderRadius: '50%', border: `2px solid ${T.border}`, background: '#fff', color: T.sub, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 16, fontWeight: 700 }}>＋</summary>
+        <div style={{ position: 'absolute', zIndex: 5, left: '50%', transform: 'translateX(-50%)', marginTop: 4, background: '#fff', border: `1px solid ${T.border}`, borderRadius: 10, boxShadow: '0 10px 30px rgba(0,0,0,.15)', padding: 6, display: 'flex', flexDirection: 'column', gap: 2, minWidth: 150 }}>
+          {['condition', 'ai', 'action', 'notify', 'delay', 'approval'].map((t) => (
+            <button key={t} onClick={(e) => { onAdd(t, atIdx); (e.currentTarget.closest('details') as HTMLDetailsElement).open = false }} style={{ display: 'flex', gap: 8, alignItems: 'center', border: 'none', background: 'none', padding: '7px 9px', borderRadius: 7, cursor: 'pointer', fontSize: 13, color: T.text, textAlign: 'left' }}>
+              <StepAvatar icon={NODE_META[t].icon} color={NODE_META[t].color} size={22} />{NODE_META[t].label}
+            </button>
+          ))}
+        </div>
+      </details>
+    </div>
+  )
+}
+function TriggerCard({ trigger, setTrigger, catalogs, open, onToggle }: { trigger: Row; setTrigger: (t: Row) => void; catalogs: Catalogs; open: boolean; onToggle: () => void }) {
+  const cfg = (trigger.config as Row) || {}
+  const set = (k: string, v: unknown) => setTrigger({ ...trigger, config: { ...cfg, [k]: v } })
+  const conds = (cfg.conditions as Row[]) || []
+  const meta = NODE_META.trigger
+  return (
+    <div style={{ border: `1px solid ${open ? meta.color : T.border}`, borderRadius: 14, overflow: 'hidden', background: '#fff', boxShadow: open ? T.shadow.sm : undefined }}>
+      <div onClick={onToggle} style={{ display: 'flex', alignItems: 'center', gap: 12, padding: '12px 14px', cursor: 'pointer' }}>
+        <StepAvatar icon={meta.icon} color={meta.color} />
+        <div style={{ flex: 1, minWidth: 0 }}>
+          <div style={{ fontSize: 10.5, fontWeight: 700, color: T.muted, textTransform: 'uppercase', letterSpacing: '.04em' }}>Step 1 · Trigger</div>
+          <div style={{ fontSize: 13.5, fontWeight: 700, color: T.ink }}>{prettyTrigger(trigger.type as string)}</div>
+          <div style={{ fontSize: 11.5, color: T.muted }}>{conds.length ? `${conds.length} filter condition(s)` : 'Starts the workflow — no filter set'}</div>
+        </div>
+        <span style={{ color: open ? meta.color : T.muted, fontSize: 12 }}>{open ? '▲' : '▼'}</span>
+      </div>
+      {open && (
+        <div style={{ padding: '4px 14px 14px', borderTop: `1px solid ${T.border}` }}>
+          <L label="Trigger event"><select className="a-input" value={trigger.type as string} onChange={(e) => setTrigger({ ...trigger, type: e.target.value })}>{catalogs.triggers.map((t) => <option key={t} value={t}>{prettyTrigger(t)}</option>)}</select></L>
+          <div style={{ fontSize: 11, fontWeight: 700, color: T.sub, textTransform: 'uppercase', letterSpacing: '.03em', marginBottom: 4 }}>Only run when… (optional)</div>
+          <ConditionEditor cfg={cfg} set={set} catalogs={catalogs} />
+        </div>
+      )}
+    </div>
+  )
+}
 function Builder({ workflow, catalogs, onClose, onSaved }: { workflow: Row; catalogs: Catalogs; onClose: () => void; onSaved: () => void }) {
   const [wf, setWf] = useState<Row>(JSON.parse(JSON.stringify(workflow)))
   const [busy, setBusy] = useState('')
@@ -209,51 +274,37 @@ function Builder({ workflow, catalogs, onClose, onSaved }: { workflow: Row; cata
     finally { setBusy('') }
   }
 
-  const AddMenu = ({ atIdx }: { atIdx: number }) => (
-    <div style={{ display: 'flex', justifyContent: 'center', margin: '2px 0' }}>
-      <details style={{ position: 'relative' }}>
-        <summary style={{ listStyle: 'none', cursor: 'pointer', width: 26, height: 26, borderRadius: '50%', border: `1px dashed ${T.border}`, color: T.sub, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 15 }}>＋</summary>
-        <div style={{ position: 'absolute', zIndex: 5, left: '50%', transform: 'translateX(-50%)', marginTop: 4, background: '#fff', border: `1px solid ${T.border}`, borderRadius: 10, boxShadow: '0 10px 30px rgba(0,0,0,.15)', padding: 6, display: 'flex', flexDirection: 'column', gap: 2, minWidth: 130 }}>
-          {['condition', 'ai', 'action', 'notify', 'delay', 'approval'].map((t) => (
-            <button key={t} onClick={(e) => { addNode(t, atIdx); (e.currentTarget.closest('details') as HTMLDetailsElement).open = false }} style={{ display: 'flex', gap: 8, alignItems: 'center', border: 'none', background: 'none', padding: '7px 9px', borderRadius: 7, cursor: 'pointer', fontSize: 13, color: T.text, textAlign: 'left' }}>
-              <span style={{ color: NODE_META[t].color }}>{NODE_META[t].icon}</span>{NODE_META[t].label}
-            </button>
-          ))}
-        </div>
-      </details>
-    </div>
-  )
-
   return (
-    <Modal open onClose={onClose} title={(wf.id ? 'Edit' : 'New') + ' workflow'}>
-      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1.15fr', gap: 20, minHeight: 420 }}>
-        {/* Meta + trigger */}
-        <div style={{ maxHeight: '64vh', overflowY: 'auto', paddingRight: 6 }}>
-          <L label="Name"><input className="a-input" value={wf.name as string} onChange={(e) => setWf({ ...wf, name: e.target.value })} /></L>
-          <L label="Description"><textarea className="a-input" style={{ minHeight: 48 }} value={(wf.description as string) || ''} onChange={(e) => setWf({ ...wf, description: e.target.value })} /></L>
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10 }}>
-            <L label="Category"><select className="a-input" value={wf.category as string} onChange={(e) => setWf({ ...wf, category: e.target.value })}>{['sales', 'crm', 'marketing', 'content', 'meetings', 'revenue', 'support', 'ai', 'custom'].map((c) => <option key={c}>{c}</option>)}</select></L>
-            <L label="Trigger"><select className="a-input" value={trigger.type as string} onChange={(e) => setTrigger({ ...trigger, type: e.target.value })}>{catalogs.triggers.map((t) => <option key={t} value={t}>{t}</option>)}</select></L>
-          </div>
-          <div style={{ fontSize: 11.5, color: T.muted, marginTop: 6 }}>Trigger fires the workflow. Add trigger-level conditions on the trigger node below, or gate steps with a Condition node.</div>
-        </div>
+    <Modal open onClose={onClose} title={(wf.id ? 'Edit' : 'New') + ' workflow'} width="min(640px, 94vw)">
+      <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 4 }}>
+        <input className="a-input" style={{ fontSize: 16, fontWeight: 800, flex: 1, border: 'none', padding: '4px 0' }} value={wf.name as string} onChange={(e) => setWf({ ...wf, name: e.target.value })} placeholder="Untitled workflow" />
+        {pill((wf.status as string) || 'draft')}
+      </div>
+      <textarea className="a-input" style={{ minHeight: 36, fontSize: 12.5, marginBottom: 10 }} value={(wf.description as string) || ''} onChange={(e) => setWf({ ...wf, description: e.target.value })} placeholder="What does this workflow do?" />
+      <div style={{ display: 'grid', gridTemplateColumns: '1fr', gap: 10, marginBottom: 14 }}>
+        <L label="Category"><select className="a-input" value={wf.category as string} onChange={(e) => setWf({ ...wf, category: e.target.value })}>{['sales', 'crm', 'marketing', 'content', 'meetings', 'revenue', 'support', 'ai', 'custom'].map((c) => <option key={c}>{c}</option>)}</select></L>
+      </div>
+      <div style={{ fontSize: 11, color: T.muted, background: '#f7f8fa', borderRadius: 8, padding: '7px 10px', marginBottom: 14 }}>
+        No app marketplace here — every step below runs directly against your own CRM. Connect what it should do manually, step by step.
+      </div>
 
-        {/* Flow */}
-        <div style={{ maxHeight: '64vh', overflowY: 'auto' }}>
-          {nodes.map((node, i) => (
+      {/* Flow */}
+      <div style={{ maxHeight: '58vh', overflowY: 'auto', padding: '2px 2px' }}>
+        <TriggerCard trigger={trigger} setTrigger={setTrigger} catalogs={catalogs} open={openNode === 'trigger'} onToggle={() => setOpenNode(openNode === 'trigger' ? null : 'trigger')} />
+        {nodes.map((node, i) => {
+          if (node.type === 'trigger' || node.type === 'end') return null
+          return (
             <div key={node.id as string}>
-              <NodeCard node={node} open={openNode === node.id} onToggle={() => setOpenNode(openNode === node.id ? null : node.id as string)}
+              <Rail /><AddMenu atIdx={i} onAdd={addNode} /><Rail />
+              <NodeCard node={node} step={i + 1} open={openNode === node.id} onToggle={() => setOpenNode(openNode === node.id ? null : node.id as string)}
                 onChange={(cfg) => updateNode(node.id as string, cfg)} onRemove={() => removeNode(node.id as string)}
-                canRemove={node.type !== 'trigger' && node.type !== 'end'} catalogs={catalogs} triggerType={trigger.type as string}
+                canRemove catalogs={catalogs} triggerType={trigger.type as string}
                 onMoveUp={() => move(i, -1)} onMoveDown={() => move(i, 1)} />
-              {i < nodes.length - 1 && <>
-                <div style={{ display: 'flex', justifyContent: 'center' }}><div style={{ width: 2, height: 10, background: T.border }} /></div>
-                <AddMenu atIdx={i + 1} />
-                <div style={{ display: 'flex', justifyContent: 'center' }}><div style={{ width: 2, height: 10, background: T.border }} /></div>
-              </>}
             </div>
-          ))}
-        </div>
+          )
+        })}
+        <Rail /><AddMenu atIdx={nodes.length - 1} onAdd={addNode} /><Rail />
+        <div style={{ textAlign: 'center', fontSize: 11.5, color: T.muted }}>● Workflow ends</div>
       </div>
       {testResult && (
         <div style={{ marginTop: 14, borderTop: `1px solid ${T.border}`, paddingTop: 14 }}>
@@ -291,24 +342,35 @@ function defaultConfig(type: string): Row {
   return {}
 }
 
-function NodeCard({ node, open, onToggle, onChange, onRemove, canRemove, catalogs, onMoveUp, onMoveDown }: { node: Row; open: boolean; onToggle: () => void; onChange: (c: Row) => void; onRemove: () => void; canRemove: boolean; catalogs: Catalogs; triggerType: string; onMoveUp: () => void; onMoveDown: () => void }) {
+// Round, colored icon avatar — the closest thing to an "app icon" on a step
+// card when every step runs against our own CRM instead of a third-party app.
+function StepAvatar({ icon, color, size = 34 }: { icon: string; color: string; size?: number }) {
+  return <div style={{ width: size, height: size, borderRadius: '50%', background: color, color: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: size * 0.46, flexShrink: 0 }}>{icon}</div>
+}
+function NodeCard({ node, step, open, onToggle, onChange, onRemove, canRemove, catalogs, onMoveUp, onMoveDown }: { node: Row; step: number; open: boolean; onToggle: () => void; onChange: (c: Row) => void; onRemove: () => void; canRemove: boolean; catalogs: Catalogs; triggerType: string; onMoveUp: () => void; onMoveDown: () => void }) {
   const meta = NODE_META[node.type as string] || NODE_META.action
   const cfg = (node.config as Row) || {}
+  const isAction = node.type === 'action'
+  const am = isAction ? actionMeta(cfg.action as string) : null
+  const icon = am ? am.icon : meta.icon
+  const title = am ? am.label : meta.label
   return (
-    <div style={{ border: `1px solid ${open ? meta.color : T.border}`, borderRadius: 12, overflow: 'hidden', background: '#fff' }}>
-      <div onClick={canRemove ? onToggle : undefined} style={{ display: 'flex', alignItems: 'center', gap: 10, padding: '11px 13px', cursor: canRemove ? 'pointer' : 'default', borderLeft: `3px solid ${meta.color}` }}>
-        <span style={{ color: meta.color, fontSize: 15 }}>{meta.icon}</span>
+    <div style={{ border: `1px solid ${open ? meta.color : T.border}`, borderRadius: 14, overflow: 'hidden', background: '#fff', boxShadow: open ? T.shadow.sm : undefined }}>
+      <div onClick={canRemove ? onToggle : undefined} style={{ display: 'flex', alignItems: 'center', gap: 12, padding: '12px 14px', cursor: canRemove ? 'pointer' : 'default' }}>
+        <StepAvatar icon={icon} color={meta.color} />
         <div style={{ flex: 1, minWidth: 0 }}>
-          <div style={{ fontSize: 13.5, fontWeight: 700, color: T.ink }}>{meta.label}</div>
+          <div style={{ fontSize: 10.5, fontWeight: 700, color: T.muted, textTransform: 'uppercase', letterSpacing: '.04em' }}>Step {step} · {meta.label}</div>
+          <div style={{ fontSize: 13.5, fontWeight: 700, color: T.ink, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{title}</div>
           <div style={{ fontSize: 11.5, color: T.muted, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{summarize(node)}</div>
         </div>
+        {canRemove && <span style={{ color: open ? meta.color : T.muted, fontSize: 12, marginRight: 2 }}>{open ? '▲' : '▼'}</span>}
         {canRemove && <>
           <button onClick={(e) => { e.stopPropagation(); onMoveUp() }} style={miniBtn}>↑</button>
           <button onClick={(e) => { e.stopPropagation(); onMoveDown() }} style={miniBtn}>↓</button>
           <button onClick={(e) => { e.stopPropagation(); onRemove() }} style={{ ...miniBtn, color: T.danger }}>✕</button>
         </>}
       </div>
-      {open && canRemove && <div style={{ padding: '4px 13px 13px', borderTop: `1px solid ${T.border}` }}><NodeEditor node={node} cfg={cfg} onChange={onChange} catalogs={catalogs} /></div>}
+      {open && canRemove && <div style={{ padding: '4px 14px 14px', borderTop: `1px solid ${T.border}` }}><NodeEditor node={node} cfg={cfg} onChange={onChange} catalogs={catalogs} /></div>}
     </div>
   )
 }
@@ -318,9 +380,9 @@ function summarize(node: Row): string {
   const c = (node.config as Row) || {}
   switch (node.type) {
     case 'trigger': return 'When the workflow trigger fires'
-    case 'condition': return `${((c.conditions as Row[]) || []).length} condition(s), match ${c.match || 'all'}`
+    case 'condition': return `Only continue if ${((c.conditions as Row[]) || []).length || 0} condition(s) match (${c.match || 'all'})`
     case 'ai': return String(c.prompt || '').slice(0, 60) || 'AI reasoning step'
-    case 'action': return `${c.action} ${JSON.stringify(c.params || {}).slice(0, 40)}`
+    case 'action': return actionMeta(c.action as string).label
     case 'notify': return String(c.title || 'Notification')
     case 'delay': return `Wait ${c.days || 0}d ${c.hours || 0}h ${c.minutes || 0}m`
     case 'approval': return String(c.title || 'Wait for human approval')
@@ -363,25 +425,27 @@ function NodeEditor({ node, cfg, onChange, catalogs }: { node: Row; cfg: Row; on
       <L label="Note (what to review — may use {{field}})"><textarea className="a-input" style={{ minHeight: 44 }} value={(cfg.note as string) || ''} onChange={(e) => set('note', e.target.value)} /></L>
     </>
   )
-  if (node.type === 'condition') {
-    const conds = (cfg.conditions as Row[]) || []
-    const setCond = (i: number, k: string, v: string) => set('conditions', conds.map((c, j) => j === i ? { ...c, [k]: v } : c))
-    return (
-      <>
-        <L label="Match"><select className="a-input" value={(cfg.match as string) || 'all'} onChange={(e) => set('match', e.target.value)}><option value="all">All (AND)</option><option value="any">Any (OR)</option></select></L>
-        {conds.map((c, i) => (
-          <div key={i} style={{ display: 'grid', gridTemplateColumns: '1fr 0.8fr 1fr auto', gap: 6, marginBottom: 6 }}>
-            <select className="a-input" value={c.field as string} onChange={(e) => setCond(i, 'field', e.target.value)}>{catalogs.conditionFields.map((f) => <option key={f}>{f}</option>)}</select>
-            <select className="a-input" value={c.op as string} onChange={(e) => setCond(i, 'op', e.target.value)}>{['eq', 'ne', 'gt', 'gte', 'lt', 'lte', 'contains', 'exists'].map((o) => <option key={o}>{o}</option>)}</select>
-            <input className="a-input" value={c.value as string} onChange={(e) => setCond(i, 'value', e.target.value)} />
-            <button style={miniBtn} onClick={() => set('conditions', conds.filter((_, j) => j !== i))}>✕</button>
-          </div>
-        ))}
-        <Button variant="ghost" onClick={() => set('conditions', [...conds, { field: 'lead_score', op: 'gte', value: '50' }])}>＋ Condition</Button>
-      </>
-    )
-  }
+  if (node.type === 'condition') return <ConditionEditor cfg={cfg} set={set} catalogs={catalogs} />
   return null
+}
+/* Shared by the Condition node and trigger-level filtering — "only run when…" */
+function ConditionEditor({ cfg, set, catalogs }: { cfg: Row; set: (k: string, v: unknown) => void; catalogs: Catalogs }) {
+  const conds = (cfg.conditions as Row[]) || []
+  const setCond = (i: number, k: string, v: string) => set('conditions', conds.map((c, j) => j === i ? { ...c, [k]: v } : c))
+  return (
+    <>
+      <L label="Match"><select className="a-input" value={(cfg.match as string) || 'all'} onChange={(e) => set('match', e.target.value)}><option value="all">All (AND)</option><option value="any">Any (OR)</option></select></L>
+      {conds.map((c, i) => (
+        <div key={i} style={{ display: 'grid', gridTemplateColumns: '1fr 0.8fr 1fr auto', gap: 6, marginBottom: 6 }}>
+          <select className="a-input" value={c.field as string} onChange={(e) => setCond(i, 'field', e.target.value)}>{catalogs.conditionFields.map((f) => <option key={f}>{f}</option>)}</select>
+          <select className="a-input" value={c.op as string} onChange={(e) => setCond(i, 'op', e.target.value)}>{['eq', 'ne', 'gt', 'gte', 'lt', 'lte', 'contains', 'exists'].map((o) => <option key={o}>{o}</option>)}</select>
+          <input className="a-input" value={c.value as string} onChange={(e) => setCond(i, 'value', e.target.value)} />
+          <button style={miniBtn} onClick={() => set('conditions', conds.filter((_, j) => j !== i))}>✕</button>
+        </div>
+      ))}
+      <Button variant="ghost" onClick={() => set('conditions', [...conds, { field: 'lead_score', op: 'gte', value: '50' }])}>＋ Condition</Button>
+    </>
+  )
 }
 function L({ label, children }: { label: string; children: React.ReactNode }) { return <label style={{ display: 'block', marginBottom: 10 }}><span style={{ fontSize: 11.5, fontWeight: 700, color: T.sub, textTransform: 'uppercase', letterSpacing: '.03em' }}>{label}</span><div style={{ marginTop: 4 }}>{children}</div></label> }
 

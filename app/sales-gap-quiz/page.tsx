@@ -1,68 +1,108 @@
 import Link from 'next/link'
 import Top from './Top'
+import StartLink from './StartLink'
+import HeroQuestion from './HeroQuestion'
 import { bookUrl } from '@/lib/sales-gap/config'
 import { DIMS } from '@/lib/sales-gap/content'
-import { DIM_IDS } from '@/lib/sales-gap/questions'
+import { DIM_IDS, QUESTIONS, Q_COUNT } from '@/lib/sales-gap/questions'
+
+const GETS: [string, string][] = [
+  ['Your Sales Gap Score', 'One score out of 100, plus how strong each of your six sales areas is.'],
+  ['Your biggest leak', 'The area costing you the most clients, in plain language, with the answers that flagged it.'],
+  ['Your numbers', 'Calls, show-ups, close rate and price turned into an estimate of what the gap costs you each month.'],
+  ['A branded PDF', 'Download it the moment you finish, and get a copy in your inbox.'],
+]
 
 export default function SalesGapLanding() {
   return (
     <>
       <Top />
-      <main>
-        <section className="sg-hero">
+      <main id="main">
+        <section className="hero" aria-labelledby="h1">
           <div className="sg-wrap">
-            <div className="sg-eyebrow">Free sales assessment for coaches and consultants</div>
-            <h1>What is killing your sales calls?</h1>
-            <p className="sub">Answer 25 simple questions in about 3 minutes. Get your Sales Gap Score and a detailed, branded PDF showing exactly where your sales are leaking: how many calls you get, how many show up, how you diagnose, price and close, and what happens after.</p>
-            <div className="sg-cta-row">
-              <Link className="sg-btn" href="/sales-gap-quiz/start">Start the Sales Gap Quiz &rarr;</Link>
-              <a className="sg-btn ghost" href={bookUrl('landing-hero')} target="_blank" rel="noopener noreferrer">Or book a call now</a>
-            </div>
-            <div className="sg-meta"><span>25 questions</span><span>About 3 minutes</span><span>Instant PDF</span><span>No AI guesswork</span></div>
-          </div>
-        </section>
-
-        <section className="sg-sec alt">
-          <div className="sg-wrap">
-            <h2>What you get</h2>
-            <p className="lead">This is a full assessment, not a quick poll. You get your result the moment you finish, and a copy in your inbox.</p>
-            <div className="sg-grid">
-              <div className="sg-card"><div className="sg-num">01</div><h3>Your Sales Gap Score</h3><p>One score out of 100, plus how strong each of your six sales areas is.</p></div>
-              <div className="sg-card"><div className="sg-num">02</div><h3>Your biggest leak</h3><p>The single area costing you the most clients right now, in plain language, with the answers that flagged it.</p></div>
-              <div className="sg-card"><div className="sg-num">03</div><h3>Your numbers</h3><p>Calls, show-ups, close rate and price turned into an estimate of what the gap is costing you each month.</p></div>
-              <div className="sg-card"><div className="sg-num">04</div><h3>A branded PDF</h3><p>Download it instantly and get it by email. Share it, print it, work from it.</p></div>
+            <div className="hero__grid">
+              <div className="hero__text">
+                <h1 id="h1">What is killing your sales calls?</h1>
+                <p className="sg-lead">{Q_COUNT} questions, 3 minutes, and a branded PDF of where your sales leak.</p>
+                <div className="sg-cta-row">
+                  <StartLink className="sg-btn">Start the quiz</StartLink>
+                  <a className="sg-btn ghost" href={bookUrl('landing-hero')} target="_blank" rel="noopener noreferrer">Book a call</a>
+                </div>
+              </div>
+              <HeroQuestion />
             </div>
           </div>
         </section>
 
-        <section className="sg-sec">
-          <div className="sg-wrap">
-            <h2>Six places sales leak</h2>
-            <p className="lead">Most people blame their script. The real leak is usually somewhere earlier or later in the process. The quiz measures all six.</p>
-            <div className="sg-grid">
-              {DIM_IDS.map((id) => (
-                <div className="sg-card" key={id}><h3>{DIMS[id].name}</h3><p>{DIMS[id].what}</p></div>
-              ))}
+        <section className="sg-sec alt" aria-labelledby="gets">
+          <div className="sg-wrap sg-split">
+            <div className="sg-head">
+              <h2 id="gets">What the report gives you</h2>
+              <p className="sg-lead">A full assessment, not a quick poll.</p>
             </div>
+            <ol className="sg-rows">
+              {GETS.map(([t, d]) => (<li key={t}><h3>{t}</h3><p>{d}</p></li>))}
+            </ol>
           </div>
         </section>
 
-        <section className="sg-sec">
+        <section className="sg-sec" aria-labelledby="areas">
+          <div className="sg-wrap">
+            <div className="sg-head">
+              <h2 id="areas">Six places sales leak</h2>
+              <p className="sg-lead">Most people blame their script. The leak is usually earlier or later in the process.</p>
+            </div>
+            <table className="areas">
+              <caption className="sg-visually-hidden">The six sales areas the quiz measures</caption>
+              <thead><tr><th scope="col">Area</th><th scope="col">What it measures</th><th scope="col">Questions</th></tr></thead>
+              <tbody>
+                {DIM_IDS.map((id) => (
+                  <tr key={id}><td>{DIMS[id].name}</td><td>{DIMS[id].what}</td><td>{QUESTIONS.filter((q) => q.dim === id).length}</td></tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section className="sg-sec" aria-labelledby="split">
           <div className="sg-wrap">
             <div className="sg-dark">
-              <div className="sg-eyebrow" style={{ color: '#E8CF7A' }}>What is free, and what is on the call</div>
-              <h2 style={{ margin: '10px 0 14px' }}>The report shows the problem. The call fixes it.</h2>
-              <p style={{ maxWidth: 640, margin: '0 0 22px' }}>Your PDF names your biggest leaks, explains what each one is costing you and gives you starting fixes. The full fix plan, word-for-word scripts and your 30-day targets are unlocked on a Sales Gap Call with us.</p>
-              <div className="sg-cta-row">
-                <Link className="sg-btn" href="/sales-gap-quiz/start">Start the quiz &rarr;</Link>
-                <a className="sg-btn ghost" style={{ borderColor: '#E8CF7A', color: '#E8CF7A' }} href={bookUrl('landing-dark')} target="_blank" rel="noopener noreferrer">Book a call</a>
+              <h2 id="split" style={{ maxWidth: '20ch' }}>The report shows the problem. The call fixes it.</h2>
+              <div className="compare">
+                <div>
+                  <h3>In your PDF</h3>
+                  <ul>
+                    <li>Your biggest leaks and what each one costs you</li>
+                    <li>The answers that flagged them</li>
+                    <li>Two starting fixes for your biggest leak</li>
+                  </ul>
+                </div>
+                <div>
+                  <h3>On the call</h3>
+                  <ul>
+                    <li>The full fix plan for every leak</li>
+                    <li>Word-for-word scripts for the objections that cost you most</li>
+                    <li>A 30-day target and your first three actions</li>
+                  </ul>
+                </div>
               </div>
+            </div>
+          </div>
+        </section>
+
+        <section className="sg-sec alt" aria-labelledby="go">
+          <div className="sg-wrap sg-close">
+            <h2 id="go">Find your biggest leak today.</h2>
+            <div className="sg-cta-row">
+              <StartLink className="sg-btn">Start the quiz</StartLink>
+              <a className="sg-btn ghost" href={bookUrl('landing-close')} target="_blank" rel="noopener noreferrer">Book a call</a>
             </div>
           </div>
         </section>
       </main>
       <footer className="sg-foot">
-        &copy; 2026 The5th Global Consulting. Educational only, based on the answers you give. Not a guarantee of results. <Link href="/privacy">Privacy</Link> &middot; <Link href="/terms">Terms</Link>
+        <p>&copy; 2026 The5th Global Consulting. Educational only, based on the answers you give. Not a guarantee of results.</p>
+        <nav aria-label="Legal"><Link href="/privacy">Privacy</Link><Link href="/terms">Terms</Link></nav>
       </footer>
     </>
   )

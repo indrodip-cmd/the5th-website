@@ -10,7 +10,7 @@ const money = (n: number) => '$' + Math.round(n).toLocaleString('en-US')
 function Lock({ heading, items }: { heading: string; items: string[] }) {
   return (
     <div className="sg-lock">
-      <h4>&#128274; {heading}</h4>
+      <h4><svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><rect x="2.5" y="6" width="9" height="6.5" rx="1.5" fill="currentColor" /><path d="M4.5 6V4.5a2.5 2.5 0 0 1 5 0V6" stroke="currentColor" strokeWidth="1.4" /></svg>{heading}</h4>
       {items.map((t) => (<div className="item" key={t}><div className="t">{t}</div><span className="ph" style={{ width: '92%' }} /><span className="ph" style={{ width: '64%' }} /></div>))}
       <div style={{ marginTop: 14 }}><a className="sg-btn" href={bookUrl('results-lock')} target="_blank" rel="noopener noreferrer">Unlock on your Sales Gap Call &rarr;</a></div>
     </div>

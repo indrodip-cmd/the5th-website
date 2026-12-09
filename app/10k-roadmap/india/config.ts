@@ -433,25 +433,6 @@ export const THANKYOU = {
   },
 }
 
-/* ── Rejection ──────────────────────────────────────────────────────────────*/
-export const REJECT = {
-  headline: 'This probably isn’t the right next step, yet.',
-  sub: 'The Business Roadmap Audit is designed for professionals and business owners who already have a stable income base and are ready to solve a specific growth bottleneck.',
-  reasons: {
-    no_business: 'Based on your answers, you’re still building the foundation. If you’re not yet earning from a job or a business, there are earlier, better-fitting steps than a private strategy audit.',
-    income: 'Based on your answers, you’re not yet at a stable ₹50,000/month base. The audit is built for people with that foundation to build on, so there are earlier, better-fitting steps for you right now.',
-    free_advice: 'Based on your answers, you’re looking for free advice right now, and that’s completely fair. The audit is built for people ready to implement, so it wouldn’t create enough value for you today.',
-    default: 'Based on your answers, I don’t think we’d create enough value for you right now.',
-  } as Record<string, string>,
-  dontForce: 'Don’t force the next level before you’ve built the foundation.',
-  altHeading: 'A better next step',
-  altBody: 'Start with the free resources and the case studies, see exactly how experts fixed their bottleneck, then come back when you’re ready to implement.',
-  altCta: 'Explore the case studies',
-  altHref: '/results',
-  altCta2: 'Take the free growth diagnostic',
-  altHref2: '/quiz',
-}
-
 /* ── Legal (India jurisdiction) ─────────────────────────────────────────────*/
 export const LEGAL = {
   earnings:

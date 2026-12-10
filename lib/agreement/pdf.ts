@@ -12,7 +12,8 @@ const W = 612, H = 792, M = 60
 
 export interface SignedAgreement {
   id: string; name: string; email: string; signedAt: Date; ticks: string[]
-  signatureType: 'typed' | 'drawn'; signatureText: string; signaturePng?: string | null; ip?: string | null
+  signatureType: 'typed' | 'drawn'; signatureText: string; signaturePng?: string | null; ip?: string | null; region?: string | null
+  address?: { address_line1?: string | null; address_line2?: string | null; city?: string | null; state?: string | null; postal_code?: string | null; country?: string | null }
 }
 
 const img = (n: string): Buffer | null => { try { return fs.readFileSync(path.join(IMG_DIR, n)) } catch { return null } }
@@ -63,20 +64,23 @@ export async function buildAgreementPdf(a: SignedAgreement): Promise<Buffer> {
   if (logoWhite) doc.image(logoWhite, M, 40, { height: 30 })
   text('AGREEMENT', M, 96, { font: 'semi', size: 8, color: C.gold, spacing: 2.4 })
   text(TITLE, M, 112, { font: 'serifb', size: 27, color: C.white, width: CW, gap: 1 })
-  y = 218
+  y = 214
 
   /* Parties summary card */
-  doc.roundedRect(M, y, CW, 86, 8).fill(C.white)
-  doc.roundedRect(M, y, CW, 86, 8).lineWidth(0.7).strokeColor(C.line).stroke()
+  doc.roundedRect(M, y, CW, 124, 8).fill(C.white)
+  doc.roundedRect(M, y, CW, 124, 8).lineWidth(0.7).strokeColor(C.line).stroke()
   const col = (label: string, val: string, x: number, yy: number, w: number) => {
     text(label.toUpperCase(), x, yy, { font: 'semi', size: 7, color: C.goldDeep, spacing: 1.4, width: w })
     text(val, x, yy + 12, { font: 'semi', size: 10.5, color: C.ink, width: w })
   }
   col('Participant', a.name, M + 18, y + 16, 230)
   col('Email', a.email, M + 270, y + 16, 200)
-  col('Signed on', dateStr, M + 18, y + 52, 230)
-  col('Version', `${VERSION}  ·  ${a.id.slice(0, 8).toUpperCase()}`, M + 270, y + 52, 200)
-  y += 112
+  col('Signed on', `${dateStr}  ·  v${VERSION}`, M + 18, y + 52, 230)
+  col('Country / region', a.region || 'Not stated', M + 270, y + 52, 200)
+  const ad = a.address
+  const addrStr = ad ? [ad.address_line1, ad.address_line2, [ad.city, ad.state].filter(Boolean).join(', '), ad.postal_code, ad.country].filter(Boolean).join(', ') : ''
+  col('Address', addrStr || 'Not stated', M + 18, y + 88, CW - 36)
+  y += 150
 
   /* Clauses */
   CLAUSES.forEach((c, i) => {

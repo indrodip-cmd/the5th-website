@@ -8,3 +8,4 @@ export function verifyId(id: string, token: string): boolean {
   return a.length === b.length && crypto.timingSafeEqual(a, b)
 }
 export const pdfUrl = (id: string) => `/api/agreement/pdf?id=${encodeURIComponent(id)}&t=${encodeURIComponent(signId(id))}`
+export const reportUrl = (id: string) => `/agreement/report?id=${encodeURIComponent(id)}&t=${encodeURIComponent(signId(id))}`

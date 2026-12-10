@@ -1,13 +1,13 @@
 import { NextRequest, NextResponse, after } from 'next/server'
 import { Resend } from 'resend'
 import { limit, clientIp } from '@/lib/rateLimit'
-import { isValidEmail, sanitizeName } from '@/lib/validation'
+import { isValidEmail, sanitizeName, sanitizeText } from '@/lib/validation'
 import { upsertContact, logActivity } from '@/lib/crm'
 import { getSupabaseAdmin } from '@/lib/supabase'
 import { FROM, REPLY_TO } from '@/lib/event-campaign'
-import { TICK_IDS, VERSION, TERMS_HASH, TITLE } from '@/lib/agreement/terms'
+import { REGIONS, TICK_IDS, VERSION, TERMS_HASH, TITLE } from '@/lib/agreement/terms'
 import { buildAgreementPdf } from '@/lib/agreement/pdf'
-import { pdfUrl } from '@/lib/agreement/token'
+import { pdfUrl, reportUrl } from '@/lib/agreement/token'
 
 export const dynamic = 'force-dynamic'
 export const runtime = 'nodejs'
@@ -25,6 +25,14 @@ export async function POST(req: NextRequest) {
     const email = typeof b?.email === 'string' ? b.email.trim().toLowerCase() : ''
     const name = sanitizeName(b?.name)
     if (!isValidEmail(email) || !name) return NextResponse.json({ error: 'Enter your full name and a valid email.' }, { status: 400 })
+    const addr = {
+      address_line1: sanitizeText(b?.address?.line1, 120), address_line2: sanitizeText(b?.address?.line2, 120),
+      city: sanitizeText(b?.address?.city, 80), state: sanitizeText(b?.address?.state, 80),
+      postal_code: sanitizeText(b?.address?.postal, 20), country: sanitizeText(b?.address?.country, 80),
+    }
+    if (!addr.address_line1 || !addr.city || !addr.postal_code || !addr.country) return NextResponse.json({ error: 'Please enter your full address: street, city, postal code and country.' }, { status: 400 })
+    const region = REGIONS.find((r) => r === b?.region)
+    if (!region) return NextResponse.json({ error: 'Please choose your country or region.' }, { status: 400 })
     if (b?.version !== VERSION) return NextResponse.json({ error: 'This agreement was updated. Please reload the page and read it again.' }, { status: 409 })
     const ticks: string[] = Array.isArray(b?.ticks) ? b.ticks.filter((t: unknown) => typeof t === 'string') : []
     if (!TICK_IDS.every((t) => ticks.includes(t))) return NextResponse.json({ error: 'Please tick every box.' }, { status: 400 })
@@ -38,7 +46,7 @@ export async function POST(req: NextRequest) {
 
     const signedAt = new Date()
     const { data, error } = await getSupabaseAdmin().from('agreements').insert({
-      name, email, terms_version: VERSION, terms_hash: TERMS_HASH, ticks, signature_type: type, signature_text: typed,
+      name, email, region, ...addr, terms_version: VERSION, terms_hash: TERMS_HASH, ticks, signature_type: type, signature_text: typed,
       signature_png: png, ip, user_agent: (req.headers.get('user-agent') || '').slice(0, 300), signed_at: signedAt.toISOString(),
     }).select('id').single()
     if (error || !data) { console.error('agreement insert failed', error); return NextResponse.json({ error: 'Could not save your signature. Please try again.' }, { status: 500 }) }
@@ -46,25 +54,26 @@ export async function POST(req: NextRequest) {
 
     after(async () => {
       try {
-        await upsertContact(email, { name, source: 'agreement', tags: ['agreement-signed'] })
-        await logActivity(email, 'agreement', 'Signed the Programme Participation Agreement', `Version ${VERSION}, ${type} signature. Agreement ${id}.`)
+        await upsertContact(email, { name, source: 'agreement', tags: ['agreement-signed', `region-${region.toLowerCase().replace(/\s+/g, '-')}`] })
+        await logActivity(email, 'agreement', 'Signed the Programme Participation Agreement', `Version ${VERSION}, ${type} signature, region ${region}. Agreement ${id}.`)
       } catch (e) { console.error('agreement: CRM mirror failed', e) }
       try {
         if (!process.env.RESEND_API_KEY) return
         const first = name.split(' ')[0]
-        const pdf = await buildAgreementPdf({ id, name, email, signedAt, ticks, signatureType: type, signatureText: typed, signaturePng: png, ip })
-        const link = `${(process.env.NEXT_PUBLIC_SITE_URL || 'https://the5thglobal.consulting').replace(/\/$/, '')}${pdfUrl(id)}`
+        const pdf = await buildAgreementPdf({ id, name, email, region, address: addr, signedAt, ticks, signatureType: type, signatureText: typed, signaturePng: png, ip })
+        const base = (process.env.NEXT_PUBLIC_SITE_URL || 'https://the5thglobal.consulting').replace(/\/$/, '')
+        const link = `${base}${pdfUrl(id)}`, rlink = `${base}${reportUrl(id)}`
         const st = 'margin:0 0 14px;font-size:16px;line-height:1.6;color:#222'
         await new Resend(process.env.RESEND_API_KEY).emails.send({
           from: FROM, to: email, replyTo: REPLY_TO, subject: `Your signed ${TITLE}`,
-          html: `<!doctype html><html><body style="margin:0;padding:16px;font-family:Arial,Helvetica,sans-serif;color:#222"><div style="max-width:560px"><p style="${st}">Hi ${first.replace(/[<>&"]/g, '')},</p><p style="${st}">Thank you for signing. Your signed copy is attached, and you can download it again any time <a href="${link}" style="color:#1a55c4">here</a>.</p><p style="${st}">If you have a question about anything in it, just reply to this email.</p><p style="${st}">Indrodip<br><span style="font-size:13px;color:#777">The5th Global Consulting</span></p></div></body></html>`,
-          text: `Hi ${first},\n\nThank you for signing. Your signed copy is attached. Download it again: ${link}\n\nIndrodip`,
+          html: `<!doctype html><html><body style="margin:0;padding:16px;font-family:Arial,Helvetica,sans-serif;color:#222"><div style="max-width:560px"><p style="${st}">Hi ${first.replace(/[<>&"]/g, '')},</p><p style="${st}">Thank you for signing. Your signed copy is attached, and you can download it again any time <a href="${link}" style="color:#1a55c4">here</a>.</p><p style="${st}">Each month, report your revenue and evidence <a href="${rlink}" style="color:#1a55c4">on your revenue report page</a>. Keep this email so you can find the link.</p><p style="${st}">If you have a question about anything in it, just reply to this email.</p><p style="${st}">Indrodip<br><span style="font-size:13px;color:#777">The5th Global Consulting</span></p></div></body></html>`,
+          text: `Hi ${first},\n\nThank you for signing. Your signed copy is attached. Download it again: ${link}\n\nMonthly revenue report: ${rlink}\n\nIndrodip`,
           attachments: [{ filename: 'The5th-Participation-Agreement.pdf', content: pdf }],
         })
       } catch (e) { console.error('agreement: email failed', e) }
     })
 
-    return NextResponse.json({ ok: true, id, pdf: pdfUrl(id) })
+    return NextResponse.json({ ok: true, id, pdf: pdfUrl(id), report: reportUrl(id) })
   } catch (e) {
     console.error('agreement sign: unhandled', e)
     return NextResponse.json({ error: 'Server error' }, { status: 500 })

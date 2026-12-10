@@ -3,10 +3,11 @@
    records exactly which wording it agreed to. */
 import crypto from 'node:crypto'
 
-export const VERSION = '1.3'
+export const VERSION = '1.4'
 export const COMPANY = 'The5th Global Consulting'
 export const TITLE = 'Programme Participation Agreement'
 export const MIN_ATTENDANCE = 80
+export const INSTALMENT_OPTIONS = [3, 6, 12] as const   // months, one payment per month
 /* Guarantee settings. Every number in the guarantee clauses comes from here. */
 export const GUARANTEE_X = 3          // verified revenue must reach this multiple of the fee paid
 export const TERM_MONTHS = 6          // standard Programme term
@@ -72,8 +73,10 @@ export const CLAUSES: Clause[] = [
     body: [
       'You state your Programme fee and when you will pay it in this form. That is the fee that applies to you.',
       'If you have not paid in full, you pay the rest by the number of days you stated.',
+      `If you pay in instalments (${INSTALMENT_OPTIONS.join(', ')} months), you pay one equal instalment each month on its due date.`,
+      'If you pay in instalments, the guarantee counts the total Programme fee, and you must have paid every instalment on time.',
       'If the amount you really pay is different, the amount we actually receive is the fee for this agreement.',
-      'Late payment can pause your access. It also ends the guarantee until you are paid up.',
+      'Late payment or a missed instalment can pause your access. It also ends the guarantee until you are paid up.',
     ] },
   { id: 'refund', title: 'Refunds: early window, then none',
     body: [
@@ -201,7 +204,7 @@ export const TICKS: { id: string; label: string }[] = [
   { id: 'niche', label: 'I will not change my niche, audience or core offer without written approval from The5th.' },
   { id: 'results', label: `I understand the only guarantee is the ${GUARANTEE_X}X guarantee, and it applies only if I meet every condition for the whole term.` },
   { id: 'refund', label: `I understand I can ask for a refund only within ${REFUND_WINDOW_DAYS} days after my onboarding call and before my second call, that the value of one call is deducted, and that after the second call there is no refund for changing my mind or not liking my coach.` },
-  { id: 'fee', label: 'The payment details I entered are correct, and I will pay any unpaid amount within the days I stated.' },
+  { id: 'fee', label: 'The payment details I entered are correct, and I will pay any unpaid amount on time: by the days I stated, or each monthly instalment on its due date.' },
   { id: 'extension', label: `I agree that The5th may extend my term, up to ${MAX_MONTHS} months in total, and that I cannot claim a refund until the final term has ended.` },
   { id: 'evidence', label: 'I will report my revenue every month with evidence, and I understand that revenue I cannot prove does not count.' },
   { id: 'claim', label: `I understand a refund claim must be made in writing within ${CLAIM_WINDOW_DAYS} days after my final term ends, and that a chargeback before then ends the guarantee.` },

@@ -19,6 +19,8 @@ const nextConfig: NextConfig = {
   serverExternalPackages: ['pdfkit'],
   async headers() {
     return [
+      { source: '/agreement/:path*', headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow, noarchive, nosnippet' }] },
+      { source: '/agreement', headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow, noarchive, nosnippet' }] },
       {
         source: '/:path*',
         headers: [

@@ -15,7 +15,7 @@ const sans = localFont({ src: '../fonts/dmsans.woff2', weight: '100 1000', varia
 export const metadata: Metadata = {
   title: 'Programme Participation Agreement | The5th',
   description: 'Read, tick and sign your Programme Participation Agreement with The5th Global Consulting, then download your signed copy.',
-  robots: { index: false, follow: false },
+  robots: { index: false, follow: false, nocache: true, googleBot: { index: false, follow: false, noimageindex: true, nosnippet: true } },
 }
 export const viewport: Viewport = { themeColor: '#231029' }
 

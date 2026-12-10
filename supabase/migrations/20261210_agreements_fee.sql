@@ -1,0 +1,1 @@
+alter table public.agreements add column if not exists fee_amount numeric(14,2), add column if not exists fee_currency text, add column if not exists fee_status text check (fee_status in ('paid','will_pay')), add column if not exists fee_days integer;

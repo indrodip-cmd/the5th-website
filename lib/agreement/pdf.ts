@@ -13,7 +13,7 @@ const W = 612, H = 792, M = 60
 export interface SignedAgreement {
   id: string; name: string; email: string; signedAt: Date; ticks: string[]
   signatureType: 'typed' | 'drawn'; signatureText: string; signaturePng?: string | null; ip?: string | null; region?: string | null
-  fee?: { amount?: number | string | null; currency?: string | null; status?: string | null; days?: number | null }
+  fee?: { amount?: number | string | null; currency?: string | null; status?: string | null; days?: number | null; instalments?: number | null }
   address?: { address_line1?: string | null; address_line2?: string | null; city?: string | null; state?: string | null; postal_code?: string | null; country?: string | null }
 }
 
@@ -82,7 +82,7 @@ export async function buildAgreementPdf(a: SignedAgreement): Promise<Buffer> {
   const addrStr = ad ? [ad.address_line1, ad.address_line2, [ad.city, ad.state].filter(Boolean).join(', '), ad.postal_code, ad.country].filter(Boolean).join(', ') : ''
   col('Address', addrStr || 'Not stated', M + 18, y + 88, CW - 36)
   const f = a.fee
-  const feeStr = f && f.amount ? `${f.currency || ''} ${Number(f.amount).toLocaleString('en-US')}  ·  ${f.status === 'paid' ? 'paid in full' : `to be paid within ${f.days} days of signing`}` : 'Not stated'
+  const feeStr = f && f.amount ? `${f.currency || ''} ${Number(f.amount).toLocaleString('en-US')}  ·  ${f.status === 'paid' ? 'paid in full' : f.status === 'installments' ? `${f.instalments} monthly instalments of ${f.currency || ''} ${(Number(f.amount) / Number(f.instalments)).toLocaleString('en-US', { maximumFractionDigits: 2 })}` : `to be paid within ${f.days} days of signing`}` : 'Not stated'
   col('Programme fee', feeStr, M + 18, y + 126, CW - 36)
   y += 188
 

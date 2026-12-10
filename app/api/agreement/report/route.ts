@@ -49,8 +49,8 @@ export async function POST(req: NextRequest) {
       try {
         if (!process.env.RESEND_API_KEY) return
         await new Resend(process.env.RESEND_API_KEY).emails.send({
-          from: FROM, to: REPLY_TO, replyTo: ag.email, subject: `Revenue report: ${ag.name}, ${month.slice(0, 7)}`,
-          text: `${ag.name} (${ag.email}) reported ${currency} ${amount} for ${month.slice(0, 7)}, ${newClients} new clients.\n\nEvidence:\n${links.join('\n') || '(none)'}\n\nNote: ${note || '-'}\n\nAgreement ${id}. Status: submitted, awaiting verification.`,
+          from: FROM, to: REPLY_TO, replyTo: ag.email, subject: `CONFIDENTIAL: Revenue report, ${ag.name}, ${month.slice(0, 7)}`, headers: { Sensitivity: 'Private' },
+          text: `CONFIDENTIAL. Internal use only.\n\n${ag.name} (${ag.email}) reported ${currency} ${amount} for ${month.slice(0, 7)}, ${newClients} new clients.\n\nEvidence:\n${links.join('\n') || '(none)'}\n\nNote: ${note || '-'}\n\nAgreement ${id}. Status: submitted, awaiting verification.`,
         })
       } catch (e) { console.error('agreement report: notify email failed', e) }
     })

@@ -58,3 +58,4 @@
 .ag-radios label span { display: inline-flex; align-items: center; gap: var(--space-sm); flex-wrap: wrap; }
 .sg-root .ag-wrap h1, .sg-root .ag-wrap h2 { max-width: none; }
 .ag-sign .ag-other { margin-top: var(--space-xs); }
+.ag-sign select.ag-inst { display: inline-block; width: auto; min-width: 10rem; margin: 0; }

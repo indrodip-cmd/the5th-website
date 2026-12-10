@@ -1,0 +1,1 @@
+alter table public.agreements drop constraint if exists agreements_fee_status_check; alter table public.agreements add constraint agreements_fee_status_check check (fee_status in ('paid','will_pay','installments')); alter table public.agreements add column if not exists fee_installments integer;

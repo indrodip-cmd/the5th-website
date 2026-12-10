@@ -2,7 +2,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { CURRENCIES } from '@/lib/agreement/report'
 import { geoIso, stateLabel, zipLabel, type Geo } from '@/lib/agreement/geo'
-import { CLAUSES, COUNTRIES, REGIONS, REGION_CURRENCY, type Region, TICKS, TITLE, VERSION, MIN_ATTENDANCE } from '@/lib/agreement/terms'
+import { CLAUSES, COUNTRIES, INSTALMENT_OPTIONS, REGIONS, REGION_CURRENCY, type Region, TICKS, TITLE, VERSION, MIN_ATTENDANCE } from '@/lib/agreement/terms'
 
 type Mode = 'typed' | 'drawn'
 
@@ -11,7 +11,7 @@ export default function Agreement({ initialName, initialEmail }: { initialName: 
   const [name, setName] = useState(initialName)
   const [email, setEmail] = useState(initialEmail)
   const [region, setRegion] = useState('')
-  const [fee, setFee] = useState({ amount: '', currency: 'USD', status: '' as '' | 'paid' | 'will_pay', days: '' })
+  const [fee, setFee] = useState({ amount: '', currency: 'USD', status: '' as '' | 'paid' | 'will_pay' | 'installments', days: '', months: '' })
   const OTHER = '__other__'
   const [geo, setGeo] = useState<Geo | null>(null)
   const [stateOther, setStateOther] = useState(false)
@@ -94,7 +94,7 @@ export default function Agreement({ initialName, initialEmail }: { initialName: 
   const nameOk = name.trim().length > 1 && typed.trim().toLowerCase().replace(/\s+/g, ' ') === name.trim().toLowerCase().replace(/\s+/g, ' ')
   const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())
   const sigOk = nameOk && (mode === 'typed' || hasInk)
-  const ready = readAll && allTicked && emailOk && !!region && Number(fee.amount) > 0 && !!fee.status && (fee.status === 'paid' || Number(fee.days) >= 1) && !!adr.line1.trim() && !!adr.city.trim() && !!adr.postal.trim() && !!adr.country.trim() && (!hasStates || !!adr.state.trim()) && sigOk && !busy
+  const ready = readAll && allTicked && emailOk && !!region && Number(fee.amount) > 0 && !!fee.status && (fee.status === 'paid' || (fee.status === 'will_pay' && Number(fee.days) >= 1) || (fee.status === 'installments' && Number(fee.months) > 0)) && !!adr.line1.trim() && !!adr.city.trim() && !!adr.postal.trim() && !!adr.country.trim() && (!hasStates || !!adr.state.trim()) && sigOk && !busy
   const today = new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })
 
   async function submit(e: React.FormEvent) {
@@ -203,12 +203,18 @@ export default function Agreement({ initialName, initialEmail }: { initialName: 
             <h3>Your payment</h3>
             <p className="ag-note ag-tight">Enter the Programme fee you paid or agreed to pay.</p>
             <div className="ag-row">
-              <label>Amount<input type="text" inputMode="decimal" value={fee.amount} onChange={(e) => setFee((p) => ({ ...p, amount: e.target.value.replace(/[^0-9.]/g, '') }))} placeholder="0" /></label>
+              <label>Total Programme fee<input type="text" inputMode="decimal" value={fee.amount} onChange={(e) => setFee((p) => ({ ...p, amount: e.target.value.replace(/[^0-9.]/g, '') }))} placeholder="0" /></label>
               <label>Currency<select value={fee.currency} onChange={(e) => setFee((p) => ({ ...p, currency: e.target.value }))}>{CURRENCIES.map((c) => <option key={c}>{c}</option>)}</select></label>
             </div>
             <div className="ag-radios" role="radiogroup" aria-label="Payment status">
-              <label><input type="radio" name="feestatus" checked={fee.status === 'paid'} onChange={() => setFee((p) => ({ ...p, status: 'paid', days: '' }))} /><span>I have paid in full</span></label>
-              <label><input type="radio" name="feestatus" checked={fee.status === 'will_pay'} onChange={() => setFee((p) => ({ ...p, status: 'will_pay' }))} /><span>I will pay within <input type="text" inputMode="numeric" className="ag-days" aria-label="Number of days" value={fee.days} disabled={fee.status !== 'will_pay'} onChange={(e) => setFee((p) => ({ ...p, days: e.target.value.replace(/\D/g, '').slice(0, 3) }))} placeholder="7" /> days of signing</span></label>
+              <label><input type="radio" name="feestatus" checked={fee.status === 'paid'} onChange={() => setFee((p) => ({ ...p, status: 'paid', days: '', months: '' }))} /><span>I have paid in full</span></label>
+              <label><input type="radio" name="feestatus" checked={fee.status === 'will_pay'} onChange={() => setFee((p) => ({ ...p, status: 'will_pay', months: '' }))} /><span>I will pay within <input type="text" inputMode="numeric" className="ag-days" aria-label="Number of days" value={fee.days} disabled={fee.status !== 'will_pay'} onChange={(e) => setFee((p) => ({ ...p, days: e.target.value.replace(/\D/g, '').slice(0, 3) }))} placeholder="7" /> days of signing</span></label>
+              <label><input type="radio" name="feestatus" checked={fee.status === 'installments'} onChange={() => setFee((p) => ({ ...p, status: 'installments', days: '' }))} /><span>I will pay in monthly instalments
+                <select className="ag-inst" aria-label="Number of monthly instalments" value={fee.months} disabled={fee.status !== 'installments'} onChange={(e) => setFee((p) => ({ ...p, months: e.target.value }))}>
+                  <option value="">Choose</option>
+                  {INSTALMENT_OPTIONS.map((m) => <option key={m} value={m}>{m} months</option>)}
+                </select></span></label>
+              {fee.status === 'installments' && Number(fee.months) > 0 && Number(fee.amount) > 0 && <p className="ag-note ag-tight">{fee.months} payments of about {fee.currency} {(Number(fee.amount) / Number(fee.months)).toLocaleString('en-US', { maximumFractionDigits: 2 })} each, one per month.</p>}
             </div>
             <input className="sg-hp" tabIndex={-1} autoComplete="off" aria-hidden="true" name="website" value={hp} onChange={(e) => setHp(e.target.value)} />
 

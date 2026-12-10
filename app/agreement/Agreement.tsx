@@ -1,6 +1,7 @@
 'use client'
 import { useEffect, useRef, useState } from 'react'
 import { CURRENCIES } from '@/lib/agreement/report'
+import { geoIso, stateLabel, zipLabel, type Geo } from '@/lib/agreement/geo'
 import { CLAUSES, COUNTRIES, REGIONS, REGION_CURRENCY, type Region, TICKS, TITLE, VERSION, MIN_ATTENDANCE } from '@/lib/agreement/terms'
 
 type Mode = 'typed' | 'drawn'
@@ -11,6 +12,10 @@ export default function Agreement({ initialName, initialEmail }: { initialName: 
   const [email, setEmail] = useState(initialEmail)
   const [region, setRegion] = useState('')
   const [fee, setFee] = useState({ amount: '', currency: 'USD', status: '' as '' | 'paid' | 'will_pay', days: '' })
+  const OTHER = '__other__'
+  const [geo, setGeo] = useState<Geo | null>(null)
+  const [stateOther, setStateOther] = useState(false)
+  const [cityOther, setCityOther] = useState(false)
   const [adr, setAdr] = useState({ line1: '', line2: '', city: '', state: '', postal: '', country: '' })
   const setA = (k: keyof typeof adr) => (e: React.ChangeEvent<HTMLInputElement>) => setAdr((p) => ({ ...p, [k]: e.target.value }))
   const [ticks, setTicks] = useState<Set<string>>(new Set())
@@ -25,6 +30,9 @@ export default function Agreement({ initialName, initialEmail }: { initialName: 
   const drawing = useRef(false)
 
   const countryList = COUNTRIES[region as Region] || []
+  const hasStates = !!geo && geo.s.length > 0
+  const stateObj = geo?.s.find((x) => x.n === adr.state)
+  const cities = geo ? (hasStates ? (stateObj?.c || []) : (geo.c || [])) : []
   const total = CLAUSES.length
   const readAll = seen.size >= total
   const pct = Math.round((seen.size / total) * 100)
@@ -58,10 +66,27 @@ export default function Agreement({ initialName, initialEmail }: { initialName: 
   const up = () => { drawing.current = false }
   const clearInk = () => { const c = canvas.current!; c.getContext('2d')!.clearRect(0, 0, c.width, c.height); setHasInk(false) }
 
+  const loadGeo = async (country: string) => {
+    setGeo(null); setStateOther(false); setCityOther(false)
+    const code = geoIso(country)
+    if (!code) { setGeo({ s: [] }); return }
+    try {
+      const r = await fetch(`/geo/${code}.json`)
+      const g: Geo = await r.json()
+      setGeo(g)
+    } catch { setGeo({ s: [] }) }
+  }
+  const pickCountry = (c: string) => { setAdr((p) => ({ ...p, country: c, state: '', city: '' })); if (c) void loadGeo(c); else setGeo(null) }
+  const pickState = (v: string) => {
+    setCityOther(false)
+    if (v === OTHER) { setStateOther(true); setAdr((p) => ({ ...p, state: '', city: '' })) } else { setStateOther(false); setAdr((p) => ({ ...p, state: v, city: '' })) }
+  }
+  const pickCity = (v: string) => { if (v === OTHER) { setCityOther(true); setAdr((p) => ({ ...p, city: '' })) } else setAdr((p) => ({ ...p, city: v })) }
   const pickRegion = (r: string) => {
     setRegion(r)
     const list = COUNTRIES[r as Region] || []
-    setAdr((p) => ({ ...p, country: list.length === 1 ? list[0] : '' }))
+    setAdr((p) => ({ ...p, country: list.length === 1 ? list[0] : '', state: '', city: '' }))
+    if (list.length === 1) void loadGeo(list[0]); else { setGeo(null); setStateOther(false); setCityOther(false) }
     if (REGION_CURRENCY[r as Region]) setFee((p) => ({ ...p, currency: REGION_CURRENCY[r as Region] }))
   }
   const toggle = (id: string) => setTicks((p) => { const n = new Set(p); if (n.has(id)) n.delete(id); else n.add(id); return n })
@@ -69,7 +94,7 @@ export default function Agreement({ initialName, initialEmail }: { initialName: 
   const nameOk = name.trim().length > 1 && typed.trim().toLowerCase().replace(/\s+/g, ' ') === name.trim().toLowerCase().replace(/\s+/g, ' ')
   const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())
   const sigOk = nameOk && (mode === 'typed' || hasInk)
-  const ready = readAll && allTicked && emailOk && !!region && Number(fee.amount) > 0 && !!fee.status && (fee.status === 'paid' || Number(fee.days) >= 1) && !!adr.line1.trim() && !!adr.city.trim() && !!adr.postal.trim() && !!adr.country.trim() && sigOk && !busy
+  const ready = readAll && allTicked && emailOk && !!region && Number(fee.amount) > 0 && !!fee.status && (fee.status === 'paid' || Number(fee.days) >= 1) && !!adr.line1.trim() && !!adr.city.trim() && !!adr.postal.trim() && !!adr.country.trim() && (!hasStates || !!adr.state.trim()) && sigOk && !busy
   const today = new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })
 
   async function submit(e: React.FormEvent) {
@@ -144,19 +169,36 @@ export default function Agreement({ initialName, initialEmail }: { initialName: 
             <label>Address line 1<input type="text" autoComplete="address-line1" value={adr.line1} onChange={setA('line1')} placeholder="Street and number" /></label>
             <label className="ag-type">Address line 2 (optional)<input type="text" autoComplete="address-line2" value={adr.line2} onChange={setA('line2')} placeholder="Apartment, suite, area" /></label>
             <div className="ag-row ag-gap">
-              <label>City<input type="text" autoComplete="address-level2" value={adr.city} onChange={setA('city')} /></label>
-              <label>State or province<input type="text" autoComplete="address-level1" value={adr.state} onChange={setA('state')} /></label>
-            </div>
-            <div className="ag-row ag-gap">
-              <label>Postal code<input type="text" autoComplete="postal-code" value={adr.postal} onChange={setA('postal')} /></label>
               <label>Country
                 {countryList.length === 1
                   ? <input type="text" value={adr.country} readOnly aria-readonly="true" />
-                  : <select value={adr.country} onChange={(e) => setAdr((p) => ({ ...p, country: e.target.value }))} disabled={!region} aria-required="true">
+                  : <select value={adr.country} onChange={(e) => pickCountry(e.target.value)} disabled={!region} aria-required="true">
                       <option value="">{region ? `Choose your country in ${region}` : 'Choose your region first'}</option>
                       {countryList.map((c) => <option key={c} value={c}>{c}</option>)}
                     </select>}
               </label>
+              {hasStates ? (
+                <label>{stateLabel(adr.country)}
+                  <select value={stateOther ? OTHER : adr.state} onChange={(e) => pickState(e.target.value)} disabled={!geo} aria-required="true">
+                    <option value="">{geo ? `Choose your ${stateLabel(adr.country).toLowerCase()}` : 'Loading...'}</option>
+                    {geo?.s.map((st) => <option key={st.n} value={st.n}>{st.n}</option>)}
+                    <option value={OTHER}>Other (type it)</option>
+                  </select>
+                  {stateOther && <input type="text" className="ag-other" autoComplete="address-level1" value={adr.state} onChange={setA('state')} placeholder={`Type your ${stateLabel(adr.country).toLowerCase()}`} aria-label={stateLabel(adr.country)} />}
+                </label>
+              ) : <div />}
+            </div>
+            <div className="ag-row ag-gap">
+              <label>City
+                {cities.length > 0 && !cityOther
+                  ? <select value={adr.city} onChange={(e) => pickCity(e.target.value)} disabled={hasStates && !adr.state} aria-required="true">
+                      <option value="">{hasStates && !adr.state ? `Choose your ${stateLabel(adr.country).toLowerCase()} first` : 'Choose your city'}</option>
+                      {cities.map((c) => <option key={c} value={c}>{c}</option>)}
+                      <option value={OTHER}>My city is not listed</option>
+                    </select>
+                  : <input type="text" autoComplete="address-level2" value={adr.city} onChange={setA('city')} placeholder="Type your city" disabled={!adr.country} />}
+              </label>
+              <label>{zipLabel(adr.country)}<input type="text" autoComplete="postal-code" value={adr.postal} onChange={setA('postal')} /></label>
             </div>
             <h3>Your payment</h3>
             <p className="ag-note ag-tight">Enter the Programme fee you paid or agreed to pay.</p>

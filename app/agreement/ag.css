@@ -37,3 +37,12 @@
 .ag-done { padding-top: var(--space-2xl); }
 .ag-note { color: var(--color-ink-2); line-height: 1.6; max-width: 56ch; margin-top: var(--space-lg); }
 @media (prefers-reduced-motion: reduce) { .ag-prog i { transition: none; } }
+.ag-sign select, .ag-sign textarea { display: block; width: 100%; margin-top: var(--space-2xs); padding: var(--space-sm) var(--space-md); border: 1px solid var(--color-field); border-radius: var(--radius-input); background: var(--color-paper); color: var(--color-ink); font-size: var(--text-md); outline: 2px solid transparent; outline-offset: -3px; }
+.ag-sign select { min-height: 52px; }
+.ag-sign select:focus-visible, .ag-sign textarea:focus-visible { outline-color: var(--color-focus); }
+.ag-type { margin-top: var(--space-md); }
+.ag-ok { color: var(--color-success); font-weight: 600; margin: var(--space-sm) 0; }
+.ag-h2 { font-family: var(--sg-serif), serif; font-size: var(--text-xl); color: var(--color-plum); margin: var(--space-2xl) 0 var(--space-sm); }
+.ag-table { width: 100%; border-collapse: collapse; font-size: var(--text-md); }
+.ag-table th, .ag-table td { text-align: left; padding: var(--space-sm) var(--space-xs); border-bottom: 1px solid var(--color-rule); }
+.ag-table th { color: var(--color-ink-2); font-weight: 600; }

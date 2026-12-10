@@ -15,7 +15,7 @@ export default function Agreement({ initialName, initialEmail }: { initialName: 
   const [hp, setHp] = useState('')
   const [busy, setBusy] = useState(false)
   const [err, setErr] = useState('')
-  const [done, setDone] = useState<{ pdf: string } | null>(null)
+  const [done, setDone] = useState<{ pdf: string; report: string } | null>(null)
   const canvas = useRef<HTMLCanvasElement>(null)
   const drawing = useRef(false)
 
@@ -71,7 +71,7 @@ export default function Agreement({ initialName, initialEmail }: { initialName: 
       })
       const j = await res.json().catch(() => ({}))
       if (!res.ok || !j.ok) { setErr(j.error || 'Something went wrong. Please try again.'); return }
-      setDone({ pdf: j.pdf })
+      setDone({ pdf: j.pdf, report: j.report })
       window.scrollTo({ top: 0, behavior: 'smooth' })
     } catch { setErr('Network problem. Please try again.') } finally { setBusy(false) }
   }
@@ -89,7 +89,8 @@ export default function Agreement({ initialName, initialEmail }: { initialName: 
         <h1>You have signed.</h1>
         <p className="ag-lead">Your signed, branded copy is ready. We also emailed it to {email.trim()}.</p>
         <p><a className="sg-btn" href={done.pdf}>Download your signed agreement</a></p>
-        <p className="ag-note">Keep it somewhere safe. The attendance of {MIN_ATTENDANCE}% on live community calls, the tasks and the fixed niche now apply to your Programme.</p>
+        <p><a className="sg-btn ghost" href={done.report}>Open your monthly revenue report</a></p>
+        <p className="ag-note">Bookmark the revenue report link. You report your revenue there every month, with evidence. Keep your signed copy somewhere safe. The attendance of {MIN_ATTENDANCE}% on live community calls, the tasks and the fixed niche now apply to your Programme.</p>
       </main>
     </>
   )

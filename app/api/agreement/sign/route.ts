@@ -7,7 +7,7 @@ import { getSupabaseAdmin } from '@/lib/supabase'
 import { FROM, REPLY_TO } from '@/lib/event-campaign'
 import { TICK_IDS, VERSION, TERMS_HASH, TITLE } from '@/lib/agreement/terms'
 import { buildAgreementPdf } from '@/lib/agreement/pdf'
-import { pdfUrl } from '@/lib/agreement/token'
+import { pdfUrl, reportUrl } from '@/lib/agreement/token'
 
 export const dynamic = 'force-dynamic'
 export const runtime = 'nodejs'
@@ -53,18 +53,19 @@ export async function POST(req: NextRequest) {
         if (!process.env.RESEND_API_KEY) return
         const first = name.split(' ')[0]
         const pdf = await buildAgreementPdf({ id, name, email, signedAt, ticks, signatureType: type, signatureText: typed, signaturePng: png, ip })
-        const link = `${(process.env.NEXT_PUBLIC_SITE_URL || 'https://the5thglobal.consulting').replace(/\/$/, '')}${pdfUrl(id)}`
+        const base = (process.env.NEXT_PUBLIC_SITE_URL || 'https://the5thglobal.consulting').replace(/\/$/, '')
+        const link = `${base}${pdfUrl(id)}`, rlink = `${base}${reportUrl(id)}`
         const st = 'margin:0 0 14px;font-size:16px;line-height:1.6;color:#222'
         await new Resend(process.env.RESEND_API_KEY).emails.send({
           from: FROM, to: email, replyTo: REPLY_TO, subject: `Your signed ${TITLE}`,
-          html: `<!doctype html><html><body style="margin:0;padding:16px;font-family:Arial,Helvetica,sans-serif;color:#222"><div style="max-width:560px"><p style="${st}">Hi ${first.replace(/[<>&"]/g, '')},</p><p style="${st}">Thank you for signing. Your signed copy is attached, and you can download it again any time <a href="${link}" style="color:#1a55c4">here</a>.</p><p style="${st}">If you have a question about anything in it, just reply to this email.</p><p style="${st}">Indrodip<br><span style="font-size:13px;color:#777">The5th Global Consulting</span></p></div></body></html>`,
-          text: `Hi ${first},\n\nThank you for signing. Your signed copy is attached. Download it again: ${link}\n\nIndrodip`,
+          html: `<!doctype html><html><body style="margin:0;padding:16px;font-family:Arial,Helvetica,sans-serif;color:#222"><div style="max-width:560px"><p style="${st}">Hi ${first.replace(/[<>&"]/g, '')},</p><p style="${st}">Thank you for signing. Your signed copy is attached, and you can download it again any time <a href="${link}" style="color:#1a55c4">here</a>.</p><p style="${st}">Each month, report your revenue and evidence <a href="${rlink}" style="color:#1a55c4">on your revenue report page</a>. Keep this email so you can find the link.</p><p style="${st}">If you have a question about anything in it, just reply to this email.</p><p style="${st}">Indrodip<br><span style="font-size:13px;color:#777">The5th Global Consulting</span></p></div></body></html>`,
+          text: `Hi ${first},\n\nThank you for signing. Your signed copy is attached. Download it again: ${link}\n\nMonthly revenue report: ${rlink}\n\nIndrodip`,
           attachments: [{ filename: 'The5th-Participation-Agreement.pdf', content: pdf }],
         })
       } catch (e) { console.error('agreement: email failed', e) }
     })
 
-    return NextResponse.json({ ok: true, id, pdf: pdfUrl(id) })
+    return NextResponse.json({ ok: true, id, pdf: pdfUrl(id), report: reportUrl(id) })
   } catch (e) {
     console.error('agreement sign: unhandled', e)
     return NextResponse.json({ error: 'Server error' }, { status: 500 })

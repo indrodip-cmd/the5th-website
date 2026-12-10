@@ -1,0 +1,156 @@
+'use client'
+import { useEffect, useRef, useState } from 'react'
+import { CLAUSES, TICKS, TITLE, VERSION, MIN_ATTENDANCE } from '@/lib/agreement/terms'
+
+type Mode = 'typed' | 'drawn'
+
+export default function Agreement({ initialName, initialEmail }: { initialName: string; initialEmail: string }) {
+  const [seen, setSeen] = useState<Set<string>>(new Set())
+  const [name, setName] = useState(initialName)
+  const [email, setEmail] = useState(initialEmail)
+  const [ticks, setTicks] = useState<Set<string>>(new Set())
+  const [mode, setMode] = useState<Mode>('typed')
+  const [typed, setTyped] = useState('')
+  const [hasInk, setHasInk] = useState(false)
+  const [hp, setHp] = useState('')
+  const [busy, setBusy] = useState(false)
+  const [err, setErr] = useState('')
+  const [done, setDone] = useState<{ pdf: string } | null>(null)
+  const canvas = useRef<HTMLCanvasElement>(null)
+  const drawing = useRef(false)
+
+  const total = CLAUSES.length
+  const readAll = seen.size >= total
+  const pct = Math.round((seen.size / total) * 100)
+
+  /* A clause counts as read once it has been on screen. The signing block opens after the last one. */
+  useEffect(() => {
+    const els = document.querySelectorAll<HTMLElement>('[data-clause]')
+    const io = new IntersectionObserver((entries) => {
+      setSeen((prev) => {
+        const next = new Set(prev)
+        for (const en of entries) if (en.isIntersecting) next.add((en.target as HTMLElement).dataset.clause!)
+        return next.size === prev.size ? prev : next
+      })
+    }, { threshold: 0.6 })
+    els.forEach((el) => io.observe(el))
+    return () => io.disconnect()
+  }, [])
+
+  /* Signature canvas */
+  useEffect(() => {
+    if (mode !== 'drawn' || !canvas.current) return
+    const c = canvas.current, dpr = Math.min(window.devicePixelRatio || 1, 2)
+    const r = c.getBoundingClientRect()
+    c.width = r.width * dpr; c.height = r.height * dpr
+    const x = c.getContext('2d')!
+    x.scale(dpr, dpr); x.lineWidth = 2.4; x.lineCap = 'round'; x.lineJoin = 'round'; x.strokeStyle = '#231029'
+  }, [mode, readAll])
+  const pos = (e: React.PointerEvent) => { const r = canvas.current!.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top] as const }
+  const down = (e: React.PointerEvent) => { drawing.current = true; canvas.current!.setPointerCapture(e.pointerId); const x = canvas.current!.getContext('2d')!; const [px, py] = pos(e); x.beginPath(); x.moveTo(px, py) }
+  const move = (e: React.PointerEvent) => { if (!drawing.current) return; const x = canvas.current!.getContext('2d')!; const [px, py] = pos(e); x.lineTo(px, py); x.stroke(); setHasInk(true) }
+  const up = () => { drawing.current = false }
+  const clearInk = () => { const c = canvas.current!; c.getContext('2d')!.clearRect(0, 0, c.width, c.height); setHasInk(false) }
+
+  const toggle = (id: string) => setTicks((p) => { const n = new Set(p); if (n.has(id)) n.delete(id); else n.add(id); return n })
+  const allTicked = TICKS.every((t) => ticks.has(t.id))
+  const nameOk = name.trim().length > 1 && typed.trim().toLowerCase().replace(/\s+/g, ' ') === name.trim().toLowerCase().replace(/\s+/g, ' ')
+  const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())
+  const sigOk = nameOk && (mode === 'typed' || hasInk)
+  const ready = readAll && allTicked && emailOk && sigOk && !busy
+  const today = new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })
+
+  async function submit(e: React.FormEvent) {
+    e.preventDefault()
+    if (!ready) return
+    setBusy(true); setErr('')
+    try {
+      const res = await fetch('/api/agreement/sign', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name, email, version: VERSION, ticks: [...ticks], signatureType: mode, signatureText: typed, signaturePng: mode === 'drawn' ? canvas.current!.toDataURL('image/png') : undefined, website: hp }),
+      })
+      const j = await res.json().catch(() => ({}))
+      if (!res.ok || !j.ok) { setErr(j.error || 'Something went wrong. Please try again.'); return }
+      setDone({ pdf: j.pdf })
+      window.scrollTo({ top: 0, behavior: 'smooth' })
+    } catch { setErr('Network problem. Please try again.') } finally { setBusy(false) }
+  }
+
+  const header = (
+    <header className="sg-top">
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src="/images/the5th-global-logo-plum.png" alt="The5th Global Consulting" width={160} height={32} />
+    </header>
+  )
+
+  if (done) return (
+    <>{header}
+      <main className="ag-wrap ag-done" id="main">
+        <h1>You have signed.</h1>
+        <p className="ag-lead">Your signed, branded copy is ready. We also emailed it to {email.trim()}.</p>
+        <p><a className="sg-btn" href={done.pdf}>Download your signed agreement</a></p>
+        <p className="ag-note">Keep it somewhere safe. The attendance of {MIN_ATTENDANCE}% on live community calls, the tasks and the fixed niche now apply to your Programme.</p>
+      </main>
+    </>
+  )
+
+  return (
+    <>
+      {header}
+      <div className="ag-prog" role="progressbar" aria-label="Reading progress" aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100}><i style={{ width: `${pct}%` }} /></div>
+      <main className="ag-wrap" id="main">
+        <h1>{TITLE}</h1>
+        <p className="ag-lead">Read every section below. The signing form opens after you have read the whole agreement, then you tick, sign and download your branded copy.</p>
+        <p className="ag-count" aria-live="polite">{readAll ? 'You have read every section. Scroll down to sign.' : `${seen.size} of ${total} sections read`}</p>
+
+        <ol className="ag-clauses">
+          {CLAUSES.map((c, i) => (
+            <li key={c.id} data-clause={c.id} className="ag-clause">
+              <h2><span>{i + 1}.</span> {c.title}</h2>
+              {c.body.map((p, k) => <p key={k}>{p}</p>)}
+            </li>
+          ))}
+        </ol>
+
+        <form className="ag-sign" onSubmit={submit} aria-labelledby="sign-h" data-locked={!readAll}>
+          <h2 id="sign-h">Sign the agreement</h2>
+          {!readAll && <p className="ag-lock">Locked until you have read all {total} sections. Scroll back up to finish reading.</p>}
+          <fieldset disabled={!readAll} className="ag-fs">
+            <div className="ag-row">
+              <label>Full name<input type="text" autoComplete="name" value={name} onChange={(e) => setName(e.target.value)} placeholder="Your full legal name" /></label>
+              <label>Email<input type="email" autoComplete="email" inputMode="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="you@example.com" /></label>
+            </div>
+            <input className="sg-hp" tabIndex={-1} autoComplete="off" aria-hidden="true" name="website" value={hp} onChange={(e) => setHp(e.target.value)} />
+
+            <h3>Confirm each promise</h3>
+            <ul className="ag-ticks">
+              {TICKS.map((t) => (
+                <li key={t.id}><label><input type="checkbox" checked={ticks.has(t.id)} onChange={() => toggle(t.id)} /><span>{t.label}</span></label></li>
+              ))}
+            </ul>
+
+            <h3>Your signature</h3>
+            <div className="ag-tabs" role="group" aria-label="Signature method">
+              <button type="button" aria-pressed={mode === 'typed'} onClick={() => setMode('typed')}>Type it</button>
+              <button type="button" aria-pressed={mode === 'drawn'} onClick={() => setMode('drawn')}>Draw it</button>
+            </div>
+            <label className="ag-type">Type your full name again to sign
+              <input type="text" className={mode === 'typed' ? 'ag-sig' : ''} value={typed} onChange={(e) => setTyped(e.target.value)} placeholder="Type your full name" aria-invalid={typed.length > 0 && !nameOk ? true : undefined} />
+            </label>
+            {typed.length > 0 && !nameOk && <p className="ag-err" role="status">This must match the full name above exactly.</p>}
+            {mode === 'drawn' && (
+              <div className="ag-draw">
+                <canvas ref={canvas} onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={up} aria-label="Draw your signature here" />
+                <button type="button" className="ag-clear" onClick={clearInk}>Clear</button>
+              </div>
+            )}
+            <p className="ag-date">Date: <strong>{today}</strong></p>
+
+            {err && <p className="ag-err" role="alert">{err}</p>}
+            <button className="sg-btn" type="submit" disabled={!ready} aria-busy={busy || undefined}>{busy ? 'Signing...' : 'Sign and download my copy'}</button>
+          </fieldset>
+        </form>
+      </main>
+    </>
+  )
+}

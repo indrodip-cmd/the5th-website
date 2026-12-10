@@ -13,9 +13,32 @@ const GETS: [string, string][] = [
   ['A branded PDF', 'Download it the moment you finish, and get a copy in your inbox.'],
 ]
 
+const SITE = 'https://the5thglobal.consulting'
+const LD = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    { '@type': 'Organization', '@id': `${SITE}/#org`, name: 'The5th Global Consulting', url: SITE, logo: `${SITE}/images/the5th-global-logo-plum.png` },
+    {
+      '@type': 'WebPage', '@id': `${SITE}/sales-gap-quiz#page`, url: `${SITE}/sales-gap-quiz`,
+      name: "What's Killing Your Sales Calls? The Sales Gap Quiz",
+      description: 'A 25-question sales assessment for coaches and consultants that scores six areas of the sales process and produces a branded PDF report.',
+      isPartOf: { '@id': `${SITE}/#org` }, publisher: { '@id': `${SITE}/#org` }, inLanguage: 'en',
+      primaryImageOfPage: { '@type': 'ImageObject', url: `${SITE}/og/sales-gap-quiz.jpg`, width: 1200, height: 630 },
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'The5th Global Consulting', item: SITE },
+        { '@type': 'ListItem', position: 2, name: 'Sales Gap Quiz', item: `${SITE}/sales-gap-quiz` },
+      ],
+    },
+  ],
+}
+
 export default function SalesGapLanding() {
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(LD) }} />
       <Top />
       <main id="main">
         <section className="hero" aria-labelledby="h1">

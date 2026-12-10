@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse, after } from 'next/server'
 import { Resend } from 'resend'
 import { limit, clientIp } from '@/lib/rateLimit'
-import { isValidEmail, sanitizeName } from '@/lib/validation'
+import { isValidEmail, sanitizeName, sanitizeText } from '@/lib/validation'
 import { upsertContact, logActivity } from '@/lib/crm'
 import { getSupabaseAdmin } from '@/lib/supabase'
 import { FROM, REPLY_TO } from '@/lib/event-campaign'
@@ -25,6 +25,12 @@ export async function POST(req: NextRequest) {
     const email = typeof b?.email === 'string' ? b.email.trim().toLowerCase() : ''
     const name = sanitizeName(b?.name)
     if (!isValidEmail(email) || !name) return NextResponse.json({ error: 'Enter your full name and a valid email.' }, { status: 400 })
+    const addr = {
+      address_line1: sanitizeText(b?.address?.line1, 120), address_line2: sanitizeText(b?.address?.line2, 120),
+      city: sanitizeText(b?.address?.city, 80), state: sanitizeText(b?.address?.state, 80),
+      postal_code: sanitizeText(b?.address?.postal, 20), country: sanitizeText(b?.address?.country, 80),
+    }
+    if (!addr.address_line1 || !addr.city || !addr.postal_code || !addr.country) return NextResponse.json({ error: 'Please enter your full address: street, city, postal code and country.' }, { status: 400 })
     const region = REGIONS.find((r) => r === b?.region)
     if (!region) return NextResponse.json({ error: 'Please choose your country or region.' }, { status: 400 })
     if (b?.version !== VERSION) return NextResponse.json({ error: 'This agreement was updated. Please reload the page and read it again.' }, { status: 409 })
@@ -40,7 +46,7 @@ export async function POST(req: NextRequest) {
 
     const signedAt = new Date()
     const { data, error } = await getSupabaseAdmin().from('agreements').insert({
-      name, email, region, terms_version: VERSION, terms_hash: TERMS_HASH, ticks, signature_type: type, signature_text: typed,
+      name, email, region, ...addr, terms_version: VERSION, terms_hash: TERMS_HASH, ticks, signature_type: type, signature_text: typed,
       signature_png: png, ip, user_agent: (req.headers.get('user-agent') || '').slice(0, 300), signed_at: signedAt.toISOString(),
     }).select('id').single()
     if (error || !data) { console.error('agreement insert failed', error); return NextResponse.json({ error: 'Could not save your signature. Please try again.' }, { status: 500 }) }
@@ -54,7 +60,7 @@ export async function POST(req: NextRequest) {
       try {
         if (!process.env.RESEND_API_KEY) return
         const first = name.split(' ')[0]
-        const pdf = await buildAgreementPdf({ id, name, email, region, signedAt, ticks, signatureType: type, signatureText: typed, signaturePng: png, ip })
+        const pdf = await buildAgreementPdf({ id, name, email, region, address: addr, signedAt, ticks, signatureType: type, signatureText: typed, signaturePng: png, ip })
         const base = (process.env.NEXT_PUBLIC_SITE_URL || 'https://the5thglobal.consulting').replace(/\/$/, '')
         const link = `${base}${pdfUrl(id)}`, rlink = `${base}${reportUrl(id)}`
         const st = 'margin:0 0 14px;font-size:16px;line-height:1.6;color:#222'

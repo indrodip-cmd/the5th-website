@@ -132,7 +132,7 @@ export const CLAUSES: Clause[] = [
     ] },
   { id: 'privacy', title: 'Your data and this signed record',
     body: [
-      'When you sign, we record your name, email address, the time, the wording version you signed and the network address and browser details of your device, so that we can show the agreement was signed by you.',
+      'When you sign, we record your name, email address, postal address, the time, the wording version you signed and the network address and browser details of your device, so that we can show the agreement was signed by you.',
       'We use this only to run the Programme and to keep a record of the agreement. We do not sell it. You can ask us at any time for a copy of your signed agreement.',
     ] },
   { id: 'esign', title: 'Electronic signature',

@@ -9,6 +9,8 @@ export default function Agreement({ initialName, initialEmail }: { initialName: 
   const [name, setName] = useState(initialName)
   const [email, setEmail] = useState(initialEmail)
   const [region, setRegion] = useState('')
+  const [adr, setAdr] = useState({ line1: '', line2: '', city: '', state: '', postal: '', country: '' })
+  const setA = (k: keyof typeof adr) => (e: React.ChangeEvent<HTMLInputElement>) => setAdr((p) => ({ ...p, [k]: e.target.value }))
   const [ticks, setTicks] = useState<Set<string>>(new Set())
   const [mode, setMode] = useState<Mode>('typed')
   const [typed, setTyped] = useState('')
@@ -58,7 +60,7 @@ export default function Agreement({ initialName, initialEmail }: { initialName: 
   const nameOk = name.trim().length > 1 && typed.trim().toLowerCase().replace(/\s+/g, ' ') === name.trim().toLowerCase().replace(/\s+/g, ' ')
   const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())
   const sigOk = nameOk && (mode === 'typed' || hasInk)
-  const ready = readAll && allTicked && emailOk && !!region && sigOk && !busy
+  const ready = readAll && allTicked && emailOk && !!region && !!adr.line1.trim() && !!adr.city.trim() && !!adr.postal.trim() && !!adr.country.trim() && sigOk && !busy
   const today = new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })
 
   async function submit(e: React.FormEvent) {
@@ -68,7 +70,7 @@ export default function Agreement({ initialName, initialEmail }: { initialName: 
     try {
       const res = await fetch('/api/agreement/sign', {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ name, email, region, version: VERSION, ticks: [...ticks], signatureType: mode, signatureText: typed, signaturePng: mode === 'drawn' ? canvas.current!.toDataURL('image/png') : undefined, website: hp }),
+        body: JSON.stringify({ name, email, region, address: adr, version: VERSION, ticks: [...ticks], signatureType: mode, signatureText: typed, signaturePng: mode === 'drawn' ? canvas.current!.toDataURL('image/png') : undefined, website: hp }),
       })
       const j = await res.json().catch(() => ({}))
       if (!res.ok || !j.ok) { setErr(j.error || 'Something went wrong. Please try again.'); return }
@@ -128,6 +130,18 @@ export default function Agreement({ initialName, initialEmail }: { initialName: 
                 {REGIONS.map((r) => <option key={r} value={r}>{r}</option>)}
               </select>
             </label>
+            <h3>Your address</h3>
+            <p className="ag-note ag-tight">This is a legal contract, so we record where you live or run your business.</p>
+            <label>Address line 1<input type="text" autoComplete="address-line1" value={adr.line1} onChange={setA('line1')} placeholder="Street and number" /></label>
+            <label className="ag-type">Address line 2 (optional)<input type="text" autoComplete="address-line2" value={adr.line2} onChange={setA('line2')} placeholder="Apartment, suite, area" /></label>
+            <div className="ag-row ag-gap">
+              <label>City<input type="text" autoComplete="address-level2" value={adr.city} onChange={setA('city')} /></label>
+              <label>State or province<input type="text" autoComplete="address-level1" value={adr.state} onChange={setA('state')} /></label>
+            </div>
+            <div className="ag-row ag-gap">
+              <label>Postal code<input type="text" autoComplete="postal-code" value={adr.postal} onChange={setA('postal')} /></label>
+              <label>Country<input type="text" autoComplete="country-name" value={adr.country} onChange={setA('country')} /></label>
+            </div>
             <input className="sg-hp" tabIndex={-1} autoComplete="off" aria-hidden="true" name="website" value={hp} onChange={(e) => setHp(e.target.value)} />
 
             <h3>Confirm each promise</h3>

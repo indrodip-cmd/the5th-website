@@ -26,8 +26,9 @@ export async function POST(req: NextRequest) {
     const email = typeof b?.email === 'string' ? b.email.trim().toLowerCase() : ''
     const name = sanitizeName(b?.name)
     if (!isValidEmail(email) || !name) return NextResponse.json({ error: 'Enter your full name and a valid email.' }, { status: 400 })
-    if (!isProgram(b?.program)) return NextResponse.json({ error: 'Please choose your programme first.' }, { status: 400 })
-    const program = b.program
+    const prog: unknown = b?.program
+    if (!isProgram(prog)) return NextResponse.json({ error: 'Please choose your programme first.' }, { status: 400 })
+    const program = prog
     const addr = {
       address_line1: sanitizeText(b?.address?.line1, 120), address_line2: sanitizeText(b?.address?.line2, 120),
       city: sanitizeText(b?.address?.city, 80), state: sanitizeText(b?.address?.state, 80),

@@ -3,7 +3,7 @@
    records exactly which wording it agreed to. */
 import crypto from 'node:crypto'
 
-export const VERSION = '1.2'
+export const VERSION = '1.3'
 export const COMPANY = 'The5th Global Consulting'
 export const TITLE = 'Programme Participation Agreement'
 export const MIN_ATTENDANCE = 80
@@ -13,7 +13,11 @@ export const TERM_MONTHS = 6          // standard Programme term
 export const MAX_MONTHS = 12          // longest the term can run once extended
 export const CLAIM_WINDOW_DAYS = 30   // days after the final term ends to make a claim
 export const REVIEW_DAYS = 14         // days we take to review a claim
-export const PAY_DAYS = 14            // days to pay an approved refund
+export const PAY_DAYS = 14            // days to pay an approved 3X-guarantee refund
+export const REFUND_WINDOW_DAYS = 7   // early refund: days after the onboarding call (and before call two)
+export const REFUND_PAY_DAYS = 3      // business days to pay an approved early refund
+export const SERIOUS_REPORT_DAYS = 7  // days to report a serious-misconduct incident
+export const SERIOUS_REVIEW_DAYS = 14 // days we take to review that report
 
 export const REGIONS = ['India', 'United States', 'Australia', 'New Zealand', 'Europe', 'North America', 'South America'] as const
 export type Region = (typeof REGIONS)[number]
@@ -71,6 +75,25 @@ export const CLAUSES: Clause[] = [
       'If the amount you really pay is different, the amount we actually receive is the fee for this agreement.',
       'Late payment can pause your access. It also ends the guarantee until you are paid up.',
     ] },
+  { id: 'refund', title: 'Refunds: early window, then none',
+    body: [
+      `You may ask for a refund only within ${REFUND_WINDOW_DAYS} days after your onboarding call, and only before your second call takes place. Whichever comes first closes the window.`,
+      'Ask in writing by email.',
+      `If you ask in time, we deduct the value of one call (the onboarding call) and refund the rest within ${REFUND_PAY_DAYS} business days.`,
+      'The value of one call is the Programme fee divided by the number of live calls in your standard term, as stated at enrolment.',
+      'Once your second call has taken place, there is no refund for changing your mind. That includes not liking your coach, their style, personality or pace, or deciding it is not right for you.',
+      'This stays true if you stop attending or stop taking part.',
+      'After the window, the only refund routes are the serious-misconduct rule below and the guarantee, if you meet all its conditions.',
+    ] },
+  { id: 'serious', title: 'Serious misconduct by a coach',
+    body: [
+      'This covers a specific, serious incident by your coach or our team, such as a racist comment, body shaming, harassment, discrimination or abuse.',
+      'It does not cover disagreement, direct or tough feedback, challenging questions or demanding tasks.',
+      `Report it in writing within ${SERIOUS_REPORT_DAYS} days of the incident. Say what was said or done, when, and include any proof you have.`,
+      `We review it and reply in writing within ${SERIOUS_REVIEW_DAYS} days.`,
+      'If we uphold it, you choose: move to a different coach, or a refund of the fee paid minus the value of the calls already held.',
+      'A false or exaggerated report is misuse and cancels all your refund rights.',
+    ] },
   { id: 'results', title: 'Results: only one guarantee',
     body: [
       'We promise no income, clients or revenue, except the guarantee below.',
@@ -82,7 +105,7 @@ export const CLAUSES: Clause[] = [
     body: [
       `If you meet every condition below for the whole term, and your Verified Revenue is still under ${GUARANTEE_X} times the fee you actually paid, you can claim a refund.`,
       'The refund is the Programme fee you actually paid. Nothing else: no taxes, no lost profit, no other costs.',
-      'This is the only refund promise in this agreement. It works only through the claim steps below.',
+      'Apart from the early refund window and the serious-misconduct rule above, this is the only refund promise in this agreement. It works only through the claim steps below.',
     ] },
   { id: 'conditions', title: 'Conditions to keep the guarantee',
     body: [
@@ -124,7 +147,7 @@ export const CLAUSES: Clause[] = [
     body: [
       'False figures, fake sales or false evidence cancel the guarantee. We may recover any refund paid.',
       'A chargeback or payment dispute before the claim steps are finished ends the guarantee.',
-      'No refund for a change of mind, dislike of the style or pace, or not using what you were given.',
+      'No refund for a change of mind after the early window, dislike of the style or pace, or not using what you were given.',
       'Nothing here limits consumer rights the law gives you that cannot be waived.',
     ] },
   { id: 'confidential', title: 'Confidentiality and recording',
@@ -177,6 +200,7 @@ export const TICKS: { id: string; label: string }[] = [
   { id: 'tasks', label: 'I will complete the tasks I am given, by the deadlines I am given.' },
   { id: 'niche', label: 'I will not change my niche, audience or core offer without written approval from The5th.' },
   { id: 'results', label: `I understand the only guarantee is the ${GUARANTEE_X}X guarantee, and it applies only if I meet every condition for the whole term.` },
+  { id: 'refund', label: `I understand I can ask for a refund only within ${REFUND_WINDOW_DAYS} days after my onboarding call and before my second call, that the value of one call is deducted, and that after the second call there is no refund for changing my mind or not liking my coach.` },
   { id: 'fee', label: 'The payment details I entered are correct, and I will pay any unpaid amount within the days I stated.' },
   { id: 'extension', label: `I agree that The5th may extend my term, up to ${MAX_MONTHS} months in total, and that I cannot claim a refund until the final term has ended.` },
   { id: 'evidence', label: 'I will report my revenue every month with evidence, and I understand that revenue I cannot prove does not count.' },

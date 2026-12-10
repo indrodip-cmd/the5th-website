@@ -1,4 +1,4 @@
-export const CURRENCIES = ['USD', 'INR', 'GBP', 'EUR', 'AED', 'CAD', 'AUD', 'SGD']
+export const CURRENCIES = ['USD', 'INR', 'GBP', 'EUR', 'AED', 'CAD', 'AUD', 'NZD', 'SGD']
 
 /* Months a participant can report: from the month they signed up to the current month, at most 12. */
 export function monthOptions(signedAt: Date, now = new Date()): { value: string; label: string }[] {

@@ -5,7 +5,7 @@ import { isValidEmail, sanitizeName } from '@/lib/validation'
 import { upsertContact, logActivity } from '@/lib/crm'
 import { getSupabaseAdmin } from '@/lib/supabase'
 import { FROM, REPLY_TO } from '@/lib/event-campaign'
-import { TICK_IDS, VERSION, TERMS_HASH, TITLE } from '@/lib/agreement/terms'
+import { REGIONS, TICK_IDS, VERSION, TERMS_HASH, TITLE } from '@/lib/agreement/terms'
 import { buildAgreementPdf } from '@/lib/agreement/pdf'
 import { pdfUrl, reportUrl } from '@/lib/agreement/token'
 
@@ -25,6 +25,8 @@ export async function POST(req: NextRequest) {
     const email = typeof b?.email === 'string' ? b.email.trim().toLowerCase() : ''
     const name = sanitizeName(b?.name)
     if (!isValidEmail(email) || !name) return NextResponse.json({ error: 'Enter your full name and a valid email.' }, { status: 400 })
+    const region = REGIONS.find((r) => r === b?.region)
+    if (!region) return NextResponse.json({ error: 'Please choose your country or region.' }, { status: 400 })
     if (b?.version !== VERSION) return NextResponse.json({ error: 'This agreement was updated. Please reload the page and read it again.' }, { status: 409 })
     const ticks: string[] = Array.isArray(b?.ticks) ? b.ticks.filter((t: unknown) => typeof t === 'string') : []
     if (!TICK_IDS.every((t) => ticks.includes(t))) return NextResponse.json({ error: 'Please tick every box.' }, { status: 400 })
@@ -38,7 +40,7 @@ export async function POST(req: NextRequest) {
 
     const signedAt = new Date()
     const { data, error } = await getSupabaseAdmin().from('agreements').insert({
-      name, email, terms_version: VERSION, terms_hash: TERMS_HASH, ticks, signature_type: type, signature_text: typed,
+      name, email, region, terms_version: VERSION, terms_hash: TERMS_HASH, ticks, signature_type: type, signature_text: typed,
       signature_png: png, ip, user_agent: (req.headers.get('user-agent') || '').slice(0, 300), signed_at: signedAt.toISOString(),
     }).select('id').single()
     if (error || !data) { console.error('agreement insert failed', error); return NextResponse.json({ error: 'Could not save your signature. Please try again.' }, { status: 500 }) }
@@ -46,13 +48,13 @@ export async function POST(req: NextRequest) {
 
     after(async () => {
       try {
-        await upsertContact(email, { name, source: 'agreement', tags: ['agreement-signed'] })
-        await logActivity(email, 'agreement', 'Signed the Programme Participation Agreement', `Version ${VERSION}, ${type} signature. Agreement ${id}.`)
+        await upsertContact(email, { name, source: 'agreement', tags: ['agreement-signed', `region-${region.toLowerCase().replace(/\s+/g, '-')}`] })
+        await logActivity(email, 'agreement', 'Signed the Programme Participation Agreement', `Version ${VERSION}, ${type} signature, region ${region}. Agreement ${id}.`)
       } catch (e) { console.error('agreement: CRM mirror failed', e) }
       try {
         if (!process.env.RESEND_API_KEY) return
         const first = name.split(' ')[0]
-        const pdf = await buildAgreementPdf({ id, name, email, signedAt, ticks, signatureType: type, signatureText: typed, signaturePng: png, ip })
+        const pdf = await buildAgreementPdf({ id, name, email, region, signedAt, ticks, signatureType: type, signatureText: typed, signaturePng: png, ip })
         const base = (process.env.NEXT_PUBLIC_SITE_URL || 'https://the5thglobal.consulting').replace(/\/$/, '')
         const link = `${base}${pdfUrl(id)}`, rlink = `${base}${reportUrl(id)}`
         const st = 'margin:0 0 14px;font-size:16px;line-height:1.6;color:#222'

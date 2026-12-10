@@ -12,7 +12,7 @@ const W = 612, H = 792, M = 60
 
 export interface SignedAgreement {
   id: string; name: string; email: string; signedAt: Date; ticks: string[]
-  signatureType: 'typed' | 'drawn'; signatureText: string; signaturePng?: string | null; ip?: string | null
+  signatureType: 'typed' | 'drawn'; signatureText: string; signaturePng?: string | null; ip?: string | null; region?: string | null
 }
 
 const img = (n: string): Buffer | null => { try { return fs.readFileSync(path.join(IMG_DIR, n)) } catch { return null } }
@@ -74,8 +74,8 @@ export async function buildAgreementPdf(a: SignedAgreement): Promise<Buffer> {
   }
   col('Participant', a.name, M + 18, y + 16, 230)
   col('Email', a.email, M + 270, y + 16, 200)
-  col('Signed on', dateStr, M + 18, y + 52, 230)
-  col('Version', `${VERSION}  ·  ${a.id.slice(0, 8).toUpperCase()}`, M + 270, y + 52, 200)
+  col('Signed on', `${dateStr}  ·  v${VERSION}`, M + 18, y + 52, 230)
+  col('Country / region', a.region || 'Not stated', M + 270, y + 52, 200)
   y += 112
 
   /* Clauses */

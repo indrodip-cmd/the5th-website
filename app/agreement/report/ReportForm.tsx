@@ -5,11 +5,11 @@ import { CURRENCIES } from '@/lib/agreement/report'
 
 type Row = { month: string; amount: number | string; currency: string; new_clients: number; status: string; admin_note: string | null }
 
-export default function ReportForm({ id, t, name, months, history, x }: { id: string; t: string; name: string; months: { value: string; label: string }[]; history: Row[]; x: number }) {
+export default function ReportForm({ id, t, name, months, history, x, defaultCurrency }: { id: string; t: string; name: string; months: { value: string; label: string }[]; history: Row[]; x: number; defaultCurrency: string }) {
   const router = useRouter()
   const [month, setMonth] = useState(months[months.length - 1]?.value || '')
   const [amount, setAmount] = useState('')
-  const [currency, setCurrency] = useState('USD')
+  const [currency, setCurrency] = useState(defaultCurrency)
   const [clients, setClients] = useState('')
   const [links, setLinks] = useState('')
   const [note, setNote] = useState('')

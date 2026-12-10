@@ -1,6 +1,6 @@
 'use client'
 import { useEffect, useRef, useState } from 'react'
-import { CLAUSES, TICKS, TITLE, VERSION, MIN_ATTENDANCE } from '@/lib/agreement/terms'
+import { CLAUSES, REGIONS, TICKS, TITLE, VERSION, MIN_ATTENDANCE } from '@/lib/agreement/terms'
 
 type Mode = 'typed' | 'drawn'
 
@@ -8,6 +8,7 @@ export default function Agreement({ initialName, initialEmail }: { initialName: 
   const [seen, setSeen] = useState<Set<string>>(new Set())
   const [name, setName] = useState(initialName)
   const [email, setEmail] = useState(initialEmail)
+  const [region, setRegion] = useState('')
   const [ticks, setTicks] = useState<Set<string>>(new Set())
   const [mode, setMode] = useState<Mode>('typed')
   const [typed, setTyped] = useState('')
@@ -57,7 +58,7 @@ export default function Agreement({ initialName, initialEmail }: { initialName: 
   const nameOk = name.trim().length > 1 && typed.trim().toLowerCase().replace(/\s+/g, ' ') === name.trim().toLowerCase().replace(/\s+/g, ' ')
   const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())
   const sigOk = nameOk && (mode === 'typed' || hasInk)
-  const ready = readAll && allTicked && emailOk && sigOk && !busy
+  const ready = readAll && allTicked && emailOk && !!region && sigOk && !busy
   const today = new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })
 
   async function submit(e: React.FormEvent) {
@@ -67,7 +68,7 @@ export default function Agreement({ initialName, initialEmail }: { initialName: 
     try {
       const res = await fetch('/api/agreement/sign', {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ name, email, version: VERSION, ticks: [...ticks], signatureType: mode, signatureText: typed, signaturePng: mode === 'drawn' ? canvas.current!.toDataURL('image/png') : undefined, website: hp }),
+        body: JSON.stringify({ name, email, region, version: VERSION, ticks: [...ticks], signatureType: mode, signatureText: typed, signaturePng: mode === 'drawn' ? canvas.current!.toDataURL('image/png') : undefined, website: hp }),
       })
       const j = await res.json().catch(() => ({}))
       if (!res.ok || !j.ok) { setErr(j.error || 'Something went wrong. Please try again.'); return }
@@ -121,6 +122,12 @@ export default function Agreement({ initialName, initialEmail }: { initialName: 
               <label>Full name<input type="text" autoComplete="name" value={name} onChange={(e) => setName(e.target.value)} placeholder="Your full legal name" /></label>
               <label>Email<input type="email" autoComplete="email" inputMode="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="you@example.com" /></label>
             </div>
+ <label className="ag-type">Country or region
+              <select value={region} onChange={(e) => setRegion(e.target.value)} aria-required="true">
+                <option value="">Choose your country or region</option>
+                {REGIONS.map((r) => <option key={r} value={r}>{r}</option>)}
+              </select>
+            </label>
             <input className="sg-hp" tabIndex={-1} autoComplete="off" aria-hidden="true" name="website" value={hp} onChange={(e) => setHp(e.target.value)} />
 
             <h3>Confirm each promise</h3>

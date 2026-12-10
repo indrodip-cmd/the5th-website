@@ -15,6 +15,11 @@ export const CLAIM_WINDOW_DAYS = 30   // days after the final term ends to make 
 export const REVIEW_DAYS = 14         // days we take to review a claim
 export const PAY_DAYS = 14            // days to pay an approved refund
 
+export const REGIONS = ['India', 'United States', 'Australia', 'New Zealand', 'Europe', 'North America', 'South America'] as const
+export type Region = (typeof REGIONS)[number]
+/* Default reporting currency for each region; the member can still change it. */
+export const REGION_CURRENCY: Record<Region, string> = { 'India': 'INR', 'United States': 'USD', 'Australia': 'AUD', 'New Zealand': 'NZD', 'Europe': 'EUR', 'North America': 'USD', 'South America': 'USD' }
+
 export interface Clause { id: string; title: string; body: string[] }
 
 export const CLAUSES: Clause[] = [

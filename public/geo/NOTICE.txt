@@ -1,0 +1,3 @@
+City, state and province lists in this folder are derived from the Countries States Cities Database
+(https://github.com/dr5hn/countries-states-cities-database), made available under the Open Database
+License (ODbL 1.0). Regenerate with: node scripts/gen-geo.mjs

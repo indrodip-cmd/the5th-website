@@ -2,7 +2,7 @@
 import PDFDocument from 'pdfkit'
 import fs from 'node:fs'
 import path from 'node:path'
-import { CLAUSES, TICKS, TITLE, COMPANY, VERSION, TERMS_HASH } from './terms'
+import { clausesFor, ticksFor, termsHash, PROGRAMS, type ProgramId, TITLE, COMPANY, VERSION } from './terms'
 
 const ROOT = process.cwd()
 const FONT_DIR = path.join(ROOT, 'lib', 'quiz', 'fonts')
@@ -11,6 +11,7 @@ const C = { night: '#150C1B', plum: '#231029', gold: '#C9A84C', goldDeep: '#A889
 const W = 612, H = 792, M = 60
 
 export interface SignedAgreement {
+  program?: ProgramId
   id: string; name: string; email: string; signedAt: Date; ticks: string[]
   signatureType: 'typed' | 'drawn'; signatureText: string; signaturePng?: string | null; ip?: string | null; region?: string | null
   fee?: { amount?: number | string | null; currency?: string | null; status?: string | null; days?: number | null; instalments?: number | null }
@@ -34,6 +35,8 @@ export async function buildAgreementPdf(a: SignedAgreement): Promise<Buffer> {
   const logoWhite = img('the5th-global-logo-white.png')
   const logoPlum = img('the5th-global-logo-plum.png')
 
+  const program: ProgramId = a.program || 'collective'
+  const CLAUSES = clausesFor(program), TICKS = ticksFor(program), TERMS_HASH = termsHash(program)
   const dateStr = a.signedAt.toLocaleDateString('en-GB', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' })
   const timeStr = a.signedAt.toISOString().replace('T', ' ').slice(0, 19) + ' UTC'
   let y = 0, pageNo = 0
@@ -63,7 +66,7 @@ export async function buildAgreementPdf(a: SignedAgreement): Promise<Buffer> {
   doc.rect(0, 0, W, 190).fill(C.night)
   doc.rect(0, 0, W, 5).fill(C.gold)
   if (logoWhite) doc.image(logoWhite, M, 40, { height: 30 })
-  text('AGREEMENT', M, 96, { font: 'semi', size: 8, color: C.gold, spacing: 2.4 })
+  text(PROGRAMS[program].name.toUpperCase(), M, 96, { font: 'semi', size: 8, color: C.gold, spacing: 2.4 })
   text(TITLE, M, 112, { font: 'serifb', size: 27, color: C.white, width: CW, gap: 1 })
   y = 214
 

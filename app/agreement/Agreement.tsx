@@ -2,11 +2,12 @@
 import { useEffect, useRef, useState } from 'react'
 import { CURRENCIES } from '@/lib/agreement/report'
 import { geoIso, stateLabel, zipLabel, type Geo } from '@/lib/agreement/geo'
-import { CLAUSES, COUNTRIES, INSTALMENT_OPTIONS, REGIONS, REGION_CURRENCY, type Region, TICKS, TITLE, VERSION, MIN_ATTENDANCE } from '@/lib/agreement/terms'
+import { clausesFor, ticksFor, PROGRAMS, type ProgramId, COUNTRIES, INSTALMENT_OPTIONS, REGIONS, REGION_CURRENCY, type Region, TITLE, VERSION, MIN_ATTENDANCE } from '@/lib/agreement/terms'
 
 type Mode = 'typed' | 'drawn'
 
-export default function Agreement({ initialName, initialEmail }: { initialName: string; initialEmail: string }) {
+export default function Agreement({ program, initialName, initialEmail }: { program: ProgramId; initialName: string; initialEmail: string }) {
+  const CLAUSES = clausesFor(program), TICKS = ticksFor(program)
   const [seen, setSeen] = useState<Set<string>>(new Set())
   const [name, setName] = useState(initialName)
   const [email, setEmail] = useState(initialEmail)
@@ -104,7 +105,7 @@ export default function Agreement({ initialName, initialEmail }: { initialName: 
     try {
       const res = await fetch('/api/agreement/sign', {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ name, email, region, address: adr, fee, version: VERSION, ticks: [...ticks], signatureType: mode, signatureText: typed, signaturePng: mode === 'drawn' ? canvas.current!.toDataURL('image/png') : undefined, website: hp }),
+        body: JSON.stringify({ program, name, email, region, address: adr, fee, version: VERSION, ticks: [...ticks], signatureType: mode, signatureText: typed, signaturePng: mode === 'drawn' ? canvas.current!.toDataURL('image/png') : undefined, website: hp }),
       })
       const j = await res.json().catch(() => ({}))
       if (!res.ok || !j.ok) { setErr(j.error || 'Something went wrong. Please try again.'); return }
@@ -138,6 +139,7 @@ export default function Agreement({ initialName, initialEmail }: { initialName: 
       <div className="ag-prog" role="progressbar" aria-label="Reading progress" aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100}><i style={{ width: `${pct}%` }} /></div>
       <main className="ag-wrap" id="main">
         <h1>{TITLE}</h1>
+        <p className="ag-prog-tag"><strong>{PROGRAMS[program].name}</strong> ({PROGRAMS[program].kind}) <a href={`/agreement?n=${encodeURIComponent(initialName)}&e=${encodeURIComponent(initialEmail)}`}>Change programme</a></p>
         <p className="ag-lead">Read every section below. The signing form opens after you have read the whole agreement, then you tick, sign and download your branded copy.</p>
         <p className="ag-count" aria-live="polite">{readAll ? 'You have read every section. Scroll down to sign.' : `${seen.size} of ${total} sections read`}</p>
 

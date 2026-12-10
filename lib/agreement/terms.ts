@@ -3,7 +3,7 @@
    records exactly which wording it agreed to. */
 import crypto from 'node:crypto'
 
-export const VERSION = '1.4'
+export const VERSION = '1.5'
 export const COMPANY = 'The5th Global Consulting'
 export const TITLE = 'Programme Participation Agreement'
 export const MIN_ATTENDANCE = 80
@@ -37,21 +37,37 @@ export const COUNTRIES: Record<Region, string[]> = {
   'South America': ['Argentina', 'Bolivia', 'Brazil', 'Chile', 'Colombia', 'Ecuador', 'Guyana', 'Paraguay', 'Peru', 'Suriname', 'Uruguay', 'Venezuela'],
 }
 
+export type ProgramId = 'fast-forward' | 'collective'
+export const PROGRAM_IDS: ProgramId[] = ['fast-forward', 'collective']
+export const PROGRAMS: Record<ProgramId, { name: string; kind: string; blurb: string; calls: string; covers: string }> = {
+  'fast-forward': {
+    name: 'Fast Forward', kind: '1:1 coaching', blurb: 'One-to-one coaching with your coach, built around your business.',
+    calls: 'scheduled 1:1 coaching sessions',
+    covers: 'your Fast Forward 1:1 coaching: scheduled one-to-one sessions, tasks, coaching, materials and support',
+  },
+  'collective': {
+    name: 'The Collective', kind: 'Group programme', blurb: 'The group programme: live community calls, tasks, coaching and the member community.',
+    calls: 'live community calls',
+    covers: 'The Collective group programme: live community calls, tasks, coaching, materials and the member community',
+  },
+}
+export const isProgram = (v: unknown): v is ProgramId => v === 'fast-forward' || v === 'collective'
+
 export interface Clause { id: string; title: string; body: string[] }
 
 /* Every body line is shown as a bullet point. Keep each one short. */
-export const CLAUSES: Clause[] = [
+export const clausesFor = (program: ProgramId): Clause[] => { const P = PROGRAMS[program]; return [
   { id: 'parties', title: 'Who this is between',
     body: [
       `This agreement is between ${COMPANY} ("we", "The5th") and the person who signs it ("you").`,
-      'It covers your place in the programme you enrolled in: live community calls, tasks, coaching, materials and community (the "Programme").',
+      `It covers your place in ${P.covers} (the "Programme").`,
       'You must read all of it before you can sign.',
     ] },
-  { id: 'attendance', title: `Community calls: attend at least ${MIN_ATTENDANCE}%`,
+  { id: 'attendance', title: `Live sessions: attend at least ${MIN_ATTENDANCE}%`,
     body: [
-      `You attend at least ${MIN_ATTENDANCE}% of the live community calls in your term.`,
+      `You attend at least ${MIN_ATTENDANCE}% of the ${P.calls} in your term.`,
       'Only live attendance counts. Watching a recording does not.',
-      'Calls we cancel are not counted. If we reschedule, the new time counts.',
+      'Sessions we cancel are not counted. If we reschedule, the new time counts.',
       'If you cannot attend, tell us before the call. It still counts as an absence.',
       `Below ${MIN_ATTENDANCE}%: we warn you in writing and you get 14 days to catch up. If you do not, we may pause or end your participation.`,
     ] },
@@ -65,7 +81,7 @@ export const CLAUSES: Clause[] = [
   { id: 'niche', title: 'Niche: no change without our approval',
     body: [
       'Your niche, audience and core offer are agreed at the start.',
-      'You may not change them without our written approval first. An email or community message from us counts.',
+      'You may not change them without our written approval first. An email or message from us counts.',
       'To ask for a change, tell us what and why. We will say yes, no, or book a short call.',
       'Until you hear yes, the agreed niche stays.',
     ] },
@@ -113,7 +129,7 @@ export const CLAUSES: Clause[] = [
   { id: 'conditions', title: 'Conditions to keep the guarantee',
     body: [
       'You were fully paid up on time.',
-      `You attended at least ${MIN_ATTENDANCE}% of live community calls.`,
+      `You attended at least ${MIN_ATTENDANCE}% of the ${P.calls}.`,
       'You completed every task on time, with the proof we asked for.',
       'You did not change your niche, audience or core offer without our written approval.',
       'You did the outreach, sales calls and follow-up in your task plan, using our scripts, offer and pricing.',
@@ -194,12 +210,12 @@ export const CLAUSES: Clause[] = [
       'A change only applies to you if you agree to it in writing.',
       'If part of it cannot be enforced, the rest still applies.',
     ] },
-]
+] }
 
 /* The acknowledgements the Participant must tick, one per promise that matters most. */
-export const TICKS: { id: string; label: string }[] = [
+export const ticksFor = (program: ProgramId): { id: string; label: string }[] => { const P = PROGRAMS[program]; return [
   { id: 'read', label: 'I have read this entire agreement and I understand it.' },
-  { id: 'attend', label: `I will attend at least ${MIN_ATTENDANCE}% of the live community calls.` },
+  { id: 'attend', label: `I will attend at least ${MIN_ATTENDANCE}% of the ${P.calls}.` },
   { id: 'tasks', label: 'I will complete the tasks I am given, by the deadlines I am given.' },
   { id: 'niche', label: 'I will not change my niche, audience or core offer without written approval from The5th.' },
   { id: 'results', label: `I understand the only guarantee is the ${GUARANTEE_X}X guarantee, and it applies only if I meet every condition for the whole term.` },
@@ -210,9 +226,9 @@ export const TICKS: { id: string; label: string }[] = [
   { id: 'claim', label: `I understand a refund claim must be made in writing within ${CLAIM_WINDOW_DAYS} days after my final term ends, and that a chargeback before then ends the guarantee.` },
   { id: 'confidential', label: 'I will keep calls, materials and other members’ information confidential, and I will not record or reshare them.' },
   { id: 'esign', label: 'I agree that my typed or drawn signature is legally binding.' },
-]
+] }
 
-export const TICK_IDS = TICKS.map((t) => t.id)
+export const TICK_IDS = ticksFor('collective').map((t) => t.id)
 
 /* Fingerprint of the exact wording, stored with every signature. */
-export const TERMS_HASH = crypto.createHash('sha256').update(JSON.stringify({ VERSION, CLAUSES, TICKS })).digest('hex')
+export const termsHash = (program: ProgramId) => crypto.createHash('sha256').update(JSON.stringify({ VERSION, program, c: clausesFor(program), t: ticksFor(program) })).digest('hex')

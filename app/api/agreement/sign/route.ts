@@ -6,7 +6,7 @@ import { upsertContact, logActivity } from '@/lib/crm'
 import { getSupabaseAdmin } from '@/lib/supabase'
 import { FROM, REPLY_TO } from '@/lib/event-campaign'
 import { CURRENCIES } from '@/lib/agreement/report'
-import { COUNTRIES, INSTALMENT_OPTIONS, REGIONS, TICK_IDS, VERSION, TERMS_HASH, TITLE } from '@/lib/agreement/terms'
+import { COUNTRIES, INSTALMENT_OPTIONS, PROGRAMS, REGIONS, TICK_IDS, VERSION, termsHash, TITLE, isProgram } from '@/lib/agreement/terms'
 import { buildAgreementPdf } from '@/lib/agreement/pdf'
 import { pdfUrl, reportUrl } from '@/lib/agreement/token'
 
@@ -26,6 +26,8 @@ export async function POST(req: NextRequest) {
     const email = typeof b?.email === 'string' ? b.email.trim().toLowerCase() : ''
     const name = sanitizeName(b?.name)
     if (!isValidEmail(email) || !name) return NextResponse.json({ error: 'Enter your full name and a valid email.' }, { status: 400 })
+    if (!isProgram(b?.program)) return NextResponse.json({ error: 'Please choose your programme first.' }, { status: 400 })
+    const program = b.program
     const addr = {
       address_line1: sanitizeText(b?.address?.line1, 120), address_line2: sanitizeText(b?.address?.line2, 120),
       city: sanitizeText(b?.address?.city, 80), state: sanitizeText(b?.address?.state, 80),
@@ -54,7 +56,7 @@ export async function POST(req: NextRequest) {
 
     const signedAt = new Date()
     const { data, error } = await getSupabaseAdmin().from('agreements').insert({
-      name, email, region, ...addr, fee_amount: feeAmount, fee_currency: feeCurrency, fee_status: feeStatus, fee_days: feeDays, fee_installments: instalments, terms_version: VERSION, terms_hash: TERMS_HASH, ticks, signature_type: type, signature_text: typed,
+      name, email, region, ...addr, fee_amount: feeAmount, fee_currency: feeCurrency, fee_status: feeStatus, fee_days: feeDays, fee_installments: instalments, program, terms_version: VERSION, terms_hash: termsHash(program), ticks, signature_type: type, signature_text: typed,
       signature_png: png, ip, user_agent: (req.headers.get('user-agent') || '').slice(0, 300), signed_at: signedAt.toISOString(),
     }).select('id').single()
     if (error || !data) { console.error('agreement insert failed', error); return NextResponse.json({ error: 'Could not save your signature. Please try again.' }, { status: 500 }) }
@@ -62,18 +64,18 @@ export async function POST(req: NextRequest) {
 
     after(async () => {
       try {
-        await upsertContact(email, { name, source: 'agreement', tags: ['agreement-signed', `region-${region.toLowerCase().replace(/\s+/g, '-')}`] })
-        await logActivity(email, 'agreement', 'Signed the Programme Participation Agreement', `Version ${VERSION}, ${type} signature, region ${region}. Fee ${feeCurrency} ${feeAmount}, ${feeStatus === 'paid' ? 'paid' : feeStatus === 'installments' ? `${instalments} monthly instalments` : `to pay within ${feeDays} days`}. Agreement ${id}.`)
+        await upsertContact(email, { name, source: 'agreement', tags: ['agreement-signed', `program-${program}`, `region-${region.toLowerCase().replace(/\s+/g, '-')}`] })
+        await logActivity(email, 'agreement', 'Signed the Programme Participation Agreement', `${PROGRAMS[program].name}. Version ${VERSION}, ${type} signature, region ${region}. Fee ${feeCurrency} ${feeAmount}, ${feeStatus === 'paid' ? 'paid' : feeStatus === 'installments' ? `${instalments} monthly instalments` : `to pay within ${feeDays} days`}. Agreement ${id}.`)
       } catch (e) { console.error('agreement: CRM mirror failed', e) }
       try {
         if (!process.env.RESEND_API_KEY) return
         const first = name.split(' ')[0]
-        const pdf = await buildAgreementPdf({ id, name, email, region, address: addr, fee: { amount: feeAmount, currency: feeCurrency, status: feeStatus, days: feeDays, instalments }, signedAt, ticks, signatureType: type, signatureText: typed, signaturePng: png, ip })
+        const pdf = await buildAgreementPdf({ id, program, name, email, region, address: addr, fee: { amount: feeAmount, currency: feeCurrency, status: feeStatus, days: feeDays, instalments }, signedAt, ticks, signatureType: type, signatureText: typed, signaturePng: png, ip })
         const base = (process.env.NEXT_PUBLIC_SITE_URL || 'https://the5thglobal.consulting').replace(/\/$/, '')
         const link = `${base}${pdfUrl(id)}`, rlink = `${base}${reportUrl(id)}`
         const st = 'margin:0 0 14px;font-size:16px;line-height:1.6;color:#222'
         await new Resend(process.env.RESEND_API_KEY).emails.send({
-          from: FROM, to: email, replyTo: REPLY_TO, subject: `CONFIDENTIAL: Your signed ${TITLE}`, headers: { Sensitivity: 'Private', 'X-Priority': '1' },
+          from: FROM, to: email, replyTo: REPLY_TO, subject: `CONFIDENTIAL: Your signed ${PROGRAMS[program].name} ${TITLE}`, headers: { Sensitivity: 'Private', 'X-Priority': '1' },
           html: `<!doctype html><html><body style="margin:0;padding:16px;font-family:Arial,Helvetica,sans-serif;color:#222"><div style="max-width:560px"><p style="margin:0 0 18px;padding:10px 14px;border:1px solid #A8892F;background:#FBF8F1;font-size:13px;font-weight:bold;letter-spacing:.04em;color:#231029">CONFIDENTIAL. FOR YOUR EYES ONLY.</p><p style="${st}">Hi ${first.replace(/[<>&"]/g, '')},</p><p style="${st}">Thank you for signing. Your signed copy is attached, and you can download it again any time <a href="${link}" style="color:#1a55c4">here</a>.</p><p style="${st}">Each month, report your revenue and evidence <a href="${rlink}" style="color:#1a55c4">on your revenue report page</a>. Keep this email so you can find the link.</p><p style="${st}">If you have a question about anything in it, just reply to this email.</p><p style="margin:18px 0 0;font-size:12px;line-height:1.6;color:#777">This email and its attachment are confidential and meant only for the person named above. They contain your signed agreement and personal details. Do not forward or share them. If you received this by mistake, please delete it and tell us by replying.</p><p style="${st}">Indrodip<br><span style="font-size:13px;color:#777">The5th Global Consulting</span></p></div></body></html>`,
           text: `CONFIDENTIAL. FOR YOUR EYES ONLY.\n\nHi ${first},\n\nThank you for signing. Your signed copy is attached. Download it again: ${link}\n\nMonthly revenue report: ${rlink}\n\nIndrodip\n\nThis email and its attachment are confidential and meant only for you. Do not forward or share them. If you received this by mistake, delete it and tell us.`,
           attachments: [{ filename: 'The5th-Participation-Agreement.pdf', content: pdf }],

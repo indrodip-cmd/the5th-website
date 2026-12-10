@@ -1,13 +1,13 @@
 /* Agreement page. Tokens and base controls come from the shared sg.css that the layout imports. */
 .ag-wrap { max-width: 760px; margin-inline: auto; padding: var(--space-lg) var(--space-md) var(--space-3xl); }
 .ag-wrap h1 { font-family: var(--sg-serif), serif; font-size: var(--text-section); line-height: 1.05; color: var(--color-plum); margin: var(--space-md) 0; }
-.ag-lead { font-size: var(--text-lead); line-height: 1.5; color: var(--color-ink-2); max-width: 62ch; }
+.ag-lead { font-size: 1.5rem; line-height: 1.5; color: var(--color-ink-2); max-width: 62ch; }
 .ag-count { position: sticky; top: 0; z-index: var(--z-sticky); background: var(--color-paper); padding: var(--space-sm) 0; margin: var(--space-md) 0 0; border-bottom: 1px solid var(--color-rule); font-weight: 600; color: var(--color-ink); }
 .ag-prog { position: sticky; top: 0; z-index: var(--z-sticky-nav); height: 4px; background: var(--color-track); }
 .ag-prog i { display: block; height: 100%; background: var(--color-plum); transition: width var(--dur-long) var(--ease-out); }
 .ag-clauses { list-style: none; margin: var(--space-xl) 0; padding: 0; }
 .ag-clause { padding: var(--space-lg) 0; border-bottom: 1px solid var(--color-rule); }
-.ag-clause h2 { font-family: var(--sg-serif), serif; font-size: var(--text-xl); line-height: 1.15; color: var(--color-ink); margin: 0 0 var(--space-sm); }
+.ag-clause h2 { font-family: var(--sg-serif), serif; font-size: clamp(1.75rem, 1.2vw + 1.4rem, 2.25rem); line-height: 1.15; color: var(--color-ink); margin: 0 0 var(--space-sm); }
 .ag-clause h2 span { color: var(--color-accent-text); }
 .ag-clause p { font-size: var(--text-md); line-height: 1.7; color: var(--color-ink-2); margin: 0 0 var(--space-sm); max-width: 68ch; }
 .ag-sign { background: var(--color-paper-2); border: 1px solid var(--color-rule); border-radius: var(--radius-card); padding: var(--space-lg); }
@@ -24,7 +24,7 @@
 .ag-sign input[aria-invalid="true"] { border-color: var(--color-error); }
 .ag-sign input.ag-sig { font-family: var(--sg-serif), serif; font-style: italic; font-size: 2rem !important; }
 .ag-ticks { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--space-sm); }
-.ag-ticks label { display: flex; gap: var(--space-sm); align-items: flex-start; font-weight: 400; line-height: 1.45; cursor: pointer; min-height: 44px; }
+.ag-ticks label { display: flex; gap: var(--space-sm); align-items: flex-start; font-weight: 400; font-size: 1.1875rem; line-height: 1.45; cursor: pointer; min-height: 44px; }
 .ag-ticks input { width: 24px; height: 24px; margin: 0; flex: none; accent-color: var(--color-plum); }
 .ag-tabs { display: inline-flex; border: 1px solid var(--color-field); border-radius: var(--radius-pill); overflow: hidden; margin-bottom: var(--space-md); }
 .ag-tabs button { min-height: 44px; padding: 0 var(--space-lg); border: 0; background: transparent; color: var(--color-ink); font-weight: 600; cursor: pointer; }
@@ -48,3 +48,12 @@
 .ag-table th { color: var(--color-ink-2); font-weight: 600; }
 .ag-gap { margin-top: var(--space-md); }
 .ag-tight { margin: 0 0 var(--space-sm); }
+.ag-clause ul { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-sm); }
+.ag-clause li { position: relative; padding-left: var(--space-lg); font-size: 1.3125rem; line-height: 1.55; color: var(--color-ink); max-width: 60ch; }
+.ag-clause li::before { content: ''; position: absolute; left: 0; top: 0.7em; width: 8px; height: 8px; border-radius: 50%; background: var(--color-accent); }
+.ag-radios { display: grid; gap: var(--space-sm); margin-top: var(--space-md); }
+.ag-radios label { display: flex; align-items: center; gap: var(--space-sm); font-weight: 400; min-height: 44px; flex-wrap: wrap; }
+.ag-radios input[type=radio] { width: 24px; height: 24px; margin: 0; accent-color: var(--color-plum); flex: none; }
+.ag-sign .ag-days { display: inline-block; width: 5.5rem; margin: 0; min-height: 44px; text-align: center; }
+.ag-radios label span { display: inline-flex; align-items: center; gap: var(--space-sm); flex-wrap: wrap; }
+.sg-root .ag-wrap h1, .sg-root .ag-wrap h2 { max-width: none; }

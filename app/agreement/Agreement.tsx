@@ -1,6 +1,7 @@
 'use client'
 import { useEffect, useRef, useState } from 'react'
-import { CLAUSES, REGIONS, TICKS, TITLE, VERSION, MIN_ATTENDANCE } from '@/lib/agreement/terms'
+import { CURRENCIES } from '@/lib/agreement/report'
+import { CLAUSES, COUNTRIES, REGIONS, REGION_CURRENCY, type Region, TICKS, TITLE, VERSION, MIN_ATTENDANCE } from '@/lib/agreement/terms'
 
 type Mode = 'typed' | 'drawn'
 
@@ -9,6 +10,7 @@ export default function Agreement({ initialName, initialEmail }: { initialName: 
   const [name, setName] = useState(initialName)
   const [email, setEmail] = useState(initialEmail)
   const [region, setRegion] = useState('')
+  const [fee, setFee] = useState({ amount: '', currency: 'USD', status: '' as '' | 'paid' | 'will_pay', days: '' })
   const [adr, setAdr] = useState({ line1: '', line2: '', city: '', state: '', postal: '', country: '' })
   const setA = (k: keyof typeof adr) => (e: React.ChangeEvent<HTMLInputElement>) => setAdr((p) => ({ ...p, [k]: e.target.value }))
   const [ticks, setTicks] = useState<Set<string>>(new Set())
@@ -22,6 +24,7 @@ export default function Agreement({ initialName, initialEmail }: { initialName: 
   const canvas = useRef<HTMLCanvasElement>(null)
   const drawing = useRef(false)
 
+  const countryList = COUNTRIES[region as Region] || []
   const total = CLAUSES.length
   const readAll = seen.size >= total
   const pct = Math.round((seen.size / total) * 100)
@@ -55,12 +58,18 @@ export default function Agreement({ initialName, initialEmail }: { initialName: 
   const up = () => { drawing.current = false }
   const clearInk = () => { const c = canvas.current!; c.getContext('2d')!.clearRect(0, 0, c.width, c.height); setHasInk(false) }
 
+  const pickRegion = (r: string) => {
+    setRegion(r)
+    const list = COUNTRIES[r as Region] || []
+    setAdr((p) => ({ ...p, country: list.length === 1 ? list[0] : '' }))
+    if (REGION_CURRENCY[r as Region]) setFee((p) => ({ ...p, currency: REGION_CURRENCY[r as Region] }))
+  }
   const toggle = (id: string) => setTicks((p) => { const n = new Set(p); if (n.has(id)) n.delete(id); else n.add(id); return n })
   const allTicked = TICKS.every((t) => ticks.has(t.id))
   const nameOk = name.trim().length > 1 && typed.trim().toLowerCase().replace(/\s+/g, ' ') === name.trim().toLowerCase().replace(/\s+/g, ' ')
   const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())
   const sigOk = nameOk && (mode === 'typed' || hasInk)
-  const ready = readAll && allTicked && emailOk && !!region && !!adr.line1.trim() && !!adr.city.trim() && !!adr.postal.trim() && !!adr.country.trim() && sigOk && !busy
+  const ready = readAll && allTicked && emailOk && !!region && Number(fee.amount) > 0 && !!fee.status && (fee.status === 'paid' || Number(fee.days) >= 1) && !!adr.line1.trim() && !!adr.city.trim() && !!adr.postal.trim() && !!adr.country.trim() && sigOk && !busy
   const today = new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })
 
   async function submit(e: React.FormEvent) {
@@ -70,7 +79,7 @@ export default function Agreement({ initialName, initialEmail }: { initialName: 
     try {
       const res = await fetch('/api/agreement/sign', {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ name, email, region, address: adr, version: VERSION, ticks: [...ticks], signatureType: mode, signatureText: typed, signaturePng: mode === 'drawn' ? canvas.current!.toDataURL('image/png') : undefined, website: hp }),
+        body: JSON.stringify({ name, email, region, address: adr, fee, version: VERSION, ticks: [...ticks], signatureType: mode, signatureText: typed, signaturePng: mode === 'drawn' ? canvas.current!.toDataURL('image/png') : undefined, website: hp }),
       })
       const j = await res.json().catch(() => ({}))
       if (!res.ok || !j.ok) { setErr(j.error || 'Something went wrong. Please try again.'); return }
@@ -111,7 +120,7 @@ export default function Agreement({ initialName, initialEmail }: { initialName: 
           {CLAUSES.map((c, i) => (
             <li key={c.id} data-clause={c.id} className="ag-clause">
               <h2><span>{i + 1}.</span> {c.title}</h2>
-              {c.body.map((p, k) => <p key={k}>{p}</p>)}
+              <ul>{c.body.map((p, k) => <li key={k}>{p}</li>)}</ul>
             </li>
           ))}
         </ol>
@@ -124,9 +133,9 @@ export default function Agreement({ initialName, initialEmail }: { initialName: 
               <label>Full name<input type="text" autoComplete="name" value={name} onChange={(e) => setName(e.target.value)} placeholder="Your full legal name" /></label>
               <label>Email<input type="email" autoComplete="email" inputMode="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="you@example.com" /></label>
             </div>
- <label className="ag-type">Country or region
-              <select value={region} onChange={(e) => setRegion(e.target.value)} aria-required="true">
-                <option value="">Choose your country or region</option>
+ <label className="ag-type">Country or continent
+              <select value={region} onChange={(e) => pickRegion(e.target.value)} aria-required="true">
+                <option value="">Choose your country or continent</option>
                 {REGIONS.map((r) => <option key={r} value={r}>{r}</option>)}
               </select>
             </label>
@@ -140,7 +149,24 @@ export default function Agreement({ initialName, initialEmail }: { initialName: 
             </div>
             <div className="ag-row ag-gap">
               <label>Postal code<input type="text" autoComplete="postal-code" value={adr.postal} onChange={setA('postal')} /></label>
-              <label>Country<input type="text" autoComplete="country-name" value={adr.country} onChange={setA('country')} /></label>
+              <label>Country
+                {countryList.length === 1
+                  ? <input type="text" value={adr.country} readOnly aria-readonly="true" />
+                  : <select value={adr.country} onChange={(e) => setAdr((p) => ({ ...p, country: e.target.value }))} disabled={!region} aria-required="true">
+                      <option value="">{region ? `Choose your country in ${region}` : 'Choose your region first'}</option>
+                      {countryList.map((c) => <option key={c} value={c}>{c}</option>)}
+                    </select>}
+              </label>
+            </div>
+            <h3>Your payment</h3>
+            <p className="ag-note ag-tight">Enter the Programme fee you paid or agreed to pay.</p>
+            <div className="ag-row">
+              <label>Amount<input type="text" inputMode="decimal" value={fee.amount} onChange={(e) => setFee((p) => ({ ...p, amount: e.target.value.replace(/[^0-9.]/g, '') }))} placeholder="0" /></label>
+              <label>Currency<select value={fee.currency} onChange={(e) => setFee((p) => ({ ...p, currency: e.target.value }))}>{CURRENCIES.map((c) => <option key={c}>{c}</option>)}</select></label>
+            </div>
+            <div className="ag-radios" role="radiogroup" aria-label="Payment status">
+              <label><input type="radio" name="feestatus" checked={fee.status === 'paid'} onChange={() => setFee((p) => ({ ...p, status: 'paid', days: '' }))} /><span>I have paid in full</span></label>
+              <label><input type="radio" name="feestatus" checked={fee.status === 'will_pay'} onChange={() => setFee((p) => ({ ...p, status: 'will_pay' }))} /><span>I will pay within <input type="text" inputMode="numeric" className="ag-days" aria-label="Number of days" value={fee.days} disabled={fee.status !== 'will_pay'} onChange={(e) => setFee((p) => ({ ...p, days: e.target.value.replace(/\D/g, '').slice(0, 3) }))} placeholder="7" /> days of signing</span></label>
             </div>
             <input className="sg-hp" tabIndex={-1} autoComplete="off" aria-hidden="true" name="website" value={hp} onChange={(e) => setHp(e.target.value)} />
 

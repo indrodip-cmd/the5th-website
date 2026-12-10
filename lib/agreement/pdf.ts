@@ -13,6 +13,7 @@ const W = 612, H = 792, M = 60
 export interface SignedAgreement {
   id: string; name: string; email: string; signedAt: Date; ticks: string[]
   signatureType: 'typed' | 'drawn'; signatureText: string; signaturePng?: string | null; ip?: string | null; region?: string | null
+  fee?: { amount?: number | string | null; currency?: string | null; status?: string | null; days?: number | null }
   address?: { address_line1?: string | null; address_line2?: string | null; city?: string | null; state?: string | null; postal_code?: string | null; country?: string | null }
 }
 
@@ -67,8 +68,8 @@ export async function buildAgreementPdf(a: SignedAgreement): Promise<Buffer> {
   y = 214
 
   /* Parties summary card */
-  doc.roundedRect(M, y, CW, 124, 8).fill(C.white)
-  doc.roundedRect(M, y, CW, 124, 8).lineWidth(0.7).strokeColor(C.line).stroke()
+  doc.roundedRect(M, y, CW, 162, 8).fill(C.white)
+  doc.roundedRect(M, y, CW, 162, 8).lineWidth(0.7).strokeColor(C.line).stroke()
   const col = (label: string, val: string, x: number, yy: number, w: number) => {
     text(label.toUpperCase(), x, yy, { font: 'semi', size: 7, color: C.goldDeep, spacing: 1.4, width: w })
     text(val, x, yy + 12, { font: 'semi', size: 10.5, color: C.ink, width: w })
@@ -80,21 +81,25 @@ export async function buildAgreementPdf(a: SignedAgreement): Promise<Buffer> {
   const ad = a.address
   const addrStr = ad ? [ad.address_line1, ad.address_line2, [ad.city, ad.state].filter(Boolean).join(', '), ad.postal_code, ad.country].filter(Boolean).join(', ') : ''
   col('Address', addrStr || 'Not stated', M + 18, y + 88, CW - 36)
-  y += 150
+  const f = a.fee
+  const feeStr = f && f.amount ? `${f.currency || ''} ${Number(f.amount).toLocaleString('en-US')}  ·  ${f.status === 'paid' ? 'paid in full' : `to be paid within ${f.days} days of signing`}` : 'Not stated'
+  col('Programme fee', feeStr, M + 18, y + 126, CW - 36)
+  y += 188
 
   /* Clauses */
   CLAUSES.forEach((c, i) => {
     const heading = `${i + 1}.  ${c.title}`
-    need(hOf(heading, CW, 'serifb', 14, 1) + hOf(c.body[0], CW, 'body', 9.8) + 24)
-    text(heading, M, y, { font: 'serifb', size: 14, color: C.ink, width: CW, gap: 1 })
-    y += hOf(heading, CW, 'serifb', 14, 1) + 7
+    need(hOf(heading, CW, 'serifb', 16, 1) + hOf(c.body[0], CW - 18, 'body', 11, 3.5) + 24)
+    text(heading, M, y, { font: 'serifb', size: 16, color: C.ink, width: CW, gap: 1 })
+    y += hOf(heading, CW, 'serifb', 16, 1) + 8
     for (const p of c.body) {
-      const h = hOf(p, CW, 'body', 9.8)
-      need(h + 4)
-      text(p, M, y, { size: 9.8, width: CW })
+      const h = hOf(p, CW - 18, 'body', 11, 3.5)
+      need(h + 6)
+      doc.circle(M + 4, y + 6, 2.2).fill(C.gold)
+      text(p, M + 18, y, { size: 11, width: CW - 18, gap: 3.5 })
       y += h + 6
     }
-    y += 8
+    y += 10
   })
 
   /* Acknowledgements and signature */
@@ -103,11 +108,11 @@ export async function buildAgreementPdf(a: SignedAgreement): Promise<Buffer> {
   doc.rect(M, y + 14, 28, 1.6).fill(C.gold)
   y += 28
   for (const t of TICKS) {
-    const h = hOf(t.label, CW - 28, 'body', 9.8)
+    const h = hOf(t.label, CW - 28, 'body', 11)
     need(h + 10)
     doc.roundedRect(M, y, 11, 11, 2).lineWidth(1).strokeColor(C.goldDeep).stroke()
     if (a.ticks.includes(t.id)) doc.lineWidth(1.6).strokeColor(C.plum).moveTo(M + 2.5, y + 6).lineTo(M + 5, y + 8.5).lineTo(M + 9, y + 2.5).stroke()
-    text(t.label, M + 22, y, { size: 9.8, width: CW - 24 })
+    text(t.label, M + 22, y, { size: 11, width: CW - 24 })
     y += h + 8
   }
   y += 10

@@ -38,7 +38,7 @@ export default function PageShell({
       }}>
         <a href="/" aria-label="The5th Global Consulting" style={{ display: 'inline-flex', flexDirection: 'column', alignItems: 'flex-start', gap: 3, textDecoration: 'none' }}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/images/the5th-global-logo-plum.png" alt="The5th Global Consulting" style={{ height: 52, width: 'auto', display: 'block' }} />
+          <img src="/images/the5th-global-logo-plum.png" alt="The5th Global Consulting" style={{ height: 72, width: 'auto', display: 'block' }} />
           <span style={{ fontSize: 11, letterSpacing: '.08em', color: C.goldDeep, fontWeight: 700, lineHeight: 1 }}>Indradip Ghosh™</span>
         </a>
         <a href="/" style={{ textDecoration: 'none', color: C.muted, fontSize: 14, fontWeight: 600 }}>← Back to home</a>

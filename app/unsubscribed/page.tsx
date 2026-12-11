@@ -45,7 +45,7 @@ function UnsubscribedInner() {
 
       <div style={{ maxWidth: 520, width: '100%', background: C.white, border: `1px solid ${C.border}`, borderRadius: 22, padding: '48px 44px', textAlign: 'center', boxShadow: '0 40px 90px -50px rgba(46,26,53,.55)' }}>
         <div style={{ display: 'flex', justifyContent: 'center', marginBottom: 34 }}>
-          <Image src="/logo-the5th.png" alt="The5th" width={260} height={66} style={{ objectFit: 'contain', height: 60, width: 'auto', maxWidth: '80%' }} priority />
+          <Image src="/logo-the5th.png" alt="The5th" width={260} height={66} style={{ objectFit: 'contain', height: 78, width: 'auto', maxWidth: '80%' }} priority />
         </div>
 
         {mode === 'invalid' ? (

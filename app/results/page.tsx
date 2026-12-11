@@ -215,7 +215,7 @@ export default function ResultsPage() {
         .chiprow::-webkit-scrollbar{display:none}
         .toolbar-inner{display:flex;align-items:center;gap:16px}
         .rhead{padding:12px clamp(16px,4vw,28px);padding-left:max(clamp(16px,4vw,28px),env(safe-area-inset-left));padding-right:max(clamp(16px,4vw,28px),env(safe-area-inset-right))}
-        .rlogo{width:clamp(168px,46vw,236px);height:auto}
+        .rlogo{width:clamp(210px,58vw,300px);height:auto}
         .rcta{font-size:13px;padding:9px 18px;white-space:nowrap}
         @media(max-width:640px){.toolbar-inner{flex-direction:column;align-items:stretch;gap:10px}}
         @media(max-width:420px){.rcta{font-size:12px;padding:8px 13px}}

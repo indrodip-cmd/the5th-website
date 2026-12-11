@@ -61,7 +61,7 @@ html, body { overflow-x: clip; }
 
 /* nav: edge-aligned, a wordmark and one action */
 .sg-top { display: flex; align-items: center; justify-content: space-between; width: 100%; max-width: var(--container); margin-inline: auto; padding: var(--space-md) var(--gutter); min-height: 80px; }
-.sg-top img { height: 32px; width: auto; }
+.sg-top img { height: 56px; width: auto; }
 .sg-top .sg-link { color: var(--color-ink); font-weight: 600; text-decoration: none; padding: var(--space-xs) 0; border-bottom: 1px solid var(--color-accent); transition: border-color var(--dur-short) var(--ease-out); }
 .sg-top .sg-link:hover { border-color: var(--color-ink); }
 

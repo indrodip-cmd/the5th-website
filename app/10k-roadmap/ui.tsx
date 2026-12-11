@@ -266,7 +266,7 @@ export function Header({ nav, showFounder, homeHref = '/10k-roadmap', hidePress 
       <div style={{ maxWidth: 1160, margin: '0 auto', padding: '12px 18px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 14 }}>
         <a href={homeHref} aria-label="The5th" style={{ display: 'flex', alignItems: 'center', gap: 10, flexShrink: 0 }}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/images/the5th-global-logo-white.webp" alt="The5th Global Consulting" style={{ height: 'clamp(46px,6.8vw,66px)', width: 'auto' }} />
+          <img src="/images/the5th-global-logo-white.webp" alt="The5th Global Consulting" style={{ height: 'clamp(60px,8.5vw,92px)', width: 'auto' }} />
           {showFounder && (
             <span className="rm-header-founder" style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
               <span style={{ width: 1, height: 22, background: T.line }} />
@@ -304,7 +304,7 @@ export function Footer({ legal }: { legal: { earnings: string; meta: string; cop
     <footer style={{ borderTop: `1px solid ${T.line}`, background: T.surface, padding: '46px 22px 60px' }}>
       <div style={{ maxWidth: 900, margin: '0 auto', textAlign: 'center' }}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/images/the5th-global-logo-plum.webp" alt="The5th Global Consulting" style={{ height: 46, opacity: 0.9, marginBottom: 6 }} />
+        <img src="/images/the5th-global-logo-plum.webp" alt="The5th Global Consulting" style={{ height: 62, opacity: 0.9, marginBottom: 6 }} />
         <div style={{ fontSize: 12, letterSpacing: '.08em', color: T.text2, fontWeight: 700, marginBottom: 18 }}>Indradip Ghosh™</div>
         <div style={{ display: 'flex', gap: 22, justifyContent: 'center', flexWrap: 'wrap', marginBottom: 22 }}>
           {legal.links.map((l) => <a key={l.label} href={l.href} style={{ color: T.text2, fontSize: 13, textDecoration: 'none' }}>{l.label}</a>)}

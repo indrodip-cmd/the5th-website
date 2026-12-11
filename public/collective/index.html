@@ -9,6 +9,7 @@
     <script defer src="/track.js"></script>
     <!-- The5th cookie / privacy consent banner -->
     <script defer src="/cookie-consent.js"></script>
+    <script defer src="/region.js"></script>
     <!-- Carolina concierge chat widget -->
     <script>(function(){var l=function(){if(window.__cwL)return;window.__cwL=1;var s=document.createElement("script");s.src="/carolina.js";document.head.appendChild(s)};var go=function(){"requestIdleCallback"in window?requestIdleCallback(l,{timeout:2500}):setTimeout(l,1800)};if(document.readyState==="complete")go();else addEventListener("load",go);["pointerdown","keydown","scroll","touchstart"].forEach(function(e){addEventListener(e,l,{once:true,passive:true})})})();</script>
   <script defer src="/personalize.js"></script>
@@ -1163,8 +1164,9 @@ body{padding-bottom:70px}
         <svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52" fill="none" stroke="rgba(201,168,76,.2)" stroke-width="8"/><circle class="cPlan__arc" cx="60" cy="60" r="52" fill="none" stroke="url(#cpg)" stroke-width="8" stroke-linecap="round" stroke-dasharray="327" stroke-dashoffset="327" transform="rotate(-90 60 60)"/><defs><linearGradient id="cpg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ecd391"/><stop offset="1" stop-color="#B0902F"/></linearGradient></defs></svg>
         <div><b>365</b><span>days of access</span></div>
       </div>
-      <div class="cPlan__price"><span>$</span>997<small>/ year</small></div>
+      <div class="cPlan__price" data-usd-price="997"><span>$</span>997<small>/ year</small></div>
       <p class="cPlan__sub">One payment. No upsells inside. About $19 per live session.</p>
+      <p data-geo-note style="display:none;margin:8px 0 0;font-size:.74rem;line-height:1.5;opacity:.7"></p>
       <p class="cPlan__for" id="cFor"></p>
       <ul class="cPlan__list">
         <li>52 live coaching sessions with Indrodip</li>

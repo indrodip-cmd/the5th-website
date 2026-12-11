@@ -1,0 +1,172 @@
+/* The5th regional experience: choose a country on the main site, see prices in that currency.
+   Prices are approximate conversions of the USD price. Checkout is charged in USD. */
+(function () {
+  'use strict';
+  var KEY = 'the5th_region';
+  var R = {
+    us: { name: 'United States', code: 'US', cur: 'USD', sym: '$', loc: 'en-US', flag: '/flags/us.svg' },
+    in: { name: 'India', code: 'IN', cur: 'INR', sym: '₹', loc: 'en-IN', flag: '/flags/in.svg' },
+    eu: { name: 'Europe', code: 'EU', cur: 'EUR', sym: '€', loc: 'en-IE', flag: '/flags/eu.svg' },
+    au: { name: 'Australia', code: 'AU', cur: 'AUD', sym: 'A$', loc: 'en-AU', flag: '/flags/au.svg' }
+  };
+  var ORDER = ['us', 'in', 'eu', 'au'];
+  var rates = null, region = 'us', suggested = null;
+  var isHome = location.pathname === '/' || location.pathname === '/index.html';
+
+  function get() { try { var v = localStorage.getItem(KEY); return R[v] ? v : null; } catch (e) { return null; } }
+  function set(v) {
+    try { localStorage.setItem(KEY, v); } catch (e) {}
+    try { document.cookie = KEY + '=' + v + ';path=/;max-age=31536000;SameSite=Lax'; } catch (e) {}
+  }
+
+  /* ---------- price conversion ---------- */
+  var TOKENS = /(You save )?\$(2,500|5,500|3,000|2,000\+|15,000\+?|997|19|83|2\.73)(?![\d]|[.,]\d)/g;
+  function fmt(usd, reg) {
+    var m = R[reg];
+    if (reg === 'us' || !rates) return null;
+    var v = usd * rates[m.cur];
+    var p = Number(v.toPrecision(3));
+    var o = { style: 'decimal', maximumFractionDigits: p < 10 ? 2 : 0 };
+    return m.sym + p.toLocaleString(m.loc, o);
+  }
+  function convertText(s, reg) {
+    return s.replace(TOKENS, function (all, save, amt) {
+      if (save && amt !== '3,000') return all;
+      if (!save && amt === '3,000') return all;       // only convert 3,000 in "You save $3,000"
+      var plus = /\+$/.test(amt), n = parseFloat(amt.replace(/[+,]/g, ''));
+      var out = fmt(n, reg);
+      return out ? (save || '') + out + (plus ? '+' : '') : all;
+    });
+  }
+  var SKIP = 'script,style,noscript,textarea,figure,blockquote,[data-geo-skip],.t5cc-overlay,#t5-region';
+  var orig = new WeakMap();
+  function walk(root, reg) {
+    var w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+      acceptNode: function (n) {
+        var p = n.parentElement;
+        if (!p || p.closest(SKIP)) return NodeFilter.FILTER_REJECT;
+        return /\$|₹|€/.test(n.nodeValue) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT;
+      }
+    });
+    var nodes = [], n;
+    while ((n = w.nextNode())) nodes.push(n);
+    nodes.forEach(function (t) {
+      if (!orig.has(t)) orig.set(t, t.nodeValue);
+      var base = orig.get(t);
+      var next = convertText(base, reg);
+      if (t.nodeValue !== next) t.nodeValue = next;
+    });
+  }
+  var busy = false, mo = null;
+  function apply() {
+    if (busy) return; busy = true;
+    try {
+      walk(document.body, region);
+      var pe = document.querySelectorAll('[data-usd-price]');
+      for (var j = 0; j < pe.length; j++) {
+        var el = pe[j]; if (!el.dataset.origHtml) el.dataset.origHtml = el.innerHTML;
+        var loc = fmt(parseFloat(el.dataset.usdPrice), region);
+        if (!loc) { el.innerHTML = el.dataset.origHtml; continue; }
+        var small = el.querySelector('small'); var tail = small ? small.outerHTML : '';
+        var sym = R[region].sym; el.innerHTML = '<span>' + sym + '</span>' + loc.slice(sym.length) + tail;
+      }
+      var notes = document.querySelectorAll('[data-geo-note]');
+      for (var i = 0; i < notes.length; i++) {
+        notes[i].textContent = (region !== 'us' && rates) ? 'Prices shown in ' + R[region].cur + ' are approximate conversions of the USD price. You are charged in USD at checkout.' : '';
+        notes[i].style.display = (region !== 'us' && rates) ? '' : 'none';
+      }
+      var chip = document.getElementById('t5-region-chip');
+      if (chip) chip.innerHTML = '<img src="' + R[region].flag + '" alt="" width="20" height="15"><span>' + R[region].code + ' · ' + R[region].cur + '</span><i aria-hidden="true">▾</i>';
+      document.documentElement.setAttribute('data-region', region);
+    } finally { busy = false; }
+  }
+  function observe() {
+    if (mo || !window.MutationObserver) return;
+    var t = null;
+    mo = new MutationObserver(function () { if (busy) return; clearTimeout(t); t = setTimeout(apply, 60); });
+    mo.observe(document.body, { childList: true, subtree: true, characterData: true });
+  }
+
+  /* ---------- UI ---------- */
+  function css() {
+    if (document.getElementById('t5-region-css')) return;
+    var s = document.createElement('style'); s.id = 't5-region-css';
+    s.textContent =
+      '#t5-region{position:fixed;inset:0;z-index:2147482500;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(20,12,24,.72);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);font-family:"DM Sans",system-ui,sans-serif;opacity:0;transition:opacity .3s}' +
+      '#t5-region.on{opacity:1}' +
+      '#t5-region .box{width:100%;max-width:520px;background:linear-gradient(180deg,#2E1A35,#231029);border:1px solid rgba(201,168,76,.45);border-radius:20px;padding:30px 26px;color:#fff;box-shadow:0 30px 80px rgba(0,0,0,.5);text-align:center;max-height:92vh;overflow:auto}' +
+      '#t5-region h2{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;font-size:1.9rem;line-height:1.15;margin:0 0 8px;color:#fff}' +
+      '#t5-region p{margin:0 0 22px;font-size:.95rem;line-height:1.55;color:rgba(255,255,255,.72)}' +
+      '#t5-region .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}' +
+      '#t5-region button.opt{position:relative;display:flex;flex-direction:column;align-items:center;gap:8px;padding:18px 10px 14px;border-radius:14px;border:1px solid rgba(201,168,76,.35);background:rgba(255,255,255,.05);color:#fff;cursor:pointer;font:inherit;transition:transform .15s,border-color .15s,background .15s}' +
+      '#t5-region button.opt:hover,#t5-region button.opt:focus-visible{transform:translateY(-2px);border-color:#E4C879;background:rgba(228,200,121,.12);outline:none}' +
+      '#t5-region button.opt img{width:56px;height:42px;border-radius:5px;object-fit:cover;box-shadow:0 2px 8px rgba(0,0,0,.35)}' +
+      '#t5-region button.opt b{font-size:1rem;font-weight:600}' +
+      '#t5-region button.opt span{font-size:.78rem;color:rgba(255,255,255,.6);letter-spacing:.04em}' +
+      '#t5-region button.opt em{position:absolute;top:-9px;left:50%;transform:translateX(-50%);font-style:normal;font-size:.62rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;background:#E4C879;color:#2E1A35;border-radius:99px;padding:3px 9px;white-space:nowrap}' +
+      '#t5-region small{display:block;margin-top:18px;font-size:.74rem;line-height:1.5;color:rgba(255,255,255,.5)}' +
+      '#t5-region .x{position:absolute;top:14px;right:16px;background:none;border:0;color:rgba(255,255,255,.7);font-size:1.5rem;cursor:pointer;line-height:1}' +
+      '#t5-region .box{position:relative}' +
+      '#t5-region-chip{display:inline-flex;align-items:center;gap:7px;padding:6px 10px;border-radius:99px;border:1px solid rgba(176,144,47,.55);background:#FBF8F1;color:#231029;font:600 12px/1 "DM Sans",system-ui,sans-serif;letter-spacing:.04em;cursor:pointer;white-space:nowrap}' +
+      '#t5-region-chip img{border-radius:2px;display:block}#t5-region-chip i{font-style:normal;font-size:10px;opacity:.7}' +
+      '.globalNav #t5-region-chip{background:#FBF8F1;color:#231029;border-color:#C9A84C;margin-left:14px;flex:none}' +
+      '@media(max-width:1099px){.globalNav #t5-region-chip{margin-left:auto;margin-right:12px}}' +
+      '@media(max-width:520px){#t5-region .box{padding:26px 16px}#t5-region h2{font-size:1.55rem}#t5-region .grid{gap:10px}#t5-region-chip span{display:none}}';
+    document.head.appendChild(s);
+  }
+  function closeModal() { var m = document.getElementById('t5-region'); if (m) { m.classList.remove('on'); setTimeout(function () { m.remove(); }, 300); } }
+  function choose(v) {
+    region = v; set(v); apply(); closeModal();
+    try { window.dispatchEvent(new CustomEvent('the5th:region', { detail: { region: v, currency: R[v].cur } })); } catch (e) {}
+  }
+  function openModal(dismissible) {
+    if (document.getElementById('t5-region')) return;
+    css();
+    var m = document.createElement('div'); m.id = 't5-region'; m.setAttribute('role', 'dialog'); m.setAttribute('aria-modal', 'true'); m.setAttribute('aria-label', 'Choose your country');
+    var h = '<div class="box">' + (dismissible ? '<button class="x" type="button" aria-label="Close">×</button>' : '') +
+      '<h2>Where are you joining from?</h2><p>Choose your country and we will show prices and details for your region.</p><div class="grid">';
+    ORDER.forEach(function (k) {
+      var r = R[k];
+      h += '<button class="opt" type="button" data-r="' + k + '">' + (suggested === k ? '<em>Suggested</em>' : '') + '<img src="' + r.flag + '" alt="" width="56" height="42"><b>' + r.name + '</b><span>' + r.sym + ' · ' + r.cur + '</span></button>';
+    });
+    h += '</div><small>Prices outside the US are approximate conversions of the USD price. You are charged in USD at checkout.</small></div>';
+    m.innerHTML = h; document.body.appendChild(m);
+    requestAnimationFrame(function () { m.classList.add('on'); });
+    m.addEventListener('click', function (e) {
+      var b = e.target.closest && e.target.closest('button');
+      if (b && b.dataset.r) choose(b.dataset.r);
+      else if (b && b.className === 'x') closeModal();
+    });
+    var first = m.querySelector('button.opt[data-r="' + (suggested || region) + '"]') || m.querySelector('button.opt'); if (first) first.focus();
+    if (dismissible) document.addEventListener('keydown', function esc(e) { if (e.key === 'Escape') { closeModal(); document.removeEventListener('keydown', esc); } });
+  }
+  function chip() {
+    if (document.getElementById('t5-region-chip')) return;
+    var host = document.querySelector('.globalNav .layout');
+    if (!host) return;
+    css();
+    var b = document.createElement('button'); b.id = 't5-region-chip'; b.type = 'button'; b.setAttribute('aria-label', 'Change country and currency');
+    b.addEventListener('click', function () { openModal(true); });
+    var tg = host.querySelector('.gn__toggle');
+    if (tg) host.insertBefore(b, tg); else host.appendChild(b);
+  }
+  function whenNoConsentOverlay(fn) {
+    var tries = 0;
+    (function tick() {
+      if (!document.querySelector('.t5cc-overlay') || tries++ > 600) fn(); else setTimeout(tick, 400);
+    })();
+  }
+
+  function boot() {
+    var saved = get();
+    if (saved) region = saved;
+    fetch('/api/fx').then(function (r) { return r.json(); }).then(function (j) { rates = j.rates; apply(); }).catch(function () {});
+    chip(); apply(); observe();
+    if (!saved && isHome) {
+      fetch('/api/geo').then(function (r) { return r.json(); }).then(function (j) { if (j && R[j.region]) suggested = j.region; }).catch(function () {})
+        .then(function () { whenNoConsentOverlay(function () { if (!get()) openModal(false); }); });
+    }
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
+  window.The5thRegion = { get: function () { return region; }, set: choose };
+})();

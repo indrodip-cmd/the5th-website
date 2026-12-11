@@ -66,8 +66,8 @@ const PAGE_DIRECTORY = `PAGE DIRECTORY — pages you can open with navigate_user
 - Live AI Demo (demo) — a FREE, no-signup interactive demo of The5th AI they can try right now. Send anyone who wants to SEE, TRY, or "get a demo of" the AI here.
 - The5th AI (ai) — the AI product page: The5th AI coaching + Vega. $47/mo, or $470/yr with a 3-day free trial.
 - Free Assessment (quiz) — the free AI business quiz: Business Health Score, biggest opportunity, and a personalised 90-day roadmap.
-- Fast Forward (fast_forward) — group coaching program to reach $10K months ($1,850/mo × 3).
-- The Collective (collective) — full membership: weekly live calls, The5th AI, Vega, community ($997/year, one payment).
+- Fast Forward (fast_forward) — private 1:1 coaching, 6 months, by application. $5,500 (₹2,00,000 for India).
+- The Collective (collective) — full membership: weekly live calls, The5th AI, Vega, community ($1,997/year, one payment; ₹59,000 for India).
 - Book Your Audit (call) — the $10K Roadmap Audit funnel. Send ANYONE who wants to book a call, book an appointment, schedule, get on a call, or speak with Indrodip here. It's a private 60-minute 1:1 business audit with Indrodip and Manisha Satpute (a director of The5th) personally, together on every call, $29 one-time, fully refundable within 7 days — they pay on the page, then pick their time.
 - Client Results (results) — real client outcomes and stories.
 - About (about) — Indrodip's story and what The5th is about.
@@ -488,7 +488,7 @@ async function runTool(
 
 /* Anonymous, device-side signals from /alive.js (pages explored, main blocker). Sanitised, never trusted
    as instructions: it is data about the visitor, used only to make answers relevant. */
-const OFFER_LABEL: Record<string, string> = { audit: 'the $29 audit call', collective: 'The Collective ($997/yr)', ff: 'Fast Forward (1:1)', ai: 'The5th AI', book: 'the ebook / workbooks', research: 'the research essays', results: 'client results', quiz: 'the Income Blocker Quiz', resources: 'resources' }
+const OFFER_LABEL: Record<string, string> = { audit: 'the $29 audit call', collective: 'The Collective ($1,997/yr)', ff: 'Fast Forward (1:1)', ai: 'The5th AI', book: 'the ebook / workbooks', research: 'the research essays', results: 'client results', quiz: 'the Income Blocker Quiz', resources: 'resources' }
 function visitorBlock(v: unknown): string {
   if (!v || typeof v !== 'object') return ''
   const o = v as Record<string, unknown>

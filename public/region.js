@@ -20,22 +20,23 @@
   }
 
   /* ---------- price conversion ---------- */
-  var TOKENS = /(You save )?\$(2,500|5,500|3,000|2,000\+|15,000\+?|997|19|83|2\.73)(?![\d]|[.,]\d)/g;
-  function fmt(usd, reg) {
+  /* Our own prices. India has fixed INR prices, set by us (not converted). */
+  var INR_FIXED = { '5,500': 200000, '1,997': 59000, '1997': 59000, '38': Math.round(59000 / 52), '166': Math.round(59000 / 12), '5.47': Math.round(59000 / 365) };
+  var TOKENS = /\$(5,500|1,997|2,000\+|15,000\+?|166|38|5\.47)(?![\d]|[.,]\d)/g;
+  function fmt(usd, reg, key) {
     var m = R[reg];
-    if (reg === 'us' || !rates) return null;
+    if (reg === 'us') return null;
+    if (reg === 'in' && key && INR_FIXED[key]) return m.sym + INR_FIXED[key].toLocaleString(m.loc, { maximumFractionDigits: 0 });
+    if (!rates) return null;
     var v = usd * rates[m.cur];
     var p = Number(v.toPrecision(3));
-    var o = { style: 'decimal', maximumFractionDigits: p < 10 ? 2 : 0 };
-    return m.sym + p.toLocaleString(m.loc, o);
+    return m.sym + p.toLocaleString(m.loc, { style: 'decimal', maximumFractionDigits: p < 10 ? 2 : 0 });
   }
   function convertText(s, reg) {
-    return s.replace(TOKENS, function (all, save, amt) {
-      if (save && amt !== '3,000') return all;
-      if (!save && amt === '3,000') return all;       // only convert 3,000 in "You save $3,000"
+    return s.replace(TOKENS, function (all, amt) {
       var plus = /\+$/.test(amt), n = parseFloat(amt.replace(/[+,]/g, ''));
-      var out = fmt(n, reg);
-      return out ? (save || '') + out + (plus ? '+' : '') : all;
+      var out = fmt(n, reg, plus ? null : amt);
+      return out ? out + (plus ? '+' : '') : all;
     });
   }
   var SKIP = 'script,style,noscript,textarea,figure,blockquote,[data-geo-skip],.t5cc-overlay,#t5-region';
@@ -65,15 +66,16 @@
       var pe = document.querySelectorAll('[data-usd-price]');
       for (var j = 0; j < pe.length; j++) {
         var el = pe[j]; if (!el.dataset.origHtml) el.dataset.origHtml = el.innerHTML;
-        var loc = fmt(parseFloat(el.dataset.usdPrice), region);
+        var loc = fmt(parseFloat(el.dataset.usdPrice), region, el.dataset.usdPrice);
         if (!loc) { el.innerHTML = el.dataset.origHtml; continue; }
         var small = el.querySelector('small'); var tail = small ? small.outerHTML : '';
         var sym = R[region].sym; el.innerHTML = '<span>' + sym + '</span>' + loc.slice(sym.length) + tail;
       }
       var notes = document.querySelectorAll('[data-geo-note]');
       for (var i = 0; i < notes.length; i++) {
-        notes[i].textContent = (region !== 'us' && rates) ? 'Prices shown in ' + R[region].cur + ' are approximate conversions of the USD price. You are charged in USD at checkout.' : '';
-        notes[i].style.display = (region !== 'us' && rates) ? '' : 'none';
+        var approx = (region === 'eu' || region === 'au') && rates;
+        notes[i].textContent = approx ? 'Prices shown in ' + R[region].cur + ' are approximate conversions of the USD price. You are charged in USD at checkout.' : '';
+        notes[i].style.display = approx ? '' : 'none';
       }
       var chip = document.getElementById('t5-region-chip');
       if (chip) chip.innerHTML = '<img src="' + R[region].flag + '" alt="" width="20" height="15"><span>' + R[region].code + ' · ' + R[region].cur + '</span><i aria-hidden="true">▾</i>';
@@ -129,7 +131,7 @@
       var r = R[k];
       h += '<button class="opt" type="button" data-r="' + k + '">' + (suggested === k ? '<em>Suggested</em>' : '') + '<img src="' + r.flag + '" alt="" width="56" height="42"><b>' + r.name + '</b><span>' + r.sym + ' · ' + r.cur + '</span></button>';
     });
-    h += '</div><small>Prices outside the US are approximate conversions of the USD price. You are charged in USD at checkout.</small></div>';
+    h += '</div><small>Prices for Europe and Australia are approximate conversions of the USD price. They are charged in USD at checkout.</small></div>';
     m.innerHTML = h; document.body.appendChild(m);
     requestAnimationFrame(function () { m.classList.add('on'); });
     m.addEventListener('click', function (e) {

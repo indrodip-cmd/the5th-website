@@ -1,10 +1,10 @@
 import CheckoutView, { CheckoutConfig } from '../checkout/CheckoutView'
 
-// The5th Collective: single $997/year membership → platform tier member_yearly: full platform — weekly calls, The5th AI, Vega, courses,
+// The5th Collective: single $1,997/year membership → platform tier member_yearly: full platform — weekly calls, The5th AI, Vega, courses,
 // community, tracker, and custom 30/60/90-day action plans.
 export const metadata = { title: 'Join The5th Collective — Checkout | The5th' }
 
-// Create a $997 / 1-year plan in Whop and set NEXT_PUBLIC_WHOP_COLLECTIVE_YEARLY_PLAN_ID.
+// Create a $1,997 / 1-year plan in Whop and set NEXT_PUBLIC_WHOP_COLLECTIVE_YEARLY_PLAN_ID.
 // There is deliberately no fallback: the old fallback plan charged $1,970.
 const PLAN_ID = process.env.NEXT_PUBLIC_WHOP_COLLECTIVE_YEARLY_PLAN_ID || ''
 
@@ -22,7 +22,7 @@ const config: CheckoutConfig = {
     'Instant platform access · cancel anytime',
   ],
   plans: [
-    { key: 'yearly', label: 'One-year membership', price: '$997', cadence: '/year', note: 'One payment · 365 days of access', planId: PLAN_ID },
+    { key: 'yearly', label: 'One-year membership', price: '$1,997', cadence: '/year', note: 'One payment · 365 days of access', planId: PLAN_ID },
   ],
   returnUrl: 'https://the5thglobal.consulting/checkout/complete?type=collective',
   guarantee: '365-day money-back guarantee: do the work for a full year and if you do not get results, we refund every penny.',

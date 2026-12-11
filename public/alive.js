@@ -29,7 +29,7 @@
   /* ── offers ─────────────────────────────────────────────────────────── */
   var OFFERS = {
     audit:      { url: '/audit-checkout',  go: 'Book the $29 audit call',        short: 'Book the audit',     ask: 'the $29 Private Business Audit call' },
-    collective: { url: '/collective',      go: 'See The Collective · $997/year', short: 'The Collective',     ask: 'The Collective membership', buy: '/collective-checkout', buyGo: 'Join The Collective · $997/year' },
+    collective: { url: '/collective',      go: 'See The Collective · $1,997/year', short: 'The Collective',     ask: 'The Collective membership', buy: '/collective-checkout', buyGo: 'Join The Collective · $1,997/year' },
     ff:         { url: '/fast-forward',    go: 'See Fast Forward',               short: 'Fast Forward',       ask: 'Fast Forward 1:1 coaching', buy: '/fast-forward-checkout', buyGo: 'Apply for Fast Forward' },
     ai:         { url: '/ai',              go: 'Try The5th AI free',             short: 'Try The5th AI',      ask: 'The5th AI' },
     book:       { url: '/book',            go: 'Get the ebook · $4.99',          short: 'Get the ebook',      ask: 'the Expertise to Income ebook' },

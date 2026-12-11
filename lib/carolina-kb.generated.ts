@@ -42,8 +42,8 @@ export const GENERATED_KB: GenEntry[] = [
   "src": "public/collective/index.html"
  },
  {
-  "q": "Is it really one payment of $997 for the year?",
-  "a": "Yes. $997 once for a full year of weekly live coaching, The5th AI, the curriculum and the community. Compare that with $15,000 and up for private coaching.",
+  "q": "Is it really one payment of $1,997 for the year?",
+  "a": "Yes. $1,997 once for a full year of weekly live coaching, The5th AI, the curriculum and the community. Compare that with $15,000 and up for private coaching.",
   "src": "public/collective/index.html"
  },
  {
@@ -97,13 +97,8 @@ export const GENERATED_KB: GenEntry[] = [
   "src": "public/fast-forward/index.html"
  },
  {
-  "q": "Why is it $2,500 when the standard price is $5,500?",
-  "a": "$5,500 is the standard price of the program and $2,500 is the current price. Whichever price applies on the day you enrol is the one written into your agreement, and it is the only amount you pay. We may change the current price in future, so we would not recommend waiting on it.",
-  "src": "public/fast-forward/index.html"
- },
- {
   "q": "What does it cost, and can I pay in instalments?",
-  "a": "The standard price is $5,500 and the current price is $2,500. The price that applies to you is written into your agreement before you pay anything, and you can pay in instalments on a schedule agreed in writing before you start. There is no payment to apply.",
+  "a": "The price is $5,500. The price that applies to you is written into your agreement before you pay anything, and you can pay in instalments on a schedule agreed in writing before you start. There is no payment to apply.",
   "src": "public/fast-forward/index.html"
  },
  {
@@ -283,7 +278,12 @@ export const GENERATED_KB: GenEntry[] = [
  },
  {
   "q": "What happens in the ₹199 business audit?",
-  "a": "Indrodip and Manisha review your offer, positioning and client journey, then identify practical next steps.",
+  "a": "Indrodip and Manisha review your high ticket offer, positioning and client journey, then identify practical next steps.",
+  "src": "app/10k-roadmap/india/Landing.tsx"
+ },
+ {
+  "q": "Will this help me close high ticket clients?",
+  "a": "That is the focus of the call. We look at your offer, your price, your buyer and your sales process to find what is stopping high ticket clients from saying yes, and give you a roadmap to fix it. We cannot promise results, and your outcomes depend on how you implement.",
   "src": "app/10k-roadmap/india/Landing.tsx"
  },
  {

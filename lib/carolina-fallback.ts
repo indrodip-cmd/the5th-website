@@ -117,7 +117,7 @@ export function fallbackReply(raw: string, opts: { path?: string; saved?: boolea
   if (has(t, /\b(price|prices|pricing|cost|costs|how much|fee|fees|rupee|inr|plans?)\b/)) {
     return {
       intent: 'pricing', cards: [{ type: 'compare' }], actions: [],
-      reply: `Here is the short version. The free quiz costs nothing. ${india ? 'The 60-minute Business Audit is ₹199.' : 'The 60-minute Business Audit is $29.'} The Expertise to Income ebook is $4.99, The5th AI is $47 a month with a 3-day free trial, The Collective is $997 a year, and Fast Forward 1:1 is by application at $2,500. The cards below show how they compare.`,
+      reply: `Here is the short version. The free quiz costs nothing. ${india ? 'The 60-minute Business Audit is ₹199.' : 'The 60-minute Business Audit is $29.'} The Expertise to Income ebook is $4.99, The5th AI is $47 a month with a 3-day free trial, The Collective is ${india ? '₹59,000' : '$1,997'} a year, and Fast Forward 1:1 is by application at ${india ? '₹2,00,000' : '$5,500'}. The cards below show how they compare.`,
     }
   }
   if (has(t, /\b(audit|book|booking|appointment|schedule|call|consult|session)\b/)) {
@@ -127,7 +127,7 @@ export function fallbackReply(raw: string, opts: { path?: string; saved?: boolea
     return { intent: 'fast_forward', cards: [{ type: 'program', program: 'fastforward' }], actions: [], reply: 'Fast Forward is a 6-month personal 1:1 program, by application. It works on your money blocks, your offer and your client engine. The card below has the details and the application.' }
   }
   if (has(t, /\b(collective|membership|community|weekly)\b/)) {
-    return { intent: 'collective', cards: [{ type: 'program', program: 'collective' }], actions: [], reply: 'The Collective is an annual membership at $997 a year: 52 live coaching sessions, The5th AI, the full Client-To-Cash method and a private community. The card below has the details.' }
+    return { intent: 'collective', cards: [{ type: 'program', program: 'collective' }], actions: [], reply: `The Collective is an annual membership at ${india ? '₹59,000' : '$1,997'} a year: 52 live coaching sessions, The5th AI, the full Client-To-Cash method and a private community. The card below has the details.` }
   }
   if (has(t, /\b(ai|the5th ai|cmo|assistant|chatbot|claude|chatgpt)\b/)) {
     return { intent: 'ai', cards: [{ type: 'program', program: 'ai' }], actions: [], reply: 'The5th AI is your personal marketing chief: it writes offers, outreach and content, and checks in on you. It is $47 a month, or $470 a year, with a 3-day free trial. The card below has the details.' }

@@ -5,6 +5,8 @@ export const metadata: Metadata = {
   title: 'Data Usage | The5th Global Consulting',
   description: 'A plain-English summary of what data we collect, why we use it, who we share it with, and the choices and controls you have.',
   alternates: { canonical: '/data-usage' },
+  openGraph: { type: 'website', url: '/data-usage', siteName: 'The5th Global Consulting', title: 'Data Usage | The5th Global Consulting', description: 'A plain-English summary of what data we collect, why we use it, who we share it with, and the choices and controls you have.', images: [{ url: '/images/colored_dollar_10000_illustration.png', width: 1200, height: 630, alt: 'The5th Global Consulting' }], },
+  twitter: { card: 'summary_large_image', title: 'Data Usage | The5th Global Consulting', description: 'A plain-English summary of what data we collect, why we use it, who we share it with, and the choices and controls you have.', images: ['/images/colored_dollar_10000_illustration.png'] },
 }
 
 export default function DataUsagePage() {

@@ -7,6 +7,7 @@ import { getSupabaseAdmin } from '@/lib/supabase'
 import { FROM, REPLY_TO } from '@/lib/event-campaign'
 import { CURRENCIES } from '@/lib/agreement/report'
 import { COUNTRIES, INSTALMENT_OPTIONS, PROGRAMS, REGIONS, TICK_IDS, VERSION, termsHash, TITLE, isProgram } from '@/lib/agreement/terms'
+import { guideline, fmtMoney } from '@/lib/agreement/money'
 import { buildAgreementPdf } from '@/lib/agreement/pdf'
 import { pdfUrl, reportUrl } from '@/lib/agreement/token'
 
@@ -41,6 +42,12 @@ export async function POST(req: NextRequest) {
     const instalments = feeStatus === 'installments' ? Number(b?.fee?.months) : null
     const feeDays = feeStatus === 'will_pay' ? Number(b?.fee?.days) : null
     if (!Number.isFinite(feeAmount) || feeAmount <= 0 || feeAmount > 100_000_000 || !feeCurrency || !feeStatus || (feeStatus === 'will_pay' && !(Number.isInteger(feeDays) && (feeDays as number) >= 1 && (feeDays as number) <= 365)) || (feeStatus === 'installments' && !INSTALMENT_OPTIONS.includes(instalments as 3 | 6 | 12))) return NextResponse.json({ error: 'Enter the amount of your Programme fee, the currency, and whether you have paid or will pay (and in how many days).' }, { status: 400 })
+    const incCur = Number(b?.income?.current), incTarget = Number(b?.income?.target)
+    const incCoach = b?.income?.coach === '' || b?.income?.coach == null ? 0 : Number(b.income.coach)
+    const LIM = 1_000_000_000
+    if (![incCur, incTarget, incCoach].every((n) => Number.isFinite(n) && n >= 0 && n <= LIM) || incTarget <= 0) return NextResponse.json({ error: 'Enter what you earn per month now (0 is fine) and the monthly income you want to reach.' }, { status: 400 })
+    const gl = guideline(incCur, feeCurrency, incCoach)
+    if (incTarget > gl.max) return NextResponse.json({ error: `Your income goal is above the realistic guideline of ${fmtMoney(gl.high, feeCurrency, 0)} per month. Lower it, or enter the higher figure your coach suggested.` }, { status: 400 })
     const region = REGIONS.find((r) => r === b?.region)
     if (!region) return NextResponse.json({ error: 'Please choose your country or continent.' }, { status: 400 })
     if (!COUNTRIES[region].includes(addr.country)) return NextResponse.json({ error: 'Please choose your country from the list.' }, { status: 400 })
@@ -57,7 +64,7 @@ export async function POST(req: NextRequest) {
 
     const signedAt = new Date()
     const { data, error } = await getSupabaseAdmin().from('agreements').insert({
-      name, email, region, ...addr, fee_amount: feeAmount, fee_currency: feeCurrency, fee_status: feeStatus, fee_days: feeDays, fee_installments: instalments, program, terms_version: VERSION, terms_hash: termsHash(program), ticks, signature_type: type, signature_text: typed,
+      name, email, region, ...addr, fee_amount: feeAmount, fee_currency: feeCurrency, fee_status: feeStatus, fee_days: feeDays, fee_installments: instalments, income_current: incCur, income_target: incTarget, income_coach: incCoach || null, program, terms_version: VERSION, terms_hash: termsHash(program), ticks, signature_type: type, signature_text: typed,
       signature_png: png, ip, user_agent: (req.headers.get('user-agent') || '').slice(0, 300), signed_at: signedAt.toISOString(),
     }).select('id').single()
     if (error || !data) { console.error('agreement insert failed', error); return NextResponse.json({ error: 'Could not save your signature. Please try again.' }, { status: 500 }) }
@@ -66,12 +73,12 @@ export async function POST(req: NextRequest) {
     after(async () => {
       try {
         await upsertContact(email, { name, source: 'agreement', tags: ['agreement-signed', `program-${program}`, `region-${region.toLowerCase().replace(/\s+/g, '-')}`] })
-        await logActivity(email, 'agreement', 'Signed the Programme Participation Agreement', `${PROGRAMS[program].name}. Version ${VERSION}, ${type} signature, region ${region}. Fee ${feeCurrency} ${feeAmount}, ${feeStatus === 'paid' ? 'paid' : feeStatus === 'installments' ? `${instalments} monthly instalments` : `to pay within ${feeDays} days`}. Agreement ${id}.`)
+        await logActivity(email, 'agreement', 'Signed the Programme Participation Agreement', `${PROGRAMS[program].name}. Version ${VERSION}, ${type} signature, region ${region}. Fee ${fmtMoney(feeAmount, feeCurrency)}, income now ${fmtMoney(incCur, feeCurrency, 0)} per month, goal ${fmtMoney(incTarget, feeCurrency, 0)} per month, ${feeStatus === 'paid' ? 'paid' : feeStatus === 'installments' ? `${instalments} monthly instalments` : `to pay within ${feeDays} days`}. Agreement ${id}.`)
       } catch (e) { console.error('agreement: CRM mirror failed', e) }
       try {
         if (!process.env.RESEND_API_KEY) return
         const first = name.split(' ')[0]
-        const pdf = await buildAgreementPdf({ id, program, name, email, region, address: addr, fee: { amount: feeAmount, currency: feeCurrency, status: feeStatus, days: feeDays, instalments }, signedAt, ticks, signatureType: type, signatureText: typed, signaturePng: png, ip })
+        const pdf = await buildAgreementPdf({ id, program, name, email, region, address: addr, fee: { amount: feeAmount, currency: feeCurrency, status: feeStatus, days: feeDays, instalments }, signedAt, ticks, signatureType: type, signatureText: typed, signaturePng: png, ip, income: { current: incCur, target: incTarget, coach: incCoach || null, currency: feeCurrency } })
         const base = (process.env.NEXT_PUBLIC_SITE_URL || 'https://the5thglobal.consulting').replace(/\/$/, '')
         const link = `${base}${pdfUrl(id)}`, rlink = `${base}${reportUrl(id)}`
         const st = 'margin:0 0 14px;font-size:16px;line-height:1.6;color:#222'

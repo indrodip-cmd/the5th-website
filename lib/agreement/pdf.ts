@@ -2,6 +2,7 @@
 import PDFDocument from 'pdfkit'
 import fs from 'node:fs'
 import path from 'node:path'
+import { fmtMoney } from './money'
 import { clausesFor, ticksFor, termsHash, PROGRAMS, type ProgramId, TITLE, COMPANY, VERSION } from './terms'
 
 const ROOT = process.cwd()
@@ -14,6 +15,7 @@ export interface SignedAgreement {
   program?: ProgramId
   id: string; name: string; email: string; signedAt: Date; ticks: string[]
   signatureType: 'typed' | 'drawn'; signatureText: string; signaturePng?: string | null; ip?: string | null; region?: string | null
+  income?: { current?: number | string | null; target?: number | string | null; coach?: number | string | null; currency?: string | null }
   fee?: { amount?: number | string | null; currency?: string | null; status?: string | null; days?: number | null; instalments?: number | null }
   address?: { address_line1?: string | null; address_line2?: string | null; city?: string | null; state?: string | null; postal_code?: string | null; country?: string | null }
 }
@@ -71,8 +73,8 @@ export async function buildAgreementPdf(a: SignedAgreement): Promise<Buffer> {
   y = 214
 
   /* Parties summary card */
-  doc.roundedRect(M, y, CW, 162, 8).fill(C.white)
-  doc.roundedRect(M, y, CW, 162, 8).lineWidth(0.7).strokeColor(C.line).stroke()
+  doc.roundedRect(M, y, CW, 200, 8).fill(C.white)
+  doc.roundedRect(M, y, CW, 200, 8).lineWidth(0.7).strokeColor(C.line).stroke()
   const col = (label: string, val: string, x: number, yy: number, w: number) => {
     text(label.toUpperCase(), x, yy, { font: 'semi', size: 7, color: C.goldDeep, spacing: 1.4, width: w })
     text(val, x, yy + 12, { font: 'semi', size: 10.5, color: C.ink, width: w })
@@ -85,9 +87,12 @@ export async function buildAgreementPdf(a: SignedAgreement): Promise<Buffer> {
   const addrStr = ad ? [ad.address_line1, ad.address_line2, [ad.city, ad.state].filter(Boolean).join(', '), ad.postal_code, ad.country].filter(Boolean).join(', ') : ''
   col('Address', addrStr || 'Not stated', M + 18, y + 88, CW - 36)
   const f = a.fee
-  const feeStr = f && f.amount ? `${f.currency || ''} ${Number(f.amount).toLocaleString('en-US')}  ·  ${f.status === 'paid' ? 'paid in full' : f.status === 'installments' ? `${f.instalments} monthly instalments of ${f.currency || ''} ${(Number(f.amount) / Number(f.instalments)).toLocaleString('en-US', { maximumFractionDigits: 2 })}` : `to be paid within ${f.days} days of signing`}` : 'Not stated'
+  const feeStr = f && f.amount ? `${fmtMoney(Number(f.amount), f.currency || 'USD')}  ·  ${f.status === 'paid' ? 'paid in full' : f.status === 'installments' ? `${f.instalments} monthly instalments of ${fmtMoney(Number(f.amount) / Number(f.instalments), f.currency || 'USD')}` : `to be paid within ${f.days} days of signing`}` : 'Not stated'
   col('Programme fee', feeStr, M + 18, y + 126, CW - 36)
-  y += 188
+  const inc = a.income
+  const incStr = inc && inc.target != null && inc.current != null ? `Now ${fmtMoney(Number(inc.current), inc.currency || 'USD', 0)} per month  ·  goal ${fmtMoney(Number(inc.target), inc.currency || 'USD', 0)} per month${inc.coach ? `  ·  coach-suggested ${fmtMoney(Number(inc.coach), inc.currency || 'USD', 0)}` : ''}. An illustration, not a guarantee.` : 'Not stated'
+  col('Income goal', incStr, M + 18, y + 164, CW - 36)
+  y += 226
 
   /* Clauses */
   CLAUSES.forEach((c, i) => {

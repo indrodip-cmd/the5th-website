@@ -3,7 +3,7 @@
    records exactly which wording it agreed to. */
 import crypto from 'node:crypto'
 
-export const VERSION = '1.6'
+export const VERSION = '1.7'
 export const COMPANY = 'The5th Global Consulting'
 export const TITLE = 'Programme Participation Agreement'
 export const MIN_ATTENDANCE = 80
@@ -182,7 +182,18 @@ export const clausesFor = (program: ProgramId): Clause[] => { const P = PROGRAMS
     body: [
       'Calls, materials and other members\u2019 information are confidential. Do not share, publish or sell them.',
       'Do not record, screenshot or reshare calls, the community or our materials. Private notes are fine.',
-      'We keep your business information confidential and use it only to run the Programme.',
+      'We keep your business information confidential. We use it to run the Programme and, without your identity, to train our AI as set out in the next section.',
+    ] },
+  { id: 'ai', title: 'Recordings, privacy and our AI',
+    body: [
+      'Everything in the Programme is confidential, in 1:1 coaching and in group calls.',
+      'Every call is recorded and stored securely. We do not give anyone access to the recordings.',
+      'We will never use your name, story, results, photo or recordings in our marketing without asking you first and getting your clear yes.',
+      'Our AI listens to the calls. It collects data to improve our AI models.',
+      'The AI does not know your name, and it never shows your name to any other user.',
+      'It learns how people make decisions and act: behaviour, psychology and patterns. It does not learn who you are, who your clients or people are, or what you do.',
+      'We do this because we are building a behavioural model that can analyse how a person thinks and decides. Our long-term goal is artificial consciousness.',
+      'You can ask us to remove your data at any time, now or in the future. Ask in writing and we will remove it from our records and from future AI training.',
     ] },
   { id: 'conduct', title: 'Conduct',
     body: [
@@ -205,7 +216,7 @@ export const clausesFor = (program: ProgramId): Clause[] => { const P = PROGRAMS
   { id: 'privacy', title: 'Your data',
     body: [
       'When you sign we record your name, email, postal address, payment details, time, wording version, and your device\u2019s network address and browser details.',
-      'We use it only to run the Programme and keep proof of this agreement. We do not sell it.',
+      'We use these signing details only to run the Programme and keep proof of this agreement. We do not sell them.',
       'You can ask us for a copy of your signed agreement at any time.',
     ] },
   { id: 'esign', title: 'Electronic signature',
@@ -235,6 +246,7 @@ export const ticksFor = (program: ProgramId): { id: string; label: string }[] =>
   { id: 'evidence', label: 'I will report my revenue every month with evidence, and I understand that revenue I cannot prove does not count.' },
   { id: 'claim', label: `I understand a refund claim must be made in writing within ${CLAIM_WINDOW_DAYS} days after my final term ends, and that a chargeback before then ends the guarantee.` },
   { id: 'confidential', label: 'I will keep calls, materials and other members’ information confidential, and I will not record or reshare them.' },
+  { id: 'ai', label: 'I agree that my calls are recorded and stored securely, that our AI may learn from them without knowing or revealing my name to improve its models, and that I can ask for my data to be removed at any time.' },
   { id: 'esign', label: 'I agree that my typed or drawn signature is legally binding.' },
 ] }
 

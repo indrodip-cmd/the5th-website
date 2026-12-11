@@ -3,7 +3,7 @@
    records exactly which wording it agreed to. */
 import crypto from 'node:crypto'
 
-export const VERSION = '1.5'
+export const VERSION = '1.6'
 export const COMPANY = 'The5th Global Consulting'
 export const TITLE = 'Programme Participation Agreement'
 export const MIN_ATTENDANCE = 80
@@ -93,6 +93,15 @@ export const clausesFor = (program: ProgramId): Clause[] => { const P = PROGRAMS
       'If you pay in instalments, the guarantee counts the total Programme fee, and you must have paid every instalment on time.',
       'If the amount you really pay is different, the amount we actually receive is the fee for this agreement.',
       'Late payment or a missed instalment can pause your access. It also ends the guarantee until you are paid up.',
+    ] },
+  { id: 'goal', title: 'Your income goal',
+    body: [
+      'You tell us what you earn each month now, and what you realistically want to earn each month.',
+      'From our past client results, we expect many members to reach about 2 to 3 times their starting monthly income within 6 months. If you earn little or nothing today, we use a small starter base for that estimate.',
+      'Your goal cannot go above that guideline. The one exception: if your coach or consultant suggested a higher figure, the highest figure applies, and you will confirm it with your coach.',
+      'This is an illustration and our expectation. It is not a promise, a forecast or a guarantee of any income.',
+      'Your result depends on your effort, your niche, your offer and your market.',
+      `The only guarantee is the ${GUARANTEE_X}X guarantee below, on its own conditions.`,
     ] },
   { id: 'refund', title: 'Refunds: early window, then none',
     body: [
@@ -221,6 +230,7 @@ export const ticksFor = (program: ProgramId): { id: string; label: string }[] =>
   { id: 'results', label: `I understand the only guarantee is the ${GUARANTEE_X}X guarantee, and it applies only if I meet every condition for the whole term.` },
   { id: 'refund', label: `I understand I can ask for a refund only within ${REFUND_WINDOW_DAYS} days after my onboarding call and before my second call, that the value of one call is deducted, and that after the second call there is no refund for changing my mind or not liking my coach.` },
   { id: 'fee', label: 'The payment details I entered are correct, and I will pay any unpaid amount on time: by the days I stated, or each monthly instalment on its due date.' },
+  { id: 'goal', label: 'I understand my income goal is an illustration based on past client results. It is not a promise or a guarantee of income.' },
   { id: 'extension', label: `I agree that The5th may extend my term, up to ${MAX_MONTHS} months in total, and that I cannot claim a refund until the final term has ended.` },
   { id: 'evidence', label: 'I will report my revenue every month with evidence, and I understand that revenue I cannot prove does not count.' },
   { id: 'claim', label: `I understand a refund claim must be made in writing within ${CLAIM_WINDOW_DAYS} days after my final term ends, and that a chargeback before then ends the guarantee.` },

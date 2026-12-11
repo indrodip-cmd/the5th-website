@@ -1,6 +1,7 @@
 'use client'
 import { useEffect, useRef, useState } from 'react'
 import { CURRENCIES } from '@/lib/agreement/report'
+import { formatInput, rawNumber, guideline, fmtMoney, fmtNum, GOAL_LOW_X, GOAL_HIGH_X, GOAL_MONTHS } from '@/lib/agreement/money'
 import { geoIso, stateLabel, zipLabel, type Geo } from '@/lib/agreement/geo'
 import { clausesFor, ticksFor, PROGRAMS, type ProgramId, COUNTRIES, INSTALMENT_OPTIONS, REGIONS, REGION_CURRENCY, type Region, TITLE, VERSION, MIN_ATTENDANCE } from '@/lib/agreement/terms'
 
@@ -13,6 +14,7 @@ export default function Agreement({ program, initialName, initialEmail }: { prog
   const [email, setEmail] = useState(initialEmail)
   const [region, setRegion] = useState('')
   const [fee, setFee] = useState({ amount: '', currency: 'USD', status: '' as '' | 'paid' | 'will_pay' | 'installments', days: '', months: '' })
+  const [inc, setInc] = useState({ current: '', target: '', coach: '' })
   const OTHER = '__other__'
   const [geo, setGeo] = useState<Geo | null>(null)
   const [stateOther, setStateOther] = useState(false)
@@ -95,7 +97,10 @@ export default function Agreement({ program, initialName, initialEmail }: { prog
   const nameOk = name.trim().length > 1 && typed.trim().toLowerCase().replace(/\s+/g, ' ') === name.trim().toLowerCase().replace(/\s+/g, ' ')
   const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())
   const sigOk = nameOk && (mode === 'typed' || hasInk)
-  const ready = readAll && allTicked && emailOk && !!region && Number(fee.amount) > 0 && !!fee.status && (fee.status === 'paid' || (fee.status === 'will_pay' && Number(fee.days) >= 1) || (fee.status === 'installments' && Number(fee.months) > 0)) && !!adr.line1.trim() && !!adr.city.trim() && !!adr.postal.trim() && !!adr.country.trim() && (!hasStates || !!adr.state.trim()) && sigOk && !busy
+  const incCur = Number(inc.current), incTarget = Number(inc.target), incCoach = Number(inc.coach || 0)
+  const gl = guideline(incCur || 0, fee.currency, incCoach)
+  const goalOk = inc.current !== '' && incTarget > 0 && incTarget <= gl.max
+  const ready = readAll && goalOk && allTicked && emailOk && !!region && Number(fee.amount) > 0 && !!fee.status && (fee.status === 'paid' || (fee.status === 'will_pay' && Number(fee.days) >= 1) || (fee.status === 'installments' && Number(fee.months) > 0)) && !!adr.line1.trim() && !!adr.city.trim() && !!adr.postal.trim() && !!adr.country.trim() && (!hasStates || !!adr.state.trim()) && sigOk && !busy
   const today = new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })
 
   async function submit(e: React.FormEvent) {
@@ -105,7 +110,7 @@ export default function Agreement({ program, initialName, initialEmail }: { prog
     try {
       const res = await fetch('/api/agreement/sign', {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ program, name, email, region, address: adr, fee, version: VERSION, ticks: [...ticks], signatureType: mode, signatureText: typed, signaturePng: mode === 'drawn' ? canvas.current!.toDataURL('image/png') : undefined, website: hp }),
+        body: JSON.stringify({ program, name, email, region, address: adr, fee, income: inc, version: VERSION, ticks: [...ticks], signatureType: mode, signatureText: typed, signaturePng: mode === 'drawn' ? canvas.current!.toDataURL('image/png') : undefined, website: hp }),
       })
       const j = await res.json().catch(() => ({}))
       if (!res.ok || !j.ok) { setErr(j.error || 'Something went wrong. Please try again.'); return }
@@ -205,7 +210,7 @@ export default function Agreement({ program, initialName, initialEmail }: { prog
             <h3>Your payment</h3>
             <p className="ag-note ag-tight">Enter the Programme fee you paid or agreed to pay.</p>
             <div className="ag-row">
-              <label>Total Programme fee<input type="text" inputMode="decimal" value={fee.amount} onChange={(e) => setFee((p) => ({ ...p, amount: e.target.value.replace(/[^0-9.]/g, '') }))} placeholder="0" /></label>
+              <label>Total Programme fee<input type="text" inputMode="decimal" value={formatInput(fee.amount, fee.currency)} onChange={(e) => setFee((p) => ({ ...p, amount: rawNumber(e.target.value) }))} placeholder="0" /></label>
               <label>Currency<select value={fee.currency} onChange={(e) => setFee((p) => ({ ...p, currency: e.target.value }))}>{CURRENCIES.map((c) => <option key={c}>{c}</option>)}</select></label>
             </div>
             <div className="ag-radios" role="radiogroup" aria-label="Payment status">
@@ -216,8 +221,19 @@ export default function Agreement({ program, initialName, initialEmail }: { prog
                   <option value="">Choose</option>
                   {INSTALMENT_OPTIONS.map((m) => <option key={m} value={m}>{m} months</option>)}
                 </select></span></label>
-              {fee.status === 'installments' && Number(fee.months) > 0 && Number(fee.amount) > 0 && <p className="ag-note ag-tight">{fee.months} payments of about {fee.currency} {(Number(fee.amount) / Number(fee.months)).toLocaleString('en-US', { maximumFractionDigits: 2 })} each, one per month.</p>}
+              {fee.status === 'installments' && Number(fee.months) > 0 && Number(fee.amount) > 0 && <p className="ag-note ag-tight">{fee.months} payments of about {fmtMoney(Number(fee.amount) / Number(fee.months), fee.currency)} each, one per month.</p>}
             </div>
+            <h3>Your income goal</h3>
+            <p className="ag-note ag-tight">Amounts are per month, in {fee.currency}. Enter 0 if you earn nothing from this yet.</p>
+            <div className="ag-row">
+              <label>What you earn per month now<input type="text" inputMode="numeric" value={formatInput(inc.current, fee.currency, false)} onChange={(e) => setInc((p) => ({ ...p, current: rawNumber(e.target.value).split('.')[0] }))} placeholder="0" /></label>
+              <label>What you realistically want to earn per month<input type="text" inputMode="numeric" value={formatInput(inc.target, fee.currency, false)} onChange={(e) => setInc((p) => ({ ...p, target: rawNumber(e.target.value).split('.')[0] }))} placeholder="0" aria-invalid={inc.target !== '' && !goalOk ? true : undefined} /></label>
+            </div>
+            {inc.current !== '' && (
+              <p className="ag-note ag-tight">Our guideline for you: about {fmtMoney(gl.low, fee.currency, 0)} to {fmtMoney(gl.high, fee.currency, 0)} per month within {GOAL_MONTHS} months ({GOAL_LOW_X} to {GOAL_HIGH_X} times your starting level{incCur < gl.base ? `, from a starter base of ${fmtMoney(gl.base, fee.currency, 0)}` : ''}). This is an illustration based on past client results. It is not a promise.</p>
+            )}
+            {inc.target !== '' && inc.current !== '' && incTarget > gl.max && <p className="ag-err" role="status">That is above the guideline. Enter {fmtNum(gl.max, fee.currency, 0)} or less, or add the higher figure your coach suggested below.</p>}
+            <label>Higher figure your coach or consultant suggested (optional)<input type="text" inputMode="numeric" value={formatInput(inc.coach, fee.currency, false)} onChange={(e) => setInc((p) => ({ ...p, coach: rawNumber(e.target.value).split('.')[0] }))} placeholder="Only if they named a higher amount" /></label>
             <input className="sg-hp" tabIndex={-1} autoComplete="off" aria-hidden="true" name="website" value={hp} onChange={(e) => setHp(e.target.value)} />
 
             <h3>Confirm each promise</h3>

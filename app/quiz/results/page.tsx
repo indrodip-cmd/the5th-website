@@ -391,7 +391,7 @@ export default function ResultsPage() {
 
       {/* header */}
       <header style={{ padding: '18px 28px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', borderBottom: `1px solid ${C.border}`, background: C.ivory }}>
-        <Image src="/logo-the5th.png" alt="The5th Global Consulting" width={150} height={38} style={{ objectFit: 'contain' }} />
+        <Image src="/logo-the5th.png" alt="The5th Global Consulting" width={225} height={57} style={{ objectFit: 'contain' }} />
         <span style={{ fontSize: 12, color: C.muted, letterSpacing: '.1em', textTransform: 'uppercase' }}>Business Growth Diagnostic</span>
       </header>
 

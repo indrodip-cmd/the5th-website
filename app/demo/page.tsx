@@ -117,7 +117,7 @@ export default function Demo() {
       {sidebar && <div onClick={() => setSidebar(false)} style={{ position: 'fixed', inset: 0, background: 'rgba(20,10,30,.35)', zIndex: 55 }} />}
       <aside className={'d-side' + (sidebar ? ' open' : '')}>
         <div style={{ padding: '20px 18px 14px', display: 'flex', alignItems: 'center', gap: 10 }}>
-          <a href="/"><img src="/images/the5th-global-logo-onwhite.png" alt="The5th Global Consulting" style={{ height: 42, width: 'auto' }} /></a>
+          <a href="/"><img src="/images/the5th-global-logo-onwhite.png" alt="The5th Global Consulting" style={{ height: 64, width: 'auto' }} /></a>
         </div>
         <div style={{ padding: '4px 12px 10px' }}>
           <button onClick={() => { setMessages([]); setSidebar(false) }} style={{ width: '100%', display: 'flex', alignItems: 'center', gap: 9, padding: '10px 12px', borderRadius: 11, border: `1px solid ${LINE}`, background: CARD, color: INK, fontSize: 13.5, fontWeight: 600, cursor: 'pointer', fontFamily: 'inherit' }}>

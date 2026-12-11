@@ -2,7 +2,7 @@
 .me-wrap{max-width:1080px;margin:0 auto;padding:0 18px 80px}
 .me-nav{display:flex;align-items:center;justify-content:space-between;padding:18px 0}
 .me-nav a{text-decoration:none;color:rgba(255,255,255,.85);font-size:.84rem;font-weight:600;letter-spacing:.04em}
-.me-nav img{height:42px;width:auto}
+.me-nav img{height:64px;width:auto}
 .me-eb{font-size:.68rem;letter-spacing:.24em;text-transform:uppercase;font-weight:800;color:#C9A84C;display:flex;align-items:center;gap:12px}
 .me-eb::before{content:'';width:26px;height:1px;background:#C9A84C}
 .me-h1{font-family:'Cormorant Garamond',Georgia,serif;font-weight:400;font-size:clamp(2.4rem,9vw,4.4rem);line-height:1;letter-spacing:-.03em;margin:14px 0 10px}

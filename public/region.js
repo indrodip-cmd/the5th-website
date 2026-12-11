@@ -1,5 +1,5 @@
-/* The5th regional experience: choose a country on the main site, see prices in that currency.
-   Prices are approximate conversions of the USD price. Checkout is charged in USD. */
+/* The5th regional experience: choose a country on the main site, see every USD amount in that currency.
+   Product prices are set per region; other amounts (client results, comparisons) use live indicative rates. Checkout is charged in USD. */
 (function () {
   'use strict';
   var KEY = 'the5th_region';
@@ -24,7 +24,8 @@
   /* ---------- price conversion ---------- */
   /* Our own prices per region (set by us, not converted). USD is the base price on the page. */
   var FIXED = { in: { ff: 200000, col: 59000 }, eu: { ff: 5500, col: 1997 }, au: { ff: 7500, col: 2697 }, nz: { ff: 8000, col: 2897 } };
-  var TOKENS = /\$(5,500|1,997|15,000\+?|166|38|5\.47)(?![\d]|[.,]\d)/g;
+  var TOKENS = /\$\s?(\d[\d,]*(?:\.\d+)?)([KkMm]\b)?(\+?)/g;
+  var BRAND_K = '10'; /* "$10K" is part of the brand (10K Roadmap, $10K months): never converted */
   function fixedFor(reg, key) {
     var f = FIXED[reg]; if (!f || !key) return null;
     if (key === '5,500' || key === '5500') return f.ff;
@@ -34,24 +35,38 @@
     if (key === '5.47') return f.col / 365 < 10 && reg !== 'in' ? Math.round(f.col / 365 * 100) / 100 : Math.round(f.col / 365);
     return null;
   }
+  function sig(v) {
+    if (v < 10) return Math.round(v * 100) / 100;
+    if (v < 100) return Math.round(v);
+    return Number(v.toPrecision(3));
+  }
+  /* usd: amount in USD; key: the literal digits when it is a plain price (no K/M/+), else null */
   function fmt(usd, reg, key) {
     var m = R[reg];
     if (reg === 'us' || reg === 'gl') return null;
     var fx = fixedFor(reg, key);
     if (fx != null) return m.sym + fx.toLocaleString(m.loc, { maximumFractionDigits: fx < 10 ? 2 : 0 });
+    if (reg === 'in' && usd === 15000000) return '\u20B9145Cr';
     if (!rates || !rates[m.cur]) return null;
     var v = usd * rates[m.cur];
-    var p = Number(v.toPrecision(3));
-    return m.sym + p.toLocaleString(m.loc, { style: 'decimal', maximumFractionDigits: p < 10 ? 2 : 0 });
+    if (reg === 'in') {
+      if (v >= 1e7) { var c = v / 1e7; return m.sym + (c >= 100 ? Math.round(c) : Number(c.toPrecision(3))) + 'Cr'; }
+      return m.sym + sig(v).toLocaleString('en-IN', { maximumFractionDigits: v < 10 ? 2 : 0 });
+    }
+    if (v >= 1e6) return m.sym + Number((v / 1e6).toPrecision(3)) + 'M';
+    return m.sym + sig(v).toLocaleString(m.loc, { maximumFractionDigits: v < 10 ? 2 : 0 });
   }
   function convertText(s, reg) {
-    return s.replace(TOKENS, function (all, amt) {
-      var plus = /\+$/.test(amt), n = parseFloat(amt.replace(/[+,]/g, ''));
-      var out = fmt(n, reg, plus ? null : amt);
-      return out ? out + (plus ? '+' : '') : all;
+    return s.replace(TOKENS, function (all, amt, unit, plus) {
+      var n = parseFloat(amt.replace(/,/g, ''));
+      if (!n) return all;
+      if (unit && /^k$/i.test(unit) && amt === BRAND_K) return all;
+      var mult = unit ? (/^k$/i.test(unit) ? 1e3 : 1e6) : 1;
+      var out = fmt(n * mult, reg, unit || plus ? null : amt);
+      return out ? out + plus : all;
     });
   }
-  var SKIP = 'script,style,noscript,textarea,figure,blockquote,[data-geo-skip],.t5cc-overlay,#t5-region';
+  var SKIP = 'script,style,noscript,textarea,blockquote,[data-geo-skip],.t5cc-overlay,#t5-region';
   var orig = new WeakMap();
   function walk(root, reg) {
     var w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
@@ -70,10 +85,28 @@
       if (t.nodeValue !== next) t.nodeValue = next;
     });
   }
+  function counters(reg) {
+    var els = document.querySelectorAll('[data-count][data-prefix="$"], [data-region-counter]');
+    for (var i = 0; i < els.length; i++) {
+      var el = els[i], static_ = el.hasAttribute('data-region-counter');
+      if (!static_) {
+        if (reg === 'us' || reg === 'gl') continue;
+        var c = el.cloneNode(true); c.removeAttribute('data-count');
+        c.setAttribute('data-region-counter', '1');
+        c.setAttribute('data-usd-text', (el.getAttribute('data-prefix') || '') + Number(el.getAttribute('data-count')).toLocaleString('en-US') + (el.getAttribute('data-suffix') || ''));
+        c.textContent = c.getAttribute('data-usd-text');
+        el.parentNode.replaceChild(c, el); el = c;
+      }
+      var want = el.getAttribute('data-usd-text');
+      if (el.textContent !== want && !orig.has(el.firstChild)) el.textContent = want;
+      if (el.firstChild) orig.set(el.firstChild, want);
+    }
+  }
   var busy = false, mo = null;
   function apply() {
     if (busy) return; busy = true;
     try {
+      counters(region);
       walk(document.body, region);
       var pe = document.querySelectorAll('[data-usd-price]');
       for (var j = 0; j < pe.length; j++) {

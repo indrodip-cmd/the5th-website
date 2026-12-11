@@ -8,9 +8,10 @@
     in: { name: 'India', code: 'IN', cur: 'INR', sym: '₹', loc: 'en-IN', flag: '/flags/in.svg' },
     eu: { name: 'Europe', code: 'EU', cur: 'EUR', sym: '€', loc: 'en-IE', flag: '/flags/eu.svg' },
     au: { name: 'Australia', code: 'AU', cur: 'AUD', sym: 'A$', loc: 'en-AU', flag: '/flags/au.svg' },
-    nz: { name: 'New Zealand', code: 'NZ', cur: 'NZD', sym: 'NZ$', loc: 'en-NZ', flag: '/flags/nz.svg' }
+    nz: { name: 'New Zealand', code: 'NZ', cur: 'NZD', sym: 'NZ$', loc: 'en-NZ', flag: '/flags/nz.svg' },
+    gl: { name: 'Global', code: 'GL', cur: 'USD', sym: '$', loc: 'en-US', flag: '/flags/gl.svg' }
   };
-  var ORDER = ['us', 'in', 'eu', 'au', 'nz'];
+  var ORDER = ['us', 'in', 'eu', 'au', 'nz', 'gl'];
   var rates = null, region = 'us', suggested = null;
   var isHome = location.pathname === '/' || location.pathname === '/index.html';
 
@@ -35,7 +36,7 @@
   }
   function fmt(usd, reg, key) {
     var m = R[reg];
-    if (reg === 'us') return null;
+    if (reg === 'us' || reg === 'gl') return null;
     var fx = fixedFor(reg, key);
     if (fx != null) return m.sym + fx.toLocaleString(m.loc, { maximumFractionDigits: fx < 10 ? 2 : 0 });
     if (!rates || !rates[m.cur]) return null;
@@ -110,7 +111,7 @@
       '#t5-region .box{width:100%;max-width:520px;background:linear-gradient(180deg,#2E1A35,#231029);border:1px solid rgba(201,168,76,.45);border-radius:20px;padding:30px 26px;color:#fff;box-shadow:0 30px 80px rgba(0,0,0,.5);text-align:center;max-height:92vh;overflow:auto}' +
       '#t5-region h2{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;font-size:1.9rem;line-height:1.15;margin:0 0 8px;color:#fff}' +
       '#t5-region p{margin:0 0 22px;font-size:.95rem;line-height:1.55;color:rgba(255,255,255,.72)}' +
-      '#t5-region .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}#t5-region .grid button:last-child:nth-child(odd){grid-column:1/-1;justify-self:center;width:calc(50% - 6px)}' +
+      '#t5-region .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}' +
       '#t5-region button.opt{position:relative;display:flex;flex-direction:column;align-items:center;gap:8px;padding:18px 10px 14px;border-radius:14px;border:1px solid rgba(201,168,76,.35);background:rgba(255,255,255,.05);color:#fff;cursor:pointer;font:inherit;transition:transform .15s,border-color .15s,background .15s}' +
       '#t5-region button.opt:hover,#t5-region button.opt:focus-visible{transform:translateY(-2px);border-color:#E4C879;background:rgba(228,200,121,.12);outline:none}' +
       '#t5-region button.opt img{width:56px;height:42px;border-radius:5px;object-fit:cover;box-shadow:0 2px 8px rgba(0,0,0,.35)}' +

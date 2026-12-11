@@ -1,0 +1,1 @@
+Flag images in /public/flags are from the flag-icons project (MIT licence): https://github.com/lipis/flag-icons

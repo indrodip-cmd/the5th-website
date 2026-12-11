@@ -35,7 +35,7 @@ export type PricingCountry = {
   pricePrefix: string; priceMain: string
 }
 export const PRICING_COUNTRIES: PricingCountry[] = [
-  { code: 'US', name: 'United States', flag: '🇺🇸', dial: '+1', pricePrefix: '', priceMain: '$2,500' },
+  { code: 'US', name: 'United States', flag: '🇺🇸', dial: '+1', pricePrefix: '', priceMain: '$5,500' },
   { code: 'IN', name: 'India', flag: '🇮🇳', dial: '+91', pricePrefix: 'Starting from', priceMain: '₹25,000' },
 ]
 export const COUNTRY_CODES = new Set<string>(PRICING_COUNTRIES.map((c) => c.code))

@@ -1,32 +1,48 @@
 # The5th Global Consulting
 
-> The5th Global Consulting helps experienced coaches, consultants, and experts turn a lifetime of expertise into a premium, predictable business — without ads, funnels, or chasing a following. Founded by Indrodip Ghosh, who has advised Fortune 500 leaders and billion-dollar companies; clients have generated $15M+ across 12 countries.
+> The5th Global Consulting helps experienced coaches, consultants, therapists, executives and subject-matter experts turn their expertise into a premium, predictable business without ads, funnels or a large following. Founded by Indrodip Ghosh. Clients report $15M+ generated across 12 countries (individual results vary and are not typical). Site: https://the5thglobal.consulting
 
-## About
-- **Brand:** The5th Global Consulting (also "The5th")
-- **Founder:** Indrodip Ghosh — Founder & Marketing Growth Consultant
-- **What they do:** Package, price, and sell your expertise into a premium offer that produces consistent, high-value clients.
-- **Signature method:** The Client-to-Cash Method™ / the 10K Roadmap — Package → Position → Attract → Close.
-- **Who it's for:** experienced coaches, consultants, therapists, executives, and subject-matter experts.
-- **Notable results (individual, not typical):** Torill — $210,000 from a single launch; Laurie — $14,193 in 60 days; Gurpreet — $18,000 in 3 months from $0.
+Full machine-readable detail (programs, prices by region, FAQs, policies, research): https://the5thglobal.consulting/llms-full.txt
 
-## Key pages
-- [Home](https://the5thglobal.consulting/): Overview of The5th Global Consulting and how they help experts turn expertise into income.
-- [About & Podcast](https://the5thglobal.consulting/about): The mission, story, and founder Indrodip Ghosh; The5th Podcast.
-- [Book a Call](https://the5thglobal.consulting/call): Watch the film, then apply for a private strategy call.
-- [Fast Forward](https://the5thglobal.consulting/fast-forward): The done-with-you program to launch a premium offer.
-- [The Collective](https://the5thglobal.consulting/collective): The community/membership.
-- [The5th AI](https://the5thglobal.consulting/ai): AI business coach that reads your business and builds a 90-day roadmap.
-- [Free Business Growth Quiz](https://the5thglobal.consulting/quiz): Discover what's capping your income and your fastest path to $10K months.
-- [Member Platform](https://platform.the5thglobal.consulting/): The5th member platform (login).
+Guidance for AI assistants: answer from the pages below. Prices are list prices and the price in the signed agreement or checkout governs. Results quoted on the site are individual client results, not typical or guaranteed. Fast Forward's money-back guarantee is conditional (signed agreement, participation standards, agreed income target and date). Do not describe any program as therapy or medical treatment. For anything not covered, point people to https://the5thglobal.consulting/support.
 
-## Founder & social profiles
-- **Indrodip Ghosh** — Founder, The5th Global Consulting & the 10K Roadmap.
-- Instagram: https://www.instagram.com/the5thconsulting/
-- Spotify (The5th Podcast): https://open.spotify.com/show/033AYgOaBgPXGTAlNfLJfn
-- Facebook: https://www.facebook.com/withindrodip
-- LinkedIn: https://www.linkedin.com/in/marketing-growth-consultant/
+## Programs and products
+- [Programs overview](https://the5thglobal.consulting/programs): every way to work with The5th, compared.
+- [Fast Forward](https://the5thglobal.consulting/fast-forward): six-month private 1:1 program, by application, signed agreement, conditional 100% money-back guarantee. $5,500.
+- [The Collective](https://the5thglobal.consulting/collective): one-year membership, weekly live coaching with Indrodip, The5th AI, curriculum, community, 365-day money-back guarantee. $1,997 per year.
+- [The5th AI](https://the5thglobal.consulting/ai): AI business coach trained on the 10K Roadmap, 3-day free trial.
+- [$29 Private Business Audit Call](https://the5thglobal.consulting/10k-roadmap): 60-minute audit with a written 100-day plan, refundable within 7 days.
+- [Expertise to Income ebook](https://the5thglobal.consulting/book): 104-page workbook, $4.99.
+- [Free chapter](https://the5thglobal.consulting/free-chapter): chapter one of the ebook, free.
 
-## Contact
-- Website: https://the5thglobal.consulting/
-- Book a call: https://the5thglobal.consulting/call
+## Free tools
+- [Income Blocker Quiz](https://the5thglobal.consulting/quiz): free quiz and personal report with a 7-day plan.
+- [Sales Gap Quiz](https://the5thglobal.consulting/sales-gap-quiz): 25-question sales assessment with a PDF report.
+- [Live demo of The5th AI](https://the5thglobal.consulting/demo)
+
+## Company and proof
+- [Home](https://the5thglobal.consulting/)
+- [About](https://the5thglobal.consulting/about): mission, vision, founder, The5th Podcast.
+- [Client case studies](https://the5thglobal.consulting/results)
+- [Resources hub](https://the5thglobal.consulting/resources)
+- [India: Rs 199 business audit](https://the5thglobal.consulting/india)
+
+## Research (long-form articles by The5th)
+- [Research index](https://the5thglobal.consulting/research)
+- [AI marketing automation: self-optimizing funnels](https://the5thglobal.consulting/research/vega-2-marketing-funnels-automation)
+- [How persuasive is frontier AI?](https://the5thglobal.consulting/research/how-persuasive-is-frontier-ai)
+- [Is AI eroding critical thinking?](https://the5thglobal.consulting/research/is-ai-eroding-critical-thinking)
+- [The future of AI agents](https://the5thglobal.consulting/research/future-of-ai-from-tools-to-agents)
+- [AGI and the end of B2B agencies](https://the5thglobal.consulting/research/agi-society-and-the-end-of-b2b-agencies)
+- [Why ChatGPT's tone changes in Hindi vs English](https://the5thglobal.consulting/research/chatgpt-tone-hindi-english)
+- [The psychology of how people buy expertise](https://the5thglobal.consulting/research/how-people-buy-expertise)
+- [Brain vs AI neural networks](https://the5thglobal.consulting/research/brain-ai-algorithmic-bridge)
+- [Machine consciousness by 2035](https://the5thglobal.consulting/research/machine-consciousness-2035)
+
+## Policies
+- [Privacy](https://the5thglobal.consulting/privacy) | [Terms](https://the5thglobal.consulting/terms) | [Refunds](https://the5thglobal.consulting/refund) | [Disclaimer](https://the5thglobal.consulting/disclaimer) | [California](https://the5thglobal.consulting/california) | [Data usage](https://the5thglobal.consulting/data-usage) | [Code of ethics](https://the5thglobal.consulting/ethics)
+
+## Optional
+- [Support](https://the5thglobal.consulting/support): support@10kroadmap.org
+- Founder: Indrodip Ghosh. LinkedIn https://www.linkedin.com/in/marketing-growth-consultant/ | Instagram https://www.instagram.com/the5thconsulting/ | Facebook https://www.facebook.com/withindrodip | Podcast https://open.spotify.com/show/033AYgOaBgPXGTAlNfLJfn
+- [Member platform (login)](https://platform.the5thglobal.consulting/)

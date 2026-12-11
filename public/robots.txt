@@ -43,3 +43,5 @@ Disallow: /api
 Disallow: /legacy
 
 Sitemap: https://the5thglobal.consulting/sitemap.xml
+
+# AI-readable summaries: https://the5thglobal.consulting/llms.txt and /llms-full.txt

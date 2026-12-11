@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://the5thglobal.consulting/</loc><priority>1.0</priority></url>
-  <url><loc>https://the5thglobal.consulting/fast-forward</loc><priority>0.9</priority></url>
-  <url><loc>https://the5thglobal.consulting/ai</loc><priority>0.9</priority></url>
-  <url><loc>https://the5thglobal.consulting/collective</loc><priority>0.9</priority></url>
+  <url><loc>https://the5thglobal.consulting/</loc><lastmod>2026-12-11</lastmod><priority>1.0</priority></url>
+  <url><loc>https://the5thglobal.consulting/fast-forward</loc><lastmod>2026-12-11</lastmod><priority>0.9</priority></url>
+  <url><loc>https://the5thglobal.consulting/ai</loc><lastmod>2026-12-11</lastmod><priority>0.9</priority></url>
+  <url><loc>https://the5thglobal.consulting/collective</loc><lastmod>2026-12-11</lastmod><priority>0.9</priority></url>
   <url><loc>https://the5thglobal.consulting/resources</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
   <url><loc>https://the5thglobal.consulting/10k-roadmap</loc><priority>0.9</priority></url>
   <url><loc>https://the5thglobal.consulting/book</loc><lastmod>2026-11-26</lastmod><priority>0.9</priority></url>
@@ -29,6 +29,12 @@
   <url><loc>https://the5thglobal.consulting/research/brain-ai-algorithmic-bridge</loc><lastmod>2026-06-12</lastmod><priority>0.7</priority></url>
   <url><loc>https://the5thglobal.consulting/research/machine-consciousness-2035</loc><lastmod>2026-05-28</lastmod><priority>0.7</priority></url>
   <url><loc>https://the5thglobal.consulting/free-chapter</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://the5thglobal.consulting/programs</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://the5thglobal.consulting/programs</loc><lastmod>2026-12-11</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
   <url><loc>https://the5thglobal.consulting/sales-gap-quiz</loc><priority>0.8</priority></url>
+  <url><loc>https://the5thglobal.consulting/india</loc><lastmod>2026-12-11</lastmod><priority>0.6</priority></url>
+  <url><loc>https://the5thglobal.consulting/start</loc><lastmod>2026-12-11</lastmod><priority>0.6</priority></url>
+  <url><loc>https://the5thglobal.consulting/workbook</loc><lastmod>2026-12-11</lastmod><priority>0.6</priority></url>
+  <url><loc>https://the5thglobal.consulting/ethics</loc><lastmod>2026-12-11</lastmod><priority>0.6</priority></url>
+  <url><loc>https://the5thglobal.consulting/data-usage</loc><lastmod>2026-12-11</lastmod><priority>0.6</priority></url>
+  <url><loc>https://the5thglobal.consulting/support</loc><lastmod>2026-12-11</lastmod><priority>0.6</priority></url>
 </urlset>

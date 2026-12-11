@@ -10,12 +10,14 @@ export const metadata: Metadata = {
     'Turn what you know into a digital business. The Knowledge Asset is a practical workbook that helps coaches, consultants, healers, creators, and experts build their product, offer, audience, content, and launch toward $10K/month.',
   alternates: { canonical: 'https://the5thglobal.consulting/workbook' },
   openGraph: {
+    images: [{ url: '/images/colored_dollar_10000_illustration.png', width: 1200, height: 630, alt: 'The5th Global Consulting' }],
     type: 'website',
     url: 'https://the5thglobal.consulting/workbook',
     title: 'The Knowledge Asset — Turn What You Already Know Into a $10K-a-Month Business',
     description: 'A build-as-you-go workbook from The5th Global Consulting. Build your product, offer, audience, content, and launch toward $10K months — including a 7-day free trial of The5th AI.',
   },
   twitter: {
+    images: ['/images/colored_dollar_10000_illustration.png'],
     card: 'summary_large_image',
     title: 'The Knowledge Asset — Turn What You Already Know Into a $10K-a-Month Business',
     description: 'A build-as-you-go workbook from The5th Global Consulting. Build toward $10K months — includes a 7-day free trial of The5th AI. $7.93.',

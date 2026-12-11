@@ -5,6 +5,8 @@ export const metadata: Metadata = {
   title: 'Code of Ethics | The5th Global Consulting',
   description: 'The principles we hold ourselves to: honesty, respect for your autonomy, and no manipulation, false urgency, or exaggerated promises.',
   alternates: { canonical: '/ethics' },
+  openGraph: { type: 'website', url: '/ethics', siteName: 'The5th Global Consulting', title: 'Code of Ethics | The5th Global Consulting', description: 'The principles we hold ourselves to: honesty, respect for your autonomy, and no manipulation, false urgency, or exaggerated promises.', images: [{ url: '/images/colored_dollar_10000_illustration.png', width: 1200, height: 630, alt: 'The5th Global Consulting' }], },
+  twitter: { card: 'summary_large_image', title: 'Code of Ethics | The5th Global Consulting', description: 'The principles we hold ourselves to: honesty, respect for your autonomy, and no manipulation, false urgency, or exaggerated promises.', images: ['/images/colored_dollar_10000_illustration.png'] },
 }
 
 export default function CodeOfEthicsPage() {

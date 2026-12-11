@@ -14,9 +14,11 @@ export const metadata: Metadata = {
     googleBot: { index: true, follow: true, 'max-image-preview': 'large', 'max-snippet': -1 },
   },
   openGraph: {
+    images: [{ url: '/images/colored_dollar_10000_illustration.png', width: 1200, height: 630, alt: 'The5th Global Consulting' }],
     type: 'website', url: URL, siteName: 'The5th Global Consulting', title: TITLE, description: DESC,
   },
-  twitter: { card: 'summary_large_image', title: TITLE, description: DESC },
+  twitter: {
+    images: ['/images/colored_dollar_10000_illustration.png'], card: 'summary_large_image', title: TITLE, description: DESC },
 }
 
 /* Pin a light color-scheme for this route so a phone's dark theme / the

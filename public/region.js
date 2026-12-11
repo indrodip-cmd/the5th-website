@@ -7,9 +7,10 @@
     us: { name: 'United States', code: 'US', cur: 'USD', sym: '$', loc: 'en-US', flag: '/flags/us.svg' },
     in: { name: 'India', code: 'IN', cur: 'INR', sym: '₹', loc: 'en-IN', flag: '/flags/in.svg' },
     eu: { name: 'Europe', code: 'EU', cur: 'EUR', sym: '€', loc: 'en-IE', flag: '/flags/eu.svg' },
-    au: { name: 'Australia', code: 'AU', cur: 'AUD', sym: 'A$', loc: 'en-AU', flag: '/flags/au.svg' }
+    au: { name: 'Australia', code: 'AU', cur: 'AUD', sym: 'A$', loc: 'en-AU', flag: '/flags/au.svg' },
+    nz: { name: 'New Zealand', code: 'NZ', cur: 'NZD', sym: 'NZ$', loc: 'en-NZ', flag: '/flags/nz.svg' }
   };
-  var ORDER = ['us', 'in', 'eu', 'au'];
+  var ORDER = ['us', 'in', 'eu', 'au', 'nz'];
   var rates = null, region = 'us', suggested = null;
   var isHome = location.pathname === '/' || location.pathname === '/index.html';
 
@@ -20,14 +21,24 @@
   }
 
   /* ---------- price conversion ---------- */
-  /* Our own prices. India has fixed INR prices, set by us (not converted). */
-  var INR_FIXED = { '5,500': 200000, '1,997': 59000, '1997': 59000, '38': Math.round(59000 / 52), '166': Math.round(59000 / 12), '5.47': Math.round(59000 / 365) };
-  var TOKENS = /\$(5,500|1,997|2,000\+|15,000\+?|166|38|5\.47)(?![\d]|[.,]\d)/g;
+  /* Our own prices per region (set by us, not converted). USD is the base price on the page. */
+  var FIXED = { in: { ff: 200000, col: 59000 }, eu: { ff: 5500, col: 1997 }, au: { ff: 7500, col: 2697 }, nz: { ff: 8000, col: 2897 } };
+  var TOKENS = /\$(5,500|1,997|15,000\+?|166|38|5\.47)(?![\d]|[.,]\d)/g;
+  function fixedFor(reg, key) {
+    var f = FIXED[reg]; if (!f || !key) return null;
+    if (key === '5,500' || key === '5500') return f.ff;
+    if (key === '1,997' || key === '1997') return f.col;
+    if (key === '38') return Math.round(f.col / 52);
+    if (key === '166') return Math.round(f.col / 12);
+    if (key === '5.47') return f.col / 365 < 10 && reg !== 'in' ? Math.round(f.col / 365 * 100) / 100 : Math.round(f.col / 365);
+    return null;
+  }
   function fmt(usd, reg, key) {
     var m = R[reg];
     if (reg === 'us') return null;
-    if (reg === 'in' && key && INR_FIXED[key]) return m.sym + INR_FIXED[key].toLocaleString(m.loc, { maximumFractionDigits: 0 });
-    if (!rates) return null;
+    var fx = fixedFor(reg, key);
+    if (fx != null) return m.sym + fx.toLocaleString(m.loc, { maximumFractionDigits: fx < 10 ? 2 : 0 });
+    if (!rates || !rates[m.cur]) return null;
     var v = usd * rates[m.cur];
     var p = Number(v.toPrecision(3));
     return m.sym + p.toLocaleString(m.loc, { style: 'decimal', maximumFractionDigits: p < 10 ? 2 : 0 });
@@ -73,8 +84,8 @@
       }
       var notes = document.querySelectorAll('[data-geo-note]');
       for (var i = 0; i < notes.length; i++) {
-        var approx = (region === 'eu' || region === 'au') && rates;
-        notes[i].textContent = approx ? 'Prices shown in ' + R[region].cur + ' are approximate conversions of the USD price. You are charged in USD at checkout.' : '';
+        var approx = false;
+        notes[i].textContent = '';
         notes[i].style.display = approx ? '' : 'none';
       }
       var chip = document.getElementById('t5-region-chip');
@@ -99,7 +110,7 @@
       '#t5-region .box{width:100%;max-width:520px;background:linear-gradient(180deg,#2E1A35,#231029);border:1px solid rgba(201,168,76,.45);border-radius:20px;padding:30px 26px;color:#fff;box-shadow:0 30px 80px rgba(0,0,0,.5);text-align:center;max-height:92vh;overflow:auto}' +
       '#t5-region h2{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;font-size:1.9rem;line-height:1.15;margin:0 0 8px;color:#fff}' +
       '#t5-region p{margin:0 0 22px;font-size:.95rem;line-height:1.55;color:rgba(255,255,255,.72)}' +
-      '#t5-region .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}' +
+      '#t5-region .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}#t5-region .grid button:last-child:nth-child(odd){grid-column:1/-1;justify-self:center;width:calc(50% - 6px)}' +
       '#t5-region button.opt{position:relative;display:flex;flex-direction:column;align-items:center;gap:8px;padding:18px 10px 14px;border-radius:14px;border:1px solid rgba(201,168,76,.35);background:rgba(255,255,255,.05);color:#fff;cursor:pointer;font:inherit;transition:transform .15s,border-color .15s,background .15s}' +
       '#t5-region button.opt:hover,#t5-region button.opt:focus-visible{transform:translateY(-2px);border-color:#E4C879;background:rgba(228,200,121,.12);outline:none}' +
       '#t5-region button.opt img{width:56px;height:42px;border-radius:5px;object-fit:cover;box-shadow:0 2px 8px rgba(0,0,0,.35)}' +
@@ -131,7 +142,7 @@
       var r = R[k];
       h += '<button class="opt" type="button" data-r="' + k + '">' + (suggested === k ? '<em>Suggested</em>' : '') + '<img src="' + r.flag + '" alt="" width="56" height="42"><b>' + r.name + '</b><span>' + r.sym + ' · ' + r.cur + '</span></button>';
     });
-    h += '</div><small>Prices for Europe and Australia are approximate conversions of the USD price. They are charged in USD at checkout.</small></div>';
+    h += '</div></div>';
     m.innerHTML = h; document.body.appendChild(m);
     requestAnimationFrame(function () { m.classList.add('on'); });
     m.addEventListener('click', function (e) {

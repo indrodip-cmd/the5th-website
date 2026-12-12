@@ -60,6 +60,7 @@
     return s.replace(TOKENS, function (all, amt, unit, plus) {
       var n = parseFloat(amt.replace(/,/g, ''));
       if (!n) return all;
+      if (amt === '29' && !unit && !plus) return all; /* $29 Private Business Audit stays in USD everywhere */
       if (unit && /^k$/i.test(unit) && amt === BRAND_K) return all;
       var mult = unit ? (/^k$/i.test(unit) ? 1e3 : 1e6) : 1;
       var out = fmt(n * mult, reg, unit || plus ? null : amt);

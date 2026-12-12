@@ -668,6 +668,20 @@ body{padding-bottom:70px}
 .vFinal__ctas{justify-content:center}
 .vFinal .vFine{margin-left:auto;margin-right:auto}
 .vHero a:focus-visible,.vFinal a:focus-visible,.vSec a:focus-visible{outline:3px solid var(--gold-soft);outline-offset:3px}
+.vHero__sub{max-width:40rem}
+.vEng{display:grid;grid-template-columns:minmax(0,1fr);gap:20px;margin-top:clamp(40px,6vw,72px)}
+@media(min-width:900px){.vEng{grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}}
+.vEng__c{display:flex;flex-direction:column;padding:32px 28px 28px;background:#fff;border:1px solid rgba(46,26,53,.14);border-top:3px solid var(--gold);border-radius:6px}
+.vEng__n{font-family:'Cormorant Garamond',Georgia,serif;font-size:1.5rem;color:var(--gold-deep)}
+.vEng__c h3{margin-top:14px;font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;font-size:clamp(1.7rem,3vw,2.1rem);line-height:1.1;letter-spacing:-.015em;color:var(--plum-dark)}
+.vEng__nm{margin-top:6px;font-size:.95rem;font-weight:600;color:var(--gold-deep)}
+.vEng__c p:not(.vEng__nm){margin-top:14px;font-size:1rem;line-height:1.6;color:var(--ink-soft)}
+.vEng__c a{margin-top:auto;padding-top:24px;font-weight:600;color:var(--plum-dark);text-decoration:underline;text-underline-offset:4px}
+.vEng__c a:hover{color:var(--gold-deep)}
+.vEng__c a:focus-visible{outline:3px solid var(--gold-deep);outline-offset:3px}
+.vMethod{margin-top:clamp(32px,5vw,56px);text-align:center;font-size:1.05rem;color:var(--ink-soft)}
+.vMethod b{color:var(--plum-dark);font-weight:700}
+.vEngines .h2{max-width:18ch}
 @media(prefers-reduced-motion:reduce){.vHero__trail{animation:none;stroke-dashoffset:0}}
 </style>
 </head>
@@ -721,11 +735,42 @@ body{padding-bottom:70px}
   </svg>
   <div class="layout vHero__in">
     <h1>Make wisdom the most valuable thing on earth.</h1>
-    <p class="vHero__sub">The5th is a movement to turn a lifetime of experience into freedom, income and impact.</p>
+    <p class="vHero__sub">The5th Global Consulting helps experienced experts turn what they know into a premium business, through private 1:1 advisory, live group coaching and AI, all built on one proven method.</p>
     <div class="vHero__ctas">
       <a href="/quiz" class="btnGold" data-cta="hero-quiz" data-opt="home.hero.cta">Find your place in it →</a>
       <a href="#vision" class="btnGhost" data-cta="hero-vision">Read the vision</a>
     </div>
+  </div>
+</section>
+
+<!-- WHAT WE DO -->
+<section class="vSec vLight vEngines" id="what">
+  <div class="layout">
+    <h2 class="h2" data-reveal>One method. <em>Three ways to work with us.</em></h2>
+    <div class="vEng">
+      <article class="vEng__c" data-reveal>
+        <span class="vEng__n">01</span>
+        <h3>Private 1:1 advisory</h3>
+        <p class="vEng__nm">Fast Forward</p>
+        <p>Six months of private work on your offer, the money beliefs that cap your income and your client engine. By application, under a signed agreement.</p>
+        <a href="/fast-forward" data-cta="eng-1to1">Explore Fast Forward →</a>
+      </article>
+      <article class="vEng__c d1" data-reveal>
+        <span class="vEng__n">02</span>
+        <h3>Live group coaching</h3>
+        <p class="vEng__nm">The Collective</p>
+        <p>A year of weekly live sessions with Indrodip, the complete curriculum and a private room of experts doing the work beside you.</p>
+        <a href="/collective" data-cta="eng-group">Explore The Collective →</a>
+      </article>
+      <article class="vEng__c d2" data-reveal>
+        <span class="vEng__n">03</span>
+        <h3>AI business coach</h3>
+        <p class="vEng__nm">The5th AI</p>
+        <p>Trained on our frameworks and real coaching calls. It diagnoses first, builds your 90-day plan and follows up with you, day or night.</p>
+        <a href="/ai" data-cta="eng-ai">Explore The5th AI →</a>
+      </article>
+    </div>
+    <p class="vMethod" data-reveal>The Client-To-Cash Method behind all three: <b>Package</b>, <b>Position</b>, <b>Attract</b>, <b>Close</b>.</p>
   </div>
 </section>
 

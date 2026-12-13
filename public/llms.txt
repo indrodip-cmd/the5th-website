@@ -1,6 +1,6 @@
 # The5th Global Consulting
 
-> The5th Global Consulting helps experienced coaches, consultants, therapists, executives and subject-matter experts turn their expertise into a premium, predictable business without ads, funnels or a large following. Founded by Indrodip Ghosh. Clients report $15M+ generated across 12 countries (individual results vary and are not typical). Site: https://the5thglobal.consulting
+> The5th Global Consulting helps experienced coaches, consultants, therapists, executives and subject-matter experts turn their expertise into a premium, predictable business without ads, funnels or a large following. Founded by Indrodip Ghosh, a consumer psychologist and AI researcher turned business consultant. Clients report $15M+ generated across 12 countries (individual results vary and are not typical). Site: https://the5thglobal.consulting
 
 Full machine-readable detail (programs, prices by region, FAQs, policies, research): https://the5thglobal.consulting/llms-full.txt
 

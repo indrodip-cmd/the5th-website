@@ -788,6 +788,18 @@ body{padding-bottom:70px}
 .vPath li::before{content:counter(p);position:absolute;left:0;top:18px;width:28px;height:28px;border-radius:50%;border:1px solid var(--gold);display:grid;place-items:center;font-size:.85rem;color:var(--gold-soft)}
 .vPath li b{display:block;font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;font-size:1.5rem;color:#fff}
 .vPath li a{color:var(--gold-soft);text-decoration:underline;text-underline-offset:3px}
+.vJourney{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(32px,5vw,72px);align-items:start}
+@media(min-width:1000px){.vJourney{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}.vJourney>div{position:sticky;top:110px}}
+.vJourney .h2{color:var(--ink)}
+.vJourney__p{margin-top:20px;font-size:1.1rem;line-height:1.65;color:var(--ink-soft);max-width:30rem}
+.vTL{list-style:none;margin:0;padding:0}
+.vTL li{display:grid;grid-template-columns:76px minmax(0,1fr);gap:20px;padding:24px 0;border-top:1px solid rgba(46,26,53,.18)}
+.vTL li:last-child{border-bottom:1px solid rgba(46,26,53,.18)}
+.vTL li>b{font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;font-size:1.9rem;line-height:1;color:var(--gold-deep)}
+.vTL h3{font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;font-size:1.65rem;line-height:1.15;color:var(--plum-dark)}
+.vTL p{margin-top:8px;font-size:1.02rem;line-height:1.6;color:var(--ink-soft)}
+.vTL__now{background:linear-gradient(90deg,rgba(201,168,76,.14),transparent);}
+.vTL__now h3{color:var(--plum-dark)}
 @media(prefers-reduced-motion:reduce){.vHero__trail{animation:none;stroke-dashoffset:0}}
 </style>
 </head>
@@ -909,6 +921,24 @@ body{padding-bottom:70px}
       <blockquote>“I grew up surrounded by talented professionals who spent years helping families, communities and businesses, yet rarely got paid for the value they created.”</blockquote>
       <figcaption>Indrodip Ghosh, founder. <a href="/about">Read the full story</a></figcaption>
     </figure>
+  </div>
+</section>
+
+<!-- FOUNDER TIMELINE -->
+<section class="vSec vLight" id="journey">
+  <div class="layout vJourney">
+    <div data-reveal>
+      <h2 class="h2">Built. Scaled. Failed. <em>Rebuilt.</em></h2>
+      <p class="vJourney__p">The method was not written in a classroom. Indrodip Ghosh earned it across companies that worked and companies that did not, and The5th is built on both.</p>
+    </div>
+    <ol class="vTL">
+      <li data-reveal><b>2017</b><div><h3>Electronics earbud company</h3><p>Failed after the prototype launch.</p></div></li>
+      <li data-reveal><b>2018</b><div><h3>Event management company</h3><p>Scaled to $100k a month.</p></div></li>
+      <li data-reveal><b>2019</b><div><h3>Digital marketing agency</h3><p>Scaled to $300k a month, working with large enterprises including HP, Booking.com, Dell and Carrier, and with governments.</p></div></li>
+      <li data-reveal><b>2021</b><div><h3>Mental health consultation</h3><p>Free, pro bono consultations alongside psychologists. More than 200 people helped.</p></div></li>
+      <li data-reveal><b>2023</b><div><h3>Conversion optimization agency</h3><p>Turned the agency toward experimentation and human psychology. A year later it shut down completely, and he stepped away to start again.</p></div></li>
+      <li data-reveal class="vTL__now"><b>2024</b><div><h3>The5th Global Consulting</h3><p>Launched, built on everything before it.</p></div></li>
+    </ol>
   </div>
 </section>
 

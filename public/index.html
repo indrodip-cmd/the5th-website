@@ -1010,6 +1010,7 @@ body{padding-bottom:70px}
 .kFaqW .kH2::after,.kCenter .kH2::after{margin-left:auto}
 .kFounder .kH2::after{margin-left:0}
 
+.kSignRow{display:flex;align-items:center;gap:14px;margin:.4em 0}.kSignRow img{width:64px;height:64px;border-radius:50%;object-fit:cover;object-position:top;border:3px solid #C9A84C}.kSignRow .kSign{margin:0!important}
 /* restored layout rules */
 .kRail{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:clamp(36px,5vw,56px) max(20px,calc((100vw - 1200px)/2)) 12px}
 .kPhoto{flex:0 0 min(78vw,290px);scroll-snap-align:start;text-align:left;padding:14px 14px 22px;border-radius:20px;color:#fff;box-shadow:0 24px 50px rgba(0,0,0,.35)}
@@ -1115,7 +1116,7 @@ body{padding-bottom:70px}
     <p data-reveal>Or maybe it is going well, and you simply want more.</p>
     <p data-reveal>More freedom. <b>More time.</b> More security. <u>More of your life back.</u></p>
     <p data-reveal>Whatever it is for you, it starts by choosing your path below.</p>
-    <p class="kSign" data-reveal>Indrodip</p>
+    <div class="kSignRow" data-reveal><img src="/images/founder-ff.webp" alt="Indrodip Ghosh" width="64" height="64" loading="eager"><p class="kSign">Indrodip</p></div>
     <p data-reveal><b>Indrodip Ghosh</b>, consumer psychologist, AI researcher and founder. <a href="/about">The full story</a></p>
   </div>
 </section>
@@ -1234,7 +1235,7 @@ body{padding-bottom:70px}
 <section class="kLight" id="founder">
   <div class="layout kFounder">
     <figure data-reveal>
-      <img src="/public/images/founder-ff.webp" alt="Indrodip Ghosh, consumer psychologist, AI researcher and founder of The5th Global Consulting" width="760" height="1025" loading="lazy">
+      <img src="/public/images/founder-ff.webp" alt="Indrodip Ghosh, consumer psychologist, AI researcher and founder of The5th Global Consulting" width="760" height="1025" loading="eager" fetchpriority="low">
     </figure>
     <div data-reveal>
       <p class="kEyebrow kEyebrow--d">Who is behind this</p>

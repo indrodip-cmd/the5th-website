@@ -159,6 +159,15 @@
       '#t5-region-chip img{border-radius:2px;display:block}#t5-region-chip i{font-style:normal;font-size:10px;opacity:.7}' +
       '.globalNav #t5-region-chip{background:#FBF8F1;color:#231029;border-color:#C9A84C;margin-left:14px;flex:none}' +
       '@media(max-width:1099px){.globalNav #t5-region-chip{margin-left:auto;margin-right:12px}}' +
+      '#t5-region.sg .box{max-width:480px;background:#fff;color:#1A1A2E;border:0;border-radius:14px;padding:44px 34px 34px;box-shadow:0 30px 80px rgba(0,0,0,.45)}' +
+      '#t5-region.sg h2{color:#2E1A35;font-size:2.4rem;margin:0 0 14px}' +
+      '#t5-region.sg p{color:#403A47;font-size:1.08rem;line-height:1.55;margin:0 0 24px}' +
+      '#t5-region.sg .x{color:#403A47;top:12px;right:16px;font-size:1.9rem}' +
+      '#t5-region.sg button.go{display:flex;align-items:center;justify-content:center;gap:14px;width:100%;padding:15px 18px;background:#fff;border:1px solid #2E1A35;border-radius:4px;font:600 1.05rem "DM Sans",system-ui,sans-serif;color:#2E1A35;cursor:pointer;transition:background .15s,color .15s}' +
+      '#t5-region.sg button.go:hover,#t5-region.sg button.go:focus-visible{background:#2E1A35;color:#fff;outline:none}' +
+      '#t5-region.sg button.go img{width:30px;height:22px;border-radius:2px;object-fit:cover}' +
+      '#t5-region.sg button.stay{display:block;margin:22px auto 0;background:none;border:0;font:500 1rem "DM Sans",system-ui,sans-serif;color:#2E1A35;text-decoration:underline;text-underline-offset:3px;cursor:pointer}' +
+      '#t5-region.sg button.more{display:block;margin:12px auto 0;background:none;border:0;font:400 .85rem "DM Sans",system-ui,sans-serif;color:#7a7283;cursor:pointer;text-decoration:underline;text-underline-offset:3px}' +
       '@media(max-width:520px){#t5-region .box{padding:26px 16px}#t5-region h2{font-size:1.55rem}#t5-region .grid{gap:10px}#t5-region-chip span{display:none}}';
     document.head.appendChild(s);
   }
@@ -188,6 +197,30 @@
     var first = m.querySelector('button.opt[data-r="' + (suggested || region) + '"]') || m.querySelector('button.opt'); if (first) first.focus();
     if (dismissible) document.addEventListener('keydown', function esc(e) { if (e.key === 'Escape') { closeModal(); document.removeEventListener('keydown', esc); } });
   }
+  function openSuggest() {
+    if (document.getElementById('t5-region')) return;
+    var r = R[suggested]; if (!r) { openModal(false); return; }
+    if (suggested === 'us') { choose('us'); return; }
+    css();
+    var m = document.createElement('div'); m.id = 't5-region'; m.className = 'sg'; m.setAttribute('role', 'dialog'); m.setAttribute('aria-modal', 'true'); m.setAttribute('aria-label', 'Choose your region');
+    var where = suggested === 'gl' ? 'outside our listed regions' : r.name;
+    var what = suggested === 'gl' ? 'the Global site' : 'prices and details for ' + r.name;
+    m.innerHTML = '<div class="box"><button class="x" type="button" aria-label="Close" data-a="stay">×</button>' +
+      '<h2>Welcome</h2><p>It looks like you are visiting from ' + where + '. Would you like to see ' + what + '?</p>' +
+      '<button class="go" type="button" data-a="go"><img src="' + r.flag + '" alt="" width="30" height="22"><span>Go to ' + r.name + '</span></button>' +
+      '<button class="stay" type="button" data-a="stay">No thanks, stay here</button>' +
+      '<button class="more" type="button" data-a="more">Choose another country</button></div>';
+    document.body.appendChild(m);
+    requestAnimationFrame(function () { m.classList.add('on'); });
+    m.addEventListener('click', function (e) {
+      var b = e.target.closest && e.target.closest('button'); if (!b) return;
+      var a = b.getAttribute('data-a');
+      if (a === 'go') choose(suggested);
+      else if (a === 'stay') choose('us');
+      else if (a === 'more') { m.remove(); openModal(true); }
+    });
+    var g = m.querySelector('button.go'); if (g) g.focus();
+  }
   function chip() {
     if (document.getElementById('t5-region-chip')) return;
     var host = document.querySelector('.globalNav .layout');
@@ -212,7 +245,7 @@
     chip(); apply(); observe();
     if (!saved && isHome) {
       fetch('/api/geo').then(function (r) { return r.json(); }).then(function (j) { if (j && R[j.region]) suggested = j.region; }).catch(function () {})
-        .then(function () { whenNoConsentOverlay(function () { if (!get()) openModal(false); }); });
+        .then(function () { whenNoConsentOverlay(function () { if (!get()) openSuggest(); }); });
     }
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();

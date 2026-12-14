@@ -15,6 +15,7 @@
   <script defer src="/personalize.js"></script>
 <script defer src="/alive.js"></script>
   <script defer src="/testimonials.js"></script>
+  <script defer src="/home-fx.js"></script>
     <!-- Homepage promotions (CMS-driven premium product cards) -->
     <script defer src="/promos.js"></script>
 
@@ -1071,6 +1072,56 @@ body{padding-bottom:70px}
 @media(prefers-reduced-motion:reduce){.kCurve.js .kCurve__w span,.kCurve.js .kCurve__f b,.kCurve.js svg *{opacity:1!important;animation:none!important}.kReplay{display:none}}
 .kCurve{background:none!important;background-image:none!important;border:0!important;box-shadow:none!important;border-radius:0!important;transition:opacity .5s ease}
 .kCurve.fade{opacity:0}
+
+/* motion layer (home-fx.js) */
+.fx .kW{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.06em;margin-bottom:-.06em}
+.fx .kWi{display:inline-block;transform:translateY(105%) rotate(6deg);transition:transform .9s cubic-bezier(.19,1,.22,1)}
+.fx .go .kWi,.fx .kH2.go .kWi,.fx .kH.go .kWi{transform:none}
+.fx .kGrad .kWi,.fx .kH em .kWi,.fx .kH2 em .kWi{background:linear-gradient(95deg,#FFE9A8,#E4C879 30%,#fff7d6 50%,#C9A84C 70%,#E4C879);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:kShine 4.5s linear infinite}
+.fx .kH2--l em .kWi{background-image:linear-gradient(95deg,#8a6d1f,#C9A84C 40%,#E4C879 50%,#8a6d1f 70%)}
+@keyframes kShine{to{background-position:-250% 0}}
+.fx .kH .kWi{transform:translateY(110%) scale(1.25);filter:blur(6px);transition:transform 1s cubic-bezier(.19,1,.22,1),filter .8s ease}
+.fx .kH.go .kWi,.fx .go .kH .kWi{transform:none;filter:none}
+.kEmbers{position:absolute;inset:0;pointer-events:none;z-index:0}
+.kHero>.layout{position:relative;z-index:1}
+.kHero::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:0;background:radial-gradient(420px circle at var(--mx,50%) var(--my,-30%),rgba(228,200,121,.16),transparent 70%)}
+.fx .kBars i{transform:translateX(110%) skewX(-35deg);transition:transform 1s cubic-bezier(.19,1,.22,1)}
+.fx .kBars.go i{transform:skewX(-35deg)}
+.fx .kBars.go i:nth-child(2){transition-delay:.12s}.fx .kBars.go i:nth-child(3){transition-delay:.24s}
+.fx .kBars--l i{transform:translateX(-110%) skewX(-35deg)}
+.fx .kOffers .kOffer h3{transform:scale(.4);opacity:0;transition:transform .8s cubic-bezier(.34,1.56,.64,1),opacity .4s}
+.fx .kOffers.go .kOffer h3{transform:none;opacity:1}
+.fx .kOffers.go .kOffer:nth-child(2) h3{transition-delay:.15s}.fx .kOffers.go .kOffer:nth-child(3) h3{transition-delay:.3s}
+.fx .kRail .kPhoto{opacity:0;transform:translateY(60px) rotate(4deg)}
+.fx .kRail.go .kPhoto{opacity:1;transform:none;transition:opacity .7s,transform .9s cubic-bezier(.19,1,.22,1)}
+.fx .kRail.go .kPhoto:nth-child(2){transition-delay:.08s}.fx .kRail.go .kPhoto:nth-child(3){transition-delay:.16s}.fx .kRail.go .kPhoto:nth-child(4){transition-delay:.24s}.fx .kRail.go .kPhoto:nth-child(5){transition-delay:.32s}.fx .kRail.go .kPhoto:nth-child(6){transition-delay:.4s}
+.fx .kWall figure{opacity:0;transform:translateY(80px) rotate(-6deg) scale(.92)}
+.fx .kWall figure:nth-child(even){transform:translateY(80px) rotate(6deg) scale(.92)}
+.fx .kWall.go figure{opacity:1;transform:rotate(-1deg);transition:opacity .6s,transform 1s cubic-bezier(.34,1.4,.64,1)}
+.fx .kWall.go figure:nth-child(even){transform:rotate(1.2deg)}
+.fx .kWall.go figure:nth-child(2){transition-delay:.1s}.fx .kWall.go figure:nth-child(3){transition-delay:.2s}.fx .kWall.go figure:nth-child(4){transition-delay:.3s}.fx .kWall.go figure:nth-child(5){transition-delay:.4s}
+.fx .kWall.go figure:hover{transform:rotate(0) scale(1.04);z-index:2;position:relative}
+.fx .kStats>div,.fx .kSteps li{opacity:0;transform:translateY(50px) scale(.94)}
+.fx .kStats.go>div,.fx .kSteps.go li{opacity:1;transform:none;transition:opacity .6s,transform .8s cubic-bezier(.34,1.4,.64,1)}
+.fx .kStats.go>div:nth-child(2),.fx .kSteps.go li:nth-child(2){transition-delay:.1s}.fx .kStats.go>div:nth-child(3),.fx .kSteps.go li:nth-child(3){transition-delay:.2s}.fx .kStats.go>div:nth-child(4),.fx .kSteps.go li:nth-child(4){transition-delay:.3s}
+.kTilt{transition:transform .25s ease-out!important;transform-style:preserve-3d;position:relative;will-change:transform}
+.kTilt::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(260px circle at var(--gx,50%) var(--gy,50%),rgba(255,236,170,.22),transparent 65%);opacity:0;transition:opacity .3s;z-index:1}
+.kTilt:hover::before{opacity:1}
+.kBtn,.kForm button{position:relative;overflow:hidden;transition:transform .2s ease-out,box-shadow .2s}
+.kBtn::after,.kForm button::after{content:"";position:absolute;top:-50%;left:-60%;width:40%;height:200%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.6),transparent);transform:rotate(20deg);animation:kSweep 3.2s ease-in-out infinite}
+@keyframes kSweep{0%,60%{left:-60%}100%{left:130%}}
+.kFinal .kBtn--lg{animation:kBeat 2.4s ease-in-out infinite}
+@keyframes kBeat{0%,100%{box-shadow:0 12px 30px rgba(201,168,76,.35)}50%{box-shadow:0 0 0 14px rgba(228,200,121,.12),0 18px 50px rgba(201,168,76,.6)}}
+.kCur,.kCurR{position:fixed;left:0;top:0;pointer-events:none;z-index:9999;border-radius:50%}
+.kCur{width:8px;height:8px;margin:-4px 0 0 -4px;background:#E4C879}
+.kCurR{width:38px;height:38px;margin:-19px 0 0 -19px;border:1.5px solid rgba(228,200,121,.7);transition:width .25s,height .25s,margin .25s,background .25s}
+.kCurR.big{width:70px;height:70px;margin:-35px 0 0 -35px;background:rgba(228,200,121,.12)}
+.fx .kTL li{opacity:0;transform:translateX(-60px)}
+.fx .kTL.go li{opacity:1;transform:none;transition:opacity .6s,transform .9s cubic-bezier(.19,1,.22,1)}
+.fx .kTL.go li:nth-child(2){transition-delay:.12s}.fx .kTL.go li:nth-child(3){transition-delay:.24s}.fx .kTL.go li:nth-child(4){transition-delay:.36s}.fx .kTL.go li:nth-child(5){transition-delay:.48s}.fx .kTL.go li:nth-child(6){transition-delay:.6s}
+.kPill{animation:kFloat 4s ease-in-out infinite}
+@keyframes kFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@media(prefers-reduced-motion:reduce){.kPill,.kBtn::after,.kForm button::after,.kFinal .kBtn--lg{animation:none}}
 @media(prefers-reduced-motion:reduce){.vHero__trail{animation:none;stroke-dashoffset:0}}
 </style>
 </head>

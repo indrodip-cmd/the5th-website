@@ -975,7 +975,7 @@ body{padding-bottom:70px}
 .kGlobe svg stop:nth-child(1){stop-color:#fff}.kGlobe svg stop:nth-child(2){stop-color:#f1e3b4}.kGlobe svg stop:nth-child(3){stop-color:#d9bf70}
 .kGlobe svg g[clip-path]{stroke:#8a6d1f}
 .kGlobe__dots{fill:#2E1A35}
-.kCurve__w.r span{background:rgba(228,200,121,.2);color:#E4C879}
+
 .kGlobe{position:absolute;left:50%;top:clamp(120px,16vw,200px);width:min(760px,150vw);transform:translateX(-50%);opacity:.5;pointer-events:none}
 .kMint{overflow:hidden}.kMint .layout{position:relative;z-index:1}
 .kGlobe svg{width:100%;height:auto;display:block}
@@ -998,9 +998,9 @@ body{padding-bottom:70px}
 .kHand svg{width:40px;height:34px;transform:translateY(8px)}
 .kLetter .kSign{font-family:'Caveat',cursive;font-weight:700;font-size:3rem;color:#2E1A35;transform:rotate(-3deg);margin:.2em 0 .1em!important;line-height:1}
 .kCurve__w{font-family:'Caveat','Anton',cursive;text-transform:none;font-weight:700;font-size:clamp(1.2rem,3vw,2rem);letter-spacing:0}
-.kCurve__w span{background:#fff!important;color:#1c0d22!important;transform:rotate(-2deg);border-radius:4px;box-shadow:3px 3px 0 rgba(0,0,0,.3)}
+.kCurve__w span{background:#fff;color:#1c0d22;transform:rotate(-2deg);border-radius:4px;box-shadow:3px 3px 0 rgba(0,0,0,.3)}
 .kCurve__w span:nth-child(2){transform:rotate(1.5deg)}
-.kCurve__w.r span{background:#E4C879!important;color:#2E1A35!important}
+.kCurve__w.r span{background:#E4C879;color:#2E1A35}
 .kCurve{background:linear-gradient(180deg,#1b1b1f,#111114);border:1px solid rgba(255,255,255,.12);background-image:radial-gradient(rgba(255,255,255,.05) 1px,transparent 1px);background-size:18px 18px}
 .kCurve__f b{font-family:'Caveat',cursive;font-size:clamp(1.1rem,2.4vw,1.6rem);font-weight:700}
 .kLetter{background:#f2f2f2;background-image:linear-gradient(transparent 33px,rgba(46,26,53,.06) 34px);background-size:100% 34px}
@@ -1027,6 +1027,48 @@ body{padding-bottom:70px}
 .kWall figure{break-inside:avoid;margin:0 0 18px;border-radius:16px;overflow:hidden;background:#fff;box-shadow:0 14px 40px rgba(46,26,53,.16);border:1px solid rgba(46,26,53,.08)}
 .kWall img{width:100%;height:auto;display:block}
 .kVideos{color:#fff;padding:clamp(72px,10vw,120px) 0}
+
+/* chart animation */
+.kReplay{position:absolute;top:10px;right:12px;z-index:3;background:rgba(255,255,255,.1);color:#E4C879;border:1px solid rgba(228,200,121,.4);border-radius:99px;padding:5px 12px;font:600 .78rem 'DM Sans',sans-serif;cursor:pointer}
+.kReplay:hover{background:rgba(228,200,121,.2)}
+.kCurve__w.l span{position:relative}
+.kCurve__w.l span::before,.kCurve__w.l span::after{content:attr(data-t);position:absolute;inset:0;background:#fff;color:#1c0d22;padding:inherit;border-radius:inherit;box-shadow:inherit;font:inherit;opacity:0}
+.kCurve__w.l span::before{clip-path:polygon(0 0,58% 0,46% 38%,56% 62%,44% 100%,0 100%)}
+.kCurve__w.l span::after{clip-path:polygon(58% 0,100% 0,100% 100%,44% 100%,56% 62%,46% 38%)}
+.kCurve__w.r span{position:relative}
+.kCurve__w.r span::after{content:"\2713";position:absolute;right:-12px;top:-14px;width:26px;height:26px;border-radius:50%;background:#2E1A35;color:#E4C879;font:700 .95rem 'DM Sans',sans-serif;display:grid;place-items:center;opacity:0;transform:scale(0);box-shadow:0 2px 6px rgba(0,0,0,.4)}
+.kCurve.js:not(.play) .kCurve__w span,.kCurve.js:not(.play) .kCurve__f b{opacity:0}
+.kCurve.js:not(.play) svg path,.kCurve.js:not(.play) svg line,.kCurve.js:not(.play) svg circle{opacity:0}
+.kc-chaos,.kc-smooth,.kc-arrow{stroke-dasharray:1;stroke-dashoffset:0}
+.kCurve.js.play .kc-chaos{stroke-dashoffset:1;animation:kcDraw 1s cubic-bezier(.4,0,.2,1) .15s forwards,kcShake .25s linear 1.45s 1,kcBreak .55s ease-in 1.7s forwards}
+.kCurve.js.play .kc-smooth{stroke-dashoffset:1;animation:kcDraw 1.5s cubic-bezier(.4,0,.2,1) 2.35s forwards}
+.kCurve.js.play .kc-axis{opacity:0;animation:kcFade .6s ease 3.6s forwards}
+.kCurve.js.play .kc-dot{opacity:0;transform-box:fill-box;transform-origin:center;animation:kcDot .9s cubic-bezier(.3,0,.4,1) 3.6s forwards}
+.kCurve.js.play .kc-arrow{stroke-dashoffset:1;animation:kcDraw .6s ease 4.3s forwards}
+@keyframes kcDraw{from{stroke-dashoffset:1;opacity:1}to{stroke-dashoffset:0;opacity:1}}
+@keyframes kcFade{to{opacity:1}}
+@keyframes kcShake{0%,100%{transform:translate(0)}20%{transform:translate(-3px,2px)}40%{transform:translate(3px,-2px)}60%{transform:translate(-4px,1px)}80%{transform:translate(2px,-1px)}}
+@keyframes kcBreak{0%{opacity:1;stroke-dashoffset:0}35%{stroke-dasharray:.04 .03}100%{opacity:0;stroke-dasharray:.04 .03;transform:translateY(46px)}}
+@keyframes kcDot{0%{transform:translateY(-180px);opacity:0}15%{opacity:1}55%{transform:translateY(0)}70%{transform:translateY(-34px)}85%{transform:translateY(0)}93%{transform:translateY(-8px)}100%{transform:translateY(0);opacity:1}}
+.kCurve.js.play .kCurve__w.l span{--d:.2s;--b:1.95s;opacity:0;animation:kDrop .95s cubic-bezier(.3,0,.4,1) var(--d) forwards,kShk .35s linear calc(var(--b) - .35s) 1,kHide .01s linear var(--b) forwards}
+.kCurve.js.play .kCurve__w.l span:nth-child(2){--d:.5s;--b:2.05s}
+.kCurve.js.play .kCurve__w.l span:nth-child(3){--d:.8s;--b:2.15s}
+.kCurve.js.play .kCurve__w.l span::before{animation:kBrkL 1.1s cubic-bezier(.5,0,.9,.6) var(--b) forwards}
+.kCurve.js.play .kCurve__w.l span::after{animation:kBrkR 1.1s cubic-bezier(.5,0,.9,.6) var(--b) forwards}
+@keyframes kDrop{0%{opacity:0;transform:translateY(-440px) rotate(-16deg)}2%{opacity:1}55%{transform:translateY(0) rotate(-2deg)}70%{transform:translateY(-40px) rotate(2deg)}85%{transform:translateY(0) rotate(-2deg)}93%{transform:translateY(-10px)}100%{opacity:1;transform:translateY(0) rotate(-2deg)}}
+@keyframes kShk{0%,100%{translate:0 0}20%{translate:-4px 2px}40%{translate:4px -2px}60%{translate:-5px 1px}80%{translate:3px -1px}}
+@keyframes kHide{to{background:transparent;color:transparent;box-shadow:none}}
+@keyframes kBrkL{0%{opacity:1;transform:none}15%{transform:translate(-2px,1px) rotate(-2deg)}100%{opacity:.75;transform:translate(-14px,10px) rotate(-12deg)}}
+@keyframes kBrkR{0%{opacity:1;transform:none}15%{transform:translate(2px,0) rotate(2deg)}100%{opacity:.75;transform:translate(16px,16px) rotate(14deg)}}
+.kCurve.js.play .kCurve__w.r span{opacity:0;animation:kSnap .8s cubic-bezier(.2,.8,.3,1) var(--d) forwards,kPing .9s ease-out calc(var(--d) + .55s) 1}
+.kCurve.js.play .kCurve__w.r span:nth-child(1){--d:2.8s}.kCurve.js.play .kCurve__w.r span:nth-child(2){--d:3.05s}.kCurve.js.play .kCurve__w.r span:nth-child(3){--d:3.3s}
+.kCurve.js.play .kCurve__w.r span::after{animation:kTick .45s cubic-bezier(.3,1.6,.5,1) calc(var(--d) + .6s) forwards}
+@keyframes kSnap{0%{opacity:0;transform:translateX(260px) rotate(9deg)}55%{opacity:1;transform:translateX(-12px) rotate(-3deg)}78%{transform:translateX(5px) rotate(-1deg)}100%{opacity:1;transform:translateX(0) rotate(-2deg)}}
+@keyframes kPing{0%{box-shadow:0 0 0 0 rgba(228,200,121,.9)}100%{box-shadow:0 0 0 24px rgba(228,200,121,0)}}
+@keyframes kTick{to{opacity:1;transform:scale(1)}}
+.kCurve.js.play .kCurve__f b:first-child{opacity:0;animation:kcFade .6s ease 1.5s forwards}
+.kCurve.js.play .kCurve__f b:last-child{opacity:0;animation:kcFade .6s ease 3.7s forwards}
+@media(prefers-reduced-motion:reduce){.kCurve.js .kCurve__w span,.kCurve.js .kCurve__f b,.kCurve.js svg *{opacity:1!important;animation:none!important}.kReplay{display:none}}
 @media(prefers-reduced-motion:reduce){.vHero__trail{animation:none;stroke-dashoffset:0}}
 </style>
 </head>
@@ -1087,9 +1129,16 @@ body{padding-bottom:70px}
     <p class="kFine">*Free, two minutes, no obligation. Prefer to talk? <a href="/call">Book a strategy call</a></p>
   </div>
   <div class="layout kStage" data-reveal>
-    <div class="kCurve" role="img" aria-label="Going it alone leads to stress, uncertainty and guesswork. A proven roadmap leads to certainty, confidence and execution.">
-      <div class="kCurve__w l"><span>Stress</span><span>Uncertainty</span><span>Guesswork</span></div>
-      <svg viewBox="0 0 600 230" aria-hidden="true"><path d="M10 215C150 215 190 40 300 40C410 40 450 215 590 215" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-dasharray="1 0"/><line x1="300" y1="40" x2="300" y2="215" stroke="rgba(255,255,255,.5)" stroke-dasharray="5 6"/><circle cx="300" cy="40" r="9" fill="#E4C879"/><path d="M345 22C372 8 395 10 410 22M400 10l10 12-15 3" fill="none" stroke="#E4C879" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <div class="kCurve" id="kCurve" role="img" aria-label="Going it alone leads to stress, uncertainty and guesswork. A proven roadmap leads to certainty, confidence and execution.">
+      <button class="kReplay" type="button" aria-label="Replay animation">&#8635; Replay</button>
+      <div class="kCurve__w l"><span data-t="Stress">Stress</span><span data-t="Uncertainty">Uncertainty</span><span data-t="Guesswork">Guesswork</span></div>
+      <svg viewBox="0 0 600 230" aria-hidden="true">
+        <path class="kc-chaos" pathLength="1" d="M10 215L55 150L85 212L125 118L158 213L198 86L232 214L268 128L300 214L338 108L372 213L418 140L452 214L498 98L538 214L590 215" fill="none" stroke="rgba(255,255,255,.75)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+        <path class="kc-smooth" pathLength="1" d="M10 215C150 215 190 40 300 40C410 40 450 215 590 215" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/>
+        <line class="kc-axis" x1="300" y1="40" x2="300" y2="215" stroke="rgba(255,255,255,.5)" stroke-dasharray="5 6"/>
+        <circle class="kc-dot" cx="300" cy="40" r="9" fill="#E4C879"/>
+        <path class="kc-arrow" pathLength="1" d="M345 22C372 8 395 10 410 22M400 10l10 12-15 3" fill="none" stroke="#E4C879" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
       <div class="kCurve__w r"><span>Certainty</span><span>Confidence</span><span>Execution</span></div>
       <div class="kCurve__f"><b>Trial and error, going it alone</b><b>Getting a proven roadmap</b></div>
     </div>
@@ -1370,6 +1419,15 @@ body{padding-bottom:70px}
     var co=new IntersectionObserver(function(en){en.forEach(function(e){if(!e.isIntersecting)return;co.unobserve(e.target);var el=e.target,tg=parseFloat(el.getAttribute('data-count')),pre=el.getAttribute('data-prefix')||'',suf=el.getAttribute('data-suffix')||'',st=null;function step(ts){if(!st)st=ts;var p=Math.min((ts-st)/1500,1),v=Math.round(tg*(1-Math.pow(1-p,3)));el.textContent=pre+v.toLocaleString()+suf;if(p<1)requestAnimationFrame(step)}requestAnimationFrame(step)})},{threshold:.6});
     document.querySelectorAll('[data-count]').forEach(function(e){co.observe(e)});
   }else{els.forEach(function(e){e.classList.add('in')})}
+
+  /* chart animation */
+  var kc=document.getElementById('kCurve');
+  if(kc){
+    kc.classList.add('js');
+    var kcPlay=function(){kc.classList.remove('play');void kc.offsetWidth;kc.classList.add('play')};
+    if('IntersectionObserver' in window){var kio=new IntersectionObserver(function(en){if(en[0].isIntersecting){kcPlay();kio.disconnect()}},{threshold:.4});kio.observe(kc)}else{kc.classList.add('play')}
+    var rb=kc.querySelector('.kReplay');if(rb)rb.addEventListener('click',kcPlay);
+  }
   /* chapter dots */
   var dots=document.querySelectorAll('#hDots a'),secs=[].map.call(dots,function(a){return document.querySelector(a.getAttribute('href'))});
   function act(){var y=scrollY+innerHeight*.4,cur=0;secs.forEach(function(s,i){if(s&&s.offsetTop<=y)cur=i});dots.forEach(function(d,i){d.classList.toggle('on',i===cur)})}

@@ -34,7 +34,7 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://the5thglobal.consulting/#organization", "name": "The5th Global Consulting", "alternateName": "The5th", "url": "https://the5thglobal.consulting/", "logo": {"@type": "ImageObject", "url": "https://the5thglobal.consulting/images/the5th-global-logo-onwhite.png"}, "image": "https://the5thglobal.consulting/images/the5th-global-logo-onwhite.png", "description": "The5th Global Consulting helps experienced coaches and consultants turn their expertise into a premium, predictable business.", "founder": {"@id": "https://the5thglobal.consulting/#indrodip"}, "sameAs": ["https://www.instagram.com/the5thconsulting/", "https://open.spotify.com/show/033AYgOaBgPXGTAlNfLJfn", "https://www.facebook.com/withindrodip", "https://www.linkedin.com/in/marketing-growth-consultant/"]}, {"@type": "Person", "@id": "https://the5thglobal.consulting/#indrodip", "name": "Indrodip Ghosh", "jobTitle": "Founder, Consumer Psychologist, AI Researcher and Business Consultant", "worksFor": {"@id": "https://the5thglobal.consulting/#organization"}, "url": "https://the5thglobal.consulting/about", "image": "https://the5thglobal.consulting/images/founder.png", "sameAs": ["https://www.facebook.com/withindrodip", "https://www.linkedin.com/in/marketing-growth-consultant/", "https://www.instagram.com/the5thconsulting/", "https://open.spotify.com/show/033AYgOaBgPXGTAlNfLJfn"]}, {"@type": "WebSite", "@id": "https://the5thglobal.consulting/#website", "url": "https://the5thglobal.consulting/", "name": "The5th Global Consulting", "publisher": {"@id": "https://the5thglobal.consulting/#organization"}}, {"@type": "WebSite", "@id": "https://the5thglobal.consulting/#platform", "url": "https://platform.the5thglobal.consulting/", "name": "The5th Platform", "publisher": {"@id": "https://the5thglobal.consulting/#organization"}}]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,600&family=DM+Sans:wght@300;400;500;600&family=Anton&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,600&family=DM+Sans:wght@300;400;500;600&family=Anton&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
 <meta name="description" content="The5th helps coaches, consultants and experts 40+ turn decades of experience into a premium client business, with a proven method, live coaching and AI trained on what works. No paid ads, no funnels, no pressure.">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://the5thglobal.consulting/">
@@ -925,6 +925,108 @@ body{padding-bottom:70px}
 .kFinal .kBtn--lg{margin-top:40px}
 .kHero a:focus-visible,.kDark a:focus-visible,.kSlate a:focus-visible,.kFinal a:focus-visible,.kLetter a:focus-visible{outline:3px solid var(--g);outline-offset:3px}
 @media(max-width:560px){.kForm{flex-wrap:wrap;border-radius:18px;padding:10px}.kForm__i{display:none}.kForm input{flex:1 1 100%;padding:14px 12px}.kForm button{flex:1 1 100%}.kCurve{grid-template-columns:1fr}.kCurve svg,.kCurve__w.l,.kCurve__w.r{grid-column:1;grid-row:auto}.kCurve__w{flex-direction:row;flex-wrap:wrap;justify-content:center!important;align-items:center!important}}
+
+/* brand palette: plum + gold only */
+:root{--vio:#4E3158;--cor:#C9A84C;--tea:#E4C879}
+.kHero{background:radial-gradient(60% 55% at 50% 0,rgba(110,70,125,.75),transparent 70%),radial-gradient(50% 40% at 85% 25%,rgba(201,168,76,.18),transparent 70%),linear-gradient(180deg,#231029,#2E1A35 70%,#1c0d22)}
+.kH{font-size:clamp(2.1rem,7.3vw,6.6rem);max-width:none;line-height:1.02;letter-spacing:.01em}
+.kH span.l{display:block;white-space:nowrap}
+@media(max-width:520px){.kH{font-size:clamp(1.9rem,9.4vw,2.6rem)}}
+.kGrad{background:linear-gradient(95deg,#FFE9A8,#E4C879 45%,#C9A84C);-webkit-background-clip:text;background-clip:text;color:transparent}
+.kH em,.kH2 em{font-style:normal;background:linear-gradient(95deg,#FFE9A8,#E4C879 45%,#C9A84C);-webkit-background-clip:text;background-clip:text;color:transparent}
+.kH2--l em{background:linear-gradient(95deg,#8a6d1f,#C9A84C);-webkit-background-clip:text;background-clip:text;color:transparent}
+.kPill{background:rgba(228,200,121,.14);border:1px solid rgba(228,200,121,.45);color:#E4C879}
+.kBars{position:absolute;left:0;right:0;top:clamp(24px,4vw,60px);height:84px;pointer-events:none;overflow:hidden}
+.kBars i{position:absolute;right:-40px;height:22px;transform:skewX(-35deg);border-radius:2px}
+.kBars i:nth-child(1){width:34%;top:6px;background:#C9A84C}
+.kBars i:nth-child(2){width:24%;top:34px;right:-10px;background:#E4C879}
+.kBars i:nth-child(3){width:14%;top:58px;right:8%;background:rgba(228,200,121,.35);border:1px solid #E4C879}
+.kBars--l{left:0;right:auto;width:100%}
+.kBars--l i{right:auto;left:-40px}
+.kBars--l i:nth-child(2){left:-10px;right:auto}.kBars--l i:nth-child(3){left:8%;right:auto}
+.kColor{background:linear-gradient(180deg,#2E1A35,#1c0d22)!important}
+.kColor2{background:linear-gradient(180deg,#2E1A35,#23112a)!important}
+.kOffer,.o1,.o2,.o3{background:linear-gradient(180deg,#4E3158,#34203e)!important;border:1px solid rgba(228,200,121,.28);border-top:4px solid #C9A84C}
+.kOffer__t{color:#E4C879!important;opacity:1}
+.kOffer__n{background:#1c0d22;color:#E4C879}
+.kOffer .kBtn{background:linear-gradient(180deg,#ecd391,#C9A84C 60%,#B0902F);color:#2E1A35;box-shadow:0 10px 28px rgba(0,0,0,.3)}
+.kMint{background:linear-gradient(180deg,#f6efdc,#fbf8ef)!important}
+.kStats>div{border-top:5px solid #C9A84C}
+.kStats .s2,.kStats .s3,.kStats .s4{border-top-color:#C9A84C}
+.kStats i{border-bottom:0;padding-bottom:0}
+.kSlate{background:linear-gradient(180deg,#1c0d22,#241130)!important}
+.kSteps li,.kSteps li:nth-child(n){border-top-color:#C9A84C;background:rgba(255,255,255,.06)}
+.kSteps i{color:#E4C879}
+.kRail{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:clamp(36px,5vw,56px) max(20px,calc((100vw - 1200px)/2)) 12px;scrollbar-width:thin;scrollbar-color:rgba(228,200,121,.5) transparent}
+.kPhoto,.kPhoto.c1,.kPhoto.c2,.kPhoto.c3,.kPhoto.c4,.kPhoto.c5,.kPhoto.c6{background:linear-gradient(180deg,#4E3158,#2E1A35);border:1px solid rgba(228,200,121,.3)}
+.kPhoto b{color:#E4C879}
+.kWords{background:linear-gradient(180deg,#fff,#f8f3e6)}
+.kWall .t1,.kWall .t2,.kWall .t3,.kWall .t4,.kWall .t5{border-top:5px solid #C9A84C}
+.kVideos{background:linear-gradient(180deg,#1c0d22,#12081a)}
+.kMarq{background:linear-gradient(95deg,#C9A84C,#E4C879 50%,#C9A84C);color:#2E1A35}
+.kMarq b{color:#2E1A35}
+.kLetter mark{background:rgba(228,200,121,.6)}
+.kBtn{background:linear-gradient(180deg,#ecd391,#C9A84C 60%,#B0902F);color:#2E1A35;box-shadow:0 12px 30px rgba(201,168,76,.35)}
+.kBtn:hover{box-shadow:0 18px 40px rgba(201,168,76,.5)}
+.kBtn--d{background:#2E1A35;color:#E4C879;box-shadow:0 12px 30px rgba(46,26,53,.3)}
+.kForm button{background:linear-gradient(180deg,#ecd391,#C9A84C 60%,#B0902F)}
+.kFinal{background:radial-gradient(60% 80% at 50% 120%,rgba(201,168,76,.32),transparent 65%),#12081a}
+.kFit li::before{border-color:#E4C879}
+.kGlobe svg stop:nth-child(1){stop-color:#fff}.kGlobe svg stop:nth-child(2){stop-color:#f1e3b4}.kGlobe svg stop:nth-child(3){stop-color:#d9bf70}
+.kGlobe svg g[clip-path]{stroke:#8a6d1f}
+.kGlobe__dots{fill:#2E1A35}
+.kCurve__w.r span{background:rgba(228,200,121,.2);color:#E4C879}
+.kGlobe{position:absolute;left:50%;top:clamp(120px,16vw,200px);width:min(760px,150vw);transform:translateX(-50%);opacity:.5;pointer-events:none}
+.kMint{overflow:hidden}.kMint .layout{position:relative;z-index:1}
+.kGlobe svg{width:100%;height:auto;display:block}
+.kGlobe__sp{transform-origin:200px 200px;animation:kSpin 18s linear infinite}
+@keyframes kSpin{0%{transform:scaleX(1)}50%{transform:scaleX(.55)}100%{transform:scaleX(1)}}
+.kGlobe__dots circle{animation:kPulse 2.4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+.kGlobe__dots circle:nth-child(2n){animation-delay:.6s}.kGlobe__dots circle:nth-child(3n){animation-delay:1.2s}
+@keyframes kPulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(2.2);opacity:.35}}
+.kMarq{overflow:hidden;color:#2E1A35;padding:14px 0;white-space:nowrap}
+.kMarq__t{display:inline-flex;gap:44px;animation:kMq 38s linear infinite;padding-left:44px}
+.kMarq span{font-size:1rem;opacity:.95}.kMarq b{font-family:'Anton',sans-serif;font-weight:400;font-size:1.35rem;letter-spacing:.02em;margin-right:6px}
+@keyframes kMq{to{transform:translateX(-50%)}}
+.kOffer{transition:transform .3s}.kOffer:hover{transform:translateY(-8px) rotate(-.6deg)}
+.kPhoto{transition:transform .3s}.kPhoto:hover{transform:translateY(-6px)}
+.kWall figure{transition:transform .3s}.kWall figure:hover{transform:rotate(-.8deg) scale(1.02)}
+[data-reveal]{transition:opacity .8s,transform .8s}
+@media(prefers-reduced-motion:reduce){.kGlobe__sp,.kGlobe__dots circle,.kMarq__t{animation:none}.kOffer,.kPhoto,.kWall figure{transition:none}}
+
+.kHand{font-family:'Caveat','Comic Sans MS',cursive;font-weight:700;color:#E4C879;font-size:1.7rem;line-height:1;transform:rotate(-4deg);display:flex;align-items:flex-end;justify-content:center;gap:4px;margin:26px 0 -8px;min-height:44px}
+.kHand svg{width:40px;height:34px;transform:translateY(8px)}
+.kLetter .kSign{font-family:'Caveat',cursive;font-weight:700;font-size:3rem;color:#2E1A35;transform:rotate(-3deg);margin:.2em 0 .1em!important;line-height:1}
+.kCurve__w{font-family:'Caveat','Anton',cursive;text-transform:none;font-weight:700;font-size:clamp(1.2rem,3vw,2rem);letter-spacing:0}
+.kCurve__w span{background:#fff!important;color:#1c0d22!important;transform:rotate(-2deg);border-radius:4px;box-shadow:3px 3px 0 rgba(0,0,0,.3)}
+.kCurve__w span:nth-child(2){transform:rotate(1.5deg)}
+.kCurve__w.r span{background:#E4C879!important;color:#2E1A35!important}
+.kCurve{background:linear-gradient(180deg,#1b1b1f,#111114);border:1px solid rgba(255,255,255,.12);background-image:radial-gradient(rgba(255,255,255,.05) 1px,transparent 1px);background-size:18px 18px}
+.kCurve__f b{font-family:'Caveat',cursive;font-size:clamp(1.1rem,2.4vw,1.6rem);font-weight:700}
+.kLetter{background:#f2f2f2;background-image:linear-gradient(transparent 33px,rgba(46,26,53,.06) 34px);background-size:100% 34px}
+.kH2{text-shadow:none}
+.kH2::after{content:"";display:block;width:84px;height:6px;margin:18px auto 0;background:#C9A84C;transform:skewX(-35deg)}
+.kFounder .kH2::after,.kFaqW .kH2::after{margin-left:0}
+.kFaqW .kH2::after,.kCenter .kH2::after{margin-left:auto}
+.kFounder .kH2::after{margin-left:0}
+
+.kSignRow{display:flex;align-items:center;gap:14px;margin:.4em 0}.kSignRow img{width:64px;height:64px;border-radius:50%;object-fit:cover;object-position:top;border:3px solid #C9A84C}.kSignRow .kSign{margin:0!important}
+/* restored layout rules */
+.kRail{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:clamp(36px,5vw,56px) max(20px,calc((100vw - 1200px)/2)) 12px}
+.kPhoto{flex:0 0 min(78vw,290px);scroll-snap-align:start;text-align:left;padding:14px 14px 22px;border-radius:20px;color:#fff;box-shadow:0 24px 50px rgba(0,0,0,.35)}
+.kPhoto__img{aspect-ratio:4/5;border-radius:14px;overflow:hidden;background:rgba(0,0,0,.25);display:grid;place-items:center}
+.kPhoto__img img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+.kMono{font-family:'Anton',sans-serif;font-size:6rem;color:rgba(255,255,255,.85)}
+.kPhoto b{display:block;margin-top:16px;font-family:'Anton',sans-serif;font-weight:400;font-size:2.6rem;line-height:1;letter-spacing:.01em}
+.kPhoto p{margin-top:8px;font-weight:700;font-size:1.15rem}
+.kPhoto span:not(.kMono){display:block;margin-top:2px;font-size:.9rem;opacity:.85}
+.kWords{padding:clamp(72px,10vw,120px) 0}
+.kWall{columns:1;column-gap:18px;margin-top:clamp(36px,5vw,56px);text-align:left}
+@media(min-width:700px){.kWall{columns:2}}
+@media(min-width:1050px){.kWall{columns:3}}
+.kWall figure{break-inside:avoid;margin:0 0 18px;border-radius:16px;overflow:hidden;background:#fff;box-shadow:0 14px 40px rgba(46,26,53,.16);border:1px solid rgba(46,26,53,.08)}
+.kWall img{width:100%;height:auto;display:block}
+.kVideos{color:#fff;padding:clamp(72px,10vw,120px) 0}
 @media(prefers-reduced-motion:reduce){.vHero__trail{animation:none;stroke-dashoffset:0}}
 </style>
 </head>
@@ -974,8 +1076,9 @@ body{padding-bottom:70px}
 <section class="kHero" id="top">
   <div class="layout kHero__in">
     <p class="kPill" data-reveal>For coaches, consultants and experts with real experience</p>
-    <h1 class="kH">Like steroids<sup>*</sup><br>for your expertise.</h1>
+    <h1 class="kH"><span class="l"><span class="kGrad">Like steroids</span><sup>*</sup></span><span class="l">for your expertise.</span></h1>
     <p class="kSub">Turning what you know into a premium business is hard. We make it a whole lot clearer, more predictable, less stressful, and a lot more fun.</p>
+    <p class="kHand kHand--form" aria-hidden="true">start here <svg viewBox="0 0 60 50"><path d="M4 6C30 4 48 18 50 40M50 40l-9-9M50 40l8-10" fill="none" stroke="#E4C879" stroke-width="3" stroke-linecap="round"/></svg></p>
     <form class="kForm" action="/quiz" method="get" id="kForm">
       <span class="kForm__i" aria-hidden="true">✉</span>
       <input type="email" name="email" placeholder="Enter your email and take the free diagnostic" aria-label="Your email" autocomplete="email" required>
@@ -986,11 +1089,12 @@ body{padding-bottom:70px}
   <div class="layout kStage" data-reveal>
     <div class="kCurve" role="img" aria-label="Going it alone leads to stress, uncertainty and guesswork. A proven roadmap leads to certainty, confidence and execution.">
       <div class="kCurve__w l"><span>Stress</span><span>Uncertainty</span><span>Guesswork</span></div>
-      <svg viewBox="0 0 600 230" aria-hidden="true"><path d="M10 215C150 215 190 40 300 40C410 40 450 215 590 215" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/><line x1="300" y1="40" x2="300" y2="215" stroke="rgba(255,255,255,.5)" stroke-dasharray="5 6"/><circle cx="300" cy="40" r="9" fill="#E4C879"/></svg>
+      <svg viewBox="0 0 600 230" aria-hidden="true"><path d="M10 215C150 215 190 40 300 40C410 40 450 215 590 215" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-dasharray="1 0"/><line x1="300" y1="40" x2="300" y2="215" stroke="rgba(255,255,255,.5)" stroke-dasharray="5 6"/><circle cx="300" cy="40" r="9" fill="#E4C879"/><path d="M345 22C372 8 395 10 410 22M400 10l10 12-15 3" fill="none" stroke="#E4C879" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
       <div class="kCurve__w r"><span>Certainty</span><span>Confidence</span><span>Execution</span></div>
-      <div class="kCurve__f"><b>Trial and error, going it alone</b><b>A proven roadmap</b></div>
+      <div class="kCurve__f"><b>Trial and error, going it alone</b><b>Getting a proven roadmap</b></div>
     </div>
   </div>
+  <div class="kMarq" aria-label="Client results"><div class="kMarq__t"><span><b>$210,000</b> Torill · 3 months</span><span><b>$180,000</b> Shyama · 5 months</span><span><b>$18,000</b> Gurpreet · 3 months</span><span><b>$14,193</b> Laurie · 60 days</span><span><b>$12,000</b> Angela · 63 days</span><span><b>$8,000</b> Jeanne · 56 days</span><span><b>$210,000</b> Torill · 3 months</span><span><b>$180,000</b> Shyama · 5 months</span><span><b>$18,000</b> Gurpreet · 3 months</span><span><b>$14,193</b> Laurie · 60 days</span><span><b>$12,000</b> Angela · 63 days</span><span><b>$8,000</b> Jeanne · 56 days</span></div></div>
   <div class="kStrip"><div class="layout">
     <div><b data-count="15" data-prefix="$" data-suffix="M+">$15M+</b><span>generated by clients</span></div>
     <div><b data-count="79">79</b><span>experts coached</span></div>
@@ -1012,30 +1116,32 @@ body{padding-bottom:70px}
     <p data-reveal>Or maybe it is going well, and you simply want more.</p>
     <p data-reveal>More freedom. <b>More time.</b> More security. <u>More of your life back.</u></p>
     <p data-reveal>Whatever it is for you, it starts by choosing your path below.</p>
+    <div class="kSignRow" data-reveal><img src="/images/founder-ff.webp" alt="Indrodip Ghosh" width="64" height="64" loading="eager"><p class="kSign">Indrodip</p></div>
     <p data-reveal><b>Indrodip Ghosh</b>, consumer psychologist, AI researcher and founder. <a href="/about">The full story</a></p>
   </div>
 </section>
 
 <!-- CHOOSE YOUR PATH -->
-<section class="kDark" id="what">
+<section class="kDark kColor2" id="what">
+  <div class="kBars" aria-hidden="true"><i></i><i></i><i></i></div>
   <div class="layout">
     <p class="kEyebrow" data-reveal>Choose your path</p>
     <div class="kOffers">
-      <article class="kOffer" data-reveal>
+      <article class="kOffer o1" data-reveal>
         <span class="kOffer__n">01</span>
         <p class="kOffer__t">Work with me privately</p>
         <h3>1:1</h3>
         <p class="kOffer__d">Six months of private advisory on your offer, the money beliefs that cap your income and your client engine. By application, under a signed agreement.</p>
         <a class="kBtn" href="/fast-forward" data-cta="eng-1to1">Fast Forward →</a>
       </article>
-      <article class="kOffer d1" data-reveal>
+      <article class="kOffer o2 d1" data-reveal>
         <span class="kOffer__n">02</span>
         <p class="kOffer__t">Learn it live, with a room</p>
         <h3>GROUP</h3>
         <p class="kOffer__d">A year of weekly live sessions with Indrodip, the complete curriculum and a private room of experts doing the work beside you.</p>
         <a class="kBtn" href="/collective" data-cta="eng-group">The Collective →</a>
       </article>
-      <article class="kOffer d2" data-reveal>
+      <article class="kOffer o3 d2" data-reveal>
         <span class="kOffer__n">03</span>
         <p class="kOffer__t">Start today, on your own</p>
         <h3>AI</h3>
@@ -1048,38 +1154,69 @@ body{padding-bottom:70px}
 
 <!-- BIG HEADLINE + STATS -->
 <section class="kMint">
+  <div class="kBars kBars--l" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="kGlobe" aria-hidden="true"><svg viewBox="0 0 400 400"><defs><radialGradient id="gb" cx="35%" cy="30%"><stop offset="0" stop-color="#ffffff"/><stop offset=".6" stop-color="#d9c8ff"/><stop offset="1" stop-color="#b79cf2"/></radialGradient><clipPath id="gc"><circle cx="200" cy="200" r="190"/></clipPath></defs><circle cx="200" cy="200" r="190" fill="url(#gb)"/><g clip-path="url(#gc)" fill="none" stroke="#7B3FE4" stroke-opacity=".28" stroke-width="1.5"><g class="kGlobe__sp"><ellipse cx="200" cy="200" rx="190" ry="190"/><ellipse cx="200" cy="200" rx="140" ry="190"/><ellipse cx="200" cy="200" rx="85" ry="190"/><ellipse cx="200" cy="200" rx="30" ry="190"/></g><ellipse cx="200" cy="200" rx="190" ry="60"/><ellipse cx="200" cy="200" rx="190" ry="120"/><line x1="10" y1="200" x2="390" y2="200"/></g><g class="kGlobe__dots" fill="#FF6B5A"><circle cx="120" cy="150" r="6"/><circle cx="250" cy="120" r="6"/><circle cx="300" cy="230" r="6"/><circle cx="160" cy="260" r="6"/><circle cx="215" cy="190" r="6"/><circle cx="90" cy="215" r="6"/></g></svg></div>
   <div class="layout kCenter">
     <h2 class="kH2" data-reveal>Grow faster. Think clearer. Get paid what it is worth.</h2>
     <p class="kLead" data-reveal>Skip the guesswork and the never-ending show of trying to figure everything out alone. Build a business on one proven method, rooted in how people really buy expertise.</p>
     <div class="kStats" data-reveal>
-      <div><i>Client revenue</i><b>$15M+</b><span>Generated by the experts we coach, client-reported.</span></div>
-      <div><i>Experts coached</i><b>79</b><span>Coaches, consultants and former executives.</span></div>
-      <div><i>Reach</i><b>12</b><span>Nations, from first-time founders to Fortune 500 leaders.</span></div>
-      <div><i>Time to first client</i><b>~90</b><span>Days on average, for clients who follow the system.</span></div>
+      <div class="s1"><i>Client revenue</i><b>$15M+</b><span>Generated by the experts we coach, client-reported.</span></div>
+      <div class="s2"><i>Experts coached</i><b>79</b><span>Coaches, consultants and former executives.</span></div>
+      <div class="s3"><i>Reach</i><b>12</b><span>Nations, from first-time founders to Fortune 500 leaders.</span></div>
+      <div class="s4"><i>Time to first client</i><b>~90</b><span>Days on average, for clients who follow the system.</span></div>
     </div>
   </div>
 </section>
 
 <!-- RESULTS -->
-<section class="kDark kDark--flat" id="results">
+<section class="kDark kDark--flat kColor" id="results">
+  <div class="kBars" aria-hidden="true"><i></i><i></i><i></i></div>
   <div class="layout kCenter">
-    <p class="kEyebrow" data-reveal>Results</p>
-    <h2 class="kH2 kH2--w" data-reveal>Become our next success story</h2>
-    <div class="kCases" data-reveal>
-      <article class="kCase"><b>$210,000</b><p>Torill</p><span>Leadership coach · 3 months</span></article>
-      <article class="kCase"><b>$180,000</b><p>Shyama</p><span>Former Fortune 500 CEO · 5 months</span></article>
-      <article class="kCase"><b>$18,000</b><p>Gurpreet</p><span>Self-development coach · 3 months</span></article>
-      <article class="kCase"><b>$14,193</b><p>Laurie</p><span>Dating coach 50+ · 60 days</span></article>
-      <article class="kCase"><b>$12,000</b><p>Angela</p><span>Coach · 63 days</span></article>
-      <article class="kCase"><b>$8,000</b><p>Jeanne</p><span>Coach · 56 days</span></article>
+    <p class="kEyebrow" data-reveal>Case studies</p>
+    <h2 class="kH2 kH2--w" data-reveal>Become our next <em>success story</em></h2>
+  </div>
+  <div class="kRail" data-reveal tabindex="0" aria-label="Client case studies, scroll sideways">
+    <article class="kPhoto c1"><div class="kPhoto__img"><span class="kMono">T</span></div><b>$210,000</b><p>Torill</p><span>Leadership coach · 3 months</span></article>
+    <article class="kPhoto c2"><div class="kPhoto__img"><img src="/images/home/shyama.webp" alt="Shyama, B2B growth consultant" width="520" height="640" loading="lazy"></div><b>$180,000</b><p>Shyama</p><span>Former Fortune 500 CEO · 5 months</span></article>
+    <article class="kPhoto c3"><div class="kPhoto__img"><img src="/images/home/gurpreet.webp" alt="Gurpreet, self-development coach" width="520" height="640" loading="lazy"></div><b>$18,000</b><p>Gurpreet</p><span>Self-development coach · 3 months</span></article>
+    <article class="kPhoto c4"><div class="kPhoto__img"><img src="/images/home/laurie.webp" alt="Laurie, dating coach" width="520" height="640" loading="lazy"></div><b>$14,193</b><p>Laurie</p><span>Dating coach 50+ · 60 days</span></article>
+    <article class="kPhoto c5"><div class="kPhoto__img"><img src="/images/home/angela.webp" alt="Angela, coach" width="520" height="640" loading="lazy"></div><b>$12,000</b><p>Angela</p><span>Coach · 63 days</span></article>
+    <article class="kPhoto c6"><div class="kPhoto__img"><img src="/images/home/jeanne.webp" alt="Jeanne, coach" width="520" height="640" loading="lazy"></div><b>$8,000</b><p>Jeanne</p><span>Coach · 56 days</span></article>
+  </div>
+  <div class="layout kCenter">
+    <a class="kBtn kBtn--lg" href="/results" data-cta="results-all" data-reveal>See every case study →</a>
+    <p class="kFine kFine--w">Client-reported results; individual results vary and depend on implementation.</p>
+  </div>
+</section>
+
+<!-- COMMUNITY WORDS -->
+<section class="kWords" id="love">
+  <div class="layout kCenter">
+    <p class="kEyebrow kEyebrow--d" style="text-align:center" data-reveal>In their own words</p>
+    <h2 class="kH2 kH2--l" data-reveal>Real posts from <em>real members</em></h2>
+    <p class="kLead" data-reveal>Unedited posts from members of our 20-day challenge and the 10K Roadmap community, posted in their private group.</p>
+    <div class="kWall" data-reveal>
+      <figure class="t1"><img src="/images/home/kate.webp" alt="Post by Kate Winchester about booking a paid client after the challenge" width="760" height="657" loading="lazy"></figure>
+      <figure class="t2"><img src="/images/home/milesa.webp" alt="Post by Milesa Arjoon Greene finishing the 20-day challenge" width="760" height="491" loading="lazy"></figure>
+      <figure class="t3"><img src="/images/home/nade.webp" alt="Post by Nade Savova finishing the 20-day challenge" width="760" height="590" loading="lazy"></figure>
+      <figure class="t4"><img src="/images/home/balu.webp" alt="Post by Somasundaram Balu finishing the 20-day challenge" width="760" height="472" loading="lazy"></figure>
+      <figure class="t5"><img src="/images/home/barbara.webp" alt="Post by Barbara Paurevic-Sencaj finishing the 20-day challenge" width="760" height="549" loading="lazy"></figure>
     </div>
-    <a class="kBtn kBtn--lg" href="/quiz" data-cta="results-quiz" data-reveal>See where you stand →</a>
-    <p class="kFine kFine--w">Client-reported results; individual results vary and depend on implementation. <a href="/results">Read the full case studies</a></p>
+  </div>
+</section>
+
+<!-- VIDEO WALL -->
+<section class="kVideos" id="videos">
+  <div class="layout kCenter">
+    <p class="kEyebrow" data-reveal>Watch</p>
+    <h2 class="kH2 kH2--w" data-reveal>Clients, <em>on camera</em></h2>
+    <div data-t5-videos data-t5-limit="6" data-t5-more="/results"></div>
   </div>
 </section>
 
 <!-- THE SYSTEM -->
 <section class="kSlate" id="system">
+  <div class="kBars" aria-hidden="true"><i></i><i></i><i></i></div>
   <div class="layout kCenter">
     <p class="kEyebrow" data-reveal>No more hoping and praying</p>
     <h2 class="kH2 kH2--w" data-reveal>The power is in the system</h2>
@@ -1098,7 +1235,7 @@ body{padding-bottom:70px}
 <section class="kLight" id="founder">
   <div class="layout kFounder">
     <figure data-reveal>
-      <img src="/public/images/founder-ff.webp" alt="Indrodip Ghosh, consumer psychologist, AI researcher and founder of The5th Global Consulting" width="760" height="1025" loading="lazy">
+      <img src="/public/images/founder-ff.webp" alt="Indrodip Ghosh, consumer psychologist, AI researcher and founder of The5th Global Consulting" width="760" height="1025" loading="eager" fetchpriority="low">
     </figure>
     <div data-reveal>
       <p class="kEyebrow kEyebrow--d">Who is behind this</p>

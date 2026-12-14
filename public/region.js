@@ -200,9 +200,10 @@
   function openSuggest() {
     if (document.getElementById('t5-region')) return;
     var r = R[suggested]; if (!r) { openModal(false); return; }
+    if (suggested === 'us') { choose('us'); return; }
     css();
     var m = document.createElement('div'); m.id = 't5-region'; m.className = 'sg'; m.setAttribute('role', 'dialog'); m.setAttribute('aria-modal', 'true'); m.setAttribute('aria-label', 'Choose your region');
-    var where = suggested === 'gl' ? 'outside our listed regions' : 'in ' + r.name;
+    var where = suggested === 'gl' ? 'outside our listed regions' : r.name;
     var what = suggested === 'gl' ? 'the Global site' : 'prices and details for ' + r.name;
     m.innerHTML = '<div class="box"><button class="x" type="button" aria-label="Close" data-a="stay">×</button>' +
       '<h2>Welcome</h2><p>It looks like you are visiting from ' + where + '. Would you like to see ' + what + '?</p>' +

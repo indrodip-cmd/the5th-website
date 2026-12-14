@@ -49,6 +49,13 @@ export default function QuizApp() {
 
   useEffect(() => {
     try {
+      const pe = new URLSearchParams(window.location.search).get('email')
+      if (pe && /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(pe)) Promise.resolve().then(() => setEmail(pe.trim()))
+    } catch { /* ignore */ }
+  }, [])
+
+  useEffect(() => {
+    try {
       const s = JSON.parse(localStorage.getItem(STORE) || 'null')
       if (s?.code && decode(s.code)) Promise.resolve().then(() => setSaved(s))
     } catch { /* ignore */ }

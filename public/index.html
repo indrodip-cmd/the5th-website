@@ -34,7 +34,7 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://the5thglobal.consulting/#organization", "name": "The5th Global Consulting", "alternateName": "The5th", "url": "https://the5thglobal.consulting/", "logo": {"@type": "ImageObject", "url": "https://the5thglobal.consulting/images/the5th-global-logo-onwhite.png"}, "image": "https://the5thglobal.consulting/images/the5th-global-logo-onwhite.png", "description": "The5th Global Consulting helps experienced coaches and consultants turn their expertise into a premium, predictable business.", "founder": {"@id": "https://the5thglobal.consulting/#indrodip"}, "sameAs": ["https://www.instagram.com/the5thconsulting/", "https://open.spotify.com/show/033AYgOaBgPXGTAlNfLJfn", "https://www.facebook.com/withindrodip", "https://www.linkedin.com/in/marketing-growth-consultant/"]}, {"@type": "Person", "@id": "https://the5thglobal.consulting/#indrodip", "name": "Indrodip Ghosh", "jobTitle": "Founder, Consumer Psychologist, AI Researcher and Business Consultant", "worksFor": {"@id": "https://the5thglobal.consulting/#organization"}, "url": "https://the5thglobal.consulting/about", "image": "https://the5thglobal.consulting/images/founder.png", "sameAs": ["https://www.facebook.com/withindrodip", "https://www.linkedin.com/in/marketing-growth-consultant/", "https://www.instagram.com/the5thconsulting/", "https://open.spotify.com/show/033AYgOaBgPXGTAlNfLJfn"]}, {"@type": "WebSite", "@id": "https://the5thglobal.consulting/#website", "url": "https://the5thglobal.consulting/", "name": "The5th Global Consulting", "publisher": {"@id": "https://the5thglobal.consulting/#organization"}}, {"@type": "WebSite", "@id": "https://the5thglobal.consulting/#platform", "url": "https://platform.the5thglobal.consulting/", "name": "The5th Platform", "publisher": {"@id": "https://the5thglobal.consulting/#organization"}}]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,600&family=DM+Sans:wght@300;400;500;600&family=Anton&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,600&family=DM+Sans:wght@300;400;500;600&family=Anton&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
 <meta name="description" content="The5th helps coaches, consultants and experts 40+ turn decades of experience into a premium client business, with a proven method, live coaching and AI trained on what works. No paid ads, no funnels, no pressure.">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://the5thglobal.consulting/">
@@ -926,65 +926,56 @@ body{padding-bottom:70px}
 .kHero a:focus-visible,.kDark a:focus-visible,.kSlate a:focus-visible,.kFinal a:focus-visible,.kLetter a:focus-visible{outline:3px solid var(--g);outline-offset:3px}
 @media(max-width:560px){.kForm{flex-wrap:wrap;border-radius:18px;padding:10px}.kForm__i{display:none}.kForm input{flex:1 1 100%;padding:14px 12px}.kForm button{flex:1 1 100%}.kCurve{grid-template-columns:1fr}.kCurve svg,.kCurve__w.l,.kCurve__w.r{grid-column:1;grid-row:auto}.kCurve__w{flex-direction:row;flex-wrap:wrap;justify-content:center!important;align-items:center!important}}
 
-/* colour pass */
-:root{--vio:#7B3FE4;--cor:#FF6B5A;--tea:#14B8A6}
-.kHero{background:radial-gradient(55% 50% at 15% 10%,rgba(123,63,228,.55),transparent 70%),radial-gradient(45% 45% at 90% 20%,rgba(255,107,90,.32),transparent 70%),radial-gradient(70% 60% at 50% 0,rgba(78,49,88,.9),transparent 70%),linear-gradient(180deg,#231029,#2E1A35 70%,#1c0d22)}
-.kGrad{background:linear-gradient(95deg,#FFD978,#FF8A5C 55%,#FF5C8A);-webkit-background-clip:text;background-clip:text;color:transparent}
-.kH em,.kH2 em{font-style:normal;background:linear-gradient(95deg,#FFD978,#FF8A5C);-webkit-background-clip:text;background-clip:text;color:transparent}
-.kH2--l em{background:linear-gradient(95deg,#7B3FE4,#FF5C8A);-webkit-background-clip:text;background-clip:text;color:transparent}
-.kPill{background:linear-gradient(95deg,rgba(123,63,228,.35),rgba(255,107,90,.3));border-color:rgba(255,255,255,.3);color:#fff}
+/* brand palette: plum + gold only */
+:root{--vio:#4E3158;--cor:#C9A84C;--tea:#E4C879}
+.kHero{background:radial-gradient(60% 55% at 50% 0,rgba(110,70,125,.75),transparent 70%),radial-gradient(50% 40% at 85% 25%,rgba(201,168,76,.18),transparent 70%),linear-gradient(180deg,#231029,#2E1A35 70%,#1c0d22)}
+.kH{font-size:clamp(2.1rem,7.3vw,6.6rem);max-width:none;line-height:1.02;letter-spacing:.01em}
+.kH span.l{display:block;white-space:nowrap}
+@media(max-width:520px){.kH{font-size:clamp(1.9rem,9.4vw,2.6rem)}}
+.kGrad{background:linear-gradient(95deg,#FFE9A8,#E4C879 45%,#C9A84C);-webkit-background-clip:text;background-clip:text;color:transparent}
+.kH em,.kH2 em{font-style:normal;background:linear-gradient(95deg,#FFE9A8,#E4C879 45%,#C9A84C);-webkit-background-clip:text;background-clip:text;color:transparent}
+.kH2--l em{background:linear-gradient(95deg,#8a6d1f,#C9A84C);-webkit-background-clip:text;background-clip:text;color:transparent}
+.kPill{background:rgba(228,200,121,.14);border:1px solid rgba(228,200,121,.45);color:#E4C879}
 .kBars{position:absolute;left:0;right:0;top:clamp(24px,4vw,60px);height:84px;pointer-events:none;overflow:hidden}
 .kBars i{position:absolute;right:-40px;height:22px;transform:skewX(-35deg);border-radius:2px}
-.kBars i:nth-child(1){width:34%;top:6px;background:var(--cor);opacity:.95}
-.kBars i:nth-child(2){width:24%;top:34px;right:-10px;background:var(--vio)}
-.kBars i:nth-child(3){width:14%;top:58px;right:8%;background:#FFD978}
+.kBars i:nth-child(1){width:34%;top:6px;background:#C9A84C}
+.kBars i:nth-child(2){width:24%;top:34px;right:-10px;background:#E4C879}
+.kBars i:nth-child(3){width:14%;top:58px;right:8%;background:rgba(228,200,121,.35);border:1px solid #E4C879}
 .kBars--l{left:0;right:auto;width:100%}
 .kBars--l i{right:auto;left:-40px}
 .kBars--l i:nth-child(2){left:-10px;right:auto}.kBars--l i:nth-child(3){left:8%;right:auto}
-.kColor{background:linear-gradient(180deg,#2c0f4a,#1d0a33 60%,#150726)!important}
-.kColor2{background:linear-gradient(180deg,#341452,#26103d)!important}
-.o1{background:linear-gradient(165deg,#7B3FE4,#3b1a78)!important}
-.o2{background:linear-gradient(165deg,#FF6B5A,#b8325f)!important}
-.o3{background:linear-gradient(165deg,#14B8A6,#0b5f66)!important}
-.kOffer__t{color:#fff!important;opacity:.9}
-.kOffer .kBtn{background:#fff;color:#2E1A35;box-shadow:0 10px 28px rgba(0,0,0,.25)}
-.kOffer .kBtn:hover{background:#FFD978}
-.kMint{background:linear-gradient(180deg,#efe6ff,#fde9ee)!important}
-.kStats>div{border-top:5px solid var(--vio)}
-.kStats .s2{border-top-color:var(--cor)}.kStats .s3{border-top-color:var(--tea)}.kStats .s4{border-top-color:#E0A800}
+.kColor{background:linear-gradient(180deg,#2E1A35,#1c0d22)!important}
+.kColor2{background:linear-gradient(180deg,#2E1A35,#23112a)!important}
+.kOffer,.o1,.o2,.o3{background:linear-gradient(180deg,#4E3158,#34203e)!important;border:1px solid rgba(228,200,121,.28);border-top:4px solid #C9A84C}
+.kOffer__t{color:#E4C879!important;opacity:1}
+.kOffer__n{background:#1c0d22;color:#E4C879}
+.kOffer .kBtn{background:linear-gradient(180deg,#ecd391,#C9A84C 60%,#B0902F);color:#2E1A35;box-shadow:0 10px 28px rgba(0,0,0,.3)}
+.kMint{background:linear-gradient(180deg,#f6efdc,#fbf8ef)!important}
+.kStats>div{border-top:5px solid #C9A84C}
+.kStats .s2,.kStats .s3,.kStats .s4{border-top-color:#C9A84C}
 .kStats i{border-bottom:0;padding-bottom:0}
-.kStats b{color:#2E1A35}
-.kSlate{background:linear-gradient(180deg,#14091f,#1a0d2b)!important}
-.kSteps li:nth-child(1){border-top-color:var(--vio)}.kSteps li:nth-child(2){border-top-color:var(--cor)}.kSteps li:nth-child(3){border-top-color:var(--tea)}.kSteps li:nth-child(4){border-top-color:#FFD978}
-.kSteps li{background:rgba(255,255,255,.06)}
-.kSteps i{color:#fff}
-.kRail{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:clamp(36px,5vw,56px) max(20px,calc((100vw - 1200px)/2)) 12px;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.4) transparent}
-.kPhoto{flex:0 0 min(78vw,290px);scroll-snap-align:start;text-align:left;padding:14px 14px 22px;border-radius:20px;color:#fff;box-shadow:0 24px 50px rgba(0,0,0,.35)}
-.kPhoto.c1{background:linear-gradient(165deg,#7B3FE4,#3b1a78)}.kPhoto.c2{background:linear-gradient(165deg,#FF6B5A,#b8325f)}.kPhoto.c3{background:linear-gradient(165deg,#14B8A6,#0b5f66)}
-.kPhoto.c4{background:linear-gradient(165deg,#F2A93B,#b8571e)}.kPhoto.c5{background:linear-gradient(165deg,#E0508F,#6a1f66)}.kPhoto.c6{background:linear-gradient(165deg,#4C7DF0,#1f2f8a)}
-.kPhoto__img{aspect-ratio:4/5;border-radius:14px;overflow:hidden;background:rgba(0,0,0,.25);display:grid;place-items:center}
-.kPhoto__img img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
-.kMono{font-family:'Anton',sans-serif;font-size:6rem;color:rgba(255,255,255,.85)}
-.kPhoto b{display:block;margin-top:16px;font-family:'Anton',sans-serif;font-weight:400;font-size:2.6rem;line-height:1;letter-spacing:.01em}
-.kPhoto p{margin-top:8px;font-weight:700;font-size:1.15rem}
-.kPhoto span:not(.kMono){display:block;margin-top:2px;font-size:.9rem;opacity:.85}
-.kWords{background:linear-gradient(180deg,#fff,#f6f0ff);padding:clamp(72px,10vw,120px) 0}
-.kWall{columns:1;column-gap:18px;margin-top:clamp(36px,5vw,56px);text-align:left}
-@media(min-width:700px){.kWall{columns:2}}
-@media(min-width:1050px){.kWall{columns:3}}
-.kWall figure{break-inside:avoid;margin:0 0 18px;border-radius:16px;overflow:hidden;background:#fff;box-shadow:0 14px 40px rgba(46,26,53,.16);border:1px solid rgba(46,26,53,.08)}
-.kWall img{width:100%;height:auto;display:block}
-.kWall .t1{border-top:5px solid var(--vio)}.kWall .t2{border-top:5px solid var(--cor)}.kWall .t3{border-top:5px solid var(--tea)}.kWall .t4{border-top:5px solid #E0A800}.kWall .t5{border-top:5px solid #E0508F}
-.kVideos{background:linear-gradient(180deg,#1d0a33,#0f0519);color:#fff;padding:clamp(72px,10vw,120px) 0}
-.kLetter mark{background:linear-gradient(95deg,rgba(255,217,120,.7),rgba(255,138,92,.45))}
-.kBtn{background:linear-gradient(95deg,#FFD978,#FF9A5C);color:#2E1A35;box-shadow:0 12px 30px rgba(255,138,92,.35)}
-.kBtn:hover{box-shadow:0 18px 40px rgba(255,138,92,.5)}
-.kBtn--d{background:linear-gradient(95deg,#7B3FE4,#B03FD9);color:#fff;box-shadow:0 12px 30px rgba(123,63,228,.35)}
-.kForm button{background:linear-gradient(95deg,#FFD978,#FF9A5C)}
-.kFinal{background:radial-gradient(50% 70% at 20% 100%,rgba(123,63,228,.5),transparent 70%),radial-gradient(50% 70% at 85% 100%,rgba(255,107,90,.4),transparent 70%),#0b0610}
-.kFit li::before{border-color:#FF9A5C}
-.kCase,.kStrip b{color:inherit}
-
+.kSlate{background:linear-gradient(180deg,#1c0d22,#241130)!important}
+.kSteps li,.kSteps li:nth-child(n){border-top-color:#C9A84C;background:rgba(255,255,255,.06)}
+.kSteps i{color:#E4C879}
+.kRail{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:clamp(36px,5vw,56px) max(20px,calc((100vw - 1200px)/2)) 12px;scrollbar-width:thin;scrollbar-color:rgba(228,200,121,.5) transparent}
+.kPhoto,.kPhoto.c1,.kPhoto.c2,.kPhoto.c3,.kPhoto.c4,.kPhoto.c5,.kPhoto.c6{background:linear-gradient(180deg,#4E3158,#2E1A35);border:1px solid rgba(228,200,121,.3)}
+.kPhoto b{color:#E4C879}
+.kWords{background:linear-gradient(180deg,#fff,#f8f3e6)}
+.kWall .t1,.kWall .t2,.kWall .t3,.kWall .t4,.kWall .t5{border-top:5px solid #C9A84C}
+.kVideos{background:linear-gradient(180deg,#1c0d22,#12081a)}
+.kMarq{background:linear-gradient(95deg,#C9A84C,#E4C879 50%,#C9A84C);color:#2E1A35}
+.kMarq b{color:#2E1A35}
+.kLetter mark{background:rgba(228,200,121,.6)}
+.kBtn{background:linear-gradient(180deg,#ecd391,#C9A84C 60%,#B0902F);color:#2E1A35;box-shadow:0 12px 30px rgba(201,168,76,.35)}
+.kBtn:hover{box-shadow:0 18px 40px rgba(201,168,76,.5)}
+.kBtn--d{background:#2E1A35;color:#E4C879;box-shadow:0 12px 30px rgba(46,26,53,.3)}
+.kForm button{background:linear-gradient(180deg,#ecd391,#C9A84C 60%,#B0902F)}
+.kFinal{background:radial-gradient(60% 80% at 50% 120%,rgba(201,168,76,.32),transparent 65%),#12081a}
+.kFit li::before{border-color:#E4C879}
+.kGlobe svg stop:nth-child(1){stop-color:#fff}.kGlobe svg stop:nth-child(2){stop-color:#f1e3b4}.kGlobe svg stop:nth-child(3){stop-color:#d9bf70}
+.kGlobe svg g[clip-path]{stroke:#8a6d1f}
+.kGlobe__dots{fill:#2E1A35}
+.kCurve__w.r span{background:rgba(228,200,121,.2);color:#E4C879}
 .kGlobe{position:absolute;left:50%;top:clamp(120px,16vw,200px);width:min(760px,150vw);transform:translateX(-50%);opacity:.5;pointer-events:none}
 .kMint{overflow:hidden}.kMint .layout{position:relative;z-index:1}
 .kGlobe svg{width:100%;height:auto;display:block}
@@ -993,7 +984,7 @@ body{padding-bottom:70px}
 .kGlobe__dots circle{animation:kPulse 2.4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
 .kGlobe__dots circle:nth-child(2n){animation-delay:.6s}.kGlobe__dots circle:nth-child(3n){animation-delay:1.2s}
 @keyframes kPulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(2.2);opacity:.35}}
-.kMarq{overflow:hidden;background:linear-gradient(95deg,#7B3FE4,#B03FD9 45%,#FF6B5A);color:#fff;padding:14px 0;white-space:nowrap}
+.kMarq{overflow:hidden;color:#2E1A35;padding:14px 0;white-space:nowrap}
 .kMarq__t{display:inline-flex;gap:44px;animation:kMq 38s linear infinite;padding-left:44px}
 .kMarq span{font-size:1rem;opacity:.95}.kMarq b{font-family:'Anton',sans-serif;font-weight:400;font-size:1.35rem;letter-spacing:.02em;margin-right:6px}
 @keyframes kMq{to{transform:translateX(-50%)}}
@@ -1002,6 +993,22 @@ body{padding-bottom:70px}
 .kWall figure{transition:transform .3s}.kWall figure:hover{transform:rotate(-.8deg) scale(1.02)}
 [data-reveal]{transition:opacity .8s,transform .8s}
 @media(prefers-reduced-motion:reduce){.kGlobe__sp,.kGlobe__dots circle,.kMarq__t{animation:none}.kOffer,.kPhoto,.kWall figure{transition:none}}
+
+.kHand{font-family:'Caveat','Comic Sans MS',cursive;font-weight:700;color:#E4C879;font-size:1.7rem;line-height:1;transform:rotate(-4deg);display:flex;align-items:flex-end;justify-content:center;gap:4px;margin:26px 0 -8px;min-height:44px}
+.kHand svg{width:40px;height:34px;transform:translateY(8px)}
+.kLetter .kSign{font-family:'Caveat',cursive;font-weight:700;font-size:3rem;color:#2E1A35;transform:rotate(-3deg);margin:.2em 0 .1em!important;line-height:1}
+.kCurve__w{font-family:'Caveat','Anton',cursive;text-transform:none;font-weight:700;font-size:clamp(1.2rem,3vw,2rem);letter-spacing:0}
+.kCurve__w span{background:#fff!important;color:#1c0d22!important;transform:rotate(-2deg);border-radius:4px;box-shadow:3px 3px 0 rgba(0,0,0,.3)}
+.kCurve__w span:nth-child(2){transform:rotate(1.5deg)}
+.kCurve__w.r span{background:#E4C879!important;color:#2E1A35!important}
+.kCurve{background:linear-gradient(180deg,#1b1b1f,#111114);border:1px solid rgba(255,255,255,.12);background-image:radial-gradient(rgba(255,255,255,.05) 1px,transparent 1px);background-size:18px 18px}
+.kCurve__f b{font-family:'Caveat',cursive;font-size:clamp(1.1rem,2.4vw,1.6rem);font-weight:700}
+.kLetter{background:#f2f2f2;background-image:linear-gradient(transparent 33px,rgba(46,26,53,.06) 34px);background-size:100% 34px}
+.kH2{text-shadow:none}
+.kH2::after{content:"";display:block;width:84px;height:6px;margin:18px auto 0;background:#C9A84C;transform:skewX(-35deg)}
+.kFounder .kH2::after,.kFaqW .kH2::after{margin-left:0}
+.kFaqW .kH2::after,.kCenter .kH2::after{margin-left:auto}
+.kFounder .kH2::after{margin-left:0}
 @media(prefers-reduced-motion:reduce){.vHero__trail{animation:none;stroke-dashoffset:0}}
 </style>
 </head>
@@ -1051,8 +1058,9 @@ body{padding-bottom:70px}
 <section class="kHero" id="top">
   <div class="layout kHero__in">
     <p class="kPill" data-reveal>For coaches, consultants and experts with real experience</p>
-    <h1 class="kH"><span class="kGrad">Like steroids</span><sup>*</sup><br>for your expertise.</h1>
+    <h1 class="kH"><span class="l"><span class="kGrad">Like steroids</span><sup>*</sup></span><span class="l">for your expertise.</span></h1>
     <p class="kSub">Turning what you know into a premium business is hard. We make it a whole lot clearer, more predictable, less stressful, and a lot more fun.</p>
+    <p class="kHand kHand--form" aria-hidden="true">start here <svg viewBox="0 0 60 50"><path d="M4 6C30 4 48 18 50 40M50 40l-9-9M50 40l8-10" fill="none" stroke="#E4C879" stroke-width="3" stroke-linecap="round"/></svg></p>
     <form class="kForm" action="/quiz" method="get" id="kForm">
       <span class="kForm__i" aria-hidden="true">✉</span>
       <input type="email" name="email" placeholder="Enter your email and take the free diagnostic" aria-label="Your email" autocomplete="email" required>
@@ -1063,9 +1071,9 @@ body{padding-bottom:70px}
   <div class="layout kStage" data-reveal>
     <div class="kCurve" role="img" aria-label="Going it alone leads to stress, uncertainty and guesswork. A proven roadmap leads to certainty, confidence and execution.">
       <div class="kCurve__w l"><span>Stress</span><span>Uncertainty</span><span>Guesswork</span></div>
-      <svg viewBox="0 0 600 230" aria-hidden="true"><path d="M10 215C150 215 190 40 300 40C410 40 450 215 590 215" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/><line x1="300" y1="40" x2="300" y2="215" stroke="rgba(255,255,255,.5)" stroke-dasharray="5 6"/><circle cx="300" cy="40" r="9" fill="#E4C879"/></svg>
+      <svg viewBox="0 0 600 230" aria-hidden="true"><path d="M10 215C150 215 190 40 300 40C410 40 450 215 590 215" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-dasharray="1 0"/><line x1="300" y1="40" x2="300" y2="215" stroke="rgba(255,255,255,.5)" stroke-dasharray="5 6"/><circle cx="300" cy="40" r="9" fill="#E4C879"/><path d="M345 22C372 8 395 10 410 22M400 10l10 12-15 3" fill="none" stroke="#E4C879" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
       <div class="kCurve__w r"><span>Certainty</span><span>Confidence</span><span>Execution</span></div>
-      <div class="kCurve__f"><b>Trial and error, going it alone</b><b>A proven roadmap</b></div>
+      <div class="kCurve__f"><b>Trial and error, going it alone</b><b>Getting a proven roadmap</b></div>
     </div>
   </div>
   <div class="kMarq" aria-label="Client results"><div class="kMarq__t"><span><b>$210,000</b> Torill · 3 months</span><span><b>$180,000</b> Shyama · 5 months</span><span><b>$18,000</b> Gurpreet · 3 months</span><span><b>$14,193</b> Laurie · 60 days</span><span><b>$12,000</b> Angela · 63 days</span><span><b>$8,000</b> Jeanne · 56 days</span><span><b>$210,000</b> Torill · 3 months</span><span><b>$180,000</b> Shyama · 5 months</span><span><b>$18,000</b> Gurpreet · 3 months</span><span><b>$14,193</b> Laurie · 60 days</span><span><b>$12,000</b> Angela · 63 days</span><span><b>$8,000</b> Jeanne · 56 days</span></div></div>
@@ -1090,6 +1098,7 @@ body{padding-bottom:70px}
     <p data-reveal>Or maybe it is going well, and you simply want more.</p>
     <p data-reveal>More freedom. <b>More time.</b> More security. <u>More of your life back.</u></p>
     <p data-reveal>Whatever it is for you, it starts by choosing your path below.</p>
+    <p class="kSign" data-reveal>Indrodip</p>
     <p data-reveal><b>Indrodip Ghosh</b>, consumer psychologist, AI researcher and founder. <a href="/about">The full story</a></p>
   </div>
 </section>

@@ -1069,6 +1069,8 @@ body{padding-bottom:70px}
 .kCurve.js.play .kCurve__f b:first-child{opacity:0;animation:kcFade .6s ease 1.5s forwards}
 .kCurve.js.play .kCurve__f b:last-child{opacity:0;animation:kcFade .6s ease 3.7s forwards}
 @media(prefers-reduced-motion:reduce){.kCurve.js .kCurve__w span,.kCurve.js .kCurve__f b,.kCurve.js svg *{opacity:1!important;animation:none!important}.kReplay{display:none}}
+.kCurve{background:none!important;background-image:none!important;border:0!important;box-shadow:none!important;border-radius:0!important;transition:opacity .5s ease}
+.kCurve.fade{opacity:0}
 @media(prefers-reduced-motion:reduce){.vHero__trail{animation:none;stroke-dashoffset:0}}
 </style>
 </head>
@@ -1130,7 +1132,6 @@ body{padding-bottom:70px}
   </div>
   <div class="layout kStage" data-reveal>
     <div class="kCurve" id="kCurve" role="img" aria-label="Going it alone leads to stress, uncertainty and guesswork. A proven roadmap leads to certainty, confidence and execution.">
-      <button class="kReplay" type="button" aria-label="Replay animation">&#8635; Replay</button>
       <div class="kCurve__w l"><span data-t="Stress">Stress</span><span data-t="Uncertainty">Uncertainty</span><span data-t="Guesswork">Guesswork</span></div>
       <svg viewBox="0 0 600 230" aria-hidden="true">
         <path class="kc-chaos" pathLength="1" d="M10 215L55 150L85 212L125 118L158 213L198 86L232 214L268 128L300 214L338 108L372 213L418 140L452 214L498 98L538 214L590 215" fill="none" stroke="rgba(255,255,255,.75)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
@@ -1420,13 +1421,18 @@ body{padding-bottom:70px}
     document.querySelectorAll('[data-count]').forEach(function(e){co.observe(e)});
   }else{els.forEach(function(e){e.classList.add('in')})}
 
-  /* chart animation */
+  /* chart animation (loops while on screen) */
   var kc=document.getElementById('kCurve');
   if(kc){
     kc.classList.add('js');
-    var kcPlay=function(){kc.classList.remove('play');void kc.offsetWidth;kc.classList.add('play')};
-    if('IntersectionObserver' in window){var kio=new IntersectionObserver(function(en){if(en[0].isIntersecting){kcPlay();kio.disconnect()}},{threshold:.4});kio.observe(kc)}else{kc.classList.add('play')}
-    var rb=kc.querySelector('.kReplay');if(rb)rb.addEventListener('click',kcPlay);
+    var kt=null,kv=false,reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var kcCycle=function(){
+      clearTimeout(kt);if(!kv)return;
+      kc.classList.remove('fade','play');void kc.offsetWidth;kc.classList.add('play');
+      kt=setTimeout(function(){kc.classList.add('fade');kt=setTimeout(kcCycle,650)},8800);
+    };
+    if(reduce||!('IntersectionObserver' in window)){kc.classList.add('play')}
+    else{new IntersectionObserver(function(en){var v=en[0].isIntersecting;if(v&&!kv){kv=true;kcCycle()}else if(!v){kv=false;clearTimeout(kt)}},{threshold:.4}).observe(kc)}
   }
   /* chapter dots */
   var dots=document.querySelectorAll('#hDots a'),secs=[].map.call(dots,function(a){return document.querySelector(a.getAttribute('href'))});

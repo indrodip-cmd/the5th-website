@@ -46,3 +46,6 @@ next-env.d.ts
 
 # ebook build cache
 ebook/__pycache__/
+
+# Lemo-Opuscar film project scratch (voiceover/music/render artifacts, bundled ffmpeg binary — not site code)
+fast-forward-vsl-test/

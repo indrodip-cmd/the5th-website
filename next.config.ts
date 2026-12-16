@@ -98,6 +98,7 @@ const nextConfig: NextConfig = {
       // Collapse the directly-reachable static-file URLs onto their clean
       // paths so Google never indexes both /about and /about/index.html.
       { source: '/index.html', destination: '/', permanent: true },
+      { source: '/10k-roadmap/india2/index.html', destination: '/10k-roadmap/india2', permanent: true },
       ...MARKETING_PAGES.map((p) => ({
         source: `/${p}/index.html`,
         destination: `/${p}`,
@@ -109,6 +110,8 @@ const nextConfig: NextConfig = {
     return [
       { source: '/', destination: '/index.html' },
       ...MARKETING_PAGES.map((p) => ({ source: `/${p}`, destination: `/${p}/index.html` })),
+      // India funnel v2 (static HTML landing). Same Razorpay link and post-payment steps as /india.
+      { source: '/10k-roadmap/india2', destination: '/10k-roadmap/india2/index.html' },
       // Marketing HTML references assets as /public/... — map those to the public root.
       { source: '/public/:path*', destination: '/:path*' },
     ];

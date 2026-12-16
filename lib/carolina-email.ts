@@ -4,6 +4,12 @@ import { Resend } from 'resend'
 
 const FROM = 'The5th Global Consulting <indrodip@10kroadmap.org>'
 
+/* name/meetingUrl are user- or integration-supplied and interpolated raw
+   into the HTML email below — escape to prevent markup injection. */
+function esc(s: string): string {
+  return String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
+}
+
 function fmt(startISO: string, timeZone: string): string {
   try {
     return new Intl.DateTimeFormat('en-US', {
@@ -94,10 +100,10 @@ export async function sendAppointmentEmail(opts: {
     console.error('sendAppointmentEmail: RESEND_API_KEY missing')
     return false
   }
-  const firstName = (opts.name || 'there').split(' ')[0]
+  const firstName = esc((opts.name || 'there').split(' ')[0])
   const when = fmt(opts.startISO, opts.timeZone)
   const joinRow = opts.meetingUrl
-    ? `<tr><td style="padding:6px 0;color:#5a5550;font-size:14px;"><strong style="color:#1A1A2E;">Join link:</strong> <a href="${opts.meetingUrl}" style="color:#B0902F;">${opts.meetingUrl}</a></td></tr>`
+    ? `<tr><td style="padding:6px 0;color:#5a5550;font-size:14px;"><strong style="color:#1A1A2E;">Join link:</strong> <a href="${esc(opts.meetingUrl)}" style="color:#B0902F;">${esc(opts.meetingUrl)}</a></td></tr>`
     : ''
 
   const html = `<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head>

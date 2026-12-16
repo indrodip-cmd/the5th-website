@@ -1,5 +1,12 @@
 import { unsubscribeUrl } from '@/lib/comm/unsubscribe'
 
+/* firstName is user-supplied (quiz/lead forms) and interpolated raw into HTML
+   email bodies below — escape it so a name like `<script>` can't inject
+   markup into the rendered email. */
+function esc(s: string): string {
+  return String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
+}
+
 /* ────────────────────────────────────────────────────────────────────────
    Shared email building blocks. There is ONE global footer, defined here and
    inherited by every quiz-funnel email, so the address/copyright/unsubscribe
@@ -81,7 +88,7 @@ export function otpEmail(firstName: string, otpCode: string, days: { day: number
   return BODY_WRAP(`
 ${HEADER('Your 6-digit code is here')}
 <div style="padding:32px 40px">
-  <p style="font-size:16px;color:#333;margin-bottom:24px">Hi ${firstName},</p>
+  <p style="font-size:16px;color:#333;margin-bottom:24px">Hi ${esc(firstName)},</p>
   <p style="font-size:15px;color:#555;line-height:1.7;margin-bottom:28px">Your personalized 15-day roadmap is ready. Enter the code below to unlock it:</p>
   <div style="background:#f6faf7;border:2px solid #2d6a4f;border-radius:16px;padding:28px;text-align:center;margin-bottom:32px">
     <div style="font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#2d6a4f;margin-bottom:12px">Your Access Code</div>
@@ -103,7 +110,7 @@ export function email1(firstName: string, summary: string, days: { day: number; 
   return BODY_WRAP(`
 ${HEADER('🗺️ Your Personal 15-Day Roadmap is inside')}
 <div style="padding:32px 40px">
-  <p style="font-size:16px;color:#333;margin-bottom:20px">Hi ${firstName},</p>
+  <p style="font-size:16px;color:#333;margin-bottom:20px">Hi ${esc(firstName)},</p>
   <p style="font-size:15px;color:#555;line-height:1.8;margin-bottom:24px">${summary}</p>
   <p style="font-size:14px;font-weight:700;color:#333;margin-bottom:14px">Your first 3 days:</p>
   ${preview}
@@ -118,7 +125,7 @@ export function email2(firstName: string, email: string) {
   return BODY_WRAP(`
 ${HEADER('The offer mistake that keeps experts broke')}
 <div style="padding:32px 40px">
-  <p style="font-size:16px;color:#333;margin-bottom:20px">Hi ${firstName},</p>
+  <p style="font-size:16px;color:#333;margin-bottom:20px">Hi ${esc(firstName)},</p>
   <p style="font-size:15px;color:#555;line-height:1.8;margin-bottom:20px">The #1 reason coaches don't hit $5K/month isn't visibility. It's not sales skills either.</p>
   <p style="font-size:15px;color:#555;line-height:1.8;margin-bottom:20px">It's <strong style="color:#2d6a4f">an offer that doesn't pass the 3-second test.</strong></p>
   <div style="background:#f6faf7;border-radius:12px;padding:24px;margin-bottom:24px">
@@ -139,7 +146,7 @@ export function email3(firstName: string, email: string) {
   return BODY_WRAP(`
 ${HEADER('Where your next 3 clients are hiding right now')}
 <div style="padding:32px 40px">
-  <p style="font-size:16px;color:#333;margin-bottom:20px">Hi ${firstName},</p>
+  <p style="font-size:16px;color:#333;margin-bottom:20px">Hi ${esc(firstName)},</p>
   <p style="font-size:15px;color:#555;line-height:1.8;margin-bottom:20px">Your next 3 clients are not strangers. They're in your phone right now.</p>
   <p style="font-size:15px;color:#555;line-height:1.8;margin-bottom:20px">Here's the exercise: Open your contacts. Write down 5 people who could benefit from your work — or who know someone who could.</p>
   <div style="background:#f6faf7;border-radius:12px;padding:24px;margin-bottom:24px">
@@ -160,7 +167,7 @@ export function email4(firstName: string, email: string) {
   return BODY_WRAP(`
 ${HEADER('What to say when they say "tell me more"')}
 <div style="padding:32px 40px">
-  <p style="font-size:16px;color:#333;margin-bottom:20px">Hi ${firstName},</p>
+  <p style="font-size:16px;color:#333;margin-bottom:20px">Hi ${esc(firstName)},</p>
   <p style="font-size:15px;color:#555;line-height:1.8;margin-bottom:20px">Someone responds to your DM. They say "tell me more." Your heart races. You don't know what to say.</p>
   <p style="font-size:15px;color:#555;line-height:1.8;margin-bottom:20px">Here's the framework: <strong style="color:#2d6a4f">Diagnose → Prescribe → Close</strong></p>
   <div style="background:#f6faf7;border-radius:12px;padding:24px;margin-bottom:24px">
@@ -179,7 +186,7 @@ export function email5(firstName: string, email: string) {
   return BODY_WRAP(`
 ${HEADER("You're closer than you think")}
 <div style="padding:32px 40px">
-  <p style="font-size:16px;color:#333;margin-bottom:20px">Hi ${firstName},</p>
+  <p style="font-size:16px;color:#333;margin-bottom:20px">Hi ${esc(firstName)},</p>
   <p style="font-size:15px;color:#555;line-height:1.8;margin-bottom:20px">You're halfway through your 15-day roadmap. This is where most people start to drift.</p>
   <p style="font-size:15px;color:#555;line-height:1.8;margin-bottom:20px">Not because the goal is wrong. But because consistency feels invisible — you can't see the compound interest yet.</p>
   <div style="background:#f6faf7;border-radius:12px;padding:24px;margin-bottom:24px;text-align:center">
@@ -197,7 +204,7 @@ export function email6(firstName: string, email: string) {
   return BODY_WRAP(`
 ${HEADER('The pricing conversation that changes everything')}
 <div style="padding:32px 40px">
-  <p style="font-size:16px;color:#333;margin-bottom:20px">Hi ${firstName},</p>
+  <p style="font-size:16px;color:#333;margin-bottom:20px">Hi ${esc(firstName)},</p>
   <p style="font-size:15px;color:#555;line-height:1.8;margin-bottom:20px">You mention your price. There's silence. Your stomach drops. You start to justify.</p>
   <p style="font-size:15px;color:#555;line-height:1.8;margin-bottom:20px">Stop.</p>
   <div style="background:#f6faf7;border-radius:12px;padding:24px;margin-bottom:24px">
@@ -216,7 +223,7 @@ export function email7(firstName: string, email: string) {
   return BODY_WRAP(`
 ${HEADER("Your 15 days are almost up — here's what's next")}
 <div style="padding:32px 40px">
-  <p style="font-size:16px;color:#333;margin-bottom:20px">Hi ${firstName},</p>
+  <p style="font-size:16px;color:#333;margin-bottom:20px">Hi ${esc(firstName)},</p>
   <p style="font-size:15px;color:#555;line-height:1.8;margin-bottom:20px">You've done the 15 days. You have the roadmap. You understand the fundamentals.</p>
   <p style="font-size:15px;color:#555;line-height:1.8;margin-bottom:20px">Now comes the question every expert eventually faces: <strong>Do I keep doing this alone, or do I get support?</strong></p>
   <div style="background:linear-gradient(135deg,#2d6a4f,#1a4a35);border-radius:16px;padding:28px;text-align:center;margin-bottom:28px">
@@ -255,7 +262,7 @@ export function dailyTaskEmail(firstName: string, day: number, task: string, url
   return BODY_WRAP(`
 ${HEADER(`Day ${day} is unlocked`)}
 <div style="padding:32px 40px">
-  <p style="font-size:16px;color:#333;margin-bottom:20px">Hi ${firstName},</p>
+  <p style="font-size:16px;color:#333;margin-bottom:20px">Hi ${esc(firstName)},</p>
   <p style="font-size:15px;color:#555;line-height:1.8;margin-bottom:22px">Day ${day} of your 7-Day Action Plan is ready. Here is today's focus:</p>
   <div style="border-left:3px solid #2d6a4f;padding:14px 18px;margin-bottom:24px;background:#f6faf7;border-radius:0 8px 8px 0">
     <div style="font-size:12px;color:#2d6a4f;font-weight:700;letter-spacing:.06em;text-transform:uppercase">Day ${day}</div>

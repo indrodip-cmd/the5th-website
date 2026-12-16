@@ -83,7 +83,7 @@ export async function POST(req: NextRequest) {
       .select()
       .single()
 
-    if (error) return NextResponse.json({ error: error.message }, { status: 500 })
+    if (error) { console.error('save-lead: db error', error); return NextResponse.json({ error: 'Internal server error' }, { status: 500 }) }
 
     // Mirror every quiz lead into the native CRM so all leads live in one place.
     const stageLabel = q1 || ''

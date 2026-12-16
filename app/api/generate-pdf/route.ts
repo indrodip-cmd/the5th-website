@@ -604,7 +604,7 @@ ${marketingFooter(email)}
       attachments: pdfAttachment,
     })
 
-    if (error) { console.error('Resend error:', error); return NextResponse.json({ error: error.message }, { status: 500 }) }
+    if (error) { console.error('Resend error:', error); return NextResponse.json({ error: 'Internal server error' }, { status: 500 }) }
 
     // CRM timeline + journey signal (best-effort).
     logActivity(email, 'program_view', 'Business Diagnostic report generated', pdfAttachment ? 'PDF delivered' : 'PDF pending').catch(() => {})

@@ -74,7 +74,7 @@ export async function POST(req: NextRequest) {
 
     const supabase = getSupabase()
     const { error } = await supabase.from('research_study_responses').insert(row)
-    if (error) return NextResponse.json({ error: error.message }, { status: 500 })
+    if (error) { console.error('research/study: db error', error); return NextResponse.json({ error: 'Internal server error' }, { status: 500 }) }
 
     // Give the participant honest, immediate feedback about their own result.
     return NextResponse.json({

@@ -991,7 +991,7 @@ export async function POST(req: NextRequest) {
 
     if (error) {
       console.error('Resend error:', error)
-      return NextResponse.json({ error: error.message }, { status: 500 })
+      console.error('send-sequence-email: db error', error); return NextResponse.json({ error: 'Internal server error' }, { status: 500 })
     }
 
     return NextResponse.json({ success: true, email_id: data?.id, day, sequence: seqKey })

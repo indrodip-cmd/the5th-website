@@ -1,5 +1,10 @@
 import type { Metadata } from 'next'
+import crypto from 'crypto'
 import { createClient } from '@supabase/supabase-js'
+
+function timingSafeMatch(a: string, b: string): boolean {
+  try { return a.length === b.length && crypto.timingSafeEqual(Buffer.from(a), Buffer.from(b)) } catch { return false }
+}
 
 /* Private results dashboard for The5th Original Research study.
    Gated by a passcode compared against RESEARCH_STUDY_KEY (set in Vercel).
@@ -56,7 +61,7 @@ export default async function Dashboard({ searchParams }: { searchParams: Promis
   if (!expected) {
     return <div style={wrap}><div style={{ maxWidth: 560, margin: '0 auto' }}><h1 style={{ fontFamily: SERIF, color: C.plumDark }}>Dashboard not configured</h1><p style={{ color: C.inkSoft }}>Set the <code>RESEARCH_STUDY_KEY</code> environment variable in Vercel, then open this page with <code>?key=YOUR_KEY</code>.</p></div></div>
   }
-  if (key !== expected) {
+  if (!timingSafeMatch(key, expected)) {
     return (
       <div style={wrap}>
         <div style={{ maxWidth: 420, margin: '10vh auto 0' }}>

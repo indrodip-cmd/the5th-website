@@ -4,7 +4,7 @@
 import crypto from 'crypto'
 import { Resend } from 'resend'
 import { getSecret, hasSecret } from '@/lib/comm/config'
-import { sendTemplate, sendText, type WaTemplate } from '@/lib/whatsapp'
+import { sendTemplate, sendText, verifySignature as verifyMetaSignature, type WaTemplate } from '@/lib/whatsapp'
 
 export interface SendInput { to: string; from: string; replyTo?: string; subject?: string; html?: string; text?: string; tags?: string[]; listUnsubscribe?: string; meta?: Record<string, unknown> }
 export interface SendResult { ok: boolean; id?: string; error?: string }
@@ -14,7 +14,7 @@ export interface Provider {
   isConfigured(): Promise<boolean>
   requiredSecrets: string[]
   send(i: SendInput): Promise<SendResult>
-  verifyWebhook?(headers: Record<string, string>, raw: string): boolean
+  verifyWebhook?(headers: Record<string, string>, raw: string, url?: string): boolean | Promise<boolean>
   parseWebhook?(body: unknown): WebhookEvent[]
 }
 
@@ -101,6 +101,17 @@ const brevo: Provider = {
       return { ok: true, id: (j as { messageId?: string }).messageId }
     } catch (e) { return { ok: false, error: String(e) } }
   },
+  // Brevo doesn't sign webhook payloads, so a Svix/HMAC check isn't possible here.
+  // Fall back to a shared secret passed as a query param on the webhook URL
+  // (configure Brevo's endpoint as .../api/webhooks/comm/brevo?token=<BREVO_WEBHOOK_SECRET>).
+  verifyWebhook(_headers, _raw, url = '') {
+    const secret = process.env.BREVO_WEBHOOK_SECRET || ''
+    if (!secret) return true // accept when unset (still logged)
+    try {
+      const token = new URL(url).searchParams.get('token') || ''
+      return token.length === secret.length && crypto.timingSafeEqual(Buffer.from(token), Buffer.from(secret))
+    } catch { return false }
+  },
   parseWebhook(body) {
     const b = body as { event?: string; 'message-id'?: string; email?: string }
     if (!b?.event) return []
@@ -129,6 +140,22 @@ const twilio: Provider = {
       return { ok: true, id: (j as { sid?: string }).sid }
     } catch (e) { return { ok: false, error: String(e) } }
   },
+  // Twilio signs status-callback requests the same way as the "A MESSAGE COMES
+  // IN" webhook: base64( HMAC-SHA1( authToken, fullURL + sorted(key+value…) ) ).
+  async verifyWebhook(headers, raw, url = '') {
+    const authToken = await getSecret('TWILIO_AUTH_TOKEN')
+    if (!authToken) return true // accept when unset (still logged)
+    try {
+      // Twilio signs the exact URL configured in the console, which carries no
+      // query string — strip one off if present before hashing.
+      const signedUrl = url.split('?')[0]
+      const params = Object.fromEntries(new URLSearchParams(raw)) as Record<string, string>
+      const data = signedUrl + Object.keys(params).sort().map((k) => k + params[k]).join('')
+      const expected = crypto.createHmac('sha1', authToken).update(Buffer.from(data, 'utf-8')).digest('base64')
+      const sig = headers['x-twilio-signature'] || ''
+      return sig.length === expected.length && crypto.timingSafeEqual(Buffer.from(expected), Buffer.from(sig))
+    } catch { return false }
+  },
   parseWebhook(body) {
     const b = body as { MessageSid?: string; MessageStatus?: string }
     if (!b?.MessageSid) return []
@@ -147,6 +174,9 @@ const whatsappCloud: Provider = {
     const tpl = (i.meta?.wa_template || null) as WaTemplate | null
     const r = tpl ? await sendTemplate(to, tpl) : await sendText(to, i.text || i.subject || '')
     return r.ok ? { ok: true, id: r.id } : { ok: false, error: r.error }
+  },
+  verifyWebhook(headers, raw) {
+    return verifyMetaSignature(raw, headers['x-hub-signature-256'] || null)
   },
   parseWebhook(body) {
     const out: WebhookEvent[] = []

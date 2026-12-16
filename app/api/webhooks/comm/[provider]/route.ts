@@ -20,8 +20,14 @@ export async function POST(req: NextRequest, ctx: { params: Promise<{ provider: 
   let body: unknown = {}
   try { body = JSON.parse(raw) } catch { body = Object.fromEntries(new URLSearchParams(raw)) }
 
+  // Reconstruct the public URL the provider signed against (Twilio needs the
+  // exact external URL, not whatever Vercel's internal proxy sees).
+  const proto = req.headers.get('x-forwarded-proto') || 'https'
+  const host = req.headers.get('x-forwarded-host') || req.headers.get('host') || ''
+  const publicUrl = `${proto}://${host}${new URL(req.url).pathname}${new URL(req.url).search}`
+
   let signatureValid = true
-  if (adapter?.verifyWebhook) signatureValid = adapter.verifyWebhook(headers, raw)
+  if (adapter?.verifyWebhook) signatureValid = await adapter.verifyWebhook(headers, raw, publicUrl)
 
   const events = signatureValid && adapter?.parseWebhook ? adapter.parseWebhook(body) : []
   let applied = 0

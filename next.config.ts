@@ -5,7 +5,7 @@ import type { NextConfig } from "next";
    references. The Next app owns /quiz, /admin, and /api. */
 const MARKETING_PAGES = [
   'about', 'fast-forward', 'collective', 'resources', 'programs', 'free-chapter', 'ai', 'start',
-  'privacy', 'terms', 'refund', 'disclaimer', 'data', 'california',
+  'privacy', 'terms', 'refund', 'disclaimer', 'data', 'california', 'free-gift',
 ];
 
 const nextConfig: NextConfig = {

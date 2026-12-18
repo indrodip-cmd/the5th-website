@@ -85,6 +85,12 @@ p{margin:0 0 1em}
 .path span{font-size:14px;color:var(--on-dark-m);line-height:1.45;display:block}
 .hero .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
 .note-line{font-size:14px;color:var(--on-dark-m);margin-top:16px}
+/* explainer video */
+.vid{padding:clamp(40px,6vw,72px) 0;background:var(--paper);border-bottom:1px solid var(--line)}
+.vid h2{font-size:clamp(28px,4.4vw,44px);color:var(--p900);max-width:24ch}
+.vid .intro{max-width:62ch;color:var(--muted);margin:12px 0 22px;font-size:18px}
+.vid .frame{position:relative;width:100%;padding-top:56.25%;border-radius:var(--r);overflow:hidden;background:var(--p900);border:1px solid var(--line);border-top:4px solid var(--gold);box-shadow:0 18px 40px -22px rgba(46,26,53,.55)}
+.vid .frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 /* sticky nav */
 .snav{position:sticky;top:0;z-index:50;background:rgba(251,249,252,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 .snav .wrap{display:flex;gap:6px;overflow-x:auto;padding-top:8px;padding-bottom:8px;scrollbar-width:thin}
@@ -279,6 +285,16 @@ noscript .card{margin:16px 0}
       <a class="btn ghost" href="#downloads">Download the 4 PDFs</a>
     </div>
     <p class="note-line">Do them in order. About 15 minutes for the map, 10 for the locks.</p>
+  </div>
+</section>
+
+<section class="vid" id="watch" aria-labelledby="vid-h">
+  <div class="wrap">
+    <h2 id="vid-h">Watch: How to use your four free tools</h2>
+    <p class="intro">Carolina walks you through each tool on this page, with a worked example. About three minutes.</p>
+    <div class="frame">
+      <iframe src="https://fast.wistia.net/embed/iframe/iylf5nrm04?seo=false&amp;videoFoam=true" title="Carolina walks through the four free tools on this page" loading="lazy" allow="fullscreen; picture-in-picture" allowfullscreen></iframe>
+    </div>
   </div>
 </section>
 

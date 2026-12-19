@@ -267,16 +267,24 @@ footer{background:none;padding:10px 0 46px}
     if(name.length<2){bad('n','n-e','Please enter your name.');ok=false;first=first||'n'}
     if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){bad('e','e-e','Please enter a valid email address.');ok=false;first=first||'e'}
     if(!ok){$(first).focus();return}
-    var b=$('sb');b.disabled=true;b.textContent='Opening...';
-    var st={watched:0,unlocked:false};try{var s=JSON.parse(localStorage.getItem(KEY)||'null');if(s)st=s}catch(_){}
-    st.optin={name:name,email:email,at:Date.now()};
-    try{localStorage.setItem(KEY,JSON.stringify(st))}catch(_){}
-    ev('quantum_optin');
+    var b=$('sb');b.disabled=true;b.textContent='Checking your email...';
     var vid='';try{vid=localStorage.getItem('a5_vid')||''}catch(_){}
-    var go=function(){location.href='/quantum/watch'},done=false,once=function(){if(!done){done=true;go()}};
-    setTimeout(once,3000);
-    if($('hp').value){once();return}
-    fetch('/api/identify',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:email,name:name,visitor_id:vid})}).then(once,once);
+    var MSG={disposable:'Temporary or throwaway emails are not accepted. Please use your real email (Gmail, Yahoo, Outlook, iCloud or work email are all fine).',
+      fake:'That does not look like a real email address. Please use the email you actually check.',
+      typo:'That email looks misspelled. Please check the part after the @ (for example gmail.com).',
+      no_mail:'That email domain cannot receive mail. Please use your real email address.'};
+    function grant(){
+      var st={watched:0,unlocked:false};try{var s=JSON.parse(localStorage.getItem(KEY)||'null');if(s)st=s}catch(_){}
+      st.optin={name:name,email:email,at:Date.now()};
+      try{localStorage.setItem(KEY,JSON.stringify(st))}catch(_){}
+      ev('quantum_optin');location.href='/quantum/watch';
+    }
+    function reject(r){b.disabled=false;b.textContent='Watch the free training';bad('e','e-e',MSG[r]||MSG.fake);$('e').focus();ev('quantum_optin_rejected',{reason:r||'fake'})}
+    if($('hp').value){grant();return}
+    var ctl=window.AbortController?new AbortController():null,t=setTimeout(function(){if(ctl)ctl.abort()},8000);
+    fetch('/api/identify',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:email,name:name,visitor_id:vid,strict:true}),signal:ctl?ctl.signal:undefined})
+      .then(function(r){clearTimeout(t);if(r.status===422)return r.json().then(function(j){reject(j&&j.reason)},function(){reject('fake')});grant()})
+      .catch(function(){clearTimeout(t);grant()});
   });
 })();
 </script>

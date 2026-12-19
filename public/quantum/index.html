@@ -12,7 +12,7 @@
 <meta property="og:url" content="https://the5thglobal.consulting/quantum">
 <meta property="og:title" content="Free Training: Build Toward $5,000 a Month">
 <meta property="og:description" content="An honest training on how to sell without manipulation. Educational; results vary and no income is guaranteed.">
-<meta name="theme-color" content="#F7E6EA">
+<meta name="theme-color" content="#2E1A35">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -20,7 +20,7 @@
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-T45WJY6Q2W');</script>
 <script defer src="/track.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
   --p900:#2E1A35;--p800:#3A2044;--p700:#4B2C57;--gold:#C9A84C;--gold-ink:#7A5F14;
@@ -153,14 +153,47 @@ header.top{background:#fff;border-bottom:1px solid var(--line)}
 .modal.on{display:flex}
 .modal .fcard{position:relative;max-height:94vh;overflow:auto;margin:0}
 .x{position:absolute;top:8px;right:10px;width:44px;height:44px;border:0;background:none;font-size:30px;line-height:1;color:var(--p700);cursor:pointer;border-radius:50%}
+
+/* King Kong style layout, The5th plum/gold palette */
+body{background:linear-gradient(180deg,#3A2044 0%,#2E1A35 420px,#2E1A35 100%);color:#F4EFF7}
+html{background:#2E1A35}
+header.top{padding:8px 0;border-bottom:0}
+header.top img{width:92px;height:auto}
+.opt{background:none;padding:34px 0 40px}
+.pill{flex-wrap:nowrap;background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.08);color:#fff;letter-spacing:.04em;font-weight:500;font-size:clamp(12px,2.6vw,17px);padding:10px 16px 10px 14px;gap:10px;max-width:100%;justify-content:center;text-align:left}
+.pill .dot{width:16px;height:16px;border-radius:50%;background:var(--gold);display:inline-block}
+.pill span{border-radius:6px;padding:6px 10px;font-size:inherit;letter-spacing:.04em}
+.opt h1{font-family:"Anton","Arial Narrow",Impact,sans-serif;font-weight:400;text-transform:uppercase;color:#fff;letter-spacing:-.01em;line-height:1.03;font-size:clamp(36px,6.6vw,84px);max-width:17ch;margin:0 auto 18px;text-shadow:0 2px 14px rgba(0,0,0,.35)}
+.opt h1 em{font-style:normal;color:var(--gold)}
+.subh{color:#F4EFF7;font:400 clamp(18px,2.6vw,26px)/1.4 var(--sans);max-width:34ch;margin:0 auto 30px}
+.opt .prev{max-width:830px;border:0;border-radius:4px;box-shadow:0 20px 60px rgba(0,0,0,.45);margin:0 auto 34px}
+.btn.full{max-width:800px;background:var(--gold);border-color:var(--gold);color:var(--p900);border-radius:12px;min-height:72px;gap:14px;font-weight:700}
+.btn.full:hover{background:#D7B85E}
+.note{color:#E6DCEC;font-size:15px;max-width:60ch}
+footer{background:none;padding:10px 0 46px}
+.fdisc{color:#E6DCEC}
+.flinks{margin:0;font-size:14px;color:#CDC1D5}
+.flinks a{color:#F4EFF7;margin:0 8px;text-decoration:none}
+.flinks i{font-style:normal;opacity:.4}
+.skip:focus{color:var(--p900)}
+@media (max-width:520px){.btn.full{min-height:64px}}
+
+.press{margin:40px auto 0;max-width:1000px}
+.plbl{font:700 12px/1.3 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:#CDC1D5;margin:0 0 16px}
+.pmask{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
+.ptrack{display:flex;width:max-content;animation:pslide 40s linear infinite}
+.pset{display:flex;align-items:center;gap:56px;padding-right:56px}
+.pset img{width:auto;max-width:none;opacity:.8;flex:none}
+@keyframes pslide{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.ptrack{animation:none;width:auto;flex-wrap:wrap;justify-content:center}.pset[aria-hidden=true]{display:none}.pset{flex-wrap:wrap;justify-content:center;padding:0}}
 </style>
 <body>
 <a class="skip" href="#cta">Skip to the sign-up button</a>
-<header class="top"><a href="/" aria-label="The5th Global Consulting home"><img src="/free-gift/the5th-global-consulting-logo-primary.svg" alt="The5th Global Consulting" width="150" height="73"></a></header>
+<header class="top"><a href="/" aria-label="The5th Global Consulting home"><img src="/free-gift/the5th-global-consulting-logo-primary.svg" alt="The5th Global Consulting" width="92" height="45"></a></header>
 <main>
 <div class="opt">
   <div class="wrap">
-    <p class="pill"><span>NEW</span> Free training from Indrodip</p>
+    <p class="pill"><i class="dot" aria-hidden="true"></i><span>NEW</span> FREE TRAINING FROM INDRODIP</p>
     <h1>Build toward <em>$5,000 a month</em> in the next 30 days: the system and the maths behind it.</h1>
     <p class="subh">An honest training on how to sell without manipulation.</p>
     <!-- PREVIEW PLACEHOLDER: swap this block for a short preview clip later. Not the full training (that lives on /quantum/watch). No autoplay with sound. -->
@@ -168,7 +201,11 @@ header.top{background:#fff;border-bottom:1px solid var(--line)}
       <span class="tag">Placeholder preview, no video yet</span>
       <div><div class="pl" aria-hidden="true">&#9654;</div><p>Short preview will appear here.</p></div>
     </div>
-    <button class="btn gold big full" id="cta" type="button" aria-haspopup="dialog">Watch the free training</button>
+    <button class="btn gold big full" id="cta" type="button" aria-haspopup="dialog">Watch the free training <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+    <div class="press" aria-label="Our clients have been featured in">
+      <p class="plbl">Our clients have been featured in</p>
+      <div class="pmask"><div class="ptrack"><div class="pset"><img src="/images/press/forbes.webp" alt="Forbes" style="height:30px" loading="lazy" decoding="async"><img src="/images/press/new-york-times.webp" alt="The New York Times" style="height:24px" loading="lazy" decoding="async"><img src="/images/press/huffpost.webp" alt="HuffPost" style="height:22px" loading="lazy" decoding="async"><img src="/images/press/psychology-today.webp" alt="Psychology Today" style="height:34px" loading="lazy" decoding="async"><img src="/images/press/wall-street-journal.webp" alt="The Wall Street Journal" style="height:20px" loading="lazy" decoding="async"><img src="/images/press/guardian.webp" alt="The Guardian" style="height:38px" loading="lazy" decoding="async"><img src="/images/press/yahoo-finance.webp" alt="Yahoo Finance" style="height:26px" loading="lazy" decoding="async"><img src="/images/press/sydney-morning-herald.webp" alt="The Sydney Morning Herald" style="height:28px" loading="lazy" decoding="async"></div><div class="pset" aria-hidden="true"><img src="/images/press/forbes.webp" alt="" style="height:30px" loading="lazy" decoding="async"><img src="/images/press/new-york-times.webp" alt="" style="height:24px" loading="lazy" decoding="async"><img src="/images/press/huffpost.webp" alt="" style="height:22px" loading="lazy" decoding="async"><img src="/images/press/psychology-today.webp" alt="" style="height:34px" loading="lazy" decoding="async"><img src="/images/press/wall-street-journal.webp" alt="" style="height:20px" loading="lazy" decoding="async"><img src="/images/press/guardian.webp" alt="" style="height:38px" loading="lazy" decoding="async"><img src="/images/press/yahoo-finance.webp" alt="" style="height:26px" loading="lazy" decoding="async"><img src="/images/press/sydney-morning-herald.webp" alt="" style="height:28px" loading="lazy" decoding="async"></div></div></div>
+    </div>
     <p class="note" role="note">Educational only. Results vary. No income, clients or timeline is guaranteed or promised. $5,000 a month is a target to work toward, not an expected result.</p>
   </div>
 </div>
@@ -199,8 +236,7 @@ header.top{background:#fff;border-bottom:1px solid var(--line)}
 
 <footer><div class="wrap">
   <p class="fdisc"><b>Disclaimer:</b> This training is educational. Results vary. No income, clients or timeline is guaranteed or promised. Results depend on your skill, offer, market, and the work you do.</p>
-  <img src="/free-gift/the5th-global-consulting-logo-reversed.svg" alt="The5th Global Consulting" width="150" height="73">
-  <p><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/refund">Refund</a><a href="/disclaimer">Disclaimer</a></p>
+  <p class="flinks"><a href="/terms">Terms</a><i>|</i><a href="/refund">Refund</a><i>|</i><a href="/disclaimer">Disclaimer</a><i>|</i><a href="/privacy">Privacy Policy</a></p>
 </div></footer>
 <script>
 (function(){

@@ -160,6 +160,9 @@ footer a{color:#F4EFF7;margin:0 10px}
 .why li{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-radius:14px;padding:16px 18px;color:#E6DCEC;font-size:15px}
 .why li b{display:block;color:var(--gold);font:700 19px/1.25 var(--serif);margin-bottom:6px}
 .show5 .why[data-after5]{display:block}
+.nw{display:none;max-width:820px;margin:14px auto 0;background:#5A1626;border:1px solid #E0364A;color:#fff;border-radius:12px;padding:12px 16px;font:600 15px/1.45 var(--sans);text-align:left}
+.nw.on{display:flex;gap:10px;align-items:flex-start}
+.nw .dot{width:12px;height:12px;border-radius:50%;background:#FF6B7A;flex:none;margin-top:5px}
 .hero .bnote{margin:12px auto 0;font-size:14px;color:#CDC1D5;max-width:60ch}
 </style>
 </head>
@@ -188,6 +191,7 @@ footer a{color:#F4EFF7;margin:0 10px}
         <div class="bar" role="progressbar" aria-label="Watch progress toward unlock" aria-valuemin="0" aria-valuemax="720" aria-valuenow="0" id="mtBar"><i id="mtFill"></i></div>
       </div>
     </div>
+    <div class="nw" id="nw" role="status" aria-live="polite"><span class="dot" aria-hidden="true"></span><span id="nwt">You are not watching the video. Your gifts and the audit will not unlock until you press play.</span></div>
     <p class="under">Time counts only while the video plays and this tab is open.</p>
     <div class="unlockbar" data-after5>
       <a class="btn gold" href="/audit-checkout" data-cta="quantum-watch-audit-top">Book your 60-minute audit: $29</a>
@@ -315,15 +319,30 @@ footer a{color:#F4EFF7;margin:0 10px}
     $('mtLabel').textContent=st.unlocked?'Unlocked: your four free tools are ready':'Watch 12 minutes to unlock your four free tools';
     document.body.classList.toggle('show5',st.watched>=AUDIT_AT);
     document.body.classList.toggle('show12',!!st.unlocked);
+    if(st.unlocked&&$('nw'))$('nw').classList.remove('on');
     document.querySelectorAll('.gift').forEach(function(g){g.classList.toggle('open',!!st.unlocked);g.querySelector('.st').textContent=st.unlocked?'Unlocked':'Locked'})
   }
-  var playing=false;
+  var playing=false,started=false;
+  var baseTitle=document.title;
+  function warn(){
+    var w=$('nw'),t=$('nwt');if(!w)return;
+    if(st.unlocked){w.classList.remove('on');return}
+    var left=(st.watched<AUDIT_AT)?'Your gifts and the audit button will not come':'Your free gifts will not unlock';
+    if(!playing){t.textContent=(started?'The video is paused. ':'You are not watching the video yet. ')+left+' until you watch. Press play to continue.';w.classList.add('on')}
+    else if(document.hidden){t.textContent='You left the video. The timer stopped. '+left+' unless you keep watching.';w.classList.add('on')}
+    else w.classList.remove('on');
+  }
+  document.addEventListener('visibilitychange',function(){
+    if(document.hidden&&playing&&!st.unlocked){document.title='Paused: come back to the training';ev('quantum_tab_left')}
+    else document.title=baseTitle;
+    warn();
+  });
   // For the real embed, call window.quantumWatch.tick(seconds) from the player's timeupdate event.
   window.quantumWatch={tick:function(sec){if(st.unlocked)return;st.watched+=sec;if(st.watched>=AUDIT_AT&&!st.auditShown){st.auditShown=true;save();ev('quantum_audit_shown')}if(st.watched>=NEED){st.unlocked=true;ev('quantum_unlocked');save();render()}else{render();if(Math.floor(st.watched)%5===0)save()}}};
   setInterval(function(){if(playing&&!document.hidden&&!st.unlocked)window.quantumWatch.tick(1)},1000);
-  $('play').addEventListener('click',function(){playing=!playing;this.setAttribute('aria-pressed',playing);this.innerHTML=playing?'&#10074;&#10074;':'&#9654;';this.setAttribute('aria-label',playing?'Pause the training':'Play the training');if(playing)ev('quantum_play')});
+  $('play').addEventListener('click',function(){playing=!playing;this.setAttribute('aria-pressed',playing);this.innerHTML=playing?'&#10074;&#10074;':'&#9654;';this.setAttribute('aria-label',playing?'Pause the training':'Play the training');if(playing){started=true;ev('quantum_play')}else{save();ev('quantum_pause')}warn()});
   document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('[data-cta]');if(a)ev('quantum_cta',{cta:a.getAttribute('data-cta')})});
-  render();
+  render();warn();
 })();
 </script>
 </body>

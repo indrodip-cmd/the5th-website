@@ -190,6 +190,10 @@ footer{background:none;padding:10px 0 46px}
 .opt h1{font-size:clamp(30px,6.2vw,76px);max-width:1100px;line-height:1.08;text-wrap:balance}
 .subh{max-width:62ch;margin-bottom:12px;font-weight:600}
 .para{max-width:52ch;margin:0 auto 30px;font-size:clamp(16px,2.2vw,20px);color:#E6DCEC}
+.modal .fcard{color:var(--ink)}
+.modal .fcard h2{color:var(--p900)}
+.modal .fcard label{color:var(--ink)}
+.modal .fcard .s,.modal .fcard .fine{color:var(--muted)}
 </style>
 <body>
 <a class="skip" href="#cta">Skip to the sign-up button</a>
@@ -229,7 +233,7 @@ footer{background:none;padding:10px 0 46px}
       <input id="e" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="e-e">
       <p class="e" id="e-e" role="alert" hidden></p>
       <label for="p">Phone</label>
-      <input id="p" name="phone" type="tel" autocomplete="tel" inputmode="tel" required aria-describedby="p-e" placeholder="Include country code">
+      <input id="p" name="phone" type="tel" autocomplete="tel" inputmode="tel" required aria-describedby="p-e">
       <p class="e" id="p-e" role="alert" hidden></p>
       <div class="hp" aria-hidden="true"><label>Leave blank<input id="hp" name="company_website" tabindex="-1" autocomplete="off"></label></div>
       <p class="e" id="f-e" role="alert" hidden></p>
@@ -265,7 +269,7 @@ footer{background:none;padding:10px 0 46px}
     var first=null,ok=true;
     if(name.length<2){bad('n','n-e','Please enter your name.');ok=false;first=first||'n'}
     if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){bad('e','e-e','Please enter a valid email address.');ok=false;first=first||'e'}
-    if(!/^[+()\d][\d\s().+-]*$/.test(phone)||digits.length<7||digits.length>15){bad('p','p-e','Please enter a valid phone number (7 to 15 digits, country code recommended).');ok=false;first=first||'p'}
+    if(!/^[+()\d][\d\s().+-]*$/.test(phone)||digits.length<7||digits.length>15){bad('p','p-e','Please enter a valid phone number (7 to 15 digits).');ok=false;first=first||'p'}
     if(!ok){$(first).focus();return}
     var b=$('sb');b.disabled=true;b.textContent='Opening...';
     var st={watched:0,unlocked:false};try{var s=JSON.parse(localStorage.getItem(KEY)||'null');if(s)st=s}catch(_){}

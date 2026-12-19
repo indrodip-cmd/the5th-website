@@ -232,13 +232,10 @@ footer{background:none;padding:10px 0 46px}
       <label for="e">Email</label>
       <input id="e" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="e-e">
       <p class="e" id="e-e" role="alert" hidden></p>
-      <label for="p">Phone</label>
-      <input id="p" name="phone" type="tel" autocomplete="tel" inputmode="tel" required aria-describedby="p-e">
-      <p class="e" id="p-e" role="alert" hidden></p>
       <div class="hp" aria-hidden="true"><label>Leave blank<input id="hp" name="company_website" tabindex="-1" autocomplete="off"></label></div>
       <p class="e" id="f-e" role="alert" hidden></p>
       <button class="btn gold big" id="sb" type="submit">Watch the free training</button>
-      <p class="fine">Your name, email and phone are saved so The5th Global Consulting can follow up about this training. We do not sell your details. See our <a href="/privacy">Privacy policy</a>.</p>
+      <p class="fine">Your name and email are saved so The5th Global Consulting can follow up about this training. We do not sell your details. See our <a href="/privacy">Privacy policy</a>.</p>
     </form>
   </div>
 </div>
@@ -252,10 +249,10 @@ footer{background:none;padding:10px 0 46px}
   var KEY='the5th-quantum-v1',$=function(i){return document.getElementById(i)};
   function ev(n,p){try{if(window.gtag)gtag('event',n,p||{})}catch(_){}}
   function show(id,msg){var el=$(id);el.textContent=msg;el.hidden=false}
-  function clear(){['n-e','e-e','p-e','f-e'].forEach(function(i){$(i).hidden=true});['n','e','p'].forEach(function(i){$(i).removeAttribute('aria-invalid')})}
+  function clear(){['n-e','e-e','f-e'].forEach(function(i){$(i).hidden=true});['n','e'].forEach(function(i){$(i).removeAttribute('aria-invalid')})}
   function bad(f,eid,msg){$(f).setAttribute('aria-invalid','true');show(eid,msg)}
   var prev=null;try{prev=JSON.parse(localStorage.getItem(KEY)||'null')}catch(_){}
-  if(prev&&prev.optin){$('n').value=prev.optin.name||'';$('e').value=prev.optin.email||'';$('p').value=prev.optin.phone||''}
+  if(prev&&prev.optin){$('n').value=prev.optin.name||'';$('e').value=prev.optin.email||''}
   var cta=$('cta'),md=$('modal');
   function openM(){md.classList.add('on');$('n').focus();ev('quantum_optin_open')}
   function closeM(){md.classList.remove('on');cta.focus()}
@@ -265,22 +262,21 @@ footer{background:none;padding:10px 0 46px}
     if(x.key==='Tab'&&md.classList.contains('on')){var f=md.querySelectorAll('button,input:not([tabindex="-1"]),a[href]');var fs=[].filter.call(f,function(el){return !el.disabled&&el.offsetParent!==null});var i=fs.indexOf(document.activeElement);if(x.shiftKey&&i<=0){x.preventDefault();fs[fs.length-1].focus()}else if(!x.shiftKey&&i===fs.length-1){x.preventDefault();fs[0].focus()}}});
   $('of').addEventListener('submit',function(ev2){
     ev2.preventDefault();clear();
-    var name=$('n').value.trim().replace(/\s+/g,' '),email=$('e').value.trim(),phone=$('p').value.trim(),digits=phone.replace(/\D/g,'');
+    var name=$('n').value.trim().replace(/\s+/g,' '),email=$('e').value.trim();
     var first=null,ok=true;
     if(name.length<2){bad('n','n-e','Please enter your name.');ok=false;first=first||'n'}
     if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){bad('e','e-e','Please enter a valid email address.');ok=false;first=first||'e'}
-    if(!/^[+()\d][\d\s().+-]*$/.test(phone)||digits.length<7||digits.length>15){bad('p','p-e','Please enter a valid phone number (7 to 15 digits).');ok=false;first=first||'p'}
     if(!ok){$(first).focus();return}
     var b=$('sb');b.disabled=true;b.textContent='Opening...';
     var st={watched:0,unlocked:false};try{var s=JSON.parse(localStorage.getItem(KEY)||'null');if(s)st=s}catch(_){}
-    st.optin={name:name,email:email,phone:phone,at:Date.now()};
+    st.optin={name:name,email:email,at:Date.now()};
     try{localStorage.setItem(KEY,JSON.stringify(st))}catch(_){}
     ev('quantum_optin');
     var vid='';try{vid=localStorage.getItem('a5_vid')||''}catch(_){}
     var go=function(){location.href='/quantum/watch'},done=false,once=function(){if(!done){done=true;go()}};
     setTimeout(once,3000);
     if($('hp').value){once();return}
-    fetch('/api/identify',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:email,name:name,phone:phone,visitor_id:vid})}).then(once,once);
+    fetch('/api/identify',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:email,name:name,visitor_id:vid})}).then(once,once);
   });
 })();
 </script>

@@ -221,8 +221,6 @@ footer a{color:#F4EFF7;margin:0 10px}
 <script>
 (function(){
   var NEED=720; // 12 minutes in seconds
-  var q=new URLSearchParams(location.search), o=parseInt(q.get('qtest'),10);
-  if(o>0&&o<720)NEED=o; // local preview only: ?qtest=5 shortens the timer
   var KEY='the5th-quantum-v1', $=function(i){return document.getElementById(i)};
   var st={watched:0,unlocked:false,email:null};
   try{var s=JSON.parse(localStorage.getItem(KEY)||'null');if(s)st=s}catch(_){}

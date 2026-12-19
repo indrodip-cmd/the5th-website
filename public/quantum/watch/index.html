@@ -20,7 +20,7 @@
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-T45WJY6Q2W');</script>
 <script defer src="/track.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
   --p900:#2E1A35;--p800:#3A2044;--p700:#4B2C57;--gold:#C9A84C;--gold-ink:#7A5F14;
@@ -108,6 +108,26 @@ footer a{color:#F4EFF7;margin:0 10px}
 .card .consent{font-size:13px;margin-top:12px}
 @media (max-width:900px){.gifts{grid-template-columns:repeat(2,1fr)}.terms{grid-template-columns:repeat(2,1fr)}.how{grid-template-columns:1fr}}
 @media (max-width:520px){.terms li:last-child{grid-column:1/-1}.gifts{grid-template-columns:1fr}.audit{padding:40px 18px;border-radius:22px}section{padding:48px 0}}
+/* King Kong style hero, The5th plum/gold palette */
+.hero{background:linear-gradient(180deg,#3A2044 0%,#2E1A35 100%);color:#F4EFF7;padding:30px 0 48px}
+.warn{display:inline-flex;align-items:center;gap:10px;max-width:100%;background:rgba(0,0,0,.45);border:1px solid rgba(255,255,255,.08);color:#fff;border-radius:999px;padding:10px 20px;font:500 clamp(11px,2.4vw,16px)/1.3 var(--sans);letter-spacing:.06em;text-transform:uppercase;margin:0 0 24px}
+.warn .dot{width:12px;height:12px;border-radius:50%;background:#E0364A;flex:none}
+.warn b{color:#FF6B7A}
+.hero h1.kk{font-family:"Anton","Arial Narrow",Impact,sans-serif;font-weight:400;text-transform:uppercase;color:#fff;line-height:1.08;letter-spacing:-.005em;font-size:clamp(30px,5.6vw,68px);max-width:1100px;margin:0 auto 30px;text-wrap:balance;text-shadow:0 2px 14px rgba(0,0,0,.35)}
+.hero h1.kk em{font-style:normal;color:var(--gold);white-space:nowrap}
+.hero h1.kk sup{font-size:.5em;vertical-align:.8em;line-height:0}
+.hero .player{border:0;border-radius:4px;box-shadow:0 20px 60px rgba(0,0,0,.45)}
+.hero .under{color:#CDC1D5}
+.press{margin:40px auto 0;max-width:1000px}
+.plbl{font:700 12px/1.3 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:#CDC1D5;margin:0 0 16px}
+.pmask{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
+.ptrack{display:flex;width:max-content;animation:pslide 40s linear infinite}
+.pset{display:flex;align-items:center;gap:56px;padding-right:56px}
+.pset img{width:auto;max-width:none;opacity:.8;flex:none}
+@keyframes pslide{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.ptrack{animation:none;width:auto;flex-wrap:wrap;justify-content:center}.pset[aria-hidden=true]{display:none}.pset{flex-wrap:wrap;justify-content:center;padding:0}}
+[data-after5]{display:none}
+.show5 [data-after5]{display:block}
 </style>
 </head>
 <body>
@@ -118,9 +138,8 @@ footer a{color:#F4EFF7;margin:0 10px}
 <!-- HOOK + VIDEO -->
 <div class="hero" id="training">
   <div class="wrap">
-    <p class="eyebrow">Step 2: your free 15-minute training</p>
-    <h1>Press play. Stay for 12 minutes to <em>unlock</em> your four free tools.</h1>
-    <p class="lead">Your details are in. Watch below, then book the personal part when you are ready.</p>
+    <p class="warn" role="note"><span class="dot" aria-hidden="true"></span><span><b>Keep this tab open:</b> watch time counts only while it plays</span></p>
+    <h1 class="kk" id="hl">If you're watching this today, you could have your <em>$5,000-a-month plan</em> ready in six weeks</h1>
     <div class="player" id="player">
       <!-- VIDEO PLACEHOLDER: replace #stage contents with the V10.1 embed (see data-video-version). No autoplay with sound. -->
       <div class="stage" id="stage" data-video-version="V10.1">
@@ -137,7 +156,11 @@ footer a{color:#F4EFF7;margin:0 10px}
       </div>
     </div>
     <p class="under">Time counts only while the video plays and this tab is open.</p>
-    <p style="margin:18px 0 0"><a class="btn gold" href="/audit-checkout" data-cta="quantum-watch-audit-top">Book the $29 audit</a></p>
+    <p style="margin:18px 0 0" data-after5><a class="btn gold" href="/audit-checkout" data-cta="quantum-watch-audit-top">Book the $29 audit</a></p>
+    <div class="press" aria-label="Our clients have been featured in">
+      <p class="plbl">Our clients have been featured in</p>
+      <div class="pmask"><div class="ptrack"><div class="pset"><img src="/images/press/forbes.webp" alt="Forbes" style="height:30px" loading="lazy" decoding="async"><img src="/images/press/new-york-times.webp" alt="The New York Times" style="height:24px" loading="lazy" decoding="async"><img src="/images/press/huffpost.webp" alt="HuffPost" style="height:22px" loading="lazy" decoding="async"><img src="/images/press/psychology-today.webp" alt="Psychology Today" style="height:34px" loading="lazy" decoding="async"><img src="/images/press/wall-street-journal.webp" alt="The Wall Street Journal" style="height:20px" loading="lazy" decoding="async"><img src="/images/press/guardian.webp" alt="The Guardian" style="height:38px" loading="lazy" decoding="async"><img src="/images/press/yahoo-finance.webp" alt="Yahoo Finance" style="height:26px" loading="lazy" decoding="async"><img src="/images/press/sydney-morning-herald.webp" alt="The Sydney Morning Herald" style="height:28px" loading="lazy" decoding="async"></div><div class="pset" aria-hidden="true"><img src="/images/press/forbes.webp" alt="" style="height:30px" loading="lazy" decoding="async"><img src="/images/press/new-york-times.webp" alt="" style="height:24px" loading="lazy" decoding="async"><img src="/images/press/huffpost.webp" alt="" style="height:22px" loading="lazy" decoding="async"><img src="/images/press/psychology-today.webp" alt="" style="height:34px" loading="lazy" decoding="async"><img src="/images/press/wall-street-journal.webp" alt="" style="height:20px" loading="lazy" decoding="async"><img src="/images/press/guardian.webp" alt="" style="height:38px" loading="lazy" decoding="async"><img src="/images/press/yahoo-finance.webp" alt="" style="height:26px" loading="lazy" decoding="async"><img src="/images/press/sydney-morning-herald.webp" alt="" style="height:28px" loading="lazy" decoding="async"></div></div></div>
+    </div>
   </div>
 </div>
 
@@ -158,7 +181,7 @@ footer a{color:#F4EFF7;margin:0 10px}
 </section>
 
 <!-- AUDIT (about 40% of page weight) -->
-<section aria-labelledby="a-h" id="audit">
+<section aria-labelledby="a-h" id="audit" data-after5>
   <div class="wrap">
     <div class="audit">
       <p class="eyebrow">The personal part</p>
@@ -209,6 +232,16 @@ footer a{color:#F4EFF7;margin:0 10px}
 <script>
 (function(){
   var NEED=720; // 12 minutes in seconds
+  var AUDIT_AT=300; // audit offer shows after 5 minutes of watching
+  // Dynamic headline dates: today and six weeks out, in the visitor's own time zone.
+  (function(){
+    var M=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+    function ord(n){var v=n%100;return (v>=11&&v<=13)?'th':(['th','st','nd','rd'][n%10]||'th')}
+    function d(x){return M[x.getMonth()]+' '+x.getDate()+'<sup>'+ord(x.getDate())+'</sup>'}
+    var t=new Date(),e=new Date(t.getFullYear(),t.getMonth(),t.getDate()+42);
+    var h=document.getElementById('hl');
+    if(h)h.innerHTML="If you're watching this on "+d(t)+", you could have your <em>$5,000-a-month plan</em> ready by "+d(e);
+  })();
   var KEY='the5th-quantum-v1',$=function(i){return document.getElementById(i)};
   var st={watched:0,unlocked:false};
   try{var s=JSON.parse(localStorage.getItem(KEY)||'null');if(s)st=s}catch(_){}
@@ -223,13 +256,14 @@ footer a{color:#F4EFF7;margin:0 10px}
     $('mtFill').style.width=(w/NEED*100)+'%';
     $('mtBar').setAttribute('aria-valuenow',Math.floor(w));
     $('mtLabel').textContent=st.unlocked?'Unlocked: your four free tools are ready':'Watch 12 minutes to unlock your four free tools';
+    document.body.classList.toggle('show5',st.watched>=AUDIT_AT);
     document.querySelectorAll('.gift').forEach(function(g){g.classList.toggle('open',!!st.unlocked);g.querySelector('.st').textContent=st.unlocked?'Unlocked':'Locked'})
   }
   function openModal(){$('modal').classList.add('on');$('uo').focus();ev('quantum_popup_shown')}
   function closeModal(){$('modal').classList.remove('on')}
   var playing=false;
   // For the real embed, call window.quantumWatch.tick(seconds) from the player's timeupdate event.
-  window.quantumWatch={tick:function(sec){if(st.unlocked)return;st.watched+=sec;if(st.watched>=NEED){st.unlocked=true;ev('quantum_unlocked');save();render();openModal()}else{render();if(Math.floor(st.watched)%5===0)save()}}};
+  window.quantumWatch={tick:function(sec){if(st.unlocked)return;st.watched+=sec;if(st.watched>=AUDIT_AT&&st.watched-sec<AUDIT_AT)ev('quantum_audit_shown');if(st.watched>=NEED){st.unlocked=true;ev('quantum_unlocked');save();render();openModal()}else{render();if(Math.floor(st.watched)%5===0)save()}}};
   setInterval(function(){if(playing&&!document.hidden&&!st.unlocked)window.quantumWatch.tick(1)},1000);
   $('play').addEventListener('click',function(){playing=!playing;this.setAttribute('aria-pressed',playing);this.innerHTML=playing?'&#10074;&#10074;':'&#9654;';this.setAttribute('aria-label',playing?'Pause the training':'Play the training');if(playing)ev('quantum_play')});
   $('ul').addEventListener('click',closeModal);$('uo').addEventListener('click',closeModal);

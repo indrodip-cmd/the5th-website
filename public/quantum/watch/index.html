@@ -78,7 +78,7 @@ h2.sec{font-size:clamp(30px,5vw,48px);text-align:center;margin-bottom:12px}
 .gift.open a.dl{display:inline-block;margin-left:10px}
 .audit{background:linear-gradient(160deg,var(--p900),var(--p700));color:#F4EFF7;border-radius:28px;padding:56px 28px;text-align:center;box-shadow:0 22px 60px rgba(46,26,53,.3)}
 .audit .eyebrow{color:var(--gold)}
-.audit h2{font-size:clamp(34px,6vw,60px);color:#fff;max-width:18ch;margin:0 auto 16px}
+.audit h2{font-size:clamp(34px,6vw,60px);color:#fff;max-width:24ch;margin:0 auto 16px}
 .audit .lede{max-width:58ch;margin:0 auto 26px;font-size:19px;color:#E6DCEC}
 .terms{list-style:none;padding:0;margin:0 auto 28px;display:grid;grid-template-columns:repeat(5,1fr);gap:12px;max-width:900px}
 .terms li{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:16px 10px}
@@ -126,6 +126,26 @@ footer a{color:#F4EFF7;margin:0 10px}
 .pset img{width:auto;max-width:none;opacity:.8;flex:none}
 @keyframes pslide{to{transform:translateX(-50%)}}
 @media (prefers-reduced-motion:reduce){.ptrack{animation:none;width:auto;flex-wrap:wrap;justify-content:center}.pset[aria-hidden=true]{display:none}.pset{flex-wrap:wrap;justify-content:center;padding:0}}
+.card.ac{max-width:560px;position:relative}
+.card.ac .x{position:absolute;top:8px;right:10px;width:44px;height:44px;border:0;background:none;font-size:30px;line-height:1;color:var(--p700);cursor:pointer;border-radius:50%}
+.card.ac .eyebrow{margin-bottom:8px}
+.card.ac h2{font-size:30px;padding-right:30px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 14px}
+.chips span{background:var(--rose);color:var(--p700);border-radius:999px;padding:6px 12px;font:700 13px/1.2 var(--sans)}
+.ticks{list-style:none;padding:0;margin:0 0 6px}
+.ticks li{position:relative;padding:4px 0 4px 26px;font-size:15.5px;color:var(--ink)}
+.ticks li::before{content:"\2713";position:absolute;left:0;top:4px;color:var(--gold-ink);font-weight:700}
+.card.ac .btn{width:100%;font-size:17px}
+.card.ac .micro{font-size:13px;margin:12px 0 0}
+.audit .lbl{font:700 12px/1.3 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin:34px 0 14px}
+.steps,.gets{list-style:none;padding:0;margin:0 auto;display:grid;gap:12px;max-width:900px;text-align:left}
+.steps{grid-template-columns:repeat(auto-fit,minmax(160px,1fr))}
+.gets{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.steps li,.gets li{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-radius:14px;padding:16px;font-size:14.5px;color:#E6DCEC}
+.steps b,.gets b{display:block;color:#fff;font:700 18px/1.2 var(--serif);margin-bottom:6px}
+.steps i{display:block;font:700 12px/1 var(--sans);font-style:normal;color:var(--gold);letter-spacing:.12em;margin-bottom:8px}
+.audit .cta{margin-top:30px}
+.audit .note2{max-width:62ch;margin:14px auto 0;font-size:14px;color:#CDC1D5}
 [data-after5]{display:none}
 .show5 [data-after5]{display:block}
 </style>
@@ -184,18 +204,33 @@ footer a{color:#F4EFF7;margin:0 10px}
 <section aria-labelledby="a-h" id="audit" data-after5>
   <div class="wrap">
     <div class="audit">
-      <p class="eyebrow">The personal part</p>
-      <h2 id="a-h">The $29 audit. 40% of it done personally.</h2>
-      <p class="lede">A video cannot see your exact offer, price, words and numbers. In one session, Indrodip looks at your ledger and your one step up with fresh eyes and writes you a plan.</p>
+      <p class="eyebrow">The personal part: your 60-minute business audit</p>
+      <h2 id="a-h">Before you spend another dollar on your business, let&rsquo;s take a look.</h2>
+      <p class="lede">A video cannot see your exact offer, price, buyer and numbers. Every audit is run personally by founder Indrodip Ghosh and director Manisha Satpute, together on your call. Never a sales rep, never a junior coach.</p>
       <ul class="terms" aria-label="Audit terms">
-        <li><b>$29</b><span>One session</span></li>
-        <li><b>60 min</b><span>One-to-one with Indrodip</span></li>
-        <li><b>48 hours</b><span>Written plan delivered</span></li>
-        <li><b>7 days</b><span>Ask for a refund within 7 days</span></li>
-        <li><b>30 days</b><span>Join within 30 days and your $29 is credited</span></li>
+        <li><b>$29</b><span>One-time, no subscription</span></li>
+        <li><b>60 min</b><span>1-on-1 Zoom with Indrodip and Manisha</span></li>
+        <li><b>48 hours</b><span>Your audit PDF and roadmap delivered</span></li>
+        <li><b>7 days</b><span>Full refund if it was not worth $29 to you</span></li>
+        <li><b>14 days</b><span>$29 credited if you book a program</span></li>
       </ul>
-      <a class="btn gold" href="/audit-checkout" data-cta="quantum-audit">Book the $29 audit</a>
-      <p class="fine">Book only if you are ready to do the work. If not, use the four tools first. See the <a href="/refund">refund policy</a>.</p>
+      <p class="lbl">What happens in the hour</p>
+      <ol class="steps">
+        <li><i>01</i><b>Understand your business</b>What is actually happening right now, no assumptions from a past program.</li>
+        <li><i>02</i><b>Review your offer and positioning</b>How you describe what you do, your pricing, and where buyers drop off.</li>
+        <li><i>03</i><b>Identify your ideal buyer</b>One buyer, one expensive problem, specific enough to build an offer around.</li>
+        <li><i>04</i><b>Find your biggest bottleneck</b>Positioning, offer, leads, sales or conversion: the one thing in the way.</li>
+        <li><i>05</i><b>Build your action plan</b>What to fix first, second and third, so you leave with a next step.</li>
+      </ol>
+      <p class="lbl">What you receive</p>
+      <ul class="gets">
+        <li><b>Personalized audit PDF</b>Your position, offer, ideal buyer, biggest bottleneck and a priority action plan.</li>
+        <li><b>100-day roadmap</b>What to fix first, what to stop doing and your next milestones.</li>
+        <li><b>Private call recording</b>The full session to revisit, if you consent to recording.</li>
+        <li><b>AI implementation toolkit</b>ChatGPT and Claude prompts to carry out your recommendations.</li>
+      </ul>
+      <div class="cta"><a class="btn gold" href="/audit-checkout" data-cta="quantum-audit">Book my 60-minute business audit: $29</a></div>
+      <p class="fine">Camera optional; audio-only is fine, or ask for a written-only audit at the same price. $29 covers the session and the items above, not 100 days of coaching. See the <a href="/refund">refund policy</a>.</p>
     </div>
     <div class="how" style="margin-top:28px">
       <div><b>1. Watch</b>Fifteen minutes. Unlock the four tools after twelve.</div>
@@ -219,6 +254,26 @@ footer a{color:#F4EFF7;margin:0 10px}
   <img src="/free-gift/the5th-global-consulting-logo-reversed.svg" alt="The5th Global Consulting" width="150" height="73">
   <p><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/refund">Refund</a><a href="/disclaimer">Disclaimer</a></p>
 </div></footer>
+
+<!-- AUDIT POPUP: shows once, after 5 minutes of watching -->
+<div class="modal" id="amodal" role="dialog" aria-modal="true" aria-labelledby="am-h">
+  <div class="card ac">
+    <button class="x" id="ax" type="button" aria-label="Close">&times;</button>
+    <p class="eyebrow">Ready for the personal part?</p>
+    <h2 id="am-h">Your 60-minute business audit, $29</h2>
+    <div class="chips"><span>1-on-1 Zoom</span><span>60 minutes</span><span>Refundable within 7 days</span></div>
+    <p>Indrodip Ghosh and Manisha Satpute look at your actual business with you and find the one bottleneck to fix first.</p>
+    <ul class="ticks">
+      <li>A private 60-minute session with Indrodip and Manisha</li>
+      <li>Your personalized audit PDF within 48 hours</li>
+      <li>Your personalized 100-day roadmap</li>
+      <li>Your call recording, if you consent</li>
+      <li>An AI implementation toolkit</li>
+    </ul>
+    <div class="actions"><a class="btn gold" href="/audit-checkout" data-cta="quantum-audit-popup">Book my audit: $29</a></div>
+    <p class="micro">$29 USD, one-time. Full refund within 7 days if it was not worth it to you; you keep the written plan. Credited toward any program if you book within 14 days. <button class="later" id="al" type="button">Keep watching</button></p>
+  </div>
+</div>
 
 <!-- UNLOCK POPUP -->
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="m-h">
@@ -261,13 +316,17 @@ footer a{color:#F4EFF7;margin:0 10px}
   }
   function openModal(){$('modal').classList.add('on');$('uo').focus();ev('quantum_popup_shown')}
   function closeModal(){$('modal').classList.remove('on')}
+  function openAudit(){$('amodal').classList.add('on');$('ax').focus();ev('quantum_audit_shown')}
+  function closeAudit(){$('amodal').classList.remove('on');ev('quantum_audit_popup_closed')}
   var playing=false;
   // For the real embed, call window.quantumWatch.tick(seconds) from the player's timeupdate event.
-  window.quantumWatch={tick:function(sec){if(st.unlocked)return;st.watched+=sec;if(st.watched>=AUDIT_AT&&st.watched-sec<AUDIT_AT)ev('quantum_audit_shown');if(st.watched>=NEED){st.unlocked=true;ev('quantum_unlocked');save();render();openModal()}else{render();if(Math.floor(st.watched)%5===0)save()}}};
+  window.quantumWatch={tick:function(sec){if(st.unlocked)return;st.watched+=sec;if(st.watched>=AUDIT_AT&&!st.auditPopup){st.auditPopup=true;save();openAudit()}if(st.watched>=NEED){st.unlocked=true;ev('quantum_unlocked');save();render();openModal()}else{render();if(Math.floor(st.watched)%5===0)save()}}};
   setInterval(function(){if(playing&&!document.hidden&&!st.unlocked)window.quantumWatch.tick(1)},1000);
   $('play').addEventListener('click',function(){playing=!playing;this.setAttribute('aria-pressed',playing);this.innerHTML=playing?'&#10074;&#10074;':'&#9654;';this.setAttribute('aria-label',playing?'Pause the training':'Play the training');if(playing)ev('quantum_play')});
   $('ul').addEventListener('click',closeModal);$('uo').addEventListener('click',closeModal);
-  addEventListener('keydown',function(e){if(e.key==='Escape')closeModal()});
+  $('ax').addEventListener('click',closeAudit);$('al').addEventListener('click',closeAudit);
+  $('amodal').addEventListener('click',function(e){if(e.target===this)closeAudit()});
+  addEventListener('keydown',function(e){if(e.key==='Escape'){closeModal();if($('amodal').classList.contains('on'))closeAudit()}});
   document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('[data-cta]');if(a)ev('quantum_cta',{cta:a.getAttribute('data-cta')})});
   render();
 })();

@@ -95,8 +95,6 @@ footer{background:var(--p900);color:#CDC1D5;text-align:center;padding:36px 0;fon
 footer img{margin:0 auto 14px}
 footer a{color:#F4EFF7;margin:0 10px}
 /* popup */
-.modal{position:fixed;inset:0;background:rgba(46,26,53,.6);display:none;align-items:center;justify-content:center;padding:16px;z-index:50}
-.modal.on{display:flex}
 .card{background:#fff;border-radius:20px;max-width:460px;width:100%;padding:30px 24px;box-shadow:0 24px 70px rgba(0,0,0,.35);max-height:92vh;overflow:auto}
 .card h2{font-size:32px;margin-bottom:8px}
 .card p{color:var(--muted);font-size:16px}
@@ -148,6 +146,14 @@ footer a{color:#F4EFF7;margin:0 10px}
 .audit .note2{max-width:62ch;margin:14px auto 0;font-size:14px;color:#CDC1D5}
 [data-after5]{display:none}
 .show5 [data-after5]{display:block}
+[data-after12]{display:none}
+.show12 [data-after12]{display:inline-flex}
+.unlockbar{flex-wrap:wrap;gap:12px;justify-content:center;margin:18px 0 0}
+.unlockbar .btn{min-height:56px;font-size:17px;padding:14px 30px}
+.unlockbar .btn.lite{background:#fff;border-color:#fff;color:var(--p900)}
+.unlockbar .btn.lite:hover{background:var(--rose)}
+.show5 .unlockbar[data-after5]{display:flex}
+.hero .bnote{margin:12px auto 0;font-size:14px;color:#CDC1D5;max-width:60ch}
 </style>
 </head>
 <body>
@@ -176,7 +182,11 @@ footer a{color:#F4EFF7;margin:0 10px}
       </div>
     </div>
     <p class="under">Time counts only while the video plays and this tab is open.</p>
-    <p style="margin:18px 0 0" data-after5><a class="btn gold" href="/audit-checkout" data-cta="quantum-watch-audit-top">Book the $29 audit</a></p>
+    <div class="unlockbar" data-after5>
+      <a class="btn gold" href="/audit-checkout" data-cta="quantum-watch-audit-top">Book your 60-minute audit: $29</a>
+      <a class="btn lite" href="/free-gift" data-after12 data-cta="quantum-watch-gifts">Download your free gifts</a>
+    </div>
+    <p class="bnote" data-after5>$29, refundable within 7 days. <a href="#audit" style="color:#F4EFF7">See what the audit includes</a>.</p>
     <div class="press" aria-label="Our clients have been featured in">
       <p class="plbl">Our clients have been featured in</p>
       <div class="pmask"><div class="ptrack"><div class="pset"><img src="/images/press/forbes.webp" alt="Forbes" style="height:30px" loading="lazy" decoding="async"><img src="/images/press/new-york-times.webp" alt="The New York Times" style="height:24px" loading="lazy" decoding="async"><img src="/images/press/huffpost.webp" alt="HuffPost" style="height:22px" loading="lazy" decoding="async"><img src="/images/press/psychology-today.webp" alt="Psychology Today" style="height:34px" loading="lazy" decoding="async"><img src="/images/press/wall-street-journal.webp" alt="The Wall Street Journal" style="height:20px" loading="lazy" decoding="async"><img src="/images/press/guardian.webp" alt="The Guardian" style="height:38px" loading="lazy" decoding="async"><img src="/images/press/yahoo-finance.webp" alt="Yahoo Finance" style="height:26px" loading="lazy" decoding="async"><img src="/images/press/sydney-morning-herald.webp" alt="The Sydney Morning Herald" style="height:28px" loading="lazy" decoding="async"></div><div class="pset" aria-hidden="true"><img src="/images/press/forbes.webp" alt="" style="height:30px" loading="lazy" decoding="async"><img src="/images/press/new-york-times.webp" alt="" style="height:24px" loading="lazy" decoding="async"><img src="/images/press/huffpost.webp" alt="" style="height:22px" loading="lazy" decoding="async"><img src="/images/press/psychology-today.webp" alt="" style="height:34px" loading="lazy" decoding="async"><img src="/images/press/wall-street-journal.webp" alt="" style="height:20px" loading="lazy" decoding="async"><img src="/images/press/guardian.webp" alt="" style="height:38px" loading="lazy" decoding="async"><img src="/images/press/yahoo-finance.webp" alt="" style="height:26px" loading="lazy" decoding="async"><img src="/images/press/sydney-morning-herald.webp" alt="" style="height:28px" loading="lazy" decoding="async"></div></div></div>
@@ -206,10 +216,10 @@ footer a{color:#F4EFF7;margin:0 10px}
     <div class="audit">
       <p class="eyebrow">The personal part: your 60-minute business audit</p>
       <h2 id="a-h">Before you spend another dollar on your business, let&rsquo;s take a look.</h2>
-      <p class="lede">A video cannot see your exact offer, price, buyer and numbers. Every audit is run personally by founder Indrodip Ghosh and director Manisha Satpute, together on your call. Never a sales rep, never a junior coach.</p>
+      <p class="lede">A video cannot see your exact offer, price, buyer and numbers. Every audit is run personally by founder Indrodip Ghosh on your call. Never a sales rep, never a junior coach.</p>
       <ul class="terms" aria-label="Audit terms">
         <li><b>$29</b><span>One-time, no subscription</span></li>
-        <li><b>60 min</b><span>1-on-1 Zoom with Indrodip and Manisha</span></li>
+        <li><b>60 min</b><span>1-on-1 Zoom with Indrodip</span></li>
         <li><b>48 hours</b><span>Your audit PDF and roadmap delivered</span></li>
         <li><b>7 days</b><span>Full refund if it was not worth $29 to you</span></li>
         <li><b>14 days</b><span>$29 credited if you book a program</span></li>
@@ -255,35 +265,6 @@ footer a{color:#F4EFF7;margin:0 10px}
   <p><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/refund">Refund</a><a href="/disclaimer">Disclaimer</a></p>
 </div></footer>
 
-<!-- AUDIT POPUP: shows once, after 5 minutes of watching -->
-<div class="modal" id="amodal" role="dialog" aria-modal="true" aria-labelledby="am-h">
-  <div class="card ac">
-    <button class="x" id="ax" type="button" aria-label="Close">&times;</button>
-    <p class="eyebrow">Ready for the personal part?</p>
-    <h2 id="am-h">Your 60-minute business audit, $29</h2>
-    <div class="chips"><span>1-on-1 Zoom</span><span>60 minutes</span><span>Refundable within 7 days</span></div>
-    <p>Indrodip Ghosh and Manisha Satpute look at your actual business with you and find the one bottleneck to fix first.</p>
-    <ul class="ticks">
-      <li>A private 60-minute session with Indrodip and Manisha</li>
-      <li>Your personalized audit PDF within 48 hours</li>
-      <li>Your personalized 100-day roadmap</li>
-      <li>Your call recording, if you consent</li>
-      <li>An AI implementation toolkit</li>
-    </ul>
-    <div class="actions"><a class="btn gold" href="/audit-checkout" data-cta="quantum-audit-popup">Book my audit: $29</a></div>
-    <p class="micro">$29 USD, one-time. Full refund within 7 days if it was not worth it to you; you keep the written plan. Credited toward any program if you book within 14 days. <button class="later" id="al" type="button">Keep watching</button></p>
-  </div>
-</div>
-
-<!-- UNLOCK POPUP -->
-<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="m-h">
-  <div class="card">
-    <h2 id="m-h">Your four free tools are unlocked</h2>
-    <p>Thank you for watching. The Effort Map, Four Locks Scorecard, Exact Words Card and 30-Day Planner are open below the video.</p>
-    <div class="actions"><a class="btn gold" href="#g-h" id="uo">See my tools</a><button class="later" id="ul" type="button">Close</button></div>
-  </div>
-</div>
-
 <script>
 (function(){
   var NEED=720; // 12 minutes in seconds
@@ -312,21 +293,14 @@ footer a{color:#F4EFF7;margin:0 10px}
     $('mtBar').setAttribute('aria-valuenow',Math.floor(w));
     $('mtLabel').textContent=st.unlocked?'Unlocked: your four free tools are ready':'Watch 12 minutes to unlock your four free tools';
     document.body.classList.toggle('show5',st.watched>=AUDIT_AT);
+    document.body.classList.toggle('show12',!!st.unlocked);
     document.querySelectorAll('.gift').forEach(function(g){g.classList.toggle('open',!!st.unlocked);g.querySelector('.st').textContent=st.unlocked?'Unlocked':'Locked'})
   }
-  function openModal(){$('modal').classList.add('on');$('uo').focus();ev('quantum_popup_shown')}
-  function closeModal(){$('modal').classList.remove('on')}
-  function openAudit(){$('amodal').classList.add('on');$('ax').focus();ev('quantum_audit_shown')}
-  function closeAudit(){$('amodal').classList.remove('on');ev('quantum_audit_popup_closed')}
   var playing=false;
   // For the real embed, call window.quantumWatch.tick(seconds) from the player's timeupdate event.
-  window.quantumWatch={tick:function(sec){if(st.unlocked)return;st.watched+=sec;if(st.watched>=AUDIT_AT&&!st.auditPopup){st.auditPopup=true;save();openAudit()}if(st.watched>=NEED){st.unlocked=true;ev('quantum_unlocked');save();render();openModal()}else{render();if(Math.floor(st.watched)%5===0)save()}}};
+  window.quantumWatch={tick:function(sec){if(st.unlocked)return;st.watched+=sec;if(st.watched>=AUDIT_AT&&!st.auditShown){st.auditShown=true;save();ev('quantum_audit_shown')}if(st.watched>=NEED){st.unlocked=true;ev('quantum_unlocked');save();render()}else{render();if(Math.floor(st.watched)%5===0)save()}}};
   setInterval(function(){if(playing&&!document.hidden&&!st.unlocked)window.quantumWatch.tick(1)},1000);
   $('play').addEventListener('click',function(){playing=!playing;this.setAttribute('aria-pressed',playing);this.innerHTML=playing?'&#10074;&#10074;':'&#9654;';this.setAttribute('aria-label',playing?'Pause the training':'Play the training');if(playing)ev('quantum_play')});
-  $('ul').addEventListener('click',closeModal);$('uo').addEventListener('click',closeModal);
-  $('ax').addEventListener('click',closeAudit);$('al').addEventListener('click',closeAudit);
-  $('amodal').addEventListener('click',function(e){if(e.target===this)closeAudit()});
-  addEventListener('keydown',function(e){if(e.key==='Escape'){closeModal();if($('amodal').classList.contains('on'))closeAudit()}});
   document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('[data-cta]');if(a)ev('quantum_cta',{cta:a.getAttribute('data-cta')})});
   render();
 })();

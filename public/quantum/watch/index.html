@@ -143,6 +143,14 @@ footer a{color:#F4EFF7;margin:0 10px}
 .steps b,.gets b{display:block;color:#fff;font:700 18px/1.2 var(--serif);margin-bottom:6px}
 .steps i{display:block;font:700 12px/1 var(--sans);font-style:normal;color:var(--gold);letter-spacing:.12em;margin-bottom:8px}
 .audit .cta{margin-top:30px}
+.price{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;max-width:760px;margin:0 auto;text-align:center}
+.pc{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.18);border-radius:18px;padding:24px 18px}
+.pc.hot{border:2px solid var(--gold)}
+.pn{font:700 12px/1.3 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin:0 0 8px}
+.pp{font:800 clamp(38px,6vw,52px)/1 var(--serif);color:#fff;margin:0 0 10px}
+.pd{font-size:15px;color:#E6DCEC;margin:0 0 14px}
+.pg{margin:0;font-size:15px;color:var(--gold)}
+@media (max-width:640px){.price{grid-template-columns:1fr}}
 .guar{max-width:640px;margin:34px auto 0;padding:18px 22px;border:2px solid var(--gold);border-radius:14px;background:rgba(255,255,255,.07);font-size:18px;color:#F4EFF7}
 .guar strong{display:block;font:800 clamp(24px,4vw,34px)/1.15 var(--serif);color:var(--gold);margin-bottom:6px}
 .audit .note2{max-width:62ch;margin:14px auto 0;font-size:14px;color:#CDC1D5}
@@ -207,7 +215,7 @@ footer a{color:#F4EFF7;margin:0 10px}
       <ul class="terms" aria-label="The offer">
         <li><b>1:1</b><span>Coaching with Indrodip</span></li>
         <li><b>Set up for you</b><span>We build the system together</span></li>
-        <li><b>90 days</b><span>Focused, guided work</span></li>
+        <li><b>Up to 90 days</b><span>Focused, guided work</span></li>
         <li><b>Weekly</b><span>A check-in every week</span></li>
       </ul>
 
@@ -239,7 +247,23 @@ footer a{color:#F4EFF7;margin:0 10px}
         <li><i>04</i><b>You run it</b>You finish with a system you understand and can keep running.</li>
       </ol>
 
-      <div class="guar"><strong>100% money-back guarantee.</strong> If I fail to deliver the commitments we agree on the call, you get your money back.</div>
+      <p class="lbl">Pricing</p>
+      <p class="note2" style="margin:0 auto 18px">Your investment is between $995 and $3,000, depending on your level. We confirm which fits you on the call.</p>
+      <div class="price">
+        <div class="pc">
+          <p class="pn">Foundation</p>
+          <p class="pp">$995</p>
+          <p class="pd">For people earlier in the journey who need their offer, numbers and first AI setup in place.</p>
+          <p class="pg"><strong>100% money-back guarantee</strong></p>
+        </div>
+        <div class="pc hot">
+          <p class="pn">Full 1:1 setup</p>
+          <p class="pp">$3,000</p>
+          <p class="pd">For people ready for the whole system built with me over 90 days, with weekly 1:1 check-ins.</p>
+          <p class="pg"><strong>100% money-back guarantee</strong></p>
+        </div>
+      </div>
+      <div class="guar"><strong>100% money-back guarantee on both.</strong> If I fail to deliver the commitments we agree on the call, you get your money back.</div>
 
       <div class="cta"><a class="btn gold" id="offer-cta" href="https://cal.com/indrodip-ghosh-ut1vxh/1-1-consultation" data-cta="quantum-offer">Book your 1:1 call</a></div>
       <p class="fine">The guarantee covers my delivery of the agreed commitments. It is not a guarantee of income or results, which vary and depend on your effort. $5,000/month is a target to work toward, not an expected result. See the <a href="/disclaimer">earnings disclaimer</a>.</p>

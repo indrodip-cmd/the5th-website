@@ -1413,6 +1413,32 @@ html body .globalNav .gn__logo-img{height:60px}
 .bbWork__p img{width:100%;height:100%;object-fit:cover;display:block;filter:grayscale(1) contrast(1.05);mix-blend-mode:multiply}
 .bbWork__c:nth-child(1) .bbWork__p{background:#CFC6F0}.bbWork__c:nth-child(2) .bbWork__p{background:#EAF6B5}.bbWork__c:nth-child(3) .bbWork__p{background:#FD7D52}
 .bbWork__n{z-index:3}
+/* v4: bigger diagnostic boxes, faster scrolls */
+@keyframes bbRoll{0%,4%{transform:translateY(0)}96%,100%{transform:translateY(calc(-100% + 560px))}}
+.bbScr__in{animation:bbRoll 6s linear infinite alternate!important;padding:30px 28px 40px}
+.bbScr small{font-size:.78rem}.bbScr h4{font-size:2.5rem}.bbScr__m{font-size:1.05rem}
+.bbScr__s{grid-template-columns:44px 1fr;padding:16px;margin-bottom:14px}.bbScr__s i{width:44px;height:44px;font-size:1.5rem;line-height:40px}
+.bbScr__s b{font-size:1.65rem}.bbScr__s span{font-size:.95rem}.bbScr__bar{height:16px;margin:14px 0}
+.bbScr__btn{font-size:.8rem;padding:14px 24px}
+.bbMq__t{animation-duration:16s!important;-webkit-animation-duration:16s!important}
+.bbMq--b .bbMq__t{animation-duration:22s!important;-webkit-animation-duration:22s!important}
+@media(min-width:861px){
+ .bbNews{max-width:1340px;grid-template-columns:150px 1.05fr 1.3fr;min-height:620px;margin-top:-190px}
+ .bbNews__dev{width:400px;aspect-ratio:3/4.4;margin-left:-80px;border-width:10px;border-radius:32px}
+ .bbNews__f{padding:48px 56px}
+ .bbNews__f h2{font-size:clamp(2.8rem,4.4vw,4.2rem)}
+ .bbNews__f p{font-size:1.25rem;line-height:1.5}
+ .bbNews__f form{gap:14px;margin-top:26px}
+ .bbNews__f input{font-size:1.2rem;padding:26px 30px;flex:1 1 200px}
+ .bbNews__f .bbBtn{font-size:1rem;padding:26px 40px;flex:1 1 100%}
+}
+@media(max-width:860px){
+ .bbNews__f input{font-size:1.15rem;padding:22px 24px;flex:1 1 100%}
+ .bbNews__f .bbBtn{font-size:.95rem;padding:22px 28px;width:100%}
+ .bbNews__f p{font-size:1.1rem}
+ .bbScr__in{animation-duration:6s!important}
+}
+
 .bbWork__c:nth-child(3) .bbWork__p{background:#F8F2ED;display:flex;align-items:center}.bbWork__c:nth-child(3) .bbWork__p img{filter:none;mix-blend-mode:normal;height:auto;object-fit:contain}
 .bbWork__c:nth-child(2) .bbWork__p img{object-position:50% 35%}
 .bbBadge{display:none!important}

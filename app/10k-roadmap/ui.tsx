@@ -332,6 +332,11 @@ export function LegalNote({ copyright }: { copyright?: string } = {}) {
 export function StepLegal() {
   return (
     <footer style={{ borderTop: `1px solid ${T.line}`, background: T.surface, padding: '26px 22px 34px', marginTop: 40 }}>
+      <nav aria-label="The5th site" style={{ maxWidth: 860, margin: '0 auto 16px', display: 'flex', flexWrap: 'wrap', gap: '8px 20px', fontSize: 13.5, fontWeight: 600 }}>
+        {[['Home', '/'], ['About', '/about'], ['Client results', '/results'], ['Programs', '/programs'], ['Free quiz', '/quiz'], ['Privacy', '/privacy'], ['Terms', '/terms'], ['Refund policy', '/refund']].map(([l, h]) => (
+          <a key={h} href={h} style={{ color: 'inherit', textDecoration: 'underline', textUnderlineOffset: 3 }}>{l}</a>
+        ))}
+      </nav>
       <div style={{ maxWidth: 860, margin: '0 auto' }}><LegalNote /></div>
     </footer>
   )

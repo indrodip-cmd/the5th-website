@@ -1297,6 +1297,110 @@ html body .gn__nav a::before{display:none}
 .footer-col h4{color:#fff!important;letter-spacing:.16em!important;font-size:.62rem!important}
 .footer-col ul a{font-size:.66rem!important;letter-spacing:.14em;text-transform:uppercase;color:#fff!important}
 .footer-col ul a:hover{color:#FD7D52!important}
+
+/* animated tablet */
+@keyframes bbRoll{0%,8%{transform:translateY(0)}92%,100%{transform:translateY(calc(-100% + 420px))}}
+.bbScr{height:100%;overflow:hidden;background:#fff}
+.bbScr__in{padding:22px 20px 30px;animation:bbRoll 16s ease-in-out infinite alternate;color:#0A0A0A}
+.bbScr small{font:800 .6rem 'Instrument Sans';letter-spacing:.14em;color:#0A0A0A}
+.bbScr h4{font:400 1.9rem/1.05 'Instrument Serif',serif;margin:10px 0 8px}
+.bbScr__m{font-size:.8rem;line-height:1.45;margin:0 0 14px}
+.bbScr__s{display:grid;grid-template-columns:34px 1fr;column-gap:10px;background:#F8F2ED;border-radius:10px;padding:12px;margin-bottom:10px}
+.bbScr__s i{grid-row:1/3;width:34px;height:34px;border-radius:50%;background:#FD7D52;border:2px solid #0A0A0A;font:400 1.2rem/30px 'Instrument Serif',serif;text-align:center;font-style:normal}
+.bbScr__s b{font:400 1.25rem/1.1 'Instrument Serif',serif}
+.bbScr__s span{font-size:.72rem;line-height:1.35}
+.bbScr__bar{height:12px;background:#E9E4FA;border-radius:6px;margin:10px 0;overflow:hidden}
+.bbScr__bar u{display:block;height:100%;background:#FD7D52}
+.bbScr__btn{display:inline-block;margin-top:14px;padding:11px 18px;border-radius:999px;background:#FD7D52;border:2px solid #0A0A0A;font:800 .62rem 'Instrument Sans';letter-spacing:.12em;text-transform:uppercase}
+@media(prefers-reduced-motion:reduce){.bbScr__in{animation:none}}
+/* podcast + instagram */
+.bbPod{background:var(--bb-cream);padding:90px 0}
+.bbPod__g{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.bbPod h2{font-size:clamp(3rem,6vw,5.4rem);line-height:.92;margin:18px 0 26px}
+.bbPod p{font-size:1.15rem;line-height:1.55;max-width:34ch;margin:0 0 24px}
+.bbPod img{width:100%;border-radius:4px;filter:grayscale(.2)}
+.bbIg{background:var(--bb-cream);padding:90px 0 80px;text-align:center}
+.bbIg h2{font-size:clamp(2.6rem,5.2vw,4.6rem);line-height:.98;max-width:13em;margin:22px auto 56px}
+.bbIg__g{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;max-width:1180px;margin:0 auto}
+.bbIg__g a{position:relative;display:block;aspect-ratio:3/4;overflow:hidden;background:#ddd}
+.bbIg__g img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.bbIg__g a:hover img{transform:scale(1.06)}
+.bbIg__g a::after{content:"";position:absolute;left:50%;top:50%;width:62px;height:62px;margin:-31px 0 0 -31px;border-radius:50%;background:#FD7D52 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23fff' d='M9 6l10 6-10 6z'/%3E%3C/svg%3E") center/50% no-repeat}
+.bbIg p{margin-top:40px;font:800 .85rem 'Instrument Sans';letter-spacing:.14em;text-transform:uppercase}
+.bbIg p a{color:#FD7D52;text-decoration:underline;text-underline-offset:4px;color:#0A0A0A}
+@media(max-width:860px){.bbPod__g{grid-template-columns:1fr}.bbIg__g{grid-template-columns:1fr 1fr}}
+.bbSoc{display:flex;gap:18px;margin-top:22px}.bbSoc a{width:42px;height:42px;display:flex;align-items:center;justify-content:center;border:1.5px solid #fff;border-radius:50%;color:#fff;font:800 .8rem 'Instrument Sans'}
+/* ===== readability scale-up ===== */
+.bbW{max-width:1340px;padding:0 36px}
+.bbLabel{font-size:.82rem;letter-spacing:.16em}
+.bbBtn{font-size:.9rem;padding:19px 38px;letter-spacing:.12em}
+.bbAnn{font-size:1rem;padding:14px 16px}.bbAnn span{font-size:1.3rem}.bbAnn b{font-size:.76rem}.bbAnn .bbBtn{font-size:.74rem;padding:11px 22px}
+.bbStrip a{font-size:.78rem;padding:10px}
+html body .gn__nav a{font-size:.8rem}
+html body .globalNav .gn__logo-img{height:60px}
+.bbHero{min-height:760px;padding-bottom:210px}
+.bbHero__in{padding-top:90px}
+.bbHero h1{font-size:clamp(3rem,7vw,6.6rem);line-height:.95;margin-bottom:64px}
+.bbHero p{font-size:1.3rem;line-height:1.5;max-width:24em;margin-left:14%}
+.bbHero .bbBtn{margin-left:14%;white-space:normal;text-align:center;max-width:420px}
+.bbBadge{width:190px;height:190px;bottom:300px;right:auto;left:5%}.bbBadge b{font-size:2rem}
+.bbNews{max-width:1240px;grid-template-columns:150px 1fr 1.3fr;min-height:480px;margin-top:-190px}
+.bbNews__dev{position:relative;z-index:3;width:320px;aspect-ratio:3/4.2;margin-left:-80px;border-width:9px;border-radius:28px}
+.bbNews__f h2{font-size:clamp(2.4rem,4vw,3.6rem)}
+.bbNews__f p{font-size:1.05rem;line-height:1.55}
+.bbNews__f input{font-size:1rem;padding:19px 24px}
+.bbNews__tab span{font-size:.8rem}
+.bbMq{padding:20px 0}.bbMq__t span{font-size:2.6rem}
+.bbDef{padding:130px 0 110px}
+.bbDef h2{font-size:clamp(3rem,6vw,5.6rem)}
+.bbDef__l p{font-size:1.15rem;line-height:1.55;max-width:34em}
+.bbCol{height:640px}
+.bbWork h2{font-size:clamp(2.8rem,5vw,4.4rem);margin-bottom:90px}
+.bbWork__n{font-size:12rem;top:-40px}
+.bbWork__c{padding-top:50px}
+.bbWork__c .bbLabel{font-size:.82rem}
+.bbWork__c h3{font-size:3rem}
+.bbWork__c p{font-size:1.1rem;line-height:1.5;max-width:26em}
+.bbTest{padding:110px 0 90px}
+.bbTest h2{font-size:clamp(2.8rem,6vw,5.2rem)}
+.bbCard{grid-template-columns:130px 1fr;flex-basis:min(560px,86%)}
+.bbCard__a{width:130px;height:130px;font-size:4rem}
+.bbCard b{font-size:3.8rem}.bbCard p{font-size:.85rem}.bbCard span{font-size:1.1rem}
+.bbArr button{width:48px;height:48px;font-size:1.3rem}
+.bbTest .bbDisc{font-size:.95rem}
+.bbPress img{height:34px}.bbPress img.tall{height:44px}.bbMq--b img{height:38px}.bbMq--b img.tall{height:50px}
+.bbStats b{font-size:4.6rem}.bbStats span{font-size:1.05rem}
+.bbRes h2{font-size:clamp(3rem,5.4vw,5rem)}
+.bbRes__g{grid-template-columns:1fr 400px 1fr}
+.bbList a{font-size:1.1rem;padding:16px 4px}
+.bbRes__r p{font-size:1.15rem}
+.bbWs__t h2{font-size:clamp(2.6rem,4.6vw,4.2rem)}
+.bbWs__t p{font-size:1.15rem;line-height:1.55;max-width:34em}
+.bbWs{min-height:640px}
+.bbBan{padding:170px 20px}.bbBan h2{font-size:clamp(2.6rem,5vw,4.6rem)}
+.bbStripN h2{font-size:clamp(2.4rem,4vw,3.6rem)}
+.bbStripN input{font-size:.95rem;padding:14px 2px}
+.kH2{font-size:clamp(2.6rem,5vw,4.4rem)}
+.kBody,.kLead,.kFaq p,.kFaq summary{font-size:1.15rem}
+.footer-col ul a{font-size:.8rem!important}.footer-col h4{font-size:.78rem!important}
+.footer-brand p{font-size:1.05rem}
+@media(max-width:960px){.bbRes__g{grid-template-columns:1fr}.bbNews{grid-template-columns:44px 1fr;margin-top:-90px}.bbWork__n{font-size:8rem}.bbHero p,.bbHero .bbBtn{margin-left:0}.bbHero{min-height:0;padding-bottom:140px}.bbBadge{width:120px;height:120px;top:80px;bottom:auto}.bbCol{height:460px}.bbWs{min-height:0}}
+
+/* remaining sections in cream to match */
+.kVideos,.kSlate,.kDark--flat,.kFinal,.kLight,.kLight--g{background:#F8F2ED!important;color:#0A0A0A!important}
+.kLight--g,#fit{background:#F1E7DC!important}
+.kVideos *,.kSlate *,#fit *,.kFinal *{color:#0A0A0A}
+.kH2--w,.kLead--w,.kFine--w,.kEyebrow,.kFinal .kH,.kFinal .kH em,.kH2 em{color:#0A0A0A!important}
+.kSteps li{background:#fff!important;border:2px solid #0A0A0A!important;box-shadow:0 3px 0 #0A0A0A;border-radius:14px}
+.kSteps li i,.kSteps li b,.kSteps li span,.kSteps li em{color:#0A0A0A!important}
+.kFit li{color:#0A0A0A!important;font-size:1.25rem}
+.kFinal .kBtn,.kSlate .kBtn,#fit .kBtn,.kVideos .kBtn{border-radius:999px;border:2px solid #0A0A0A;box-shadow:0 3px 0 #0A0A0A;background:#FD7D52;color:#0A0A0A!important;font:800 .9rem 'Instrument Sans';letter-spacing:.12em;text-transform:uppercase;padding:19px 38px}
+.kBars,.kFinal::before,.kFinal::after,.kSlate::before,.kSlate::after{display:none!important}
+.kFaq details{background:#fff;border:2px solid #0A0A0A;border-radius:12px}
+.kFaq summary{font-size:1.2rem}
+.hDisc{background:#F8F2ED}.hDisc p{color:#0A0A0A!important}
+.kFinal em,.kFinal .kH em,.kH em,.kH2 em{background:none!important;-webkit-text-fill-color:#0A0A0A!important;color:#0A0A0A!important}
+.hDisc a,.kFinal a{color:#0A0A0A!important;text-decoration:underline}
 </style>
 </head>
 <body>
@@ -1356,7 +1460,19 @@ html body .gn__nav a::before{display:none}
 </section>
 <section class="bb bbNews" id="why" aria-label="Free diagnostic">
   <div class="bbNews__tab"><span>Free diagnostic:</span></div>
-  <div class="bbNews__dev"><img src="/images/coaching-session.png" alt="A 1:1 coaching session on screen" width="400" height="300" loading="eager"></div>
+  <div class="bbNews__dev" aria-hidden="true"><div class="bbScr"><div class="bbScr__in">
+<small>FROM THE DESK OF THE5TH</small>
+<h4>Where is your income stuck?</h4>
+<p class="bbScr__m">Two minutes. Four stages. One clear next step.</p>
+<div class="bbScr__s"><i>1</i><b>Package</b><span>Turn your expertise into one premium offer.</span></div>
+<div class="bbScr__s"><i>2</i><b>Position</b><span>Be the obvious choice for the right clients.</span></div>
+<div class="bbScr__s"><i>3</i><b>Attract</b><span>Create steady, qualified conversations.</span></div>
+<div class="bbScr__s"><i>4</i><b>Convert</b><span>Turn conversations into paying clients.</span></div>
+<h4>Your result</h4>
+<p class="bbScr__m">See which stage is holding your income back and exactly what to fix first.</p>
+<div class="bbScr__bar"><u style="width:72%"></u></div><div class="bbScr__bar"><u style="width:48%"></u></div><div class="bbScr__bar"><u style="width:86%"></u></div>
+<span class="bbScr__btn">Get my result</span>
+</div></div></div>
   <div class="bbNews__f">
     <h2>find your fastest path to clients in two minutes</h2>
     <p>Answer a short diagnostic and see which stage of the Client-to-Cash System is holding your income back. Free, no obligation.</p>
@@ -1446,6 +1562,19 @@ html body .gn__nav a::before{display:none}
   </div>
 </section>
 
+<!-- PODCAST -->
+<section class="bb bbPod" id="pod">
+  <div class="bbW bbPod__g">
+    <div>
+      <span class="bbLabel">Podcast</span>
+      <h2>the The5th <em>podcast</em></h2>
+      <p>Real stories from professionals who turned decades of experience into income. Pour your coffee, grab your notebook, and listen anywhere.</p>
+      <div class="bbBtns"><a class="bbBtn" href="https://open.spotify.com/show/4Od8LRMQp3olecNHhZ55Gc" target="_blank" rel="noopener" data-cta="pod-spotify">Listen on Spotify</a><a class="bbBtn" href="/resources">All resources</a></div>
+    </div>
+    <img src="/resources/img/podcast.webp" alt="The5th Podcast" width="640" height="400" loading="lazy">
+  </div>
+</section>
+
 <!-- WORKSHOP -->
 <section class="bb bbWs" id="ws">
   <div class="bbWs__img"><img class="a" src="/images/ebook-mockup.webp" alt="The Expertise to Income book" loading="lazy"><img class="b" src="/images/coaching-session.png" alt="A coaching session" loading="lazy"></div>
@@ -1463,6 +1592,19 @@ html body .gn__nav a::before{display:none}
   <span class="bbLabel">Free expert business resources:</span>
   <h2>exclusive <em>frameworks, case studies and insider tips</em> for reaching your goals and falling in love with your business all over again.</h2>
   <a class="bbBtn" href="/resources" data-cta="ban-resources">Unlock free access</a>
+</section>
+
+<!-- INSTAGRAM -->
+<section class="bb bbIg" id="ig">
+  <span class="bbLabel">Connect on Instagram</span>
+  <h2>let&rsquo;s talk all things <em>expertise, clients + income</em> on repeat.</h2>
+  <div class="bbIg__g">
+    <a href="https://www.instagram.com/the5thconsulting/" target="_blank" rel="noopener" aria-label="The5th on Instagram"><img src="/images/founder-mastermind-event.webp" alt="" loading="lazy"></a>
+    <a href="https://www.instagram.com/the5thconsulting/" target="_blank" rel="noopener" aria-label="The5th on Instagram"><img src="/images/founder-golden-gate.webp" alt="" loading="lazy"></a>
+    <a href="https://www.instagram.com/the5thconsulting/" target="_blank" rel="noopener" aria-label="The5th on Instagram"><img src="/images/founder-clickfunnels-event.webp" alt="" loading="lazy"></a>
+    <a href="https://www.instagram.com/the5thconsulting/" target="_blank" rel="noopener" aria-label="The5th on Instagram"><img src="/images/founder.png" alt="" loading="lazy"></a>
+  </div>
+  <p>Follow us at <a href="https://www.instagram.com/the5thconsulting/" target="_blank" rel="noopener">@the5thconsulting</a></p>
 </section>
 
 <!-- COMMUNITY WORDS -->
@@ -1587,7 +1729,7 @@ html body .gn__nav a::before{display:none}
       <a href="/" class="footer-logo"><img src="/public/images/the5th-global-logo-white.png" alt="The5th Global Consulting" style="height:52px;width:auto;opacity:.9"></a>
       <div class="tm-mark" style="margin:-.55rem 0 1rem;font-size:.8125rem;letter-spacing:.08em;color:#FD7D52;font-weight:600">Indradip Ghosh&trade;</div>
       <p>Helping professionals 40+ turn decades of wisdom and experience into a profitable digital business. Finally, on their own terms.</p>
-      <p class="f-contact">Questions? <a href="mailto:indrodip@10kroadmap.org">indrodip@10kroadmap.org</a></p>
+      <div class="bbSoc"><a href="https://www.instagram.com/the5thconsulting/" aria-label="Instagram">IG</a><a href="https://www.facebook.com/withindrodip" aria-label="Facebook">f</a><a href="https://www.linkedin.com/in/marketing-growth-consultant/" aria-label="LinkedIn">in</a><a href="https://open.spotify.com/show/4Od8LRMQp3olecNHhZ55Gc" aria-label="Spotify">S</a></div><p class="f-contact">Questions? <a href="mailto:indrodip@10kroadmap.org">indrodip@10kroadmap.org</a></p>
     </div>
     <div class="footer-col"><h4>Programs</h4><ul>
       <li><a href="/programs">All programs</a></li>

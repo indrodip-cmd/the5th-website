@@ -12,8 +12,8 @@ export default function NotFound() {
     <section
       style={{
         position: 'relative', minHeight: '100vh', overflow: 'hidden',
-        background: `radial-gradient(120% 120% at 50% -10%, ${C.plum} 0%, ${C.plumDeep} 70%)`,
-        color: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center',
+        background: '#F8F2ED',
+        color: '#0A0A0A', display: 'flex', alignItems: 'center', justifyContent: 'center',
         textAlign: 'center', padding: '48px 24px',
         fontFamily: "'Public Sans', system-ui, -apple-system, sans-serif",
       }}
@@ -30,13 +30,13 @@ export default function NotFound() {
         .nf-code { display: inline-flex; align-items: center; justify-content: center; gap: clamp(6px, 2vw, 22px);
           font-family: Georgia, 'Times New Roman', serif; font-weight: 700; line-height: 1;
           font-size: clamp(96px, 22vw, 210px); animation: nf-float 5s ease-in-out infinite; }
-        .nf-digit { background: linear-gradient(120deg, ${C.goldSoft}, ${C.gold} 45%, ${C.goldDeep}, ${C.goldSoft});
+        .nf-digit { background: linear-gradient(120deg, #0A0A0A, #0A0A0A);
           background-size: 220% 220%; -webkit-background-clip: text; background-clip: text; color: transparent;
           -webkit-text-fill-color: transparent; animation: nf-shimmer 6s ease-in-out infinite;
           text-shadow: 0 24px 60px rgba(253,125,82,0.18); }
         .nf-ring { width: clamp(74px, 16vw, 158px); height: clamp(74px, 16vw, 158px); border-radius: 50%;
-          border: clamp(7px, 1.6vw, 15px) solid rgba(253,125,82,0.16); border-top-color: ${C.gold};
-          border-right-color: ${C.goldSoft}; animation: nf-spin 2.6s linear infinite; flex-shrink: 0; }
+          border: clamp(7px, 1.6vw, 15px) solid rgba(10,10,10,0.1); border-top-color: ${C.gold};
+          border-right-color: ${C.gold}; animation: nf-spin 2.6s linear infinite; flex-shrink: 0; }
         .nf-in > * { animation: nf-rise .7s cubic-bezier(.22,1,.36,1) both; }
         .nf-in > *:nth-child(2) { animation-delay: .05s } .nf-in > *:nth-child(3) { animation-delay: .12s }
         .nf-in > *:nth-child(4) { animation-delay: .19s } .nf-in > *:nth-child(5) { animation-delay: .26s }
@@ -50,11 +50,11 @@ export default function NotFound() {
 
       {/* drifting gold orbs */}
       <span className="nf-orb" style={{ top: '-60px', left: '-40px', width: 320, height: 320, background: 'rgba(253,125,82,0.22)', animation: 'nf-drift1 16s ease-in-out infinite' }} />
-      <span className="nf-orb" style={{ bottom: '-80px', right: '-30px', width: 380, height: 380, background: 'rgba(108,95,199,0.20)', animation: 'nf-drift2 20s ease-in-out infinite' }} />
+      <span className="nf-orb" style={{ bottom: '-80px', right: '-30px', width: 380, height: 380, background: 'rgba(253,125,82,0.12)', animation: 'nf-drift2 20s ease-in-out infinite' }} />
       <span className="nf-orb" style={{ top: '40%', right: '18%', width: 180, height: 180, background: 'rgba(253,125,82,0.16)', animation: 'nf-drift3 14s ease-in-out infinite' }} />
 
       <div className="nf-in" style={{ position: 'relative', zIndex: 1, maxWidth: 560 }}>
-        <div style={{ fontSize: 13, letterSpacing: '.24em', textTransform: 'uppercase', color: C.gold, fontWeight: 700, marginBottom: 6 }}>
+        <div style={{ fontSize: 13, letterSpacing: '.24em', textTransform: 'uppercase', color: '#0A0A0A', fontWeight: 700, marginBottom: 6 }}>
           Error 404
         </div>
 
@@ -68,23 +68,23 @@ export default function NotFound() {
           This page wandered off.
         </h1>
 
-        <p style={{ fontSize: 17, color: 'rgba(255,255,255,.72)', lineHeight: 1.7, margin: '0 auto 34px', maxWidth: 440 }}>
+        <p style={{ fontSize: 17, color: '#0A0A0A', lineHeight: 1.7, margin: '0 auto 34px', maxWidth: 440 }}>
           The link may be old or mistyped. Let&apos;s get you back to something useful.
         </p>
 
         <div style={{ display: 'flex', gap: 14, justifyContent: 'center', flexWrap: 'wrap' }}>
-          <Link href="/" className="nf-btn" style={{ background: `linear-gradient(180deg, ${C.goldSoft}, ${C.gold} 60%, ${C.goldDeep})`, color: C.plum, boxShadow: '0 14px 30px -10px rgba(253,125,82,0.55)' }}>
+          <Link href="/" className="nf-btn" style={{ background: C.gold, color: '#0A0A0A', border: '2px solid #0A0A0A', boxShadow: '0 3px 0 #0A0A0A' }}>
             Back to Home →
           </Link>
           {/* Plain anchor (full load) so the quiz's distraction-free guards in
               carolina.js / cookie-consent.js always apply on entry. */}
-          <a href="/quiz" className="nf-btn" style={{ color: '#fff', border: '1px solid rgba(255,255,255,.38)' }}>
+          <a href="/quiz" className="nf-btn" style={{ color: '#0A0A0A', border: '2px solid #0A0A0A' }}>
             Take the Assessment
           </a>
         </div>
 
         <div style={{ marginTop: 22 }}>
-          <Link href="/support" style={{ fontSize: 14, color: 'rgba(255,255,255,.6)', textDecoration: 'none', borderBottom: '1px solid rgba(255,255,255,.25)', paddingBottom: 1 }}>
+          <Link href="/support" style={{ fontSize: 14, color: '#0A0A0A', textDecoration: 'none', borderBottom: '1px solid #0A0A0A', paddingBottom: 1 }}>
             Looking for something? Get help →
           </Link>
         </div>

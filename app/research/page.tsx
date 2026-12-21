@@ -44,8 +44,8 @@ export default function ResearchIndex() {
   return (
     <ResearchPage>
       {/* Hero: dark, futuristic */}
-      <section style={{ position: 'relative', overflow: 'hidden', background: 'radial-gradient(90% 120% at 80% 0%, #1A1A1A 0%, #0A0A0A 40%, #0A0A0A 100%)', color: '#fff' }}>
-        <div aria-hidden style={{ position: 'absolute', inset: 0, backgroundImage: 'linear-gradient(rgba(253,125,82,.07) 1px, transparent 1px), linear-gradient(90deg, rgba(253,125,82,.07) 1px, transparent 1px)', backgroundSize: '56px 56px', maskImage: 'radial-gradient(70% 80% at 70% 30%, #000, transparent 75%)', WebkitMaskImage: 'radial-gradient(70% 80% at 70% 30%, #000, transparent 75%)' }} />
+      <section style={{ position: 'relative', overflow: 'hidden', background: 'linear-gradient(180deg,#F1E7DC,#F8F2ED)', color: '#0A0A0A' }}>
+        <div aria-hidden style={{ position: 'absolute', inset: 0, backgroundImage: 'linear-gradient(rgba(10,10,10,.05) 1px, transparent 1px), linear-gradient(90deg, rgba(10,10,10,.05) 1px, transparent 1px)', backgroundSize: '56px 56px', maskImage: 'radial-gradient(70% 80% at 70% 30%, #000, transparent 75%)', WebkitMaskImage: 'radial-gradient(70% 80% at 70% 30%, #000, transparent 75%)' }} />
         <div aria-hidden className="r-orbit" style={{ position: 'absolute', right: '-8%', top: '-12%', width: 'min(760px, 90vw)', aspectRatio: '1', pointerEvents: 'none' }}>
           <svg viewBox="0 0 400 400" style={{ width: '100%', height: '100%' }}>
             <g fill="none" stroke="#FD7D52" strokeWidth=".6">
@@ -59,38 +59,38 @@ export default function ResearchIndex() {
         <div style={{ position: 'relative', maxWidth: MAXW, margin: '0 auto', padding: `clamp(48px,9vw,110px) ${PADX} clamp(40px,6vw,64px)` }}>
           <div className="r-hero" style={{ display: 'grid', gridTemplateColumns: 'minmax(0,1fr) auto', gap: 'clamp(28px,5vw,72px)', alignItems: 'center' }}>
             <div>
-              <div style={{ display: 'inline-flex', alignItems: 'center', gap: 10, fontSize: 11.5, letterSpacing: '.22em', textTransform: 'uppercase', color: C.gold, fontWeight: 700, border: '1px solid rgba(253,125,82,.35)', borderRadius: 999, padding: '7px 14px', background: 'rgba(255,255,255,.04)' }}>
+              <div style={{ display: 'inline-flex', alignItems: 'center', gap: 10, fontSize: 11.5, letterSpacing: '.22em', textTransform: 'uppercase', color: '#0A0A0A', fontWeight: 700, border: '1px solid rgba(10,10,10,.3)', borderRadius: 999, padding: '7px 14px', background: '#fff' }}>
                 <span aria-hidden className="r-pulse" style={{ width: 7, height: 7, borderRadius: 7, background: C.gold }} />
                 The5th Research Lab · 2026
               </div>
               <h1 style={{ fontFamily: SERIF, fontSize: 'clamp(40px,8.4vw,96px)', lineHeight: 0.98, letterSpacing: '-.035em', margin: '26px 0 0', fontWeight: 400 }}>
-                Where AI meets<br /><span style={{ background: 'linear-gradient(90deg,#FD7D52,#FD7D52 50%,#fff)', WebkitBackgroundClip: 'text', backgroundClip: 'text', color: 'transparent', fontStyle: 'italic' }}>the human mind.</span>
+                Where AI meets<br /><span style={{ background: 'linear-gradient(90deg,#0A0A0A,#0A0A0A)', WebkitBackgroundClip: 'text', backgroundClip: 'text', color: 'transparent', fontStyle: 'italic' }}>the human mind.</span>
               </h1>
-              <p style={{ fontSize: 'clamp(17px,2vw,21px)', lineHeight: 1.6, color: 'rgba(255,255,255,.74)', maxWidth: 600, margin: '26px 0 0' }}>
+              <p style={{ fontSize: 'clamp(17px,2vw,21px)', lineHeight: 1.6, color: '#0A0A0A', maxWidth: 600, margin: '26px 0 0' }}>
                 Independent research by Indrodip Ghosh on how artificial intelligence really works and what it is doing to the way we decide, buy, trust and think. Interactive data, sourced and updated for 2026.
               </p>
               <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap', marginTop: 30 }}>
-                <a href={`/research/${featured.slug}`} style={{ background: C.gold, color: C.plumDark, fontWeight: 800, fontSize: 15, textDecoration: 'none', borderRadius: 999, padding: '14px 24px' }}>Read the latest paper</a>
-                <a href="/research/study" style={{ border: '1px solid rgba(255,255,255,.35)', color: '#fff', fontWeight: 700, fontSize: 15, textDecoration: 'none', borderRadius: 999, padding: '14px 24px', background: 'rgba(255,255,255,.05)' }}>Join the live study</a>
+                <a href={`/research/${featured.slug}`} style={{ background: C.gold, color: '#0A0A0A', border: '2px solid #0A0A0A', boxShadow: '0 3px 0 #0A0A0A', fontWeight: 800, fontSize: 15, textDecoration: 'none', borderRadius: 999, padding: '12px 24px' }}>Read the latest paper</a>
+                <a href="/research/study" style={{ border: '2px solid #0A0A0A', color: '#0A0A0A', fontWeight: 700, fontSize: 15, textDecoration: 'none', borderRadius: 999, padding: '12px 24px', background: 'transparent' }}>Join the live study</a>
               </div>
-              <div className="r-hero-meta" style={{ display: 'flex', gap: '10px 26px', marginTop: 30, flexWrap: 'wrap', fontSize: 13.5, color: 'rgba(255,255,255,.6)' }}>
-                <span><strong style={{ color: '#fff' }}>{POSTS.length}</strong> papers</span>
-                <span><strong style={{ color: '#fff' }}>{Object.keys(DATA).length}</strong> with 2026 data</span>
-                <span><strong style={{ color: '#fff' }}>{POSTS.reduce((n, p) => n + (parseInt(p.readTime, 10) || 0), 0)}</strong> minutes of reading</span>
+              <div className="r-hero-meta" style={{ display: 'flex', gap: '10px 26px', marginTop: 30, flexWrap: 'wrap', fontSize: 13.5, color: '#0A0A0A' }}>
+                <span><strong style={{ color: '#0A0A0A' }}>{POSTS.length}</strong> papers</span>
+                <span><strong style={{ color: '#0A0A0A' }}>{Object.keys(DATA).length}</strong> with 2026 data</span>
+                <span><strong style={{ color: '#0A0A0A' }}>{POSTS.reduce((n, p) => n + (parseInt(p.readTime, 10) || 0), 0)}</strong> minutes of reading</span>
               </div>
             </div>
-            <aside className="r-hero-author" style={{ width: 240, textAlign: 'center', flexShrink: 0, background: 'rgba(255,255,255,.06)', border: '1px solid rgba(255,255,255,.16)', backdropFilter: 'blur(10px)', borderRadius: 22, padding: '26px 20px' }}>
+            <aside className="r-hero-author" style={{ width: 240, textAlign: 'center', flexShrink: 0, background: '#fff', border: '1px solid rgba(10,10,10,.14)', borderRadius: 22, padding: '26px 20px' }}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={AUTHOR_IMG} alt="Indrodip Ghosh" style={{ width: 120, height: 120, borderRadius: '50%', objectFit: 'cover', margin: '0 auto', display: 'block', border: '1px solid rgba(255,255,255,.3)', boxShadow: '0 0 0 5px rgba(253,125,82,.2), 0 0 50px rgba(253,125,82,.25)' }} />
+              <img src={AUTHOR_IMG} alt="Indrodip Ghosh" style={{ width: 120, height: 120, borderRadius: '50%', objectFit: 'cover', margin: '0 auto', display: 'block', border: '1px solid rgba(10,10,10,.2)', boxShadow: '0 0 0 5px rgba(253,125,82,.3)' }} />
               <div style={{ fontFamily: SERIF, fontSize: 20, marginTop: 16 }}>Indrodip Ghosh</div>
-              <div style={{ fontSize: 13, color: 'rgba(255,255,255,.75)', marginTop: 5, lineHeight: 1.45 }}>Consumer Psychologist &amp; Independent AI Researcher</div>
+              <div style={{ fontSize: 13, color: '#0A0A0A', marginTop: 5, lineHeight: 1.45 }}>Consumer Psychologist &amp; Independent AI Researcher</div>
               <div style={{ height: 1, width: 40, background: C.gold, margin: '12px auto' }} />
-              <div style={{ fontSize: 12.5, color: C.gold, lineHeight: 1.5 }}>{AUTHOR_DEGREE}</div>
+              <div style={{ fontSize: 12.5, color: '#0A0A0A', lineHeight: 1.5 }}>{AUTHOR_DEGREE}</div>
             </aside>
           </div>
         </div>
         {/* Ticker */}
-        <div style={{ position: 'relative', borderTop: '1px solid rgba(255,255,255,.1)', background: 'rgba(0,0,0,.25)', overflow: 'hidden' }}>
+        <div style={{ position: 'relative', borderTop: '1px solid rgba(255,255,255,.1)', background: '#0A0A0A', overflow: 'hidden' }}>
           <div className="r-ticker" style={{ display: 'flex', gap: 48, whiteSpace: 'nowrap', padding: '14px 0', width: 'max-content', fontSize: 13.5, color: 'rgba(255,255,255,.78)' }}>
             {[...TICK, ...TICK].map((t, i) => <span key={i}><span style={{ color: C.gold, marginRight: 10 }}>◆</span>{t}</span>)}
           </div>

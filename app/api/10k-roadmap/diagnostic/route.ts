@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { limit, clientIp } from '@/lib/rateLimit'
 import { isValidEmail, sanitizeAnswers } from '@/lib/validation'
-import { saveDeep, getAuditStatus } from '@/lib/roadmap-audit'
+import { saveDeep, saveApplication, getAuditStatus } from '@/lib/roadmap-audit'
 
 export const runtime = 'nodejs'
 export const dynamic = 'force-dynamic'
@@ -22,7 +22,12 @@ export async function POST(req: NextRequest) {
     // redirect). We trust the redirect for payment; the webhook additionally
     // marks paid when a dedicated audit plan is configured.
     const status = await getAuditStatus(email)
-    if (!status.found) return NextResponse.json({ error: 'lead_not_found' }, { status: 404 })
+    // India buyers pay through a Razorpay link, so no lead row exists yet when they reach the questions.
+    // Create it here (flagged as unverified) instead of dropping their answers, then save and email them.
+    if (!status.found) {
+      const created = await saveApplication({ email, qualification: { via: 'india_questions', payment_unverified: true }, verdict: 'qualified' })
+      if (!created.ok) return NextResponse.json({ error: 'lead_not_found' }, { status: 404 })
+    }
 
     const answers = sanitizeAnswers(body?.answers)
     const res = await saveDeep(email, answers)

@@ -53,7 +53,7 @@ export default function Results() {
               {sent && <p className="sg-fine">We also emailed it. If it is not there in a few minutes, check spam or promotions.</p>}
             </div>
             <div className="sg-score">
-              <div className="sg-eyebrow" style={{ color: '#E8CF7A' }}>Your Sales Gap Score</div>
+              <div className="sg-eyebrow" style={{ color: '#FD7D52' }}>Your Sales Gap Score</div>
               <div className="big">{r.pct}</div>
               <div className="of">out of 100</div>
               <div style={{ marginTop: 14 }}><span className="sg-pill" style={{ background: BAND_COLOR[r.band] }}>{BAND_LABEL[r.band]}</span></div>
@@ -81,7 +81,7 @@ export default function Results() {
           <div className="sg-narrow" style={{ maxWidth: 820 }}>
             <div className="sg-eyebrow">Leak 1: start here</div>
             <h2 style={{ margin: '8px 0 6px' }}>{P.archetype}</h2>
-            <p style={{ fontFamily: 'var(--sg-serif), serif', fontStyle: 'italic', fontSize: 22, color: 'var(--goldd)', margin: '0 0 16px' }}>{P.tagline}</p>
+            <p style={{ fontFamily: "'Instrument Serif', serif", fontStyle: 'italic', fontSize: 22, color: 'var(--goldd)', margin: '0 0 16px' }}>{P.tagline}</p>
             <p><b>{P.name}: {r.dims[r.primary].pct}%.</b> {P[r.dims[r.primary].band]}</p>
             <h3 style={{ fontSize: 22, margin: '22px 0 6px' }}>Why it costs you sales</h3>
             <p>{P.cost}</p>
@@ -105,8 +105,8 @@ export default function Results() {
               <div className="sg-stat"><small>Offer price</small><strong>{money(n.price)}</strong></div>
             </div>
             <div className="sg-dark" style={{ marginTop: 16, padding: 26 }}>
-              <div className="sg-eyebrow" style={{ color: '#E8CF7A' }}>Estimated monthly gap</div>
-              <div style={{ fontFamily: 'var(--sg-serif), serif', fontSize: 'clamp(34px,6vw,54px)', fontWeight: 700, color: '#fff', lineHeight: 1.1, margin: '6px 0' }}>{n.gap > 0 ? `About ${money(n.gap)}` : 'On target'}</div>
+              <div className="sg-eyebrow" style={{ color: '#FD7D52' }}>Estimated monthly gap</div>
+              <div style={{ fontFamily: "'Instrument Serif', serif", fontSize: 'clamp(34px,6vw,54px)', fontWeight: 700, color: '#fff', lineHeight: 1.1, margin: '6px 0' }}>{n.gap > 0 ? `About ${money(n.gap)}` : 'On target'}</div>
               <p style={{ margin: 0 }}>Currently about {n.closed} clients and {money(n.revenue)} a month. Show-ups alone: +{money(n.showGain)}. Close rate alone: +{money(n.closeGain)}. Five more calls: +{money(n.volumeGain)}. Each is shown on its own and they do not simply add up.</p>
             </div>
             {n.closeUntracked && <p className="sg-fine">* You do not track your close rate, so 10% is assumed. Tracking it is your first job.</p>}
@@ -125,12 +125,12 @@ export default function Results() {
         <section className="sg-sec">
           <div className="sg-wrap">
             <div className="sg-dark" style={{ textAlign: 'center' }}>
-              <div className="sg-eyebrow" style={{ color: '#E8CF7A' }}>Your next step</div>
+              <div className="sg-eyebrow" style={{ color: '#FD7D52' }}>Your next step</div>
               <h2 style={{ margin: '10px auto 12px', maxWidth: 620 }}>Turn this report into a plan.</h2>
               <p style={{ maxWidth: 560, margin: '0 auto 22px' }}>On a Sales Gap Call we go through your report line by line, fix your biggest leak and give you the exact scripts and a 30-day target.</p>
               <div className="sg-cta-row" style={{ justifyContent: 'center' }}>
                 <a className="sg-btn" href={bookUrl('results-bottom')} target="_blank" rel="noopener noreferrer">Book my Sales Gap Call &rarr;</a>
-                <a className="sg-btn ghost" style={{ borderColor: '#E8CF7A', color: '#E8CF7A' }} href={pdf}>Download my PDF</a>
+                <a className="sg-btn ghost" style={{ borderColor: '#FD7D52', color: '#FD7D52' }} href={pdf}>Download my PDF</a>
               </div>
             </div>
           </div>

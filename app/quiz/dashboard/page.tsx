@@ -7,10 +7,10 @@ import React, { useState, useEffect, useCallback } from 'react'
    One day unlocks per day. Progress saves as you tick things off. ── */
 
 const C = {
-  cream: '#FAF6F0', ivory: '#FBF8F2', creamDeep: '#EAE3D8',
-  plum: '#3D2645', plumDark: '#2E1A35',
-  gold: '#C9A84C', goldDeep: '#B0902F', goldLine: 'rgba(201,168,76,.32)',
-  green: '#1C4A32', ink: '#1A1A2E', inkSoft: '#5a5550', muted: '#8A8075', border: '#E2DCD2', white: '#fff',
+  cream: '#F8F2ED', ivory: '#F8F2ED', creamDeep: '#F1E7DC',
+  plum: '#0A0A0A', plumDark: '#0A0A0A',
+  gold: '#FD7D52', goldDeep: '#0A0A0A', goldLine: 'rgba(10,10,10,.16)',
+  green: '#0A0A0A', ink: '#0A0A0A', inkSoft: '#0A0A0A', muted: '#0A0A0A', border: 'rgba(10,10,10,.16)', white: '#fff',
 }
 
 interface Task { text: string; done: boolean }
@@ -112,7 +112,7 @@ export default function DashboardPage() {
   )
 
   const input: React.CSSProperties = { width: '100%', padding: '14px 16px', fontSize: 16, border: `1px solid ${C.border}`, borderRadius: 10, outline: 'none', color: C.ink, background: C.ivory }
-  const btn: React.CSSProperties = { width: '100%', padding: '14px 16px', fontSize: 15.5, fontWeight: 700, color: C.plumDark, background: `linear-gradient(180deg,#E4C879,${C.gold} 60%,${C.goldDeep})`, border: 'none', borderRadius: 10, cursor: 'pointer', marginTop: 14 }
+  const btn: React.CSSProperties = { width: '100%', padding: '14px 16px', fontSize: 15.5, fontWeight: 700, color: C.plumDark, background: C.gold, border: 'none', borderRadius: 10, cursor: 'pointer', marginTop: 14 }
   const eyebrow: React.CSSProperties = { fontSize: 11, letterSpacing: '.18em', textTransform: 'uppercase', color: C.goldDeep, fontWeight: 700, marginBottom: 12, display: 'block' }
 
   if (screen === 'checking') return (
@@ -158,7 +158,7 @@ export default function DashboardPage() {
         <p style={{ fontSize: 16, color: C.inkSoft, lineHeight: 1.6, marginBottom: 8 }}>Your 7-Day Action Plan. One day unlocks each day. Small steps, real momentum.</p>
         <div style={{ display: 'flex', alignItems: 'center', gap: 14, margin: '18px 0 30px' }}>
           <div style={{ flex: 1, height: 8, background: C.creamDeep, borderRadius: 6, overflow: 'hidden' }}>
-            <div style={{ height: '100%', width: `${totalTasks ? (doneTasks / totalTasks) * 100 : 0}%`, background: `linear-gradient(90deg,${C.green},${C.gold})`, transition: 'width .5s' }} />
+            <div style={{ height: '100%', width: `${totalTasks ? (doneTasks / totalTasks) * 100 : 0}%`, background: C.gold, transition: 'width .5s' }} />
           </div>
           <span style={{ fontSize: 13, color: C.muted, fontWeight: 600, whiteSpace: 'nowrap' }}>{doneTasks}/{totalTasks} done</span>
         </div>

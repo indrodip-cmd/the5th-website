@@ -180,7 +180,7 @@ export default function QuizApp() {
       <div className="qz-bg" aria-hidden="true"><i className="o1" /><i className="o2" /><i className="o3" /></div>
 
       <header className="qz-head">
-        <a href="/" className="qz-logo" aria-label="The5th Global Consulting"><img src="/images/the5th-global-logo-white-sm.png" alt="The5th Global Consulting" width={150} height={46} /></a>
+        <a href="/" className="qz-logo" aria-label="The5th Global Consulting"><img src="/images/the5th-global-logo-plum.webp" alt="The5th Global Consulting" width={150} height={46} /></a>
         {phase === 'q' ? (
           <div className="qz-prog">
             <span><b>Part {part!.n} of 4</b><span className="qz-prog__nm"> · {part!.name}</span></span>
@@ -438,9 +438,9 @@ function SampleRadar() {
   const pt = (i: number, v: number) => { const a = (-90 + i * 60) * Math.PI / 180; return [C + Math.cos(a) * R * v, C + Math.sin(a) * R * v] }
   return (
     <svg viewBox="0 0 200 200" className="qz-sampleRadar">
-      {[0.33, 0.66, 1].map((s) => <polygon key={s} points={vals.map((_, i) => pt(i, s).join(',')).join(' ')} fill="none" stroke="rgba(255,255,255,.14)" />)}
-      <polygon points={vals.map((v, i) => pt(i, v).join(',')).join(' ')} fill="rgba(228,200,121,.28)" stroke="#E4C879" strokeWidth="2.5" strokeLinejoin="round" className="qz-radar__shape" />
-      {vals.map((v, i) => <circle key={i} cx={pt(i, v)[0]} cy={pt(i, v)[1]} r={i === 1 ? 5.5 : 3.6} fill={i === 1 ? '#fff' : '#E4C879'} />)}
+      {[0.33, 0.66, 1].map((s) => <polygon key={s} points={vals.map((_, i) => pt(i, s).join(',')).join(' ')} fill="none" stroke="rgba(10,10,10,.18)" />)}
+      <polygon points={vals.map((v, i) => pt(i, v).join(',')).join(' ')} fill="rgba(253,125,82,.3)" stroke="#FD7D52" strokeWidth="2.5" strokeLinejoin="round" className="qz-radar__shape" />
+      {vals.map((v, i) => <circle key={i} cx={pt(i, v)[0]} cy={pt(i, v)[1]} r={i === 1 ? 5.5 : 3.6} fill={i === 1 ? '#0A0A0A' : '#FD7D52'} />)}
     </svg>
   )
 }

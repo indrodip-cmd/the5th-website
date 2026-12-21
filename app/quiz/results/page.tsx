@@ -8,11 +8,11 @@ import type { Diagnostic } from '@/lib/diagnostic'
 
 /* ════════ Brand tokens ════════ */
 const C = {
-  cream: '#FAF6F0', ivory: '#FBF8F2', creamMid: '#F4EEE4', creamDeep: '#EAE3D8',
-  plum: '#3D2645', plumDark: '#2E1A35', plumDeep: '#231029',
-  gold: '#C9A84C', goldSoft: '#E4C879', goldDeep: '#B0902F', goldLine: 'rgba(201,168,76,.32)',
-  green: '#1C4A32', greenDark: '#143826',
-  ink: '#1A1A2E', inkMid: '#403b3b', inkSoft: '#5a5550', muted: '#8A8075', border: '#E2DCD2', white: '#fff',
+  cream: '#F8F2ED', ivory: '#F8F2ED', creamMid: '#F1E7DC', creamDeep: '#F1E7DC',
+  plum: '#0A0A0A', plumDark: '#0A0A0A', plumDeep: '#0A0A0A',
+  gold: '#FD7D52', goldSoft: '#FD7D52', goldDeep: '#0A0A0A', goldLine: 'rgba(10,10,10,.16)',
+  green: '#0A0A0A', greenDark: '#143826',
+  ink: '#0A0A0A', inkMid: '#0A0A0A', inkSoft: '#0A0A0A', muted: '#0A0A0A', border: 'rgba(10,10,10,.16)', white: '#fff',
 }
 
 interface Snapshot {
@@ -337,7 +337,7 @@ export default function ResultsPage() {
             {LOADING_MESSAGES[msgIdx]}…
           </p>
           <div style={{ height: 2, background: 'rgba(255,255,255,.1)', borderRadius: 2, overflow: 'hidden', marginTop: 30 }}>
-            <div style={{ height: '100%', background: `linear-gradient(90deg,${C.goldDeep},${C.gold})`, borderRadius: 2, width: `${((msgIdx + 1) / LOADING_MESSAGES.length) * 100}%`, transition: 'width 1.6s ease' }} />
+            <div style={{ height: '100%', background: C.gold, borderRadius: 2, width: `${((msgIdx + 1) / LOADING_MESSAGES.length) * 100}%`, transition: 'width 1.6s ease' }} />
           </div>
           <p style={{ fontSize: 12.5, color: slow ? C.goldSoft : 'rgba(255,255,255,.4)', marginTop: 22, lineHeight: 1.6, transition: 'color .4s' }}>
             {slow
@@ -357,7 +357,7 @@ export default function ResultsPage() {
         <span style={{ fontFamily: "'Instrument Serif',serif", fontSize: 18, fontWeight: 600, color: C.goldDeep }}>{val}</span>
       </div>
       <div style={{ height: 7, background: C.creamDeep, borderRadius: 6, overflow: 'hidden' }}>
-        <div style={{ height: '100%', width: `${val}%`, borderRadius: 6, background: `linear-gradient(90deg,${C.green},${C.gold})`, transition: 'width 1.1s cubic-bezier(.2,.7,.2,1)' }} />
+        <div style={{ height: '100%', width: `${val}%`, borderRadius: 6, background: C.gold, transition: 'width 1.1s cubic-bezier(.2,.7,.2,1)' }} />
       </div>
     </div>
   )
@@ -517,7 +517,7 @@ export default function ResultsPage() {
               </div>
 
               <a href="/diagnostic-checkout" onClick={() => track('checkout_started')}
-                style={{ display: 'inline-block', marginTop: 24, background: `linear-gradient(180deg,${C.goldSoft},${C.gold} 60%,${C.goldDeep})`, color: C.plumDark, fontSize: 17, fontWeight: 700, padding: '17px 46px', borderRadius: 8, textDecoration: 'none', boxShadow: '0 18px 40px -20px rgba(201,168,76,.8)' }}>
+                style={{ display: 'inline-block', marginTop: 24, background: C.gold, color: C.plumDark, fontSize: 17, fontWeight: 700, padding: '17px 46px', borderRadius: 8, textDecoration: 'none', boxShadow: '0 18px 40px -20px rgba(201,168,76,.8)' }}>
                 Unlock Your Full Business Growth Report →
               </a>
 
@@ -581,7 +581,7 @@ export default function ResultsPage() {
                 const calBtn: React.CSSProperties = { display: 'inline-flex', alignItems: 'center', gap: 9, background: 'rgba(255,255,255,.08)', border: '1px solid rgba(255,255,255,.22)', color: '#fff', fontSize: 14, fontWeight: 600, padding: '12px 20px', borderRadius: 8, textDecoration: 'none' }
                 return (
                   <>
-                    <div style={{ width: 68, height: 68, borderRadius: '50%', background: `linear-gradient(180deg,${C.goldSoft},${C.gold} 60%,${C.goldDeep})`, color: C.plumDark, fontSize: 34, fontWeight: 800, display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 22px' }}>✓</div>
+                    <div style={{ width: 68, height: 68, borderRadius: '50%', background: C.gold, color: C.plumDark, fontSize: 34, fontWeight: 800, display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 22px' }}>✓</div>
                     <span style={{ ...eyebrow, color: C.gold }}>You&apos;re booked</span>
                     <h2 style={{ ...h2, color: '#fff', maxWidth: 620, margin: '0 auto 14px' }}>Your session is confirmed{bFirstName ? `, ${bFirstName}` : ''}.</h2>
                     {when && (
@@ -601,7 +601,7 @@ export default function ResultsPage() {
                       </div>
                     )}
                     {booking.meetingUrl && (
-                      <a href={booking.meetingUrl} target="_blank" rel="noopener noreferrer" style={{ display: 'inline-block', background: `linear-gradient(180deg,${C.goldSoft},${C.gold} 60%,${C.goldDeep})`, color: C.plumDark, fontSize: 16, fontWeight: 700, padding: '16px 40px', borderRadius: 6, textDecoration: 'none', marginTop: 6 }}>Join Link →</a>
+                      <a href={booking.meetingUrl} target="_blank" rel="noopener noreferrer" style={{ display: 'inline-block', background: C.gold, color: C.plumDark, fontSize: 16, fontWeight: 700, padding: '16px 40px', borderRadius: 6, textDecoration: 'none', marginTop: 6 }}>Join Link →</a>
                     )}
                   </>
                 )

@@ -8,11 +8,11 @@ import { type Study, CASE_STUDIES as STUDIES, CASE_CATEGORIES as CATEGORIES } fr
 
 /* ════════ Brand tokens (shared with /quiz/results + AI Home) ════════ */
 const C = {
-  cream: '#FAF6F0', ivory: '#FBF8F2', creamMid: '#F4EEE4', creamDeep: '#EAE3D8',
-  plum: '#3D2645', plumDark: '#2E1A35', plumDeep: '#231029',
-  gold: '#C9A84C', goldSoft: '#E4C879', goldDeep: '#B0902F', goldLine: 'rgba(201,168,76,.32)',
-  green: '#1C4A32',
-  ink: '#1A1A2E', inkMid: '#403b3b', inkSoft: '#5a5550', muted: '#8A8075', border: '#E2DCD2', white: '#fff',
+  cream: '#F8F2ED', ivory: '#F8F2ED', creamMid: '#F1E7DC', creamDeep: '#F1E7DC',
+  plum: '#0A0A0A', plumDark: '#0A0A0A', plumDeep: '#0A0A0A',
+  gold: '#FD7D52', goldSoft: '#FD7D52', goldDeep: '#0A0A0A', goldLine: 'rgba(10,10,10,.16)',
+  green: '#0A0A0A',
+  ink: '#0A0A0A', inkMid: '#0A0A0A', inkSoft: '#0A0A0A', muted: '#0A0A0A', border: 'rgba(10,10,10,.16)', white: '#fff',
 }
 
 
@@ -120,7 +120,7 @@ function StudyModal({ study, onClose }: { study: Study; onClose: () => void }) {
 
         {/* footer cta */}
         <div style={{ padding: '14px 24px 24px', textAlign: 'center' }}>
-          <a href="/quiz" style={{ display: 'inline-block', background: `linear-gradient(180deg,${C.goldSoft},${C.gold} 60%,${C.goldDeep})`, color: C.plumDark, fontSize: 14.5, fontWeight: 700, padding: '13px 30px', borderRadius: 7, textDecoration: 'none' }}>
+          <a href="/quiz" style={{ display: 'inline-block', background: C.gold, color: C.plumDark, fontSize: 14.5, fontWeight: 700, padding: '13px 30px', borderRadius: 7, textDecoration: 'none' }}>
             Get a plan like this →
           </a>
         </div>
@@ -324,7 +324,7 @@ export default function ResultsPage() {
               ? `We've mapped businesses like yours, ${firstName}. Take the free assessment to find your Expert Income Archetype and exact next step — then we map your roadmap together.`
               : 'Take the free assessment to discover your Expert Income Archetype and the exact next step, then we map your roadmap together.'}
           </p>
-          <a href="/quiz" style={{ display: 'inline-block', background: `linear-gradient(180deg,${C.goldSoft},${C.gold} 60%,${C.goldDeep})`, color: C.plumDark, fontSize: 16, fontWeight: 700, padding: '16px 38px', borderRadius: 7, textDecoration: 'none', boxShadow: '0 16px 40px rgba(201,168,76,.34)' }}>
+          <a href="/quiz" style={{ display: 'inline-block', background: C.gold, color: C.plumDark, fontSize: 16, fontWeight: 700, padding: '16px 38px', borderRadius: 7, textDecoration: 'none', boxShadow: '0 16px 40px rgba(201,168,76,.34)' }}>
             Take the free assessment →
           </a>
         </div>

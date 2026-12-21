@@ -21,7 +21,7 @@ export function fireConfetti() {
   c.width = innerWidth; c.height = innerHeight
   document.body.appendChild(c)
   const ctx = c.getContext('2d')!
-  const cols = ['#E4C879', '#C9A84C', '#ffffff', '#c9a6dc', '#7EE0C3']
+  const cols = ['#FD7D52', '#0A0A0A', '#8a5fa0', '#3fae8c', '#d9604a']
   const ps = Array.from({ length: 130 }, () => ({ x: c.width / 2, y: c.height * 0.45, vx: (Math.random() - 0.5) * 16, vy: -Math.random() * 15 - 4, s: 4 + Math.random() * 6, r: Math.random() * 6, vr: (Math.random() - 0.5) * 0.4, col: cols[Math.floor(Math.random() * cols.length)] }))
   const t0 = performance.now()
   const tick = (t: number) => {
@@ -39,17 +39,17 @@ export function Radar({ r, active, onPick, mini }: { r: Result; active?: Blocker
   const poly = BLOCKER_IDS.map((b, i) => pt(i, r.intensities[b] / 100).join(',')).join(' ')
   return (
     <svg viewBox="-50 -10 500 420" className={'qz-radar' + (mini ? ' qz-radar--mini' : '')} role="img" aria-label="Radar chart of your six income blockers">
-      <defs><radialGradient id={'rdG' + (mini ? 'm' : '')} cx=".5" cy=".5" r=".6"><stop offset="0" stopColor="#E4C879" stopOpacity=".5" /><stop offset="1" stopColor="#C9A84C" stopOpacity=".12" /></radialGradient></defs>
-      {[0.25, 0.5, 0.75, 1].map((s) => <polygon key={s} points={BLOCKER_IDS.map((_, i) => pt(i, s).join(',')).join(' ')} fill="none" stroke="rgba(255,255,255,.14)" strokeWidth="1" />)}
-      {BLOCKER_IDS.map((_, i) => <line key={i} x1={C} y1={C} x2={pt(i, 1)[0]} y2={pt(i, 1)[1]} stroke="rgba(255,255,255,.12)" />)}
-      <polygon points={poly} fill={`url(#rdG${mini ? 'm' : ''})`} stroke="#E4C879" strokeWidth="3" strokeLinejoin="round" className="qz-radar__shape" />
+      <defs><radialGradient id={'rdG' + (mini ? 'm' : '')} cx=".5" cy=".5" r=".6"><stop offset="0" stopColor="#FD7D52" stopOpacity=".5" /><stop offset="1" stopColor="#FD7D52" stopOpacity=".12" /></radialGradient></defs>
+      {[0.25, 0.5, 0.75, 1].map((s) => <polygon key={s} points={BLOCKER_IDS.map((_, i) => pt(i, s).join(',')).join(' ')} fill="none" stroke="rgba(10,10,10,.18)" strokeWidth="1" />)}
+      {BLOCKER_IDS.map((_, i) => <line key={i} x1={C} y1={C} x2={pt(i, 1)[0]} y2={pt(i, 1)[1]} stroke="rgba(10,10,10,.14)" />)}
+      <polygon points={poly} fill={`url(#rdG${mini ? 'm' : ''})`} stroke="#FD7D52" strokeWidth="3" strokeLinejoin="round" className="qz-radar__shape" />
       {BLOCKER_IDS.map((b, i) => {
         const [x, y] = pt(i, r.intensities[b] / 100)
         const [lx, ly] = pt(i, 1.26)
         const isP = b === r.primary
         return (
           <g key={b} onClick={() => onPick?.(b)} style={{ cursor: onPick ? 'pointer' : 'default' }}>
-            <circle cx={x} cy={y} r={isP ? 9 : 6} fill={isP ? '#fff' : '#E4C879'} stroke="#2E1A35" strokeWidth="3" className={isP ? 'qz-pulse' : ''} />
+            <circle cx={x} cy={y} r={isP ? 9 : 6} fill={isP ? '#0A0A0A' : '#FD7D52'} stroke="#fff" strokeWidth="3" className={isP ? 'qz-pulse' : ''} />
             {!mini && <text x={lx} y={ly} textAnchor={lx < C - 10 ? 'end' : lx > C + 10 ? 'start' : 'middle'} dominantBaseline="middle" className={'qz-radar__lab' + (active === b ? ' on' : '')}>{BLOCKERS[b].name}</text>}
           </g>
         )
@@ -78,9 +78,9 @@ export function DimBars({ dims }: { dims: Record<DimId, number> }) {
 function Ring({ value }: { value: number }) {
   return (
     <svg viewBox="0 0 120 120" className="qz-ring" role="img" aria-label={`Block intensity ${value} out of 100`}>
-      <circle cx="60" cy="60" r="52" fill="none" stroke="rgba(255,255,255,.12)" strokeWidth="9" />
+      <circle cx="60" cy="60" r="52" fill="none" stroke="rgba(10,10,10,.14)" strokeWidth="9" />
       <circle cx="60" cy="60" r="52" fill="none" stroke="url(#rg)" strokeWidth="9" strokeLinecap="round" pathLength={100} strokeDasharray={100} strokeDashoffset={100 - value} transform="rotate(-90 60 60)" className="qz-ring__v" />
-      <defs><linearGradient id="rg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#B0902F" /><stop offset="1" stopColor="#F3DC9B" /></linearGradient></defs>
+      <defs><linearGradient id="rg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#FD7D52" /><stop offset="1" stopColor="#FD7D52" /></linearGradient></defs>
       <text x="60" y="58" textAnchor="middle" className="qz-ring__n">{value}</text>
       <text x="60" y="76" textAnchor="middle" className="qz-ring__l">OUT OF 100</text>
     </svg>
@@ -92,22 +92,22 @@ async function makeCard(r: Result, first: string): Promise<Blob | null> {
   const W = 1080, H = 1350
   const c = document.createElement('canvas'); c.width = W; c.height = H
   const x = c.getContext('2d'); if (!x) return null
-  const g = x.createLinearGradient(0, 0, W, H); g.addColorStop(0, '#231029'); g.addColorStop(0.6, '#2E1A35'); g.addColorStop(1, '#1c0d22'); x.fillStyle = g; x.fillRect(0, 0, W, H)
-  const glow = x.createRadialGradient(W * 0.8, 200, 0, W * 0.8, 200, 700); glow.addColorStop(0, 'rgba(201,168,76,.35)'); glow.addColorStop(1, 'rgba(201,168,76,0)'); x.fillStyle = glow; x.fillRect(0, 0, W, H)
-  x.textAlign = 'left'; x.fillStyle = '#C9A84C'; x.font = '700 30px Helvetica, Arial, sans-serif'; x.fillText('THE5TH INCOME OS', 80, 120)
+  const g = x.createLinearGradient(0, 0, W, H); g.addColorStop(0, '#0A0A0A'); g.addColorStop(0.6, '#0A0A0A'); g.addColorStop(1, '#0A0A0A'); x.fillStyle = g; x.fillRect(0, 0, W, H)
+  const glow = x.createRadialGradient(W * 0.8, 200, 0, W * 0.8, 200, 700); glow.addColorStop(0, 'rgba(253,125,82,.35)'); glow.addColorStop(1, 'rgba(253,125,82,0)'); x.fillStyle = glow; x.fillRect(0, 0, W, H)
+  x.textAlign = 'left'; x.fillStyle = '#FD7D52'; x.font = '700 30px Helvetica, Arial, sans-serif'; x.fillText('THE5TH INCOME OS', 80, 120)
   x.fillStyle = 'rgba(255,255,255,.7)'; x.font = '400 34px Georgia, serif'; x.fillText(first ? `${first}, you are` : 'You are', 80, 300)
   x.fillStyle = '#fff'; x.font = 'italic 400 110px Georgia, serif'
   const words = r.archetype.split(' '); x.fillText(words.slice(0, 2).join(' '), 80, 420); x.fillText(words.slice(2).join(' '), 80, 540)
-  x.fillStyle = '#E4C879'; x.font = '700 40px Helvetica, Arial, sans-serif'; x.fillText(r.profileId, 80, 620)
+  x.fillStyle = '#FD7D52'; x.font = '700 40px Helvetica, Arial, sans-serif'; x.fillText(r.profileId, 80, 620)
   const cx = W / 2, cy = 930, R = 270
   const pt = (i: number, v: number) => { const a = (-90 + i * 60) * Math.PI / 180; return [cx + Math.cos(a) * R * v, cy + Math.sin(a) * R * v] }
   x.strokeStyle = 'rgba(255,255,255,.18)'; x.lineWidth = 2
   for (const s of [0.33, 0.66, 1]) { x.beginPath(); BLOCKER_IDS.forEach((_, i) => { const [px, py] = pt(i, s); i ? x.lineTo(px, py) : x.moveTo(px, py) }); x.closePath(); x.stroke() }
   x.beginPath(); BLOCKER_IDS.forEach((b, i) => { const [px, py] = pt(i, r.intensities[b] / 100); i ? x.lineTo(px, py) : x.moveTo(px, py) }); x.closePath()
-  x.fillStyle = 'rgba(228,200,121,.32)'; x.fill(); x.strokeStyle = '#E4C879'; x.lineWidth = 6; x.stroke()
+  x.fillStyle = 'rgba(253,125,82,.32)'; x.fill(); x.strokeStyle = '#FD7D52'; x.lineWidth = 6; x.stroke()
   x.font = '600 28px Helvetica, Arial, sans-serif'; x.fillStyle = 'rgba(255,255,255,.85)'
   BLOCKER_IDS.forEach((b, i) => { const [lx, ly] = pt(i, 1.22); x.textAlign = lx < cx - 20 ? 'right' : lx > cx + 20 ? 'left' : 'center'; x.fillText(BLOCKERS[b].name, lx, ly + 10) })
-  x.textAlign = 'center'; x.fillStyle = '#C9A84C'; x.font = '700 30px Helvetica, Arial, sans-serif'; x.fillText('Find yours free: the5thglobal.consulting/quiz', W / 2, 1270)
+  x.textAlign = 'center'; x.fillStyle = '#FD7D52'; x.font = '700 30px Helvetica, Arial, sans-serif'; x.fillText('Find yours free: the5thglobal.consulting/quiz', W / 2, 1270)
   return await new Promise((res) => c.toBlob((b) => res(b), 'image/png'))
 }
 
@@ -184,7 +184,7 @@ export default function ReportView({ r, name, email, auditHref }: { r: Result; n
           <p className="qz-rep-id"><b>{r.profileId}</b><span>{BAND_LABEL[r.band]} intensity</span></p>
           <p className="qz-rep-lead">{P.tagline}</p>
           <p className="qz-rep-pair">{r.pair}</p>
-          <div className="qz-rep-tags"><span style={{ borderColor: P.color, color: P.color }}>Main blocker: {P.name}</span><span style={{ borderColor: S.color, color: S.color }}>Second: {S.name}</span><span style={{ borderColor: 'rgba(255,255,255,.4)', color: 'rgba(255,255,255,.85)' }}>{ready}</span></div>
+          <div className="qz-rep-tags"><span style={{ borderColor: P.color, color: '#0A0A0A' }}>Main blocker: {P.name}</span><span style={{ borderColor: S.color, color: '#0A0A0A' }}>Second: {S.name}</span><span style={{ borderColor: 'rgba(10,10,10,.4)', color: '#0A0A0A' }}>{ready}</span></div>
           <div className="qz-rep-actions"><a href="#audit" className="qz-btn qz-btn--gold" onClick={() => auditClick('hero')}>Book my 60-minute call <i>→</i></a><a className="qz-btn qz-btn--ghost" href={`/api/quiz/pdf?r=${r.code}${first ? `&n=${encodeURIComponent(first)}` : ''}`} download onClick={() => { try { (window as unknown as { gtag?: (...a: unknown[]) => void }).gtag?.('event', 'quiz_pdf_download', { primary: r.primary }) } catch { /* ignore */ } }}>Download my PDF report</a><button type="button" className="qz-btn qz-btn--ghost" onClick={share}><Ic name="gift" size={18} />Share my profile card</button></div>
         </div>
         <div className="qz-rep-hero__vis">
@@ -221,8 +221,8 @@ export default function ReportView({ r, name, email, auditHref }: { r: Result; n
 
       {/* ── 4. Strengths + blind spots ── */}
       <section className="qz-block qz-duo">
-        <div className="qz-card qz-card--good"><span className="qz-kicker" style={{ color: '#7EE0C3' }}>Module 3 · Your strengths</span><h3>What is already working for you</h3><ul>{r.strengths.map((s) => <li key={s}><Ic name="check" size={20} />{s}</li>)}</ul></div>
-        <div className="qz-card qz-card--warn"><span className="qz-kicker" style={{ color: '#FF9D7E' }}>Blind spots</span><h3>What your answers contradict</h3>{r.blindSpots.length ? <ul>{r.blindSpots.map((s) => <li key={s}><Ic name="eye" size={20} />{s}</li>)}</ul> : <p>Your answers are consistent. No major blind spots showed up, which is a good sign.</p>}</div>
+        <div className="qz-card qz-card--good"><span className="qz-kicker" style={{ color: '#0A0A0A' }}>Module 3 · Your strengths</span><h3>What is already working for you</h3><ul>{r.strengths.map((s) => <li key={s}><Ic name="check" size={20} />{s}</li>)}</ul></div>
+        <div className="qz-card qz-card--warn"><span className="qz-kicker" style={{ color: '#0A0A0A' }}>Blind spots</span><h3>What your answers contradict</h3>{r.blindSpots.length ? <ul>{r.blindSpots.map((s) => <li key={s}><Ic name="eye" size={20} />{s}</li>)}</ul> : <p>Your answers are consistent. No major blind spots showed up, which is a good sign.</p>}</div>
       </section>
 
       {r.signals.length > 0 && (

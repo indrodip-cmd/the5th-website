@@ -3,7 +3,7 @@
    THE KNOWLEDGE ASSET — rebuilt to live inside The5th Global Consulting family.
 
    Mirrors the homepage design system 1:1: warm parchment surfaces, plum
-   Cormorant Garamond headings with italic emphasis, DM Sans body, GREEN as the
+   Instrument Serif headings with italic emphasis, Instrument Sans body, GREEN as the
    primary CTA colour (gold is accent only), sharp-cornered cards with thin
    #DDD8CF borders, and the signature house components — gold "chapter"
    eyebrow, featured-in marquee, ink proof-strip, and the scrolling client
@@ -31,8 +31,8 @@ const INK_MUTE = '#8A8075'
 const BORDER = '#DDD8CF'
 const WHITE = '#fff'
 
-const SERIF = "'Cormorant Garamond', Georgia, Times, serif"
-const SANS = "'DM Sans', system-ui, -apple-system, sans-serif"
+const SERIF = "'Instrument Serif', Georgia, Times, serif"
+const SANS = "'Instrument Sans', system-ui, -apple-system, sans-serif"
 const PRICE = '$7.93'
 
 /* ── Scroll reveal ────────────────────────────────────────────────────────── */
@@ -271,7 +271,7 @@ export default function Workbook({ planId }: { planId: string }) {
   return (
     <div style={{ fontFamily: SANS, color: INK, background: PARCH, overflowX: 'hidden' }}>
       <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600&family=DM+Sans:wght@300;400;500;600;700&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Instrument+Sans:wght@400;500;600;700&display=swap');
         html{scroll-behavior:smooth}
         .ka-btn:hover{transform:translateY(-2px)}
         .ka-btn-green:hover{background:${GREEN_DK}!important;box-shadow:0 14px 48px rgba(28,74,50,.5)!important}

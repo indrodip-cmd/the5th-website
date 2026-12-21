@@ -40,8 +40,8 @@ function UnsubscribedInner() {
   }
 
   return (
-    <div style={{ minHeight: '100vh', background: `linear-gradient(160deg, ${C.cream} 0%, #F3ECF1 55%, #EFE7EE 100%)`, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '40px 20px', fontFamily: "'DM Sans', system-ui, -apple-system, sans-serif" }}>
-      <style>{`@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=DM+Sans:wght@300;400;500;600&display=swap');*{box-sizing:border-box}`}</style>
+    <div style={{ minHeight: '100vh', background: `linear-gradient(160deg, ${C.cream} 0%, #F3ECF1 55%, #EFE7EE 100%)`, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '40px 20px', fontFamily: "'Instrument Sans', system-ui, -apple-system, sans-serif" }}>
+      <style>{`@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Instrument+Sans:wght@400;500;600;700&display=swap');*{box-sizing:border-box}`}</style>
 
       <div style={{ maxWidth: 520, width: '100%', background: C.white, border: `1px solid ${C.border}`, borderRadius: 22, padding: '48px 44px', textAlign: 'center', boxShadow: '0 40px 90px -50px rgba(46,26,53,.55)' }}>
         <div style={{ display: 'flex', justifyContent: 'center', marginBottom: 34 }}>
@@ -51,7 +51,7 @@ function UnsubscribedInner() {
         {mode === 'invalid' ? (
           <>
             <div style={{ fontSize: 40, marginBottom: 14 }}>✉️</div>
-            <h1 style={{ fontFamily: "'Cormorant Garamond',serif", fontSize: 36, fontWeight: 600, color: C.ink, lineHeight: 1.08, margin: '0 0 14px' }}>
+            <h1 style={{ fontFamily: "'Instrument Serif',serif", fontSize: 36, fontWeight: 600, color: C.ink, lineHeight: 1.08, margin: '0 0 14px' }}>
               This link has <em style={{ fontStyle: 'italic', color: C.goldDeep }}>expired.</em>
             </h1>
             <p style={{ fontSize: 15.5, color: C.inkSoft, lineHeight: 1.7, margin: '0 auto', maxWidth: 400 }}>
@@ -62,7 +62,7 @@ function UnsubscribedInner() {
         ) : mode === 'resub' ? (
           <>
             <div style={{ fontSize: 44, marginBottom: 14 }}>💛</div>
-            <h1 style={{ fontFamily: "'Cormorant Garamond',serif", fontSize: 38, fontWeight: 600, color: C.ink, lineHeight: 1.06, margin: '0 0 14px' }}>
+            <h1 style={{ fontFamily: "'Instrument Serif',serif", fontSize: 38, fontWeight: 600, color: C.ink, lineHeight: 1.06, margin: '0 0 14px' }}>
               Welcome <em style={{ fontStyle: 'italic', color: C.goldDeep }}>back.</em>
             </h1>
             <p style={{ fontSize: 16, color: C.inkSoft, lineHeight: 1.7, margin: '0 auto', maxWidth: 400 }}>
@@ -72,7 +72,7 @@ function UnsubscribedInner() {
         ) : (
           <>
             <div style={{ fontSize: 44, marginBottom: 16 }}>🕊️</div>
-            <h1 style={{ fontFamily: "'Cormorant Garamond',serif", fontSize: 'clamp(32px,7vw,40px)', fontWeight: 600, color: C.ink, lineHeight: 1.05, margin: '0 0 14px' }}>
+            <h1 style={{ fontFamily: "'Instrument Serif',serif", fontSize: 'clamp(32px,7vw,40px)', fontWeight: 600, color: C.ink, lineHeight: 1.05, margin: '0 0 14px' }}>
               We&apos;re sorry to see you <em style={{ fontStyle: 'italic', color: C.goldDeep }}>go.</em>
             </h1>
             <p style={{ fontSize: 16, color: C.inkSoft, lineHeight: 1.7, margin: '0 auto 20px', maxWidth: 420 }}>

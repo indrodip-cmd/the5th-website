@@ -26,7 +26,7 @@ const initialsOf = (name: string) =>
 function Poster({ study, rounded }: { study: Study; rounded?: number }) {
   return (
     <div style={{ position: 'absolute', inset: 0, background: `linear-gradient(150deg,${C.plum},${C.plumDark} 55%,${C.plumDeep})`, display: 'flex', alignItems: 'center', justifyContent: 'center', borderRadius: rounded }}>
-      <span style={{ fontFamily: "'Cormorant Garamond',serif", fontSize: rounded ? 30 : 58, fontWeight: 600, color: C.gold, opacity: 0.92, letterSpacing: '.02em' }}>{initialsOf(study.name)}</span>
+      <span style={{ fontFamily: "'Instrument Serif',serif", fontSize: rounded ? 30 : 58, fontWeight: 600, color: C.gold, opacity: 0.92, letterSpacing: '.02em' }}>{initialsOf(study.name)}</span>
     </div>
   )
 }
@@ -71,14 +71,14 @@ function StudyModal({ study, onClose }: { study: Study; onClose: () => void }) {
           </div>
           <div style={{ flex: 1, minWidth: 0, paddingRight: 28 }}>
             <span style={{ display: 'inline-block', fontSize: 10, fontWeight: 700, letterSpacing: '.1em', textTransform: 'uppercase', color: C.goldDeep, background: 'rgba(201,168,76,.12)', border: `1px solid ${C.goldLine}`, borderRadius: 50, padding: '3px 10px', marginBottom: 8 }}>{study.category}</span>
-            <h3 style={{ fontFamily: "'Cormorant Garamond',serif", fontSize: 25, fontWeight: 600, color: C.ink, lineHeight: 1.1 }}>{study.name}</h3>
+            <h3 style={{ fontFamily: "'Instrument Serif',serif", fontSize: 25, fontWeight: 600, color: C.ink, lineHeight: 1.1 }}>{study.name}</h3>
             <p style={{ fontSize: 12.5, color: C.muted, marginTop: 3 }}>{study.niche}{study.location ? ` · ${study.location}` : ''}</p>
           </div>
         </div>
 
         {/* headline metric */}
         <div style={{ display: 'flex', alignItems: 'baseline', gap: 10, padding: '18px 24px', background: `linear-gradient(165deg,${C.plum},${C.plumDark})`, color: '#fff' }}>
-          <span style={{ fontFamily: "'Cormorant Garamond',serif", fontSize: 34, fontWeight: 600, color: C.gold, lineHeight: 1 }}>{study.headline.v}</span>
+          <span style={{ fontFamily: "'Instrument Serif',serif", fontSize: 34, fontWeight: 600, color: C.gold, lineHeight: 1 }}>{study.headline.v}</span>
           <span style={{ fontSize: 13.5, color: 'rgba(255,255,255,.72)' }}>{study.headline.period}</span>
         </div>
 
@@ -91,7 +91,7 @@ function StudyModal({ study, onClose }: { study: Study; onClose: () => void }) {
 
         {/* body */}
         <div style={{ padding: '22px 24px 8px' }}>
-          <p style={{ fontFamily: "'Cormorant Garamond',serif", fontSize: 19, fontStyle: 'italic', color: C.goldDeep, lineHeight: 1.3, marginBottom: 18 }}>{study.tagline}</p>
+          <p style={{ fontFamily: "'Instrument Serif',serif", fontSize: 19, fontStyle: 'italic', color: C.goldDeep, lineHeight: 1.3, marginBottom: 18 }}>{study.tagline}</p>
           {sec('Background', study.background)}
           {sec('The Challenge', study.challenge)}
           {sec('What We Did', study.whatWeDid)}
@@ -103,7 +103,7 @@ function StudyModal({ study, onClose }: { study: Study; onClose: () => void }) {
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(96px,1fr))', gap: 10, marginBottom: study.bullets ? 14 : 0 }}>
                 {study.metrics.map(m => (
                   <div key={m.l} style={{ background: C.cream, border: `1px solid ${C.border}`, borderRadius: 10, padding: '12px 8px', textAlign: 'center' }}>
-                    <div style={{ fontFamily: "'Cormorant Garamond',serif", fontSize: 22, fontWeight: 600, color: C.plum, lineHeight: 1 }}>{m.v}</div>
+                    <div style={{ fontFamily: "'Instrument Serif',serif", fontSize: 22, fontWeight: 600, color: C.plum, lineHeight: 1 }}>{m.v}</div>
                     <div style={{ fontSize: 10.5, color: C.muted, marginTop: 6, lineHeight: 1.35 }}>{m.l}</div>
                   </div>
                 ))}
@@ -142,13 +142,13 @@ function StudyCard({ study, onOpen }: { study: Study; onOpen: () => void }) {
           <span style={{ position: 'absolute', top: 11, right: 12, display: 'inline-flex', alignItems: 'center', gap: 5, fontSize: 10, fontWeight: 700, letterSpacing: '.06em', textTransform: 'uppercase', color: C.plumDark, background: C.goldSoft, borderRadius: 50, padding: '4px 10px' }}>▶ Watch</span>
         )}
         <div style={{ position: 'absolute', left: 14, right: 14, bottom: 12 }}>
-          <div style={{ fontFamily: "'Cormorant Garamond',serif", fontSize: 21, fontWeight: 600, color: '#fff', lineHeight: 1.1 }}>{study.name}</div>
+          <div style={{ fontFamily: "'Instrument Serif',serif", fontSize: 21, fontWeight: 600, color: '#fff', lineHeight: 1.1 }}>{study.name}</div>
           <div style={{ fontSize: 11.5, color: 'rgba(255,255,255,.82)', marginTop: 2 }}>{study.niche}</div>
         </div>
       </div>
       <div style={{ padding: '16px 18px 18px', display: 'flex', flexDirection: 'column', flex: 1 }}>
         <div style={{ display: 'flex', alignItems: 'baseline', gap: 8, marginBottom: 10 }}>
-          <span style={{ fontFamily: "'Cormorant Garamond',serif", fontSize: 27, fontWeight: 600, color: C.goldDeep, lineHeight: 1 }}>{study.headline.v}</span>
+          <span style={{ fontFamily: "'Instrument Serif',serif", fontSize: 27, fontWeight: 600, color: C.goldDeep, lineHeight: 1 }}>{study.headline.v}</span>
           <span style={{ fontSize: 12, color: C.muted }}>{study.headline.period}</span>
         </div>
         <p style={{ fontSize: 13.5, color: C.inkSoft, lineHeight: 1.5, fontWeight: 300, flex: 1, display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', overflow: 'hidden' }}>{study.tagline}</p>
@@ -195,9 +195,9 @@ export default function ResultsPage() {
   }, [query, cat])
 
   return (
-    <div style={{ minHeight: '100vh', background: C.cream, fontFamily: "'DM Sans', system-ui, sans-serif", color: C.ink }}>
+    <div style={{ minHeight: '100vh', background: C.cream, fontFamily: "'Instrument Sans', system-ui, sans-serif", color: C.ink }}>
       <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,600&family=DM+Sans:wght@300;400;500;600&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Instrument+Sans:wght@400;500;600;700&display=swap');
         *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
         html,body{max-width:100%;overflow-x:hidden}
         body{-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%;text-size-adjust:100%}
@@ -234,7 +234,7 @@ export default function ResultsPage() {
       {/* hero — personalized by name when Carolina knows the visitor */}
       <section className="rwrap rhero" style={{ textAlign: 'center', paddingTop: 'clamp(38px,7vw,60px)', paddingBottom: 'clamp(20px,4vw,30px)' }}>
         <span style={{ ...eyebrow, marginBottom: 14 }}>{firstName ? `Curated for ${firstName} · Case Study Library` : 'The 10K Roadmap Program · Case Study Library'}</span>
-        <h1 style={{ fontFamily: "'Cormorant Garamond',serif", fontSize: 'clamp(30px,5.6vw,58px)', fontWeight: 500, color: C.ink, lineHeight: 1.05, letterSpacing: '-.02em', maxWidth: 760, margin: '0 auto' }}>
+        <h1 style={{ fontFamily: "'Instrument Serif',serif", fontSize: 'clamp(30px,5.6vw,58px)', fontWeight: 500, color: C.ink, lineHeight: 1.05, letterSpacing: '-.02em', maxWidth: 760, margin: '0 auto' }}>
           Real coaches. Real revenue.{' '}
           <em style={{ fontStyle: 'italic', color: C.goldDeep }}>{firstName ? `${firstName}, yours is next.` : 'Browse the proof.'}</em>
         </h1>
@@ -285,7 +285,7 @@ export default function ResultsPage() {
       <section className="rwrap" style={{ paddingTop: 'clamp(22px,4vw,30px)', paddingBottom: 'clamp(30px,5vw,40px)' }}>
         {filtered.length === 0 ? (
           <div style={{ textAlign: 'center', padding: '70px 12px', color: C.muted }}>
-            <p style={{ fontFamily: "'Cormorant Garamond',serif", fontSize: 26, color: C.ink, marginBottom: 10 }}>No case studies match that search.</p>
+            <p style={{ fontFamily: "'Instrument Serif',serif", fontSize: 26, color: C.ink, marginBottom: 10 }}>No case studies match that search.</p>
             <p style={{ fontSize: 15, fontWeight: 300, marginBottom: 20 }}>Try a broader term, or clear your filters.</p>
             <button onClick={() => { setQuery(''); setCat('All') }} style={{ border: `1px solid ${C.goldLine}`, background: 'none', color: C.goldDeep, fontWeight: 600, fontSize: 14, padding: '11px 24px', borderRadius: 50, cursor: 'pointer' }}>
               Clear filters
@@ -302,7 +302,7 @@ export default function ResultsPage() {
       <section className="rwrap" style={{ padding: '24px 24px 40px' }}>
         <div style={{ textAlign: 'center', maxWidth: 620, margin: '0 auto 34px' }}>
           <span style={{ ...eyebrow, marginBottom: 12 }}>On-camera · Paid consultation reviews</span>
-          <h2 style={{ fontFamily: "'Cormorant Garamond',serif", fontSize: 'clamp(28px,4.4vw,46px)', fontWeight: 500, color: C.ink, lineHeight: 1.06, letterSpacing: '-.02em' }}>
+          <h2 style={{ fontFamily: "'Instrument Serif',serif", fontSize: 'clamp(28px,4.4vw,46px)', fontWeight: 500, color: C.ink, lineHeight: 1.06, letterSpacing: '-.02em' }}>
             Hear it from them <em style={{ fontStyle: 'italic', color: C.goldDeep }}>directly.</em>
           </h2>
           <p style={{ fontSize: 16, fontWeight: 300, color: C.inkSoft, margin: '16px auto 0', lineHeight: 1.7 }}>
@@ -316,7 +316,7 @@ export default function ResultsPage() {
       <section className="rwrap" style={{ padding: '8px 24px 8px' }}>
         <div style={{ background: `linear-gradient(168deg,${C.plum},${C.plumDark} 60%,${C.plumDeep})`, color: '#fff', borderRadius: 20, padding: 'clamp(36px,5vw,60px) clamp(28px,5vw,52px)', textAlign: 'center' }}>
           <span style={{ ...eyebrow, color: C.gold, marginBottom: 12 }}>{firstName ? `${firstName}, your story could be next` : 'Your story could be next'}</span>
-          <h2 style={{ fontFamily: "'Cormorant Garamond',serif", fontSize: 'clamp(26px,4vw,42px)', fontWeight: 500, color: '#fff', lineHeight: 1.1, maxWidth: 600, margin: '0 auto 16px' }}>
+          <h2 style={{ fontFamily: "'Instrument Serif',serif", fontSize: 'clamp(26px,4vw,42px)', fontWeight: 500, color: '#fff', lineHeight: 1.1, maxWidth: 600, margin: '0 auto 16px' }}>
             Find the next move for <em style={{ fontStyle: 'italic', color: C.gold }}>{firstName ? `${firstName}'s` : 'your'}</em> business.
           </h2>
           <p style={{ fontSize: 16, fontWeight: 300, color: 'rgba(255,255,255,.74)', maxWidth: 520, margin: '0 auto 28px', lineHeight: 1.7 }}>

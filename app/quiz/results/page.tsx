@@ -317,9 +317,9 @@ export default function ResultsPage() {
   /* ════════ Loading ════════ */
   if (loading) {
     return (
-      <div style={{ minHeight: '100vh', background: `linear-gradient(168deg,${C.plum},${C.plumDark} 60%,${C.plumDeep})`, display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: "'DM Sans', system-ui, sans-serif", position: 'relative', overflow: 'hidden' }}>
+      <div style={{ minHeight: '100vh', background: `linear-gradient(168deg,${C.plum},${C.plumDark} 60%,${C.plumDeep})`, display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: "'Instrument Sans', system-ui, sans-serif", position: 'relative', overflow: 'hidden' }}>
         <style>{`
-          @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=DM+Sans:wght@300;400;500;600&display=swap');
+          @import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Instrument+Sans:wght@400;500;600;700&display=swap');
           *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
           @keyframes lglow{from{opacity:.4;transform:translate(-50%,0) scale(1)}to{opacity:.85;transform:translate(-50%,0) scale(1.15)}}
           @keyframes lmsg{0%{opacity:0;transform:translateY(8px)}15%{opacity:1;transform:translateY(0)}85%{opacity:1}100%{opacity:.5}}
@@ -330,10 +330,10 @@ export default function ResultsPage() {
           <div style={{ width: 64, height: 64, margin: '0 auto 36px', position: 'relative' }}>
             <div style={{ position: 'absolute', inset: 0, borderRadius: '50%', border: `1.5px solid ${C.goldLine}` }} />
             <div style={{ position: 'absolute', inset: 0, borderRadius: '50%', borderTop: `1.5px solid ${C.gold}`, borderRight: '1.5px solid transparent', borderBottom: '1.5px solid transparent', borderLeft: '1.5px solid transparent', animation: 'lorbit 1.1s linear infinite' }} />
-            <div style={{ position: 'absolute', inset: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: "'Cormorant Garamond',serif", fontSize: 26, fontStyle: 'italic', color: C.gold }}>5</div>
+            <div style={{ position: 'absolute', inset: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: "'Instrument Serif',serif", fontSize: 26, fontStyle: 'italic', color: C.gold }}>5</div>
           </div>
           <div style={{ fontSize: 11, letterSpacing: '.22em', textTransform: 'uppercase', color: C.gold, marginBottom: 20 }}>The5th AI is working</div>
-          <p key={msgIdx} style={{ fontFamily: "'Cormorant Garamond',serif", fontSize: 26, fontWeight: 500, color: '#fff', minHeight: 36, lineHeight: 1.3, animation: 'lmsg 1.6s ease forwards' }}>
+          <p key={msgIdx} style={{ fontFamily: "'Instrument Serif',serif", fontSize: 26, fontWeight: 500, color: '#fff', minHeight: 36, lineHeight: 1.3, animation: 'lmsg 1.6s ease forwards' }}>
             {LOADING_MESSAGES[msgIdx]}…
           </p>
           <div style={{ height: 2, background: 'rgba(255,255,255,.1)', borderRadius: 2, overflow: 'hidden', marginTop: 30 }}>
@@ -354,7 +354,7 @@ export default function ResultsPage() {
     <div style={{ marginBottom: 18 }}>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', marginBottom: 7 }}>
         <span style={{ fontSize: 13.5, color: C.inkMid, fontWeight: 500 }}>{label}</span>
-        <span style={{ fontFamily: "'Cormorant Garamond',serif", fontSize: 18, fontWeight: 600, color: C.goldDeep }}>{val}</span>
+        <span style={{ fontFamily: "'Instrument Serif',serif", fontSize: 18, fontWeight: 600, color: C.goldDeep }}>{val}</span>
       </div>
       <div style={{ height: 7, background: C.creamDeep, borderRadius: 6, overflow: 'hidden' }}>
         <div style={{ height: '100%', width: `${val}%`, borderRadius: 6, background: `linear-gradient(90deg,${C.green},${C.gold})`, transition: 'width 1.1s cubic-bezier(.2,.7,.2,1)' }} />
@@ -364,12 +364,12 @@ export default function ResultsPage() {
 
   const card: React.CSSProperties = { background: C.white, border: `1px solid ${C.border}`, borderRadius: 16, padding: '36px 38px', boxShadow: '0 24px 60px -44px rgba(46,26,53,.5)' }
   const eyebrow: React.CSSProperties = { fontSize: 11, letterSpacing: '.18em', textTransform: 'uppercase', color: C.goldDeep, fontWeight: 700, marginBottom: 12, display: 'block' }
-  const h2: React.CSSProperties = { fontFamily: "'Cormorant Garamond',serif", fontSize: 'clamp(26px,3.6vw,38px)', fontWeight: 600, color: C.ink, lineHeight: 1.1, letterSpacing: '-.01em' }
+  const h2: React.CSSProperties = { fontFamily: "'Instrument Serif',serif", fontSize: 'clamp(26px,3.6vw,38px)', fontWeight: 600, color: C.ink, lineHeight: 1.1, letterSpacing: '-.01em' }
 
   return (
-    <div style={{ minHeight: '100vh', background: C.cream, fontFamily: "'DM Sans', system-ui, sans-serif", color: C.ink }}>
+    <div style={{ minHeight: '100vh', background: C.cream, fontFamily: "'Instrument Sans', system-ui, sans-serif", color: C.ink }}>
       <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400;1,600&family=DM+Sans:wght@300;400;500;600&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Instrument+Sans:wght@400;500;600;700&display=swap');
         *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
         body{-webkit-font-smoothing:antialiased}
         @keyframes rfade{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
@@ -398,7 +398,7 @@ export default function ResultsPage() {
       {/* hero */}
       <section className="rwrap ru" style={{ textAlign: 'center', padding: '64px 24px 12px' }}>
         <span style={eyebrow}>{firstName}&apos;s Assessment · Complete</span>
-        <h1 style={{ fontFamily: "'Cormorant Garamond',serif", fontSize: 'clamp(36px,6vw,60px)', fontWeight: 500, color: C.ink, lineHeight: 1.02, letterSpacing: '-.02em', maxWidth: 720, margin: '0 auto' }}>
+        <h1 style={{ fontFamily: "'Instrument Serif',serif", fontSize: 'clamp(36px,6vw,60px)', fontWeight: 500, color: C.ink, lineHeight: 1.02, letterSpacing: '-.02em', maxWidth: 720, margin: '0 auto' }}>
           Here&apos;s exactly where your business stands, <em style={{ fontStyle: 'italic', color: C.goldDeep }}>{firstName}.</em>
         </h1>
         <p style={{ fontSize: 17, fontWeight: 300, color: C.inkSoft, maxWidth: 560, margin: '20px auto 0', lineHeight: 1.7 }}>
@@ -432,7 +432,7 @@ export default function ResultsPage() {
             {/* Health score */}
             <div style={{ ...card, background: `linear-gradient(165deg,${C.plum},${C.plumDark})`, color: '#fff', border: 'none', display: 'flex', flexDirection: 'column', justifyContent: 'center', textAlign: 'center' }}>
               <span style={{ ...eyebrow, color: C.gold }}>Business Health Score</span>
-              <div style={{ fontFamily: "'Cormorant Garamond',serif", fontSize: 84, fontWeight: 500, color: C.gold, lineHeight: 1 }}>{overall}</div>
+              <div style={{ fontFamily: "'Instrument Serif',serif", fontSize: 84, fontWeight: 500, color: C.gold, lineHeight: 1 }}>{overall}</div>
               <div style={{ fontSize: 13, color: 'rgba(255,255,255,.5)', letterSpacing: '.04em' }}>out of 100</div>
               <p style={{ fontSize: 14.5, color: 'rgba(255,255,255,.7)', marginTop: 18, lineHeight: 1.6, fontWeight: 300 }}>
                 An honest read on where your business is today, scored from your answers, and how much room there is to grow.
@@ -512,8 +512,8 @@ export default function ResultsPage() {
               </div>
 
               <div style={{ margin: '32px auto 0' }}>
-                <div style={{ fontFamily: "'Cormorant Garamond',serif", fontSize: 15, color: 'rgba(255,255,255,.55)', letterSpacing: '.04em' }}>One-time</div>
-                <div style={{ fontFamily: "'Cormorant Garamond',serif", fontSize: 64, fontWeight: 600, color: C.gold, lineHeight: 1 }}>$27</div>
+                <div style={{ fontFamily: "'Instrument Serif',serif", fontSize: 15, color: 'rgba(255,255,255,.55)', letterSpacing: '.04em' }}>One-time</div>
+                <div style={{ fontFamily: "'Instrument Serif',serif", fontSize: 64, fontWeight: 600, color: C.gold, lineHeight: 1 }}>$27</div>
               </div>
 
               <a href="/diagnostic-checkout" onClick={() => track('checkout_started')}
@@ -587,7 +587,7 @@ export default function ResultsPage() {
                     {when && (
                       <div style={{ display: 'inline-block', background: 'rgba(201,168,76,.12)', border: `1px solid ${C.goldLine}`, borderRadius: 12, padding: '16px 26px', margin: '6px auto 22px' }}>
                         <div style={{ fontSize: 11, letterSpacing: '.16em', textTransform: 'uppercase', color: C.gold, fontWeight: 700, marginBottom: 6 }}>Your Session</div>
-                        <div style={{ fontSize: 20, fontWeight: 600, color: '#fff', fontFamily: "'Cormorant Garamond',serif" }}>{when}</div>
+                        <div style={{ fontSize: 20, fontWeight: 600, color: '#fff', fontFamily: "'Instrument Serif',serif" }}>{when}</div>
                       </div>
                     )}
                     <p style={{ fontSize: 15.5, fontWeight: 300, color: 'rgba(255,255,255,.74)', maxWidth: 520, margin: '0 auto 28px', lineHeight: 1.7 }}>

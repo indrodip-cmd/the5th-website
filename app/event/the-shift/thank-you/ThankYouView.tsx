@@ -5,8 +5,8 @@
    real session time differs — the ICS + Google links derive from it. */
 import { useMemo } from 'react'
 
-const SERIF = "'Cormorant Garamond', Georgia, serif"
-const SANS = "'DM Sans', system-ui, -apple-system, sans-serif"
+const SERIF = "'Instrument Serif', Georgia, serif"
+const SANS = "'Instrument Sans', system-ui, -apple-system, sans-serif"
 const PLUM = '#2E1A35'
 const GOLD = '#C9A84C'
 const GOLD_L = '#E4C879'
@@ -123,7 +123,7 @@ export default function ThankYouView() {
 
   return (
     <div style={{ minHeight: '100dvh', background: PARCH, color: INK, fontFamily: SANS }}>
-      <style>{`@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=DM+Sans:wght@400;500;600;700&display=swap');
+      <style>{`@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Instrument+Sans:wght@400;500;600;700&display=swap');
         @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
         .ty-row{display:flex;gap:10px;flex-wrap:wrap}
       `}</style>

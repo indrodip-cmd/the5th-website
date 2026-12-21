@@ -5,7 +5,7 @@
 /* Hallmark · dismissed F4 · the paper button keeps the dark closing price band legible */
 /* Hallmark · dismissed F15 · case stories, biographies, FAQ and legal copy each use their own reading measure */
 /* Hallmark · waive 38iii · lime pizza phrase matches the screenshot · keep the ₹360 comparison prominent */
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap');
 @import url("./tokens.css");
 @import url("./base.css");
 
@@ -340,10 +340,10 @@
 .india-landing section { padding-block: clamp(30px, 6vw, 60px); }
 .india-landing section.hero {
   padding-block: clamp(30px, 6vw, 56px) 20px;
-  background: radial-gradient(110% 60% at 15% -6%, rgba(201,255,72,.12) 0%, #070A06 62%);
+  background: radial-gradient(110% 60% at 15% -6%, rgba(253,125,82,.14) 0%, #F8F2ED 62%);
 }
 .india-landing .btn { min-height: 52px; border-radius: 999px; font-weight: 700; }
-.india-landing .btn:hover { background: #D8FF78; border-color: #D8FF78; color: #0B0F08; }
+.india-landing .btn:hover { background: #F26A3C; border-color: #F26A3C; color: #0A0A0A; }
 .india-landing .hero-person__photo,
 .india-landing .case-study-card,
 .india-landing .book-card__visual,
@@ -353,14 +353,14 @@
   border-radius: 18px;
 }
 .india-landing .hero-person__photo {
-  border-color: rgba(255,255,255,.18);
+  border-color: rgba(10,10,10,.24);
   box-shadow: 0 30px 60px -24px rgba(0,0,0,.6);
 }
 .india-landing .case-study-card,
 .india-landing .book-card__copy,
 .india-landing .proof-booking {
   background: #121810;
-  border: 1px solid rgba(255,255,255,.09);
+  border: 1px solid rgba(10,10,10,.12);
 }
 @media (max-width: 48rem) {
   .india-landing section.hero { padding-block: 30px 20px; }

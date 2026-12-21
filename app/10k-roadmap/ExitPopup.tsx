@@ -23,7 +23,7 @@ import { track } from './track'
 const IDLE_MS = 10_000
 const ARM_MS = 5_000
 const SEEN_KEY = 'audit_exit_popup_seen'
-const LIME = '#C9FF48'
+const LIME = '#FD7D52'
 
 export default function ExitPopup() {
   const [open, setOpen] = useState(false)
@@ -124,7 +124,7 @@ export default function ExitPopup() {
     <div className="xp-overlay" onMouseDown={(e) => { if (e.target === e.currentTarget) close() }}>
       <style>{`
         .xp-overlay{position:fixed;inset:0;z-index:2147483000;background:rgba(4,6,3,.78);display:flex;align-items:center;justify-content:center;padding:24px;animation:xp-fade .22s ease-out}
-        .xp-card{position:relative;width:100%;max-width:560px;max-height:calc(100dvh - 48px);overflow:auto;background:#0E130C;border:1px solid rgba(201,255,72,.3);border-radius:24px;padding:30px 30px 24px;color:#F2F6EC;font-family:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;box-shadow:0 40px 90px -30px rgba(0,0,0,.8);animation:xp-rise .3s cubic-bezier(.16,1,.3,1)}
+        .xp-card{position:relative;width:100%;max-width:560px;max-height:calc(100dvh - 48px);overflow:auto;background:#0A0A0A;border:1px solid rgba(253,125,82,.3);border-radius:24px;padding:30px 30px 24px;color:#F2F6EC;font-family:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;box-shadow:0 40px 90px -30px rgba(0,0,0,.8);animation:xp-rise .3s cubic-bezier(.16,1,.3,1)}
         .xp-x{position:absolute;top:14px;right:14px;width:38px;height:38px;border-radius:50%;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.06);color:#F2F6EC;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background .15s,border-color .15s}
         .xp-x:hover{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.4)}
         .xp-x:focus-visible,.xp-cta:focus-visible{outline:2px solid ${LIME};outline-offset:3px}
@@ -133,15 +133,15 @@ export default function ExitPopup() {
         .xp-title em{font-style:normal;color:${LIME}}
         .xp-cups{position:relative;background:#F4EEE0;border-radius:16px;padding:20px 22px 34px}
         .xp-cups img{display:block;width:100%;height:auto}
-        .xp-tag{position:absolute;left:50%;bottom:-16px;transform:translateX(-50%);white-space:nowrap;background:${LIME};color:#0B0F08;font-weight:800;font-size:14px;padding:9px 18px;border-radius:999px;box-shadow:0 10px 24px -10px rgba(201,255,72,.6)}
+        .xp-tag{position:absolute;left:50%;bottom:-16px;transform:translateX(-50%);white-space:nowrap;background:${LIME};color:#0A0A0A;font-weight:800;font-size:14px;padding:9px 18px;border-radius:999px;box-shadow:0 10px 24px -10px rgba(253,125,82,.6)}
         .xp-vs{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:34px 0 0}
         .xp-vs div{border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:14px 16px;background:rgba(255,255,255,.04)}
-        .xp-vs div.xp-win{border-color:rgba(201,255,72,.4);background:rgba(201,255,72,.08)}
+        .xp-vs div.xp-win{border-color:rgba(253,125,82,.4);background:rgba(253,125,82,.08)}
         .xp-vs b{display:block;font-size:15px;margin-bottom:4px}
         .xp-vs div.xp-win b{color:${LIME}}
         .xp-vs p{margin:0;font-size:14px;line-height:1.45;color:#B9C4B5}
         .xp-ask{margin:18px 0 16px;font-size:16px;font-weight:700;text-align:center}
-        .xp-cta{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;box-sizing:border-box;background:${LIME};color:#0B0F08;font-weight:800;font-size:16.5px;text-decoration:none;padding:16px 24px;border-radius:999px;box-shadow:0 14px 30px -14px rgba(201,255,72,.55);transition:transform .2s,filter .2s}
+        .xp-cta{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;box-sizing:border-box;background:${LIME};color:#0A0A0A;font-weight:800;font-size:16.5px;text-decoration:none;padding:16px 24px;border-radius:999px;box-shadow:0 14px 30px -14px rgba(253,125,82,.55);transition:transform .2s,filter .2s}
         .xp-cta:hover{transform:translateY(-2px);filter:brightness(1.06)}
         .xp-micro{margin:12px 0 0;text-align:center;font-size:12px;color:#8E9B8B}
         @keyframes xp-fade{from{opacity:0}to{opacity:1}}

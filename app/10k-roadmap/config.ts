@@ -23,24 +23,24 @@
    case studies); this funnel keeps Plus Jakarta Sans for its own headlines.
    The psychology comes from the copy + structure as much as the interface. */
 export const T = {
-  bg: '#070A06',
-  surface: '#121810',      // near-black forest, section separation / cards
-  surface2: '#182014',
-  line: 'rgba(255,255,255,0.09)',
-  lineStrong: 'rgba(255,255,255,0.18)',
-  text: '#F2F6EC',          // off-white ink, headings + primary copy
-  text2: '#9AA79A',         // muted body
-  text3: '#6F7D6F',         // faint / captions
-  accent: '#C9FF48',        // acid lime, the one signal color (CTA fills, play buttons, badges)
-  accentInk: '#C9FF48',     // same lime for emphasis text on black (AA on this bg)
-  accentSoft: 'rgba(201,255,72,0.14)',
-  accentText: '#0B0F08',    // near-black text used ON lime fills
-  brand: '#F2F6EC',         // ink on this dark field
+  bg: '#F8F2ED',
+  surface: '#FFFFFF',      // white cards on cream
+  surface2: '#F1E7DC',
+  line: 'rgba(10,10,10,0.12)',
+  lineStrong: 'rgba(10,10,10,0.28)',
+  text: '#0A0A0A',          // near-black ink, headings + primary copy
+  text2: '#0A0A0A',         // muted body
+  text3: '#0A0A0A',         // faint / captions
+  accent: '#FD7D52',        // orange, the one signal color (CTA fills, play buttons, badges)
+  accentInk: '#0A0A0A',     // deeper orange for emphasis text on cream (AA)
+  accentSoft: 'rgba(253,125,82,0.16)',
+  accentText: '#0A0A0A',    // near-black text used ON orange fills
+  brand: '#0A0A0A',         // ink on cream
   danger: '#e5584a',
   radius: 18,
   // Clean, bold, modern. Headlines use Plus Jakarta Sans (700/800); body Inter.
-  serif: "var(--f-jakarta, 'Plus Jakarta Sans'), var(--f-inter, 'Inter'), system-ui, -apple-system, sans-serif",
-  sans: "var(--f-inter, 'Inter'), system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif",
+  serif: "'Instrument Serif', 'Cormorant Garamond', Georgia, 'Times New Roman', serif",
+  sans: "'Instrument Sans', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif",
 } as const
 
 export function videoUrl(): string {

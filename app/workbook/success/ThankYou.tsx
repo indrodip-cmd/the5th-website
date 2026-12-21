@@ -4,7 +4,7 @@
    a successful checkout. Gives the buyer their book immediately (direct
    download), reminds them of the bonuses, and offers a free strategy call as a
    bonus via the embedded cal.com scheduler. Brand: parchment + plum + gold +
-   green, Cormorant Garamond + DM Sans (house system).
+   green, Instrument Serif + Instrument Sans (house system).
    ───────────────────────────────────────────────────────────────────────── */
 import { useEffect, useState } from 'react'
 import Cal, { getCalApi } from '@calcom/embed-react'
@@ -26,8 +26,8 @@ const INK_MUTE = '#8A8075'
 const BORDER = '#DDD8CF'
 const WHITE = '#fff'
 const CREAM = '#F6EFE3'
-const SERIF = "'Cormorant Garamond', Georgia, Times, serif"
-const SANS = "'DM Sans', system-ui, -apple-system, sans-serif"
+const SERIF = "'Instrument Serif', Georgia, Times, serif"
+const SANS = "'Instrument Sans', system-ui, -apple-system, sans-serif"
 
 // Self-hosted workbook PDF — clean one-click download (no Drive interstitial).
 const DOWNLOAD_URL = '/downloads/the-knowledge-asset.pdf'
@@ -71,7 +71,7 @@ export default function ThankYou() {
   return (
     <main style={{ fontFamily: SANS, color: INK, background: PARCH, minHeight: '100dvh', overflowX: 'hidden' }}>
       <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,300;1,400;1,500;1,600&family=DM+Sans:wght@300;400;500;600;700&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Instrument+Sans:wght@400;500;600;700&display=swap');
         .ty-dl:hover{background:${GREEN_DK}!important;transform:translateY(-2px);box-shadow:0 14px 44px rgba(28,74,50,.5)!important}
         .ty-dl{transition:transform .2s ease,box-shadow .2s ease,background .2s ease}
         .ty-steps{display:grid;grid-template-columns:1fr 1fr;gap:16px}

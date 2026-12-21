@@ -19,8 +19,8 @@ const C = {
   plum: '#2E1A35', plum2: '#3d2645',
   card: '0 1px 2px rgba(46,26,53,0.04), 0 12px 30px -18px rgba(46,26,53,0.18)',
 }
-const SERIF = "'Cormorant Garamond',Georgia,'Times New Roman',serif"
-const SANS = "'DM Sans',system-ui,sans-serif"
+const SERIF = "'Instrument Serif',Georgia,'Times New Roman',serif"
+const SANS = "'Instrument Sans',system-ui,sans-serif"
 
 const CUR: Record<string, string> = { USD: '$', INR: '₹', EUR: '€', GBP: '£' }
 const money = (n: number, cur = 'USD') => (CUR[cur] || '$') + Math.round(n ?? 0).toLocaleString()

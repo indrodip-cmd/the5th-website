@@ -23,8 +23,8 @@ const PAYMENT_LOGOS = [
    /10k-roadmap keeps the shared dark theme). */
 const L = {
   bg: '#F8F2ED', surface: '#FFFFFF', line: '#E4D8CC',
-  text: '#0A0A0A', text2: '#3A3A3A', text3: '#5C5C5C',
-  accent: '#FD7D52', accentInk: '#C2410C',
+  text: '#0A0A0A', text2: '#0A0A0A', text3: '#0A0A0A',
+  accent: '#FD7D52', accentInk: '#0A0A0A',
 }
 
 function LockIcon() {
@@ -126,7 +126,7 @@ export default function AuditCheckout() {
         </div>
       </main>
       <StepLegal />
-      <style>{`.ac-light .rm-eyebrow{color:#C2410C}.ac-light .rm-glass{background:#fff;border:1px solid #E4D8CC;box-shadow:0 18px 44px -22px rgba(10,10,10,.25);-webkit-backdrop-filter:none;backdrop-filter:none}.ac-light .rm-glass::before{display:none}.ac-light footer{background:#EFE6DC!important;border-top:1px solid #E4D8CC!important}.ac-light footer p{color:#3A3A3A!important}@media(max-width:1000px){.ac-grid{grid-template-columns:1fr!important;max-width:600px;margin:0 auto}}`}</style>
+      <style>{`.ac-light .rm-eyebrow{color:#0A0A0A}.ac-light .rm-glass{background:#fff;border:1px solid #E4D8CC;box-shadow:0 18px 44px -22px rgba(10,10,10,.25);-webkit-backdrop-filter:none;backdrop-filter:none}.ac-light .rm-glass::before{display:none}.ac-light footer{background:#EFE6DC!important;border-top:1px solid #E4D8CC!important}.ac-light footer p{color:#0A0A0A!important}@media(max-width:1000px){.ac-grid{grid-template-columns:1fr!important;max-width:600px;margin:0 auto}}`}</style>
     </div>
   )
 }

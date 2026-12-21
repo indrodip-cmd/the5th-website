@@ -31,13 +31,13 @@
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-T45WJY6Q2W');</script>
 <script defer src="/track.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
   --p900:#2E1A35;--p800:#3A2044;--p700:#4B2C57;--p600:#5A3868;--gold:#C9A84C;
   --gold-ink:#7A5F14;--paper:#FBF9FC;--lav:#F1ECF4;--lav2:#E4D9EA;--cream:#F5EDD3;--line:#D6CCDC;
   --ink:#2E1A35;--muted:#5C4C66;--on-dark:#F4EFF7;--on-dark-m:#CDC1D5;
-  --serif:"Cormorant Garamond",Georgia,"Times New Roman",serif;--sans:"DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --serif:"Instrument Serif",Georgia,"Times New Roman",serif;--sans:"Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
   --ring:#4B2C57;--r:14px;
 }
 *,*::before,*::after{box-sizing:border-box;min-width:0}
@@ -257,6 +257,7 @@ noscript .card{margin:16px 0}
   .terms{grid-template-columns:1fr}
 }
 </style>
+<style>html{font-synthesis-weight:none}</style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to the tools</a>
@@ -544,11 +545,11 @@ function plot(pts){
   var s='<svg viewBox="0 0 400 400" role="img" aria-label="Plot of your six rows. Horizontal is polish, vertical is depth.">';
   s+='<rect x="'+X0+'" y="'+Y0+'" width="'+(mx-X0)+'" height="'+(my-Y0)+'" fill="#F1ECF4"/><rect x="'+mx+'" y="'+Y0+'" width="'+(X1-mx)+'" height="'+(my-Y0)+'" fill="#F5EDD3" stroke="#C9A84C" stroke-width="2"/><rect x="'+X0+'" y="'+my+'" width="'+(mx-X0)+'" height="'+(Y1-my)+'" fill="#E4D9EA"/><rect x="'+mx+'" y="'+my+'" width="'+(X1-mx)+'" height="'+(Y1-my)+'" fill="#FFFFFF"/>';
   s+='<rect x="'+X0+'" y="'+Y0+'" width="'+(X1-X0)+'" height="'+(Y1-Y0)+'" fill="none" stroke="#8F7F99"/>';
-  s+='<g font-family="DM Sans,sans-serif" font-size="11.5" font-weight="700" fill="#4B2C57"><text x="'+(X0+8)+'" y="'+(Y0+18)+'">Carried by the Research</text><text x="'+(mx+8)+'" y="'+(Y0+18)+'">Premium Stack</text><text x="'+(X0+8)+'" y="'+(Y1-10)+'">Crowded Corner</text><text x="'+(mx+8)+'" y="'+(Y1-10)+'">Carried by the Edit</text></g>';
-  s+='<g font-family="DM Sans,sans-serif" font-size="12" fill="#2E1A35" font-weight="600"><text x="'+((X0+X1)/2)+'" y="388" text-anchor="middle">Polish and clarity (lower to higher)</text><text transform="translate(14 '+((Y0+Y1)/2)+') rotate(-90)" text-anchor="middle">Research depth (lower to higher)</text></g>';
+  s+='<g font-family="Instrument Sans,sans-serif" font-size="11.5" font-weight="700" fill="#4B2C57"><text x="'+(X0+8)+'" y="'+(Y0+18)+'">Carried by the Research</text><text x="'+(mx+8)+'" y="'+(Y0+18)+'">Premium Stack</text><text x="'+(X0+8)+'" y="'+(Y1-10)+'">Crowded Corner</text><text x="'+(mx+8)+'" y="'+(Y1-10)+'">Carried by the Edit</text></g>';
+  s+='<g font-family="Instrument Sans,sans-serif" font-size="12" fill="#2E1A35" font-weight="600"><text x="'+((X0+X1)/2)+'" y="388" text-anchor="middle">Polish and clarity (lower to higher)</text><text transform="translate(14 '+((Y0+Y1)/2)+') rotate(-90)" text-anchor="middle">Research depth (lower to higher)</text></g>';
   var seen={};
   pts.forEach(function(q){var k=q.d+'-'+q.p,n=seen[k]||0;seen[k]=n+1;var ang=n*2.2,off=n?15:0,x=sx(q.p)+Math.cos(ang)*off,y=sy(q.d)+Math.sin(ang)*off;
-    s+='<g><circle cx="'+x+'" cy="'+y+'" r="13" fill="'+(q.n===6?'#C9A84C':'#4B2C57')+'" stroke="#fff" stroke-width="2"/><text x="'+x+'" y="'+(y+4.5)+'" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="13" font-weight="700" fill="'+(q.n===6?'#2E1A35':'#fff')+'">'+q.n+'</text></g>'});
+    s+='<g><circle cx="'+x+'" cy="'+y+'" r="13" fill="'+(q.n===6?'#C9A84C':'#4B2C57')+'" stroke="#fff" stroke-width="2"/><text x="'+x+'" y="'+(y+4.5)+'" text-anchor="middle" font-family="Instrument Sans,sans-serif" font-size="13" font-weight="700" fill="'+(q.n===6?'#2E1A35':'#fff')+'">'+q.n+'</text></g>'});
   return s+'</svg>';
 }
 function effort(){

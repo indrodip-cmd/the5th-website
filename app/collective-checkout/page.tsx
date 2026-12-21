@@ -33,9 +33,9 @@ const config: CheckoutConfig = {
 export default function CollectiveCheckout() {
   if (!PLAN_ID) {
     return (
-      <main style={{ minHeight: '70vh', display: 'grid', placeItems: 'center', padding: 24, textAlign: 'center', fontFamily: 'DM Sans, sans-serif' }}>
+      <main style={{ minHeight: '70vh', display: 'grid', placeItems: 'center', padding: 24, textAlign: 'center', fontFamily: 'Instrument Sans, sans-serif' }}>
         <div style={{ maxWidth: 460 }}>
-          <h1 style={{ fontFamily: 'Cormorant Garamond, serif', fontSize: '2.2rem', fontWeight: 500 }}>Checkout is opening shortly</h1>
+          <h1 style={{ fontFamily: 'Instrument Serif, serif', fontSize: '2.2rem', fontWeight: 500 }}>Checkout is opening shortly</h1>
           <p style={{ marginTop: 12, color: '#5a5550', lineHeight: 1.6 }}>Email <a href="mailto:support@10kroadmap.org" style={{ textDecoration: 'underline' }}>support@10kroadmap.org</a> and we will get you in today.</p>
         </div>
       </main>

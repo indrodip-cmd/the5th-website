@@ -35,7 +35,7 @@ function Celebration({ emoji, headline, body, sub, duration = 2400, onDone }: { 
       try {
         const mod = await import('canvas-confetti')
         const confetti = mod.default
-        const colors = ['#C9FF48', '#F2F6EC', '#7C4DBF']
+        const colors = ['#FD7D52', '#F2F6EC', '#7C4DBF']
         const burst = (x: number) => confetti({ particleCount: 80, spread: 85, startVelocity: 48, origin: { x, y: 0.4 }, colors })
         if (!cancelled) { burst(0.15); setTimeout(() => !cancelled && burst(0.85), 220); setTimeout(() => !cancelled && confetti({ particleCount: 130, spread: 110, origin: { y: 0.3 }, colors }), 480); setTimeout(() => !cancelled && confetti({ particleCount: 60, spread: 70, startVelocity: 40, origin: { x: 0.5, y: 0.25 }, colors }), 900) }
       } catch { /* confetti is decorative only — never block the flow */ }

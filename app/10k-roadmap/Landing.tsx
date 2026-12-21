@@ -35,17 +35,17 @@ const PADX = 'clamp(20px,5vw,22px)'
 const SECY = 'clamp(30px,6vw,60px)'
 const SECY_LG = 'clamp(30px,8vw,90px)'
 // Premium dark-forest / acid-lime system.
-const ACCENT = '#C9FF48'
-const ACCENT_TEXT = '#0B0F08' // dark text used ON lime fills
-const INK2 = '#0E130C'
-const CARD = '#121810'
-const CARD2 = '#182014'
-const LINE = 'rgba(255,255,255,0.09)'
-const LINE2 = 'rgba(255,255,255,0.18)'
-const TEXT2 = '#9AA79A'
-const TEXT3 = '#6F7D6F'
+const ACCENT = '#FD7D52'
+const ACCENT_TEXT = '#0A0A0A' // dark text used ON orange fills
+const INK2 = '#0A0A0A'
+const CARD = '#FFFFFF'
+const CARD2 = '#F1E7DC'
+const LINE = 'rgba(10,10,10,0.12)'
+const LINE2 = 'rgba(10,10,10,0.24)'
+const TEXT2 = '#0A0A0A'
+const TEXT3 = '#0A0A0A'
 const CARD_RADIUS = 18
-const CARD_SHADOW = '0 10px 50px -8px rgba(0,0,0,0.4)'
+const CARD_SHADOW = '0 10px 40px -14px rgba(10,10,10,0.22)'
 const CARD_PAD = 'clamp(22px,4vw,32px)'
 
 function Stars() {
@@ -99,7 +99,7 @@ function SectionHead({ eyebrow, heading, sub, maxW, dark, align }: { eyebrow?: s
   const left = align === 'left'
   return (
     <div style={{ textAlign: left ? 'left' : 'center', marginBottom: 28, maxWidth: left ? undefined : (maxW || 680), marginLeft: left ? 0 : 'auto', marginRight: left ? 0 : 'auto' }}>
-      {eyebrow && <div className="rm-eyebrow" style={{ marginBottom: 12, color: ACCENT }}>{eyebrow}</div>}
+      {eyebrow && <div className="rm-eyebrow" style={{ marginBottom: 12, color: '#0A0A0A' }}>{eyebrow}</div>}
       <h2 className="rm-serif" style={{ fontSize: 'clamp(22px,4.6vw,42px)', margin: 0, fontWeight: 800, lineHeight: 1.1, color: dark ? '#fff' : undefined }}>{heading}</h2>
       {sub && <p style={{ color: dark ? 'rgba(255,255,255,.65)' : TEXT2, fontSize: 15.5, lineHeight: 1.6, marginTop: 12, maxWidth: left ? 560 : undefined }}>{sub}</p>}
     </div>
@@ -147,7 +147,7 @@ function IncludedExtras() {
           </div>
         </div>
         <div style={{ padding: '24px clamp(20px,3vw,30px) 28px' }}>
-          <div className="rm-eyebrow" style={{ color: ACCENT, marginBottom: 8 }}>Included after your session</div>
+          <div className="rm-eyebrow" style={{ color: '#0A0A0A', marginBottom: 8 }}>Included after your session</div>
           <h3 className="rm-serif" style={{ fontSize: 21, margin: '0 0 8px' }}>A digital copy of <em>Expertise to Income</em></h3>
           <p style={{ color: TEXT2, fontSize: 14, lineHeight: 1.6, margin: '0 0 16px' }}>The 9-chapter book shown above, yours to keep and revisit as you put your roadmap into action.</p>
           <div className="rm-value-chip"><span>Original book price</span><strong>$9.77</strong></div>
@@ -168,7 +168,7 @@ function IncludedExtras() {
           </div>
         </div>
         <div style={{ padding: '24px clamp(20px,3vw,30px) 28px' }}>
-          <div className="rm-eyebrow" style={{ color: ACCENT, marginBottom: 8 }}>Included after your session</div>
+          <div className="rm-eyebrow" style={{ color: '#0A0A0A', marginBottom: 8 }}>Included after your session</div>
           <h3 className="rm-serif" style={{ fontSize: 21, margin: '0 0 8px' }}>The5th AI, inside your workspace</h3>
           <p style={{ color: TEXT2, fontSize: 14, lineHeight: 1.6, margin: '0 0 16px' }}>Plan your next post, draft an outreach message, troubleshoot a sales conversation, or think through a price increase. Open The5th AI in the same workspace where you manage your journey, leads, content, and ideal buyer.</p>
           <div className="rm-value-chip"><span>1 month of access</span><strong>$15 value</strong></div>
@@ -181,8 +181,8 @@ function IncludedExtras() {
 function PressStrip() {
   return (
     <div style={{ padding: '22px ' + PADX + ' 0' }}>
-      <div style={{ maxWidth: MAXW, margin: '0 auto', display: 'flex', gap: 'clamp(16px,4vw,40px)', justifyContent: 'center', flexWrap: 'wrap', alignItems: 'center' }}>
-        {PRESS.items.map((p) => <PressMark key={p} name={p} opacity={0.6} textColor={TEXT2} />)}
+      <div style={{ maxWidth: MAXW, margin: '0 auto', background: '#0A0A0A', borderRadius: 16, padding: '18px 22px', display: 'flex', gap: 'clamp(16px,4vw,40px)', justifyContent: 'center', flexWrap: 'wrap', alignItems: 'center' }}>
+        {PRESS.items.map((p) => <PressMark key={p} name={p} opacity={0.85} textColor={'#E9E2DA'} />)}
       </div>
     </div>
   )
@@ -195,7 +195,7 @@ function TestimonialCard({ index = 7 }: { index?: number }) {
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img src={t.photo} alt={t.name} style={{ width: 96, height: 96, borderRadius: '50%', objectFit: 'cover', flexShrink: 0 }} />
       <div style={{ flex: '1 1 380px', minWidth: 260 }}>
-        <p style={{ fontSize: 17, lineHeight: 1.65, color: '#F2F6EC', fontStyle: 'italic', margin: '0 0 10px' }}>&ldquo;{t.quote.replace(/^[“"]|[”"]$/g, '')}&rdquo;</p>
+        <p style={{ fontSize: 17, lineHeight: 1.65, color: '#0A0A0A', fontStyle: 'italic', margin: '0 0 10px' }}>&ldquo;{t.quote.replace(/^[“"]|[”"]$/g, '')}&rdquo;</p>
         <div style={{ fontSize: 14, lineHeight: 1.5 }}><strong style={{ fontWeight: 800 }}>{t.name}</strong>, {t.result} <span style={{ color: TEXT3 }}>· {t.role}</span></div>
       </div>
     </div>
@@ -211,7 +211,7 @@ function ProofCard({ c }: { c: typeof REAL_PROOF[number] }) {
           // eslint-disable-next-line @next/next/no-img-element
           <img src={c.photo} alt={c.name} style={{ width: 44, height: 44, borderRadius: '50%', objectFit: 'cover', flexShrink: 0 }} />
         ) : (
-          <span style={{ width: 44, height: 44, borderRadius: '50%', background: CARD2, border: `1px solid ${LINE2}`, color: ACCENT, display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 800, fontSize: 16, flexShrink: 0 }}>{c.name[0]}</span>
+          <span style={{ width: 44, height: 44, borderRadius: '50%', background: CARD2, border: `1px solid ${LINE2}`, color: '#0A0A0A', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 800, fontSize: 16, flexShrink: 0 }}>{c.name[0]}</span>
         )}
         <div>
           <div style={{ fontWeight: 800, fontSize: 14.5 }}>{c.name}</div>
@@ -219,7 +219,7 @@ function ProofCard({ c }: { c: typeof REAL_PROOF[number] }) {
         </div>
       </div>
       <p style={{ color: TEXT2, fontSize: 14, lineHeight: 1.6, margin: 0, flex: 1 }}>&ldquo;{c.quote.replace(/^[“"]|[”"]$/g, '')}&rdquo;</p>
-      <div className="rm-serif" style={{ color: ACCENT, fontWeight: 800, fontSize: 'clamp(18px,2.2vw,22px)' }}>{c.result}</div>
+      <div className="rm-serif" style={{ color: '#0A0A0A', fontWeight: 800, fontSize: 'clamp(18px,2.2vw,22px)' }}>{c.result}</div>
     </div>
   )
 }
@@ -235,8 +235,8 @@ function FaqAccordion({ items }: { items: typeof LANDING.faq.items }) {
           <div key={it.q} className="rm-lift rm-glass-flat" style={{ borderRadius: 14, overflow: 'hidden' }}>
             <button onClick={() => setOpen(isOpen ? -1 : i)} className="rm-focus" aria-expanded={isOpen}
               style={{ width: '100%', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 14, textAlign: 'left', background: 'transparent', border: 'none', cursor: 'pointer', padding: '18px 20px', fontFamily: 'inherit' }}>
-              <span style={{ fontSize: 15.5, fontWeight: 700, color: '#F2F6EC' }}>{it.q}</span>
-              <span aria-hidden style={{ flexShrink: 0, width: 22, height: 22, borderRadius: '50%', border: `1px solid ${LINE2}`, display: 'flex', alignItems: 'center', justifyContent: 'center', color: ACCENT, fontSize: 15, transform: isOpen ? 'rotate(45deg)' : 'none', transition: 'transform .3s cubic-bezier(.16,1,.3,1)' }}>+</span>
+              <span style={{ fontSize: 15.5, fontWeight: 700, color: '#0A0A0A' }}>{it.q}</span>
+              <span aria-hidden style={{ flexShrink: 0, width: 22, height: 22, borderRadius: '50%', border: `1px solid ${LINE2}`, display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#0A0A0A', fontSize: 15, transform: isOpen ? 'rotate(45deg)' : 'none', transition: 'transform .3s cubic-bezier(.16,1,.3,1)' }}>+</span>
             </button>
             {/* Smooth expand/collapse via an animated grid-track (not `height`),
                 so the Floor's never-animate-height rule still holds. */}
@@ -277,12 +277,12 @@ export default function Landing() {
   const restProof = orderedProof.slice(9)
 
   return (
-    <div style={{ background: '#070A06', color: '#F2F6EC', fontFamily: "'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif", overflowX: 'hidden' }}>
+    <div style={{ background: '#F8F2ED', color: '#0A0A0A', fontFamily: "'Instrument Sans', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif", overflowX: 'hidden' }}>
       <Fonts />
       <Header nav={LANDING.nav} showFounder />
 
       {/* ── Hero: LOCKED — copy, layout, photo and CTA wording unchanged ── */}
-      <div style={{ background: 'radial-gradient(110% 60% at 15% -6%, rgba(201,255,72,0.12) 0%, #070A06 62%)' }}>
+      <div style={{ background: 'radial-gradient(110% 60% at 15% -6%, rgba(253,125,82,0.14) 0%, #F8F2ED 62%)' }}>
         <section style={{ maxWidth: MAXW, margin: '0 auto', padding: 'clamp(30px,6vw,56px) ' + PADX + ' 20px', display: 'flex', gap: 'clamp(24px,5vw,56px)', alignItems: 'center', flexWrap: 'wrap' }} className="rm-hero">
           <div style={{ flex: '1 1 440px', minWidth: 300 }}>
             <Reveal>
@@ -296,7 +296,7 @@ export default function Landing() {
                 <Btn onClick={() => { track('cta_click', { where: 'hero_secondary' }); document.getElementById('proof')?.scrollIntoView({ behavior: 'smooth', block: 'start' }) }} variant="outline" style={{ padding: '16px 28px', fontSize: 16 }}>{LANDING.ctaSecondary.label}</Btn>
               </div>
               <p style={{ color: TEXT3, fontSize: 12.5, marginTop: 14 }}>{LANDING.ctaMicro}</p>
-              <p className="rm-hero-guarantee" style={{ color: ACCENT, fontSize: 13, fontWeight: 800, marginTop: 8, display: 'flex', alignItems: 'center', gap: 6 }}>
+              <p className="rm-hero-guarantee" style={{ color: '#0A0A0A', fontSize: 13, fontWeight: 800, marginTop: 8, display: 'flex', alignItems: 'center', gap: 6 }}>
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke={ACCENT} strokeWidth={2.4} strokeLinecap="round" strokeLinejoin="round" aria-hidden><circle cx="12" cy="12" r="10" /><path d="M8 12l3 3 5-6" /></svg>
                 {LANDING.guarantee}
               </p>
@@ -310,7 +310,7 @@ export default function Landing() {
               <div style={{ position: 'absolute', left: 16, right: 16, bottom: 16, padding: '12px 16px', borderRadius: 12, background: 'rgba(7,10,6,.55)', backdropFilter: 'blur(6px)', border: '1px solid rgba(255,255,255,.18)', textAlign: 'center' }}>
                 <span style={{ fontWeight: 800, fontSize: 15.5, color: '#fff' }}>{LANDING.heroCard.credential}</span>
                 {LANDING.heroCard.recruitedBy && (
-                  <span style={{ display: 'block', marginTop: 6, fontWeight: 700, fontSize: 12.5, color: ACCENT }}>{LANDING.heroCard.recruitedBy}</span>
+                  <span style={{ display: 'block', marginTop: 6, fontWeight: 700, fontSize: 12.5, color: '#fff' }}>{LANDING.heroCard.recruitedBy}</span>
                 )}
                 {LANDING.heroCard.featuredIn && (
                   <span style={{ display: 'block', marginTop: 4, fontWeight: 600, fontSize: 11.5, color: 'rgba(255,255,255,.75)' }}>{LANDING.heroCard.featuredIn}</span>
@@ -324,7 +324,7 @@ export default function Landing() {
               </div>
               <div style={{ marginTop: 10, display: 'flex', justifyContent: 'center', flexWrap: 'wrap', gap: 18 }}>
                 {LANDING.heroCard.chips.map((c) => (
-                  <span key={c.t} style={{ fontSize: 13, color: TEXT3 }}><strong style={{ color: '#fff', fontWeight: 800 }}>{c.t}</strong> {c.s}</span>
+                  <span key={c.t} style={{ fontSize: 13, color: TEXT3 }}><strong style={{ color: '#0A0A0A', fontWeight: 800 }}>{c.t}</strong> {c.s}</span>
                 ))}
               </div>
             </div>
@@ -349,14 +349,14 @@ export default function Landing() {
              not only after scrolling most of the page ── */}
       <section style={{ padding: '28px ' + PADX + ' 0' }}>
         <Reveal>
-          <div style={{ maxWidth: 760, margin: '0 auto', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 14, flexWrap: 'wrap', background: 'rgba(201,255,72,.08)', border: `1px solid rgba(201,255,72,.3)`, borderRadius: 28, padding: '14px 24px' }}>
+          <div style={{ maxWidth: 760, margin: '0 auto', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 14, flexWrap: 'wrap', background: 'rgba(253,125,82,.08)', border: `1px solid rgba(253,125,82,.3)`, borderRadius: 28, padding: '14px 24px' }}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <span style={{ display: 'inline-flex', flexShrink: 0 }}>
               <img src="/images/founder-avatar.webp" alt="Indrodip Ghosh" style={{ width: 36, height: 36, borderRadius: '50%', objectFit: 'cover', border: `2px solid ${ACCENT}` }} />
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={MANISHA.avatar} alt={MANISHA.name} style={{ width: 36, height: 36, borderRadius: '50%', objectFit: 'cover', border: `2px solid ${ACCENT}`, marginLeft: -10 }} />
             </span>
-            <span style={{ flex: '1 1 300px', fontSize: 14.5, fontWeight: 700, color: '#F2F6EC', textAlign: 'left', lineHeight: 1.4 }}>{LANDING.founderBadge.line}</span>
+            <span style={{ flex: '1 1 300px', fontSize: 14.5, fontWeight: 700, color: '#0A0A0A', textAlign: 'left', lineHeight: 1.4 }}>{LANDING.founderBadge.line}</span>
           </div>
         </Reveal>
       </section>
@@ -417,12 +417,12 @@ export default function Landing() {
           <Reveal>
             <div className="rm-lift rm-glass-accent" style={{ borderRadius: CARD_RADIUS, padding: CARD_PAD, display: 'flex', gap: 24, alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', marginBottom: 'clamp(20px,3vw,32px)' }}>
               <div style={{ flex: '1 1 320px', minWidth: 260 }}>
-                <div className="rm-eyebrow" style={{ color: ACCENT, marginBottom: 8 }}>{LANDING.deliverables.sampleHighlight.eyebrow}</div>
+                <div className="rm-eyebrow" style={{ color: '#0A0A0A', marginBottom: 8 }}>{LANDING.deliverables.sampleHighlight.eyebrow}</div>
                 <h3 className="rm-serif" style={{ fontSize: 'clamp(20px,2.6vw,26px)', fontWeight: 800, margin: '0 0 8px' }}>{LANDING.deliverables.sampleHighlight.heading}</h3>
                 <p style={{ color: TEXT2, fontSize: 14.5, lineHeight: 1.6, margin: 0, maxWidth: 440 }}>{LANDING.deliverables.sampleHighlight.sub}</p>
               </div>
               <a href="/documents/sample-audit-report.pdf" target="_blank" rel="noopener noreferrer" onClick={() => track('cta_click', { where: 'sample_pdf_banner' })}
-                className="rm-focus rm-pop" style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', textAlign: 'center', gap: 8, fontSize: 15, fontWeight: 800, color: ACCENT_TEXT, background: ACCENT, borderRadius: 999, padding: '15px 26px', boxShadow: '0 14px 30px -14px rgba(201,255,72,.5)', textDecoration: 'none', maxWidth: '100%', boxSizing: 'border-box' }}>
+                className="rm-focus rm-pop" style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', textAlign: 'center', gap: 8, fontSize: 15, fontWeight: 800, color: ACCENT_TEXT, background: ACCENT, borderRadius: 999, padding: '15px 26px', boxShadow: '0 14px 30px -14px rgba(253,125,82,.5)', textDecoration: 'none', maxWidth: '100%', boxSizing: 'border-box' }}>
                 {LANDING.deliverables.sampleCta} <span aria-hidden>→</span>
               </a>
             </div>
@@ -474,11 +474,11 @@ export default function Landing() {
             </Reveal>
             <Reveal delay={90}>
               <div className="rm-lift rm-glass-accent" style={{ borderRadius: CARD_RADIUS, padding: CARD_PAD, height: '100%' }}>
-                <div style={{ fontSize: 12, fontWeight: 800, letterSpacing: '.1em', textTransform: 'uppercase', color: ACCENT, marginBottom: 16 }}>{LANDING.problem.diagnosis.title}</div>
+                <div style={{ fontSize: 12, fontWeight: 800, letterSpacing: '.1em', textTransform: 'uppercase', color: '#0A0A0A', marginBottom: 16 }}>{LANDING.problem.diagnosis.title}</div>
                 <div style={{ display: 'grid', gap: 12 }}>
                   {LANDING.problem.diagnosis.items.map((it) => (
-                    <div key={it} style={{ display: 'flex', gap: 10, fontSize: 14.5, color: '#DBE3D6', lineHeight: 1.5 }}>
-                      <span aria-hidden style={{ color: ACCENT, fontWeight: 800, flexShrink: 0 }}>✓</span>{it}
+                    <div key={it} style={{ display: 'flex', gap: 10, fontSize: 14.5, color: '#E9E2DA', lineHeight: 1.5 }}>
+                      <span aria-hidden style={{ color: '#0A0A0A', fontWeight: 800, flexShrink: 0 }}>✓</span>{it}
                     </div>
                   ))}
                 </div>
@@ -503,7 +503,7 @@ export default function Landing() {
               <Reveal key={s.n} delay={i * 70}>
                 <div className="rm-lift rm-glass-flat" style={{ borderRadius: 16, padding: 18, height: '100%' }}>
                   <div style={{ marginBottom: 12 }}><StepIcon kind={s.icon} /></div>
-                  <div style={{ fontSize: 11, fontWeight: 800, color: ACCENT, letterSpacing: '.08em', marginBottom: 8 }}>STEP {s.n}</div>
+                  <div style={{ fontSize: 11, fontWeight: 800, color: '#0A0A0A', letterSpacing: '.08em', marginBottom: 8 }}>STEP {s.n}</div>
                   <h3 style={{ fontSize: 15, fontWeight: 800, margin: '0 0 6px' }}>{s.t}</h3>
                   <p style={{ color: TEXT2, fontSize: 13, lineHeight: 1.5, margin: 0 }}>{s.d}</p>
                 </div>
@@ -532,7 +532,7 @@ export default function Landing() {
               )}
               <div style={{ textAlign: 'center', marginTop: 28 }}>
                 <button onClick={() => setShowAllProof((v) => !v)} className="rm-focus rm-pop"
-                  style={{ background: 'transparent', border: `1px solid ${LINE2}`, color: '#F2F6EC', borderRadius: 999, padding: '12px 22px', fontSize: 14, fontWeight: 700, cursor: 'pointer', fontFamily: 'inherit' }}>
+                  style={{ background: 'transparent', border: `1px solid ${LINE2}`, color: '#0A0A0A', borderRadius: 999, padding: '12px 22px', fontSize: 14, fontWeight: 700, cursor: 'pointer', fontFamily: 'inherit' }}>
                   {showAllProof ? 'Show fewer results' : `Show all ${orderedProof.length} client results`}
                 </button>
               </div>
@@ -617,12 +617,12 @@ export default function Landing() {
             <div className="rm-glass-accent" style={{ borderRadius: 26, padding: 'clamp(26px,5vw,48px)', textAlign: 'center' }}>
               <div className="rm-cols2" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '10px 30px', textAlign: 'left', maxWidth: 560, margin: '0 auto 24px' }}>
                 {LANDING.apply.includes.map((it) => (
-                  <div key={it} style={{ display: 'flex', gap: 10, fontSize: 14, color: '#DBE3D6', lineHeight: 1.4 }}>
+                  <div key={it} style={{ display: 'flex', gap: 10, fontSize: 14, color: '#E9E2DA', lineHeight: 1.4 }}>
                     <span aria-hidden style={{ color: ACCENT, fontWeight: 800, flexShrink: 0 }}>✓</span>{it}
                   </div>
                 ))}
               </div>
-              <div style={{ fontSize: 14, color: TEXT2, fontWeight: 700, marginBottom: 20 }}>{LANDING.apply.priceNote}</div>
+              <div style={{ fontSize: 14, color: '#E9E2DA', fontWeight: 700, marginBottom: 20 }}>{LANDING.apply.priceNote}</div>
               <div style={{ display: 'flex', justifyContent: 'center' }}>{CTA('apply_card')}</div>
               <p style={{ color: ACCENT, fontSize: 13, fontWeight: 800, marginTop: 16, maxWidth: 560, marginLeft: 'auto', marginRight: 'auto' }}>{LANDING.guarantee}</p>
             </div>
@@ -636,22 +636,22 @@ export default function Landing() {
       <Footer legal={LEGAL} />
 
       {/* Sticky mobile CTA */}
-      <div className="rm-sticky-cta" style={{ position: 'fixed', left: 0, right: 0, bottom: 0, zIndex: 60, padding: '10px 14px calc(10px + env(safe-area-inset-bottom))', background: 'rgba(7,10,6,.92)', backdropFilter: 'saturate(140%) blur(12px)', borderTop: `1px solid ${LINE}`, transform: showSticky ? 'translateY(0)' : 'translateY(120%)', transition: 'transform .3s cubic-bezier(.2,.7,.2,1)', boxShadow: '0 -8px 30px -20px rgba(0,0,0,.6)' }}>
+      <div className="rm-sticky-cta" style={{ position: 'fixed', left: 0, right: 0, bottom: 0, zIndex: 60, padding: '10px 14px calc(10px + env(safe-area-inset-bottom))', background: 'rgba(248,242,237,.95)', backdropFilter: 'saturate(140%) blur(12px)', borderTop: `1px solid ${LINE}`, transform: showSticky ? 'translateY(0)' : 'translateY(120%)', transition: 'transform .3s cubic-bezier(.2,.7,.2,1)', boxShadow: '0 -8px 30px -20px rgba(0,0,0,.6)' }}>
         <a href={AUDIT_CHECKOUT_URL} onClick={() => track('cta_click', { where: 'sticky' })} className="rm-focus" style={{ width: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 6, whiteSpace: 'nowrap', background: ACCENT, color: ACCENT_TEXT, border: 'none', borderRadius: 999, padding: '15px 18px', fontSize: 'clamp(13.5px,4vw,15.5px)', fontWeight: 700, cursor: 'pointer', fontFamily: 'inherit', textDecoration: 'none' }}>Book My Audit — $29 <span aria-hidden>→</span></a>
       </div>
 
       <style>{`
-        .rm-extra-card{background:linear-gradient(150deg,rgba(201,255,72,.095),rgba(255,255,255,.025));border:1px solid rgba(201,255,72,.24)}
-        .rm-book-stage{height:280px;display:flex;align-items:center;justify-content:center;background:radial-gradient(ellipse at 50% 48%,rgba(201,255,72,.11),transparent 58%),#10160e;border-bottom:1px solid rgba(255,255,255,.08);overflow:hidden}
+        .rm-extra-card{background:#FFF1EA;border:1px solid rgba(253,125,82,.35)}#proof .rm-eyebrow,#why-us .rm-eyebrow,#apply .rm-eyebrow{color:#FD7D52!important}#proof .rm-glass-flat,#why-us .rm-glass,#apply .rm-glass-accent{background:rgba(255,255,255,.07)!important;border:1px solid rgba(255,255,255,.18)!important;box-shadow:none!important}#apply .rm-glass-accent{border-color:rgba(253,125,82,.55)!important}
+        .rm-book-stage{height:280px;display:flex;align-items:center;justify-content:center;background:radial-gradient(ellipse at 50% 48%,rgba(253,125,82,.11),transparent 58%),#141414;border-bottom:1px solid rgba(255,255,255,.08);overflow:hidden}
         .rm-book-object{position:relative;display:flex;align-items:stretch;filter:drop-shadow(18px 20px 18px rgba(0,0,0,.5));transform:perspective(900px) rotateY(-9deg) rotateX(2deg);transition:transform .45s cubic-bezier(.16,1,.3,1)}
         .rm-extra-card:hover .rm-book-object{transform:perspective(900px) rotateY(-4deg) rotateX(0) translateY(-3px)}
         .rm-book-cover{width:176px;height:236px;padding:17px 15px 12px;display:flex;flex-direction:column;color:#f5f4eb;background:linear-gradient(150deg,#103d2a,#082719 70%,#061b13);border:1px solid rgba(255,255,255,.12);box-shadow:inset 5px 0 10px rgba(255,255,255,.035);position:relative;overflow:hidden}
-        .rm-book-cover:before,.rm-book-cover:after{content:'';position:absolute;width:175px;height:175px;border:1px solid rgba(201,255,72,.14);border-radius:50%;pointer-events:none}
+        .rm-book-cover:before,.rm-book-cover:after{content:'';position:absolute;width:175px;height:175px;border:1px solid rgba(253,125,82,.14);border-radius:50%;pointer-events:none}
         .rm-book-cover:before{right:-122px;top:61px}.rm-book-cover:after{left:-145px;bottom:-138px}
-        .rm-book-series{font-size:5.5px;letter-spacing:.28em;color:#c9ff48;font-weight:800;white-space:nowrap;border-bottom:1px solid rgba(201,255,72,.32);padding-bottom:7px}
-        .rm-book-nine{display:flex;align-items:center;gap:5px;margin-top:13px;color:#c9ff48}.rm-book-nine span{font-size:22px;line-height:1;font-weight:900;border:2px solid #c9ff48;border-radius:50%;width:28px;height:28px;display:grid;place-items:center}.rm-book-nine small{font-size:5.5px;letter-spacing:.22em;font-weight:800}
-        .rm-book-title{font-size:23px;line-height:.91;font-weight:900;letter-spacing:-.055em;margin-top:9px}.rm-book-title i{font-size:11px;display:block;text-align:center;letter-spacing:.16em;font-style:normal;color:#c9ff48;margin:4px 0}.rm-book-title strong{font-size:29px;color:#c9ff48}
-        .rm-book-tagline{font-size:6.4px;line-height:1.4;font-weight:800;margin-top:auto}.rm-book-tagline b{color:#c9ff48}.rm-book-authors{font-size:4.7px;letter-spacing:.12em;margin-top:10px;color:rgba(255,255,255,.68);white-space:nowrap}
+        .rm-book-series{font-size:5.5px;letter-spacing:.28em;color:#FD7D52;font-weight:800;white-space:nowrap;border-bottom:1px solid rgba(253,125,82,.32);padding-bottom:7px}
+        .rm-book-nine{display:flex;align-items:center;gap:5px;margin-top:13px;color:#FD7D52}.rm-book-nine span{font-size:22px;line-height:1;font-weight:900;border:2px solid #FD7D52;border-radius:50%;width:28px;height:28px;display:grid;place-items:center}.rm-book-nine small{font-size:5.5px;letter-spacing:.22em;font-weight:800}
+        .rm-book-title{font-size:23px;line-height:.91;font-weight:900;letter-spacing:-.055em;margin-top:9px}.rm-book-title i{font-size:11px;display:block;text-align:center;letter-spacing:.16em;font-style:normal;color:#FD7D52;margin:4px 0}.rm-book-title strong{font-size:29px;color:#FD7D52}
+        .rm-book-tagline{font-size:6.4px;line-height:1.4;font-weight:800;margin-top:auto}.rm-book-tagline b{color:#FD7D52}.rm-book-authors{font-size:4.7px;letter-spacing:.12em;margin-top:10px;color:rgba(255,255,255,.68);white-space:nowrap}
         .rm-book-pages{width:9px;background:repeating-linear-gradient(0deg,#e7e4d5 0 2px,#f8f5e8 2px 4px);clip-path:polygon(0 1%,100% 0,100% 99%,0 100%);margin:2px 0}
         .rm-ai-preview{display:flex;min-height:280px;background:#f7f5ef;color:#26332b;border-bottom:1px solid rgba(255,255,255,.08);overflow:hidden}
         .rm-ai-sidebar{width:142px;flex:0 0 142px;padding:15px 9px;background:#f0ede4;border-right:1px solid #e4e0d5}
@@ -661,7 +661,7 @@ export default function Landing() {
         .rm-ai-top{width:100%;display:flex;align-items:center;gap:7px;font-size:9px;padding-bottom:13px;border-bottom:1px solid #e9e5db}.rm-ai-session{margin-left:auto;font-size:7px;color:#879087}.rm-ai-welcome{text-align:center;margin:23px 0 16px}.rm-ai-spark{font-size:14px;color:#46694d}.rm-ai-welcome h4{font:700 25px Georgia,serif;margin:6px 0;color:#1d2d22;letter-spacing:-.04em}.rm-ai-welcome p{color:#7b847c;font-size:9px;margin:0}
         .rm-ai-composer{width:100%;max-width:440px;border:1px solid #e5e1d7;border-radius:11px;background:white;box-shadow:0 5px 18px rgba(40,48,38,.07);padding:11px;color:#8a908a;font-size:8px;min-height:57px}.rm-ai-composer>div{display:flex;align-items:center;justify-content:space-between;margin-top:9px;font-size:7px}.rm-ai-send{width:18px;height:18px;display:grid;place-items:center;border-radius:50%;background:#e9e4d6;color:#536057;font-size:11px}
         .rm-ai-prompts{display:flex;justify-content:center;flex-wrap:wrap;gap:5px;margin-top:10px;max-width:450px}.rm-ai-prompts span{padding:6px 8px;border:1px solid #e5e0d5;border-radius:999px;background:#fff;color:#49564b;font-size:7px;line-height:1.2}
-        .rm-value-chip{display:inline-flex;align-items:center;gap:10px;border:1px solid rgba(201,255,72,.3);border-radius:999px;background:rgba(201,255,72,.08);padding:8px 12px;color:#c8d2c1;font-size:11px}.rm-value-chip strong{color:#c9ff48;font-size:12px}
+        .rm-value-chip{display:inline-flex;align-items:center;gap:10px;border:1px solid rgba(253,125,82,.3);border-radius:999px;background:rgba(253,125,82,.08);padding:8px 12px;color:#0A0A0A;font-size:11px}.rm-value-chip strong{color:#0A0A0A;font-size:12px}
         @media(max-width:768px){.rm-book-stage,.rm-ai-preview{min-height:252px;height:252px}.rm-ai-sidebar{width:104px;flex-basis:104px;padding:12px 6px}.rm-ai-nav{font-size:7px;gap:5px;padding:0 4px}.rm-ai-main{padding:10px 9px}.rm-ai-welcome{margin:19px 0 13px}.rm-ai-welcome h4{font-size:21px}.rm-ai-prompts span{font-size:6.3px}.rm-book-cover{transform:scale(.93)}}
         .rm-sticky-cta{display:none}
         @media(max-width:768px){.rm-sticky-cta{display:block}footer{padding-bottom:100px!important}}

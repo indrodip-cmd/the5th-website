@@ -13,14 +13,14 @@
     if (document.getElementById('t5-v-style')) return;
     var s = document.createElement('style'); s.id = 't5-v-style';
     s.textContent =
-      '#t5-voice{position:fixed;inset:0;z-index:2147483000;display:none;align-items:flex-end;justify-content:center;background:rgba(20,8,24,.62);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);font:400 15px/1.5 "DM Sans",Inter,system-ui,sans-serif}' +
+      '#t5-voice{position:fixed;inset:0;z-index:2147483000;display:none;align-items:flex-end;justify-content:center;background:rgba(20,8,24,.62);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);font:400 15px/1.5 "Instrument Sans",Inter,system-ui,sans-serif}' +
       '#t5-voice.open{display:flex}' +
       '#t5-voice .v-sheet{width:100%;max-width:560px;max-height:92vh;overflow:auto;border-radius:24px 24px 0 0;padding:22px 20px calc(22px + env(safe-area-inset-bottom));color:#fff;background:linear-gradient(160deg,#4E3158,#2E1A35 55%,#231029);border:1px solid rgba(201,168,76,.45);box-shadow:0 -30px 80px -20px rgba(0,0,0,.7);animation:t5vup .45s cubic-bezier(.22,1,.36,1)}' +
       '@keyframes t5vup{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}' +
       '@media(min-width:700px){#t5-voice{align-items:center}#t5-voice .v-sheet{border-radius:24px}}' +
       '#t5-voice .v-top{display:flex;align-items:center;justify-content:space-between;font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;font-weight:800;color:#C9A84C}' +
       '#t5-voice .v-x{background:none;border:0;color:rgba(255,255,255,.7);font-size:26px;line-height:1;cursor:pointer;padding:6px 8px;min-width:44px;min-height:44px}' +
-      '#t5-voice h2{font-family:"Cormorant Garamond",Georgia,serif;font-weight:400;font-size:2rem;line-height:1.05;margin:6px 0 4px}' +
+      '#t5-voice h2{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:2rem;line-height:1.05;margin:6px 0 4px}' +
       '#t5-voice h2 em{color:#E4C879}' +
       '#t5-voice .v-sub{color:rgba(255,255,255,.72);font-size:14px;font-weight:300}' +
       '#t5-voice .v-mic{position:relative;display:block;width:104px;height:104px;margin:22px auto 8px;border-radius:50%;border:0;cursor:pointer;color:#2E1A35;background:linear-gradient(180deg,#ecd391,#C9A84C 60%,#B0902F);box-shadow:0 16px 40px rgba(201,168,76,.4)}' +
@@ -39,10 +39,10 @@
       '#t5-voice .v-a{justify-self:start;max-width:94%;padding:12px 14px;border-radius:14px 14px 14px 4px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12)}' +
       '#t5-voice form{display:flex;gap:8px;margin-top:16px}' +
       '#t5-voice input[type=text]{flex:1;min-height:46px;padding:0 14px;border-radius:10px;border:1px solid rgba(201,168,76,.4);background:rgba(255,255,255,.07);color:#fff;font:inherit;outline:none}' +
-      '#t5-voice form button{min-height:46px;padding:0 16px;border-radius:10px;border:0;background:#C9A84C;color:#2E1A35;font:700 14px "DM Sans",sans-serif;cursor:pointer}' +
+      '#t5-voice form button{min-height:46px;padding:0 16px;border-radius:10px;border:0;background:#C9A84C;color:#2E1A35;font:700 14px "Instrument Sans",sans-serif;cursor:pointer}' +
       '#t5-voice .v-row{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;margin-top:14px;font-size:13px}' +
       '#t5-voice .v-row label{display:flex;gap:8px;align-items:center;color:rgba(255,255,255,.8);cursor:pointer}' +
-      '#t5-voice .v-row button{background:none;border:0;color:#E4C879;text-decoration:underline;text-underline-offset:3px;cursor:pointer;font:600 13px "DM Sans",sans-serif;min-height:36px}' +
+      '#t5-voice .v-row button{background:none;border:0;color:#E4C879;text-decoration:underline;text-underline-offset:3px;cursor:pointer;font:600 13px "Instrument Sans",sans-serif;min-height:36px}' +
       '#t5-voice .v-fine{margin-top:12px;font-size:11.5px;color:rgba(255,255,255,.5);line-height:1.5}' +
       '@media(prefers-reduced-motion:reduce){#t5-voice .v-sheet,#t5-voice .v-bars i,#t5-voice .v-mic::after{animation:none!important}}';
     document.head.appendChild(s);

@@ -13,7 +13,7 @@ export function Fonts({ external = true }: { external?: boolean } = {}) {
     <>
     {external && <link rel="preconnect" href="https://fonts.googleapis.com" />}
     {external && <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />}
-    {external && <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" precedence="fonts" />}
+    {external && <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" precedence="fonts" />}
     <style>{`
       *{box-sizing:border-box}
       html{scroll-behavior:smooth}
@@ -21,7 +21,7 @@ export function Fonts({ external = true }: { external?: boolean } = {}) {
       html,body{margin:0;padding:0;background:${T.bg};color:${T.text};font-family:${T.sans};-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
       ::selection{background:${T.accentSoft};color:${T.text}}
       a{color:inherit}
-      .rm-serif{font-family:${T.serif};font-weight:700;letter-spacing:-.022em;line-height:1.05}
+      .rm-serif{font-family:${T.serif};font-weight:400!important;letter-spacing:-.01em;line-height:1.05}
       .rm-eyebrow{font-size:12px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:${T.accentInk}}
       .rm-mark{color:${T.accentInk}}
       @keyframes rm-fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
@@ -79,27 +79,27 @@ export function Fonts({ external = true }: { external?: boolean } = {}) {
          BEFORE this glass treatment shipped. Keep future glass additions
          at this same lighter weight. */
       .rm-glass,.rm-glass-accent{position:relative;isolation:isolate}
-      .rm-glass::before,.rm-glass-accent::before{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(120deg,rgba(255,255,255,.14) 0%,rgba(255,255,255,.03) 22%,transparent 46%)}
+      .rm-glass::before,.rm-glass-accent::before{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:none}
       .rm-glass{
-        background:linear-gradient(155deg,rgba(255,255,255,.1),rgba(255,255,255,.025));
+        background:#fff;
         -webkit-backdrop-filter:blur(14px) saturate(140%);backdrop-filter:blur(14px) saturate(140%);
-        border:1px solid rgba(255,255,255,.18);
-        box-shadow:inset 0 1px 0 rgba(255,255,255,.22), inset 0 0 26px rgba(255,255,255,.025), 0 26px 54px -28px rgba(0,0,0,.6);
+        border:1px solid rgba(10,10,10,.12);
+        box-shadow:0 22px 48px -28px rgba(10,10,10,.28);
       }
       .rm-glass-accent{
-        background:linear-gradient(155deg,rgba(201,255,72,.2),rgba(201,255,72,.04));
+        background:#FFF1EA;
         -webkit-backdrop-filter:blur(14px) saturate(140%);backdrop-filter:blur(14px) saturate(140%);
-        border:1px solid rgba(201,255,72,.38);
-        box-shadow:inset 0 1px 0 rgba(255,255,255,.16), inset 0 0 26px rgba(201,255,72,.03), 0 26px 54px -28px rgba(0,0,0,.6);
+        border:1px solid rgba(253,125,82,.55);
+        box-shadow:0 22px 48px -28px rgba(10,10,10,.28);
       }
       /* Flat translucent tile — used only when a glass surface would sit
          nested inside another one (a blur inside a blur doubles the paint
          cost for no visible benefit). */
-      .rm-glass-flat{background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.14)}
-      .rm-glass-flat-accent{background:rgba(201,255,72,.08);border:1px solid rgba(201,255,72,.28)}
+      .rm-glass-flat{background:#fff;border:1px solid rgba(10,10,10,.12)}
+      .rm-glass-flat-accent{background:#FFF1EA;border:1px solid rgba(253,125,82,.5)}
       @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
-        .rm-glass{background:#121810}
-        .rm-glass-accent{background:linear-gradient(180deg,rgba(201,255,72,.08),#121810)}
+        .rm-glass{background:#fff}
+        .rm-glass-accent{background:#FFF1EA}
         .rm-glass::before,.rm-glass-accent::before{display:none}
       }
       @media (prefers-reduced-motion: reduce){
@@ -227,10 +227,10 @@ export function Btn({ children, onClick, href, variant = 'primary', full, type =
     opacity: disabled ? 0.55 : 1, WebkitTapHighlightColor: 'transparent',
   }
   const skin: React.CSSProperties = variant === 'primary'
-    ? { background: T.accent, color: T.accentText, boxShadow: '0 14px 30px -14px rgba(201,255,72,.5)' }
+    ? { background: T.accent, color: T.accentText, boxShadow: '0 3px 0 #0A0A0A', border: '2px solid #0A0A0A' }
     : variant === 'outline'
     ? { background: 'transparent', color: T.text, borderColor: T.lineStrong }
-    : { background: T.surface, color: T.text, borderColor: T.lineStrong, boxShadow: '0 6px 18px -12px rgba(0,0,0,.4)' }
+    : { background: T.surface, color: T.text, borderColor: T.lineStrong, boxShadow: '0 6px 18px -12px rgba(10,10,10,.3)' }
   const props = {
     className: 'rm-focus rm-btn' + (variant === 'primary' ? ' rm-btn-shine' : ''),
     style: { ...base, ...skin, ...style },
@@ -262,11 +262,11 @@ export function Header({ nav, showFounder, homeHref = '/10k-roadmap', hidePress 
   const [scrolled, setScrolled] = useState(false)
   useEffect(() => { const on = () => setScrolled(window.scrollY > 40); on(); window.addEventListener('scroll', on, { passive: true }); return () => window.removeEventListener('scroll', on) }, [])
   return (
-    <header style={{ position: 'sticky', top: 0, zIndex: 50, transition: 'box-shadow .3s', background: 'rgba(7,10,6,.92)', backdropFilter: 'saturate(140%) blur(12px)', borderBottom: `1px solid ${T.line}`, boxShadow: scrolled ? '0 6px 24px -18px rgba(0,0,0,.5)' : 'none' }}>
+    <header style={{ position: 'sticky', top: 0, zIndex: 50, transition: 'box-shadow .3s', background: 'rgba(248,242,237,.94)', backdropFilter: 'saturate(140%) blur(12px)', borderBottom: `1px solid ${T.line}`, boxShadow: scrolled ? '0 6px 24px -18px rgba(0,0,0,.5)' : 'none' }}>
       <div style={{ maxWidth: 1160, margin: '0 auto', padding: '12px 18px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 14 }}>
         <a href={homeHref} aria-label="The5th" style={{ display: 'flex', alignItems: 'center', gap: 10, flexShrink: 0 }}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/images/the5th-global-logo-white.webp" alt="The5th Global Consulting" style={{ height: 'clamp(60px,8.5vw,92px)', width: 'auto' }} />
+          <img src="/images/the5th-global-logo-plum.webp" alt="The5th Global Consulting" style={{ height: 'clamp(60px,8.5vw,92px)', width: 'auto' }} />
           {showFounder && (
             <span className="rm-header-founder" style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
               <span style={{ width: 1, height: 22, background: T.line }} />
@@ -288,10 +288,10 @@ export function Header({ nav, showFounder, homeHref = '/10k-roadmap', hidePress 
           after scrolling down to the press strip further down the page.
           Mobile keeps the header down to just the logo (see below), so this
           row is hidden there rather than squeezed into a scrolling strip. */}
-      {!hidePress && <div className="rm-press-row" style={{ borderTop: `1px solid ${T.line}`, padding: '7px 18px', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8, flexWrap: 'wrap' }}>
-        <span style={{ fontSize: 10.5, fontWeight: 700, letterSpacing: '.08em', textTransform: 'uppercase', color: T.text3, whiteSpace: 'nowrap' }}>Our Clients Featured In</span>
+      {!hidePress && <div className="rm-press-row" style={{ background: '#0A0A0A', borderTop: `1px solid ${T.line}`, padding: '7px 18px', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8, flexWrap: 'wrap' }}>
+        <span style={{ fontSize: 10.5, fontWeight: 700, letterSpacing: '.08em', textTransform: 'uppercase', color: '#CFC8C0', whiteSpace: 'nowrap' }}>Our Clients Featured In</span>
         <span style={{ display: 'flex', gap: 'clamp(10px,2vw,22px)', flexWrap: 'wrap', justifyContent: 'center' }}>
-          {PRESS.items.map((p) => <PressMark key={p} name={p} scale={0.62} opacity={0.75} textSize="11.5px" />)}
+          {PRESS.items.map((p) => <PressMark key={p} name={p} scale={0.62} opacity={0.85} textColor="#E9E2DA" textSize="11.5px" />)}
         </span>
       </div>}
       <style>{`@media(max-width:900px){.rm-nav{display:none!important}}@media(max-width:640px){.rm-header-founder,.rm-press-row{display:none!important}}`}</style>
@@ -360,7 +360,7 @@ export function Stepper({ current }: { current: number }) {
                 <span style={{ width: 32, height: 32, borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 13, fontWeight: 700,
                   background: done || active ? T.accent : T.surface, color: done || active ? T.accentText : T.text3,
                   border: `1.5px solid ${done || active ? 'transparent' : T.line}`,
-                  boxShadow: active ? '0 8px 18px -6px rgba(201,255,72,.4)' : done ? '0 3px 8px -4px rgba(201,255,72,.3)' : 'none',
+                  boxShadow: active ? '0 8px 18px -6px rgba(253,125,82,.45)' : done ? '0 3px 8px -4px rgba(253,125,82,.35)' : 'none',
                   transition: 'background .3s ease, color .3s ease, border-color .3s ease, box-shadow .3s ease' }}>
                   {done ? '✓' : i + 1}
                 </span>

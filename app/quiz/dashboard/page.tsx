@@ -22,10 +22,10 @@ type Screen = 'checking' | 'login' | 'code' | 'ready'
 /* Page chrome — module-scope so it isn't recreated on every render. */
 function Shell({ children }: { children: React.ReactNode }) {
   return (
-    <div style={{ minHeight: '100vh', background: C.cream, fontFamily: "'DM Sans', system-ui, sans-serif", color: C.ink }}>
-      <style>{`@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=DM+Sans:wght@300;400;500;600&display=swap');*{box-sizing:border-box}`}</style>
+    <div style={{ minHeight: '100vh', background: C.cream, fontFamily: "'Instrument Sans', system-ui, sans-serif", color: C.ink }}>
+      <style>{`@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Instrument+Sans:wght@400;500;600;700&display=swap');*{box-sizing:border-box}`}</style>
       <header style={{ padding: '18px 28px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', borderBottom: `1px solid ${C.border}`, background: C.ivory }}>
-        <span style={{ fontFamily: "'Cormorant Garamond',serif", fontSize: 22, fontWeight: 600, color: C.plum }}>The<em style={{ color: C.goldDeep }}>5th</em></span>
+        <span style={{ fontFamily: "'Instrument Serif',serif", fontSize: 22, fontWeight: 600, color: C.plum }}>The<em style={{ color: C.goldDeep }}>5th</em></span>
         <span style={{ fontSize: 12, color: C.muted, letterSpacing: '.1em', textTransform: 'uppercase' }}>7-Day Action Plan</span>
       </header>
       {children}
@@ -121,7 +121,7 @@ export default function DashboardPage() {
 
   if (screen === 'login') return authCard(<>
     <span style={eyebrow}>Welcome back</span>
-    <h1 style={{ fontFamily: "'Cormorant Garamond',serif", fontSize: 30, fontWeight: 600, color: C.ink, lineHeight: 1.1, marginBottom: 10 }}>Sign in to your plan</h1>
+    <h1 style={{ fontFamily: "'Instrument Serif',serif", fontSize: 30, fontWeight: 600, color: C.ink, lineHeight: 1.1, marginBottom: 10 }}>Sign in to your plan</h1>
     <p style={{ fontSize: 14.5, color: C.inkSoft, lineHeight: 1.6, marginBottom: 22 }}>Enter the email you used for the quiz and we will send you a 6-digit code. No password needed.</p>
     <input style={input} type="email" placeholder="you@email.com" value={email} onChange={e => setEmail(e.target.value)} onKeyDown={e => e.key === 'Enter' && sendCode()} autoFocus />
     {error && <p style={{ color: '#ef4444', fontSize: 13, marginTop: 10 }}>{error}</p>}
@@ -130,7 +130,7 @@ export default function DashboardPage() {
 
   if (screen === 'code') return authCard(<>
     <span style={eyebrow}>Check your email</span>
-    <h1 style={{ fontFamily: "'Cormorant Garamond',serif", fontSize: 30, fontWeight: 600, color: C.ink, lineHeight: 1.1, marginBottom: 10 }}>Enter your code</h1>
+    <h1 style={{ fontFamily: "'Instrument Serif',serif", fontSize: 30, fontWeight: 600, color: C.ink, lineHeight: 1.1, marginBottom: 10 }}>Enter your code</h1>
     {notice && <p style={{ fontSize: 14, color: C.inkSoft, lineHeight: 1.6, marginBottom: 8 }}>{notice}</p>}
     <div style={{ background: 'rgba(201,168,76,.1)', border: `1px solid ${C.goldLine}`, borderRadius: 10, padding: '10px 14px', fontSize: 13, color: '#7a6a2f', marginBottom: 18, lineHeight: 1.5 }}>📬 The code is from <b>noreply@10kroadmap.org</b>. If it is not in your inbox, look in <b>spam</b> or <b>junk</b>.</div>
     <input style={{ ...input, textAlign: 'center', letterSpacing: 8, fontSize: 24, fontWeight: 700 }} inputMode="numeric" autoComplete="one-time-code" maxLength={6} placeholder="000000" value={otp} onChange={e => setOtp(e.target.value.replace(/\D/g, '').slice(0, 6))} onKeyDown={e => e.key === 'Enter' && verify()} autoFocus />
@@ -152,7 +152,7 @@ export default function DashboardPage() {
     <Shell>
       <div style={{ maxWidth: 760, margin: '0 auto', padding: '48px 24px 80px' }}>
         <span style={eyebrow}>Your plan</span>
-        <h1 style={{ fontFamily: "'Cormorant Garamond',serif", fontSize: 'clamp(30px,5vw,44px)', fontWeight: 600, color: C.ink, lineHeight: 1.05, marginBottom: 10 }}>
+        <h1 style={{ fontFamily: "'Instrument Serif',serif", fontSize: 'clamp(30px,5vw,44px)', fontWeight: 600, color: C.ink, lineHeight: 1.05, marginBottom: 10 }}>
           Welcome back, <em style={{ fontStyle: 'italic', color: C.goldDeep }}>{firstName}.</em>
         </h1>
         <p style={{ fontSize: 16, color: C.inkSoft, lineHeight: 1.6, marginBottom: 8 }}>Your 7-Day Action Plan. One day unlocks each day. Small steps, real momentum.</p>
@@ -175,7 +175,7 @@ export default function DashboardPage() {
             }}>
               <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: d.unlocked ? 12 : 0 }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-                  <span style={{ fontFamily: "'Cormorant Garamond',serif", fontSize: 20, fontWeight: 700, color: d.unlocked ? C.plum : C.muted }}>Day {d.day}</span>
+                  <span style={{ fontFamily: "'Instrument Serif',serif", fontSize: 20, fontWeight: 700, color: d.unlocked ? C.plum : C.muted }}>Day {d.day}</span>
                   {d.title !== `Day ${d.day}` && <span style={{ fontSize: 14.5, color: C.inkSoft }}>· {d.title}</span>}
                   {isToday && <span style={{ fontSize: 10.5, letterSpacing: '.12em', textTransform: 'uppercase', fontWeight: 700, color: C.goldDeep, background: 'rgba(201,168,76,.14)', padding: '3px 9px', borderRadius: 20 }}>Today</span>}
                 </div>

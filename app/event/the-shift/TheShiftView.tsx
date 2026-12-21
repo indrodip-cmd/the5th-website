@@ -1,7 +1,7 @@
 'use client'
 /* /event/the-shift  "The 3-Day Breakthrough Intensive", a $27 live event
    hosted by Indrodip Ghosh (Aug 7 to 9). Built to the5thglobal.consulting's
-   editorial house style: Cormorant Garamond + DM Sans, plum hero, forest-green
+   editorial house style: Instrument Serif + Instrument Sans, plum hero, forest-green
    solid CTAs, gold hairline accents. Conversion-focused: number-driven
    headline, value stack, scarcity, oversized guarantee, sticky mobile CTA.
    Payment via the Whop EMBEDDED checkout (dark theme, gold accent); the
@@ -631,7 +631,7 @@ export default function TheShiftView() {
 
 /* Styles: driven by the5th brand tokens (see public/index.html) */
 const CSS = `
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,300;1,400;1,600&family=DM+Sans:wght@300;400;500;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Instrument+Sans:wght@400;500;600;700&display=swap');
 
 .ts-root{
   --plum:#3D2645;--plum-dark:#2E1A35;--plum-mid:#4E3158;
@@ -639,8 +639,8 @@ const CSS = `
   --green:#1C4A32;--green-dk:#143826;
   --ink:#1A1A2E;--ink-mid:#403b3b;--muted:#8A8075;
   --parch:#FAF6F0;--parch-mid:#F2EDE6;--parch-deep:#EAE3D8;--border:#DDD8CF;
-  --serif:'Cormorant Garamond',Georgia,Times,serif;
-  --sans:'DM Sans',system-ui,-apple-system,sans-serif;
+  --serif:'Instrument Serif',Georgia,Times,serif;
+  --sans:'Instrument Sans',system-ui,-apple-system,sans-serif;
   background:var(--parch);color:var(--ink);font-family:var(--sans);
   overflow-x:hidden;-webkit-font-smoothing:antialiased;
 }

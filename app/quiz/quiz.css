@@ -1,5 +1,5 @@
 /* Income Blocker Quiz: mobile-first, focus mode. Prefix qz- keeps it isolated. */
-.qz-root{--p:#3D2645;--pd:#2E1A35;--pdd:#231029;--pm:#4E3158;--g:#C9A84C;--gs:#E4C879;--gd:#B0902F;--gl:rgba(201,168,76,.32);--ink:#1A1A2E;--par:#FAF6F0;--parm:#F4EEE4;--line:#E2DCD2;font-family:var(--qz-sans),'DM Sans',system-ui,sans-serif;color:#fff;-webkit-font-smoothing:antialiased}
+.qz-root{--p:#3D2645;--pd:#2E1A35;--pdd:#231029;--pm:#4E3158;--g:#C9A84C;--gs:#E4C879;--gd:#B0902F;--gl:rgba(201,168,76,.32);--ink:#1A1A2E;--par:#FAF6F0;--parm:#F4EEE4;--line:#E2DCD2;font-family:var(--qz-sans),'Instrument Sans',system-ui,sans-serif;color:#fff;-webkit-font-smoothing:antialiased}
 .qz-root *,.qz-root *::before,.qz-root *::after{box-sizing:border-box}
 .qz{position:relative;min-height:100dvh;background:linear-gradient(170deg,#231029,#2E1A35 55%,#1c0d22);overflow-x:hidden;padding-bottom:80px}
 .qz h1,.qz h2,.qz h3,.qz p,.qz ul,.qz ol,.qz li,.qz figure{margin:0;padding:0}
@@ -37,13 +37,13 @@
 .qz-micro a{text-decoration:underline}
 .qz-fine{font-size:.72rem;line-height:1.6;color:rgba(255,255,255,.5);margin-top:12px}
 .qz-kicker{font-size:.66rem;letter-spacing:.22em;text-transform:uppercase;font-weight:800;color:var(--gs)}
-.qz em{font-family:var(--qz-serif),'Cormorant Garamond',serif;font-style:italic;color:var(--gs)}
+.qz em{font-family:var(--qz-serif),'Instrument Serif',serif;font-style:italic;color:var(--gs)}
 @keyframes qzIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
 @keyframes qzPulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.35);opacity:.6}}
 .qz-pulse{transform-box:fill-box;transform-origin:center;animation:qzPulse 2.2s ease-in-out infinite}
 /* intro */
 .qz-intro{display:grid;gap:34px;align-items:center}
-.qz-intro h1,.qz-q h2,.qz-gate h2,.qz-build h2{font-family:var(--qz-serif),'Cormorant Garamond',serif;font-weight:400;letter-spacing:-.025em;line-height:1.02}
+.qz-intro h1,.qz-q h2,.qz-gate h2,.qz-build h2{font-family:var(--qz-serif),'Instrument Serif',serif;font-weight:400;letter-spacing:-.025em;line-height:1.02}
 .qz-intro h1{font-size:clamp(2.5rem,10vw,4.6rem);margin-top:18px}
 .qz-gets{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:24px}
 .qz-gets>div{display:flex;gap:10px;align-items:flex-start;padding:12px;border:1px solid var(--gl);border-radius:14px;background:rgba(255,255,255,.04)}

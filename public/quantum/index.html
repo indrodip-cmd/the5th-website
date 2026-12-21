@@ -20,13 +20,13 @@
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-T45WJY6Q2W');</script>
 <script defer src="/track.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Instrument+Serif:ital@0;1&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
   --p900:#2E1A35;--p800:#3A2044;--p700:#4B2C57;--gold:#C9A84C;--gold-ink:#7A5F14;
   --blush:#FBEFF1;--rose:#F7E6EA;--rose2:#EBC9D3;--cream:#FFF9F3;--line:#E6CFD6;
   --ink:#2E1A35;--muted:#5E4A63;--ring:#4B2C57;
-  --serif:"Cormorant Garamond",Georgia,"Times New Roman",serif;--sans:"DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --serif:"Instrument Serif",Georgia,"Times New Roman",serif;--sans:"Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
 }
 *,*::before,*::after{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
@@ -163,7 +163,7 @@ header.top img{width:92px;height:auto}
 .pill{flex-wrap:nowrap;background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.08);color:#fff;letter-spacing:.04em;font-weight:500;font-size:clamp(12px,2.6vw,17px);padding:10px 16px 10px 14px;gap:10px;max-width:100%;justify-content:center;text-align:left}
 .pill .dot{width:16px;height:16px;border-radius:50%;background:var(--gold);display:inline-block}
 .pill span{border-radius:6px;padding:6px 10px;font-size:inherit;letter-spacing:.04em}
-.opt h1{font-family:"Anton","Arial Narrow",Impact,sans-serif;font-weight:400;text-transform:uppercase;color:#fff;letter-spacing:-.01em;line-height:1.03;font-size:clamp(36px,6.6vw,84px);max-width:17ch;margin:0 auto 18px;text-shadow:0 2px 14px rgba(0,0,0,.35)}
+.opt h1{font-family:"Instrument Serif",Georgia,serif;font-weight:400;text-transform:none;color:#fff;letter-spacing:-.01em;line-height:1.03;font-size:clamp(36px,6.6vw,84px);max-width:17ch;margin:0 auto 18px;text-shadow:0 2px 14px rgba(0,0,0,.35)}
 .opt h1 em{font-style:normal;color:var(--gold)}
 .subh{color:#F4EFF7;font:400 clamp(18px,2.6vw,26px)/1.4 var(--sans);max-width:34ch;margin:0 auto 30px}
 .opt .prev{max-width:830px;border:0;border-radius:4px;box-shadow:0 20px 60px rgba(0,0,0,.45);margin:0 auto 34px}
@@ -228,14 +228,14 @@ footer{background:none;padding:10px 0 46px}
 .disc .dnote{margin:0;font-size:13px;color:#CDC1D5;text-align:center}
 
 /* Palette: cream background, near-black text, orange button */
-:root{--bg:#F8F2ED;--ink:#0A0A0A;--muted:#3A3A3A;--org:#FD7D52;--org-h:#F26A3C;--line:#E4D8CC;--ring:#0A0A0A}
+:root{--bg:#F8F2ED;--ink:#0A0A0A;--muted:#0A0A0A;--org:#FD7D52;--org-h:#F26A3C;--line:#E4D8CC;--ring:#0A0A0A}
 html{background:var(--bg)}
 body{background:var(--bg);color:var(--ink)}
 header.top{background:var(--bg)}
 .pill{background:#0A0A0A;border:0;color:#fff}
 .pill .dot,.pill span{background:var(--org);color:#0A0A0A}
 .opt h1{color:var(--ink);text-shadow:none}
-.opt h1 em{color:var(--org-h)}
+.opt h1 em{color:var(--ink)}
 .subh{color:var(--ink)}
 .para{color:var(--muted)}
 .opt .prev{background:#0A0A0A;box-shadow:0 20px 50px rgba(10,10,10,.22)}
@@ -257,7 +257,9 @@ header.top{background:var(--bg)}
 .modal .fcard h2,.done h2{color:var(--ink)}
 .eyebrow{color:#0A0A0A}
 .skip:focus{background:var(--org);color:#0A0A0A}
+.opt h1{font-size:clamp(34px,5.6vw,72px);line-height:1.04}
 </style>
+<style>html{font-synthesis-weight:none}</style>
 </head>
 <body>
 <a class="skip" href="#cta">Skip to the sign-up button</a>

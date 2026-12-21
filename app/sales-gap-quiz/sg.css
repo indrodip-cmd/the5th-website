@@ -1,5 +1,5 @@
 /* Hallmark · shape: Stage · genre: editorial · theme: brand · redesign: full
- * paper: oklch(97.6% 0.012 90) · accent: oklch(73% 0.11 90) · display: Cormorant · body: DM Sans · hero: Stage · nav: edge-aligned · footer: colophon · signature: question one, answerable inside the hero and carried into the quiz
+ * paper: oklch(97.6% 0.012 90) · accent: oklch(73% 0.11 90) · display: Cormorant · body: Instrument Sans · hero: Stage · nav: edge-aligned · footer: colophon · signature: question one, answerable inside the hero and carried into the quiz
  * axes: light/high-contrast-serif/warm · posture: gold under 8% of any screen · contrast: pass · fold: pass · v2.0.0 */
 /* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V3 · weakest: V, the quiz keeps the brand's cream and plum so it differs from other builds by structure (a working first question, an area rail), not by palette */
 /* Hallmark · answered F16 · scrollbar-color lives on the document root and this stylesheet loads inside a section of a larger site, so theming it here would restyle every other page */
@@ -33,7 +33,7 @@
 html, body { overflow-x: clip; }
 
 .sg-root {
-  --font-display: var(--sg-serif), "Cormorant Garamond", ui-serif, Georgia, serif;
+  --font-display: var(--sg-serif), "Instrument Serif", ui-serif, Georgia, serif;
   --font-body: var(--sg-sans), ui-sans-serif, system-ui, sans-serif;
   min-height: 100dvh; background: var(--color-paper); color: var(--color-ink-2);
   font-family: var(--font-body); font-size: var(--text-md); line-height: 1.6; -webkit-font-smoothing: antialiased;

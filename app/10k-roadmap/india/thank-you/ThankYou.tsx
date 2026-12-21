@@ -166,7 +166,7 @@ export default function ThankYou() {
               <Reveal delay={200} style={{ marginTop: 26 }}>
                 <a href={b.meetingUrl} target="_blank" rel="noopener noreferrer" onClick={() => track('meeting_link_clicked')}
                   className="rm-focus"
-                  style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 10, width: '100%', maxWidth: 420, padding: '18px 28px', borderRadius: 16, background: 'linear-gradient(180deg,#C9FF48 0%,#B9F13C 55%,#A6DA2E 100%)', color: '#0B0F08', textDecoration: 'none', fontWeight: 700, fontSize: 17, boxShadow: '0 16px 32px -14px rgba(201,255,72,.45)' }}>
+                  style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 10, width: '100%', maxWidth: 420, padding: '18px 28px', borderRadius: 16, background: 'linear-gradient(180deg,#FD7D52 0%,#B9F13C 55%,#A6DA2E 100%)', color: '#0A0A0A', textDecoration: 'none', fontWeight: 700, fontSize: 17, boxShadow: '0 16px 32px -14px rgba(253,125,82,.45)' }}>
                   <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M15 10l4.55-2.28A1 1 0 0 1 21 8.62v6.76a1 1 0 0 1-1.45.9L15 14M3 8a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /></svg>
                   Join the call
                 </a>

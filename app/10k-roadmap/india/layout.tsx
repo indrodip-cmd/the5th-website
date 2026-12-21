@@ -52,7 +52,7 @@ const FUNNEL_CSS = `
 export default function RoadmapAuditIndiaLayout({ children }: { children: React.ReactNode }) {
   return (
     <>
-      <meta name="theme-color" content="#070A06" />
+      <meta name="theme-color" content="#F8F2ED" />
       <style dangerouslySetInnerHTML={{ __html: FUNNEL_CSS }} />
       <MetaPixel />
       <Clarity />

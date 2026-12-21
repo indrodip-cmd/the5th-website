@@ -1125,8 +1125,183 @@ body{padding-bottom:70px}
 @media(prefers-reduced-motion:reduce){.vHero__trail{animation:none;stroke-dashoffset:0}}
 </style>
 <style>html{font-synthesis-weight:none}</style>
+<style id="bb">#t5-guide,#t5-pill{display:none!important}
+/* ===== bossbabe-style layout (own content) ===== */
+@keyframes bbScroll{to{transform:translateX(-50%)}}
+@keyframes bbSpin{to{transform:rotate(360deg)}}
+.bbMq{background:#FD7D52;border-top:2px solid #0A0A0A;border-bottom:2px solid #0A0A0A;overflow:hidden;white-space:nowrap;padding:14px 0}
+.bbMq__t{display:inline-flex;gap:0;animation:bbScroll 28s linear infinite;will-change:transform}
+.bbMq__t span{font:400 1.7rem/1 'Instrument Serif',serif;color:#0A0A0A;padding:0 28px;display:inline-flex;align-items:center;gap:56px}
+.bbMq__t span::after{content:"\2736";font-size:1.1rem}
+.bbMq__t em{font-style:italic}
+.bbMq--b{background:#0A0A0A;border:0;padding:30px 0}
+.bbMq--b .bbMq__t{animation-duration:36s;align-items:center}
+.bbMq--b img{height:26px;width:auto;margin:0 40px;flex:0 0 auto}
+.bbMq--b img.tall{height:34px}
+.bbBadge{position:absolute;right:6%;bottom:200px;width:150px;height:150px;z-index:6}
+.bbBadge svg{width:100%;height:100%;animation:bbSpin 18s linear infinite}
+.bbBadge b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:400 1.5rem/1 'Instrument Serif',serif;color:#0A0A0A;text-align:center;pointer-events:none}
+.bbHero{position:relative}
+@media(max-width:860px){.bbBadge{width:110px;height:110px;right:12px;bottom:auto;top:96px}}
+@media(prefers-reduced-motion:reduce){.bbMq__t,.bbBadge svg{animation:none}}
+
+:root{--bb-cream:#F8F2ED;--bb-cream2:#F1E7DC;--bb-lav:#E9E4FA;--bb-lime:#EAF6B5;--bb-slate:#5E6872;--bb-ink:#0A0A0A;--bb-or:#FD7D52}
+body{background:var(--bb-cream);font-family:'Instrument Sans',sans-serif;color:var(--bb-ink)}
+.bbSerif,.bb h1,.bb h2,.bb h3{font-family:'Instrument Serif',Georgia,serif;font-weight:400;letter-spacing:-.02em;text-transform:none}
+.bb em{font-style:italic}
+.bbBtn{display:inline-flex;align-items:center;justify-content:center;padding:15px 30px;border-radius:999px;border:2px solid #0A0A0A;background:#FD7D52;color:#0A0A0A;font:800 .74rem/1 'Instrument Sans',sans-serif;letter-spacing:.14em;text-transform:uppercase;box-shadow:0 3px 0 #0A0A0A;transition:transform .15s,box-shadow .15s;cursor:pointer;text-decoration:none;white-space:nowrap}
+.bbBtn:hover{transform:translateY(2px);box-shadow:0 1px 0 #0A0A0A}
+.bbLabel{font:800 .68rem/1.3 'Instrument Sans',sans-serif;letter-spacing:.16em;text-transform:uppercase}
+.bbW{max-width:1180px;margin:0 auto;padding:0 28px}
+/* announcement + strip */
+.bbAnn{background:#0A0A0A;color:#fff;display:flex;gap:14px;align-items:center;justify-content:center;flex-wrap:wrap;padding:10px 16px;font-size:.82rem}
+.bbAnn b{background:#EAF6B5;color:#0A0A0A;padding:4px 10px;font:800 .66rem 'Instrument Sans';letter-spacing:.12em;text-transform:uppercase}
+.bbAnn span{font-family:'Instrument Serif',serif;font-size:1rem;color:#fff}
+.bbAnn .bbBtn{padding:9px 18px;font-size:.62rem;box-shadow:none;border-color:#FD7D52}
+.bbStrip{background:#0A0A0A;margin:0 12px;text-align:center}
+.bbStrip a{display:block;color:#fff;padding:7px;font:800 .62rem 'Instrument Sans';letter-spacing:.14em;text-transform:uppercase}
+@media(max-width:600px){.bbStrip{margin:0}}
+/* nav override */
+html body .globalNav{background:var(--bb-cream);height:auto;min-height:92px;border-bottom:0;backdrop-filter:none;position:sticky}
+html body .globalNav::after{display:none}
+html body .globalNav .layout{max-width:1240px;justify-content:space-between;padding-left:28px;padding-right:28px}
+html body .globalNav .gn__logo{flex:0 0 auto}
+html body .globalNav .gn__logo-img{height:52px;width:auto;mix-blend-mode:normal}
+html body .gn__founder-name{display:none!important}
+html body .gn__nav{display:none;flex:1 1 auto;justify-content:space-evenly;margin:0 24px}
+@media(min-width:1000px){html body .gn__nav{display:flex}html body .gn__toggle{display:none}}
+html body .gn__nav a{color:#0A0A0A;font:700 .66rem 'Instrument Sans';letter-spacing:.16em;text-transform:uppercase;padding:8px 6px}
+html body .gn__nav a:hover{color:#0A0A0A;text-decoration:underline;text-underline-offset:6px}
+html body .gn__nav a::before{display:none}
+/* hero */
+.bbHero{position:relative;background:var(--bb-slate);overflow:hidden;min-height:640px;padding-bottom:150px;margin-top:0}
+.bbHero__img{position:absolute;left:0;top:0;bottom:0;width:64%;background:url(/images/founder.png) 50% 30%/cover no-repeat;filter:grayscale(1) contrast(1.05);opacity:.6;mix-blend-mode:luminosity;-webkit-mask-image:linear-gradient(90deg,#000 62%,transparent);mask-image:linear-gradient(90deg,#000 62%,transparent)}
+.bbHero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(94,104,114,0) 0,rgba(94,104,114,.35) 45%,rgba(94,104,114,.85) 100%)}
+.bbHero__in{position:relative;z-index:2;display:grid;grid-template-columns:1fr 1.1fr;gap:20px;padding:70px 0 0}
+.bbHero__t{grid-column:2;color:var(--bb-lime)}
+.bbHero h1{font-size:clamp(2.5rem,5.6vw,4.9rem);line-height:.98;color:var(--bb-lime);margin:0 0 54px}
+.bbHero p{color:var(--bb-lime);font-size:.95rem;line-height:1.55;max-width:34ch;margin:0 0 26px 18%}
+.bbHero .bbBtn{margin-left:18%}
+@media(max-width:860px){.bbHero{min-height:0;padding-bottom:120px}.bbHero__in{grid-template-columns:1fr;padding-top:260px}.bbHero__t{grid-column:1}.bbHero__img{width:100%;background-position:50% 18%;opacity:.7;-webkit-mask-image:none;mask-image:none}.bbHero p,.bbHero .bbBtn{margin-left:0}.bbHero::after{background:linear-gradient(180deg,rgba(94,104,114,0) 20%,rgba(94,104,114,.9) 55%)}}
+/* newsletter card */
+.bbNews{position:relative;z-index:5;margin:-130px auto 0;max-width:1010px;background:var(--bb-cream);display:grid;grid-template-columns:130px 1fr 1.25fr;align-items:center;min-height:300px}
+.bbNews__tab{background:var(--bb-lav);align-self:stretch;position:relative;grid-row:1;grid-column:1}
+.bbNews__tab span{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-90deg);white-space:nowrap;font:800 .62rem 'Instrument Sans';letter-spacing:.2em;text-transform:uppercase}
+.bbNews__dev{margin:0 0 0 -60px;border:7px solid #0A0A0A;border-radius:22px;overflow:hidden;box-shadow:0 18px 40px rgba(0,0,0,.2);width:240px;aspect-ratio:3/4;background:#fff}
+.bbNews__dev img{width:100%;height:100%;object-fit:cover;object-position:60% center}
+.bbNews__f{padding:36px 40px;text-align:center}
+.bbNews__f h2{font-size:clamp(1.7rem,3vw,2.3rem);line-height:1.05;margin:0 0 14px}
+.bbNews__f p{font-size:.82rem;line-height:1.55;margin:0 0 10px}
+.bbNews__f form{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:16px}
+.bbNews__f input{flex:1 1 120px;min-width:0;padding:15px 18px;border-radius:999px;border:0;background:var(--bb-cream2);font:700 .8rem 'Instrument Sans';color:#0A0A0A}
+.bbNews__f input::placeholder{color:#0A0A0A;opacity:.85}
+@media(max-width:860px){.bbNews{grid-template-columns:44px 1fr;margin:-90px 12px 0}.bbNews__dev{display:none}.bbNews__f{grid-column:2;padding:28px 18px}.bbNews__tab{grid-column:1}}
+/* define */
+.bbDef{padding:110px 0 90px;background:var(--bb-cream2);margin-top:60px}
+.bbDef__g{display:grid;grid-template-columns:1.05fr 1fr;gap:40px;align-items:start}
+.bbDef h2{font-size:clamp(2.4rem,5.2vw,4.4rem);line-height:.95;margin:30px 0 30px}
+.bbDef__l{padding-left:6%}
+.bbDef__l p{font-size:.84rem;line-height:1.55;max-width:42ch;margin:0 0 14px}
+.bbDef__l .bbBtn{margin-top:14px}
+.bbCol{position:relative;height:520px}
+.bbCol img{position:absolute;object-fit:cover}
+.bbCol .a{right:0;top:0;width:62%;height:80%}
+.bbCol .b{left:0;top:30%;width:55%;height:64%;z-index:2;background:#e5e5e5}
+@media(max-width:860px){.bbDef__g{grid-template-columns:1fr}.bbDef__l{padding-left:0}.bbCol{height:420px}}
+/* how to work */
+.bbWork{padding:90px 0 100px;background:#FAF6F2;text-align:center}
+.bbWork h2{font-size:clamp(2rem,3.6vw,2.9rem);margin:0 0 70px}
+.bbWork__g{display:grid;grid-template-columns:repeat(3,1fr);gap:34px;text-align:left}
+.bbWork__c{position:relative;padding-top:30px}
+.bbWork__n{position:absolute;left:-4px;top:-26px;font:400 8.4rem/1 'Instrument Serif',serif;color:transparent;-webkit-text-stroke:1.5px #CFC6F0;pointer-events:none}
+.bbWork__c>*{position:relative}
+.bbWork__c .bbLabel{display:block;margin:0 0 8px 28px}
+.bbWork__c h3{font-size:2rem;line-height:1.05;margin:0 0 20px 28px}
+.bbWork__c p{font-size:.8rem;line-height:1.55;margin:0 0 20px 28px;max-width:30ch}
+.bbWork__c .bbBtn{margin-left:28px}
+@media(max-width:860px){.bbWork__g{grid-template-columns:1fr;gap:56px}.bbWork__n{font-size:6.6rem}}
+/* testimonials / case studies */
+.bbTest{position:relative;background:var(--bb-slate);padding:80px 0 70px;overflow:hidden;color:var(--bb-lime)}
+.bbTest__bg{position:absolute;inset:0;background:url(/images/coaching-session.png) center/cover;filter:grayscale(1) blur(3px);opacity:.28;mix-blend-mode:luminosity}
+.bbTest>.bbW{position:relative}
+.bbTest h2{font-size:clamp(2.2rem,4.6vw,3.8rem);line-height:1;color:var(--bb-lime);max-width:14em;margin:16px 0 50px}
+.bbTest .bbLabel{color:var(--bb-lime)}
+.bbTrack{display:flex;gap:46px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:10px 0 20px}
+.bbTrack::-webkit-scrollbar{display:none}
+.bbCard{flex:0 0 min(420px,82%);scroll-snap-align:start;display:grid;grid-template-columns:96px 1fr;gap:22px;align-items:start}
+.bbCard__a{width:96px;height:96px;border-radius:50%;overflow:hidden;background:#8b95a0;display:flex;align-items:center;justify-content:center;font:400 3rem 'Instrument Serif',serif;color:#0A0A0A;filter:grayscale(1)}
+.bbCard__a img{width:100%;height:100%;object-fit:cover}
+.bbCard b{display:block;font:400 2.6rem/1 'Instrument Serif',serif;color:var(--bb-lime)}
+.bbCard p{margin:8px 0 2px;font:800 .66rem 'Instrument Sans';letter-spacing:.14em;text-transform:uppercase;color:var(--bb-lime)}
+.bbCard span{font-size:.82rem;color:var(--bb-lime)}
+.bbArr{display:flex;gap:12px;margin-top:20px}
+.bbArr button{width:34px;height:34px;border-radius:50%;border:2px solid #0A0A0A;background:#FD7D52;color:#0A0A0A;font-size:1rem;cursor:pointer;line-height:1}
+.bbTest .bbDisc{font-size:.72rem;color:var(--bb-lime);margin-top:18px;opacity:.9}
+/* press */
+.bbPress{background:#0A0A0A;padding:34px 0}
+.bbPress .bbW{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px 34px}
+.bbPress img{height:26px;width:auto;opacity:.95}
+.bbPress img.tall{height:34px}
+.bbStats{background:var(--bb-cream);padding:46px 0 0}
+.bbStats .bbW{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;text-align:center}
+.bbStats b{display:block;font:400 3rem/1 'Instrument Serif',serif}
+.bbStats span{font-size:.78rem}
+@media(max-width:700px){.bbStats .bbW{grid-template-columns:1fr 1fr}.bbPress img{height:20px}}
+/* resources */
+.bbRes{background:var(--bb-cream);padding:70px 0 90px}
+.bbRes__g{display:grid;grid-template-columns:1fr 330px 1fr;gap:40px;align-items:start}
+.bbRes h2{font-size:clamp(2.2rem,4vw,3.4rem);line-height:.95;margin:20px 0 0}
+.bbRes__ph{aspect-ratio:3/4;width:100%;object-fit:cover;object-position:center;margin-top:-30px;filter:grayscale(.15)}
+.bbRes__r p{font-size:.82rem;line-height:1.55;margin:90px 0 24px;max-width:36ch}
+.bbList{margin:44px 0 24px;border-top:1px solid #0A0A0A;max-width:520px}
+.bbList a{display:flex;justify-content:space-between;align-items:center;padding:12px 4px;border-bottom:1px solid #0A0A0A;font-size:.84rem;color:#0A0A0A}
+.bbList a::after{content:"▶";font-size:.62rem;border-left:1px solid #0A0A0A;padding-left:12px}
+.bbBtns{display:flex;gap:12px;flex-wrap:wrap}
+.bbList--lg{margin-top:40px}@media(max-width:960px){.bbList--lg{margin-top:40px}}
+.bbRes__m{display:block;aspect-ratio:1;width:100%;max-width:300px;object-fit:cover;filter:grayscale(1)}
+@media(max-width:960px){.bbRes__g{grid-template-columns:1fr}.bbRes__ph{max-width:330px;margin:20px auto 0}.bbRes__r p{margin-top:10px}.bbRes__m{display:none}}
+/* workshop */
+.bbWs{display:grid;grid-template-columns:1fr 1fr;background:var(--bb-cream);min-height:480px}
+.bbWs__img{position:relative;min-height:380px;background:var(--bb-cream2)}
+.bbWs__img img{position:absolute;object-fit:cover}
+.bbWs__img .a{left:0;top:0;width:60%;height:75%}
+.bbWs__img .b{left:34%;top:38%;width:62%;height:52%;box-shadow:0 12px 30px rgba(0,0,0,.15)}
+.bbWs__t{display:flex;flex-direction:column;justify-content:center;padding:70px 8% 70px 6%}
+.bbWs__t h2{font-size:clamp(2rem,3.6vw,3rem);line-height:1;margin:18px 0 24px}
+.bbWs__t p{font-size:.84rem;line-height:1.55;margin:0 0 16px;max-width:42ch}
+.bbWs__t .bbBtn{align-self:flex-start;margin-top:10px}
+@media(max-width:860px){.bbWs{grid-template-columns:1fr}.bbWs__t{padding:50px 28px}.bbWs__img{min-height:360px}}
+/* CTA banner */
+.bbBan{position:relative;background:var(--bb-slate);text-align:center;padding:130px 20px;overflow:hidden}
+.bbBan::before{content:"";position:absolute;inset:0;background:url(/images/manisha-studio.webp) center/cover;filter:grayscale(1);opacity:.35;mix-blend-mode:luminosity}
+.bbBan>*{position:relative}
+.bbBan .bbLabel{color:var(--bb-lime)}
+.bbBan h2{font-size:clamp(2rem,3.8vw,3.2rem);line-height:1.1;color:var(--bb-lime);max-width:20em;margin:26px auto 36px}
+/* members words / videos wrappers */
+.bbHead{text-align:center;max-width:900px;margin:0 auto}
+/* newsletter strip */
+.bbStripN{background:var(--bb-lav);padding:46px 0}
+.bbStripN .bbW{display:grid;grid-template-columns:1.1fr 1fr;gap:40px;align-items:center}
+.bbStripN h2{font-size:clamp(1.8rem,3vw,2.5rem);line-height:1.05;margin:0}
+.bbStripN form{display:grid;gap:12px;max-width:420px}
+.bbStripN input{background:transparent;border:0;border-bottom:1px solid #0A0A0A;padding:10px 2px;font:700 .74rem 'Instrument Sans';letter-spacing:.06em;color:#0A0A0A;width:100%}
+.bbStripN input::placeholder{color:#0A0A0A;opacity:.7}
+.bbStripN .bbBtn{justify-self:start;margin-top:8px}
+@media(max-width:860px){.bbStripN .bbW{grid-template-columns:1fr}}
+/* footer override */
+.footer{background:#0A0A0A!important}
+.footer-wordmark{border-top:0!important;margin-top:0!important;order:-1;padding:0 0 10px}
+.footer-wordmark span{font-weight:400!important;color:#E3E6E8!important;font-size:min(31vw,440px)!important;letter-spacing:-.05em!important;text-align:left!important;padding-left:1vw}
+.footer-wordmark span em{color:#FD7D52!important;font-style:normal}
+.footer{display:flex;flex-direction:column}
+.footer-col h4{color:#fff!important;letter-spacing:.16em!important;font-size:.62rem!important}
+.footer-col ul a{font-size:.66rem!important;letter-spacing:.14em;text-transform:uppercase;color:#fff!important}
+.footer-col ul a:hover{color:#FD7D52!important}
+</style>
 </head>
 <body>
+<div class="bbAnn"><b>Free diagnostic</b><span>Find your fastest path to your first premium client in 2 minutes.</span><a class="bbBtn" href="/quiz" data-cta="ann-quiz">Take the quiz</a></div>
+<div class="bbStrip"><a href="/free-chapter">Looking for our free chapter? Click here!</a></div>
 <header class="globalNav" id="nav">
   <div class="layout">
     <a href="/" class="gn__logo gn__logo--img" aria-label="The5th Global Consulting">
@@ -1169,126 +1344,125 @@ body{padding-bottom:70px}
 <div class="hProg" id="hProg"></div>
 
 <!-- HERO -->
-<section class="kHero" id="top">
-  <div class="layout kHero__in">
-    <p class="kPill" data-reveal>For coaches, consultants and experts with real experience</p>
-    <h1 class="kH"><span class="l"><span class="kGrad">Like steroids</span><sup>*</sup></span><span class="l">for your expertise.</span></h1>
-    <p class="kSub">Turning what you know into a premium business is hard. We make it a whole lot clearer, more predictable, less stressful, and a lot more fun.</p>
-    <p class="kHand kHand--form" aria-hidden="true">start here <svg viewBox="0 0 60 50"><path d="M4 6C30 4 48 18 50 40M50 40l-9-9M50 40l8-10" fill="none" stroke="#FD7D52" stroke-width="3" stroke-linecap="round"/></svg></p>
-    <form class="kForm" action="/quiz" method="get" id="kForm">
-      <span class="kForm__i" aria-hidden="true">✉</span>
-      <input type="email" name="email" placeholder="Enter your email and take the free diagnostic" aria-label="Your email" autocomplete="email" required>
-      <button type="submit" data-cta="hero-email">Do it →</button>
-    </form>
-    <p class="kFine">*Free, two minutes, no obligation. Prefer to talk? <a href="/call">Book a strategy call</a></p>
-  </div>
-  <div class="layout kStage" data-reveal>
-    <div class="kCurve" id="kCurve" role="img" aria-label="Going it alone leads to stress, uncertainty and guesswork. A proven roadmap leads to certainty, confidence and execution.">
-      <div class="kCurve__w l"><span data-t="Stress">Stress</span><span data-t="Uncertainty">Uncertainty</span><span data-t="Guesswork">Guesswork</span></div>
-      <svg viewBox="0 0 600 230" aria-hidden="true">
-        <path class="kc-chaos" pathLength="1" d="M10 215L55 150L85 212L125 118L158 213L198 86L232 214L268 128L300 214L338 108L372 213L418 140L452 214L498 98L538 214L590 215" fill="none" stroke="rgba(255,255,255,.75)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
-        <path class="kc-smooth" pathLength="1" d="M10 215C150 215 190 40 300 40C410 40 450 215 590 215" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/>
-        <line class="kc-axis" x1="300" y1="40" x2="300" y2="215" stroke="rgba(255,255,255,.5)" stroke-dasharray="5 6"/>
-        <circle class="kc-dot" cx="300" cy="40" r="9" fill="#FD7D52"/>
-        <path class="kc-arrow" pathLength="1" d="M345 22C372 8 395 10 410 22M400 10l10 12-15 3" fill="none" stroke="#FD7D52" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-      </svg>
-      <div class="kCurve__w r"><span>Certainty</span><span>Confidence</span><span>Execution</span></div>
-      <div class="kCurve__f"><b>Trial and error, going it alone</b><b>Getting a proven roadmap</b></div>
+<section class="bb bbHero" id="top">
+  <a class="bbBadge" href="/quiz" aria-label="Free 2-minute diagnostic"><svg viewBox="0 0 150 150"><defs><path id="bbc" d="M75,75 m-58,0 a58,58 0 1,1 116,0 a58,58 0 1,1 -116,0"/></defs><circle cx="75" cy="75" r="73" fill="#EAF6B5" stroke="#0A0A0A" stroke-width="2"/><text font-family="Instrument Sans" font-weight="800" font-size="11.5" letter-spacing="3" fill="#0A0A0A"><textPath href="#bbc">FIND CLIENTS FAST * FREE QUIZ * 2 MINUTES *</textPath></text></svg><b>2<br>min</b></a><div class="bbHero__img" role="img" aria-label="Indrodip Ghosh"></div>
+  <div class="bbW bbHero__in">
+    <div class="bbHero__t">
+      <h1>we help experts turn <em>what they know</em> into a premium business and get paid like it.</h1>
+      <p>Whether you have been coaching for years or are just starting to charge for your experience, we make the path clearer, more predictable and a lot more fun.</p>
+      <a class="bbBtn" href="/quiz" data-cta="hero-quiz">Let&rsquo;s build your business together</a>
     </div>
   </div>
-  <div class="kMarq" aria-label="Client results"><div class="kMarq__t"><span><b>$210,000</b> Torill · 3 months</span><span><b>$180,000</b> Shyama · 5 months</span><span><b>$18,000</b> Gurpreet · 3 months</span><span><b>$14,193</b> Laurie · 60 days</span><span><b>$12,000</b> Angela · 63 days</span><span><b>$8,000</b> Jeanne · 56 days</span><span><b>$210,000</b> Torill · 3 months</span><span><b>$180,000</b> Shyama · 5 months</span><span><b>$18,000</b> Gurpreet · 3 months</span><span><b>$14,193</b> Laurie · 60 days</span><span><b>$12,000</b> Angela · 63 days</span><span><b>$8,000</b> Jeanne · 56 days</span></div></div>
-  <div class="kStrip"><div class="layout">
-    <div><b data-count="15" data-prefix="$" data-suffix="M+">$15M+</b><span>generated by clients</span></div>
-    <div><b data-count="79">79</b><span>experts coached</span></div>
-    <div><b data-count="12">12</b><span>nations</span></div>
-    <div><b>~90 days</b><span>average to first client</span></div>
-  </div></div>
 </section>
-
-<!-- LETTER -->
-<section class="kLetter" id="why">
-  <div class="kLetter__in">
-    <p data-reveal>Dear expert,</p>
-    <p data-reveal>We get it.</p>
-    <p data-reveal>You spent decades getting good at something. People already ask you for advice, and half of it you give away for free.</p>
-    <p data-reveal>Meanwhile the internet says to start a podcast. Build a funnel. Post five times a day. Launch a course. Hire an agency. Learn AI. <em>Somebody please pull out my eyelashes.</em></p>
-    <p data-reveal>Most experts do a little bit of this and a little bit of that. Then wonder why a year later the income has not moved.</p>
-    <p data-reveal>We call that <mark>the busy-but-broke loop.</mark> It is not a talent problem. You are brilliant. It is a system problem, and nobody ever handed you one.</p>
-    <p data-reveal>You are reading this because, in some way, your business is not where you want it to be. Maybe you have no steady clients. Maybe you are charging like it is a hobby.</p>
-    <p data-reveal>Or maybe it is going well, and you simply want more.</p>
-    <p data-reveal>More freedom. <b>More time.</b> More security. <u>More of your life back.</u></p>
-    <p data-reveal>Whatever it is for you, it starts by choosing your path below.</p>
-    <div class="kSignRow" data-reveal><img src="/images/founder-ff.webp" alt="Indrodip Ghosh" width="64" height="64" loading="eager"><p class="kSign">Indrodip</p></div>
-    <p data-reveal><b>Indrodip Ghosh</b>, consumer psychologist, AI researcher and founder. <a href="/about">The full story</a></p>
+<section class="bb bbNews" id="why" aria-label="Free diagnostic">
+  <div class="bbNews__tab"><span>Free diagnostic:</span></div>
+  <div class="bbNews__dev"><img src="/images/coaching-session.png" alt="A 1:1 coaching session on screen" width="400" height="300" loading="eager"></div>
+  <div class="bbNews__f">
+    <h2>find your fastest path to clients in two minutes</h2>
+    <p>Answer a short diagnostic and see which stage of the Client-to-Cash System is holding your income back. Free, no obligation.</p>
+    <p><b>Enter your name and email to start.</b></p>
+    <form action="/quiz" method="get" id="kForm"><input type="text" name="name" placeholder="Name" aria-label="Your name" autocomplete="given-name"><input type="email" name="email" placeholder="Email" aria-label="Your email" autocomplete="email" required><button class="bbBtn" type="submit" data-cta="hero-email">Send me the quiz</button></form>
   </div>
 </section>
 
-<!-- CHOOSE YOUR PATH -->
-<section class="kDark kColor2" id="what">
-  <div class="kBars" aria-hidden="true"><i></i><i></i><i></i></div>
-  <div class="layout">
-    <p class="kEyebrow" data-reveal>Choose your path</p>
-    <div class="kOffers">
-      <article class="kOffer o1" data-reveal>
-        <span class="kOffer__n">01</span>
-        <p class="kOffer__t">Work with me privately</p>
-        <h3>1:1</h3>
-        <p class="kOffer__d">Six months of private advisory on your offer, the money beliefs that cap your income and your client engine. By application, under a signed agreement.</p>
-        <a class="kBtn" href="/fast-forward" data-cta="eng-1to1">Fast Forward →</a>
-      </article>
-      <article class="kOffer o2 d1" data-reveal>
-        <span class="kOffer__n">02</span>
-        <p class="kOffer__t">Learn it live, with a room</p>
-        <h3>GROUP</h3>
-        <p class="kOffer__d">A year of weekly live sessions with Indrodip, the complete curriculum and a private room of experts doing the work beside you.</p>
-        <a class="kBtn" href="/collective" data-cta="eng-group">The Collective →</a>
-      </article>
-      <article class="kOffer o3 d2" data-reveal>
-        <span class="kOffer__n">03</span>
-        <p class="kOffer__t">Start today, on your own</p>
-        <h3>AI</h3>
-        <p class="kOffer__d">A business coach trained on our frameworks and real coaching calls. It diagnoses first, builds your 90-day plan and follows up, day or night.</p>
-        <a class="kBtn" href="/ai" data-cta="eng-ai">The5th AI →</a>
-      </article>
+<div class="bbMq" aria-hidden="true"><div class="bbMq__t"><span>find clients in <em>2 minutes</em></span><span>one proven method</span><span>get paid like the expert you are</span><span>free diagnostic</span><span>premium offer, predictable clients</span><span>find clients in <em>2 minutes</em></span><span>one proven method</span><span>get paid like the expert you are</span><span>free diagnostic</span><span>premium offer, predictable clients</span><span>find clients in <em>2 minutes</em></span><span>one proven method</span><span>get paid like the expert you are</span><span>free diagnostic</span><span>premium offer, predictable clients</span><span>find clients in <em>2 minutes</em></span><span>one proven method</span><span>get paid like the expert you are</span><span>free diagnostic</span><span>premium offer, predictable clients</span></div></div>
+<!-- HOW WE SEE EXPERTS -->
+<section class="bb bbDef" id="what">
+  <div class="bbW bbDef__g">
+    <div>
+      <span class="bbLabel">How we define an expert</span>
+      <h2>an expert is someone with <em>decades</em> of real experience and an income that does not show it.</h2>
+      <div class="bbDef__l">
+        <p>You spent years getting good at something. People already ask you for advice, and half of it you give away for free.</p>
+        <p>You are not short on talent. You are short on a system, and nobody ever handed you one.</p>
+        <p>We call that the busy-but-broke loop, and we help you step out of it.</p>
+        <p>Founded by Indrodip Ghosh, consumer psychologist, AI researcher and founder.</p>
+        <a class="bbBtn" href="/about" data-cta="def-about">More about The5th</a>
+      </div>
+    </div>
+    <div class="bbCol" aria-hidden="false">
+      <img class="a" src="/images/founder-golden-gate.webp" alt="Indrodip Ghosh" width="574" height="685" loading="lazy">
+      <img class="b" src="/images/manisha-studio.webp" alt="Manisha in the studio" width="560" height="374" loading="lazy">
     </div>
   </div>
 </section>
 
-<!-- BIG HEADLINE + STATS -->
-<section class="kMint">
-  <div class="kBars kBars--l" aria-hidden="true"><i></i><i></i><i></i></div>
-  <div class="kGlobe" aria-hidden="true"><svg viewBox="0 0 400 400"><defs><radialGradient id="gb" cx="35%" cy="30%"><stop offset="0" stop-color="#ffffff"/><stop offset=".6" stop-color="#d9c8ff"/><stop offset="1" stop-color="#b79cf2"/></radialGradient><clipPath id="gc"><circle cx="200" cy="200" r="190"/></clipPath></defs><circle cx="200" cy="200" r="190" fill="url(#gb)"/><g clip-path="url(#gc)" fill="none" stroke="#7B3FE4" stroke-opacity=".28" stroke-width="1.5"><g class="kGlobe__sp"><ellipse cx="200" cy="200" rx="190" ry="190"/><ellipse cx="200" cy="200" rx="140" ry="190"/><ellipse cx="200" cy="200" rx="85" ry="190"/><ellipse cx="200" cy="200" rx="30" ry="190"/></g><ellipse cx="200" cy="200" rx="190" ry="60"/><ellipse cx="200" cy="200" rx="190" ry="120"/><line x1="10" y1="200" x2="390" y2="200"/></g><g class="kGlobe__dots" fill="#FF6B5A"><circle cx="120" cy="150" r="6"/><circle cx="250" cy="120" r="6"/><circle cx="300" cy="230" r="6"/><circle cx="160" cy="260" r="6"/><circle cx="215" cy="190" r="6"/><circle cx="90" cy="215" r="6"/></g></svg></div>
-  <div class="layout kCenter">
-    <h2 class="kH2" data-reveal>Grow faster. Think clearer. Get paid what it is worth.</h2>
-    <p class="kLead" data-reveal>Skip the guesswork and the never-ending show of trying to figure everything out alone. Build a business on one proven method, rooted in how people really buy expertise.</p>
-    <div class="kStats" data-reveal>
-      <div class="s1"><i>Client revenue</i><b>$15M+</b><span>Generated by the experts we coach, client-reported.</span></div>
-      <div class="s2"><i>Experts coached</i><b>79</b><span>Coaches, consultants and former executives.</span></div>
-      <div class="s3"><i>Reach</i><b>12</b><span>Nations, from first-time founders to Fortune 500 leaders.</span></div>
-      <div class="s4"><i>Time to first client</i><b>~90</b><span>Days on average, for clients who follow the system.</span></div>
+<!-- HOW TO WORK WITH US -->
+<section class="bb bbWork" id="paths">
+  <div class="bbW">
+    <h2>how to <em>work with</em> The5th</h2>
+    <div class="bbWork__g">
+      <div class="bbWork__c"><span class="bbWork__n">01</span><span class="bbLabel">Work with me privately</span><h3>1:1 fast forward</h3><p>Six months of private advisory on your offer, the money beliefs that cap your income and your client engine. By application, under a signed agreement.</p><a class="bbBtn" href="/fast-forward" data-cta="eng-1to1">Learn more</a></div>
+      <div class="bbWork__c"><span class="bbWork__n">02</span><span class="bbLabel">Learn it live, with a room</span><h3>the collective</h3><p>A year of weekly live sessions with Indrodip, the complete curriculum and a private room of experts doing the work beside you.</p><a class="bbBtn" href="/collective" data-cta="eng-group">Learn more</a></div>
+      <div class="bbWork__c"><span class="bbWork__n">03</span><span class="bbLabel">Start today, on your own</span><h3>the5th AI</h3><p>A business coach trained on our frameworks and real coaching calls. It diagnoses first, builds your 90-day plan and follows up, day or night.</p><a class="bbBtn" href="/ai" data-cta="eng-ai">Get access</a></div>
     </div>
   </div>
 </section>
 
 <!-- RESULTS -->
-<section class="kDark kDark--flat kColor" id="results">
-  <div class="kBars" aria-hidden="true"><i></i><i></i><i></i></div>
-  <div class="layout kCenter">
-    <p class="kEyebrow" data-reveal>Case studies</p>
-    <h2 class="kH2 kH2--w" data-reveal>Become our next <em>success story</em></h2>
+<section class="bb bbTest" id="results">
+  <div class="bbTest__bg"></div>
+  <div class="bbW">
+    <span class="bbLabel">Case studies:</span>
+    <h2>trusted by <em>79 experts</em> across 12 nations, like you</h2>
+    <div class="bbTrack" id="bbTrack" tabindex="0" aria-label="Client case studies, scroll sideways">
+      <article class="bbCard"><div class="bbCard__a">T</div><div><b>$210,000</b><p>Torill</p><span>Leadership coach · 3 months</span></div></article>
+      <article class="bbCard"><div class="bbCard__a"><img src="/images/home/shyama.webp" alt="Shyama" loading="lazy"></div><div><b>$180,000</b><p>Shyama</p><span>Former Fortune 500 CEO · 5 months</span></div></article>
+      <article class="bbCard"><div class="bbCard__a"><img src="/images/home/gurpreet.webp" alt="Gurpreet" loading="lazy"></div><div><b>$18,000</b><p>Gurpreet</p><span>Self-development coach · 3 months</span></div></article>
+      <article class="bbCard"><div class="bbCard__a"><img src="/images/home/laurie.webp" alt="Laurie" loading="lazy"></div><div><b>$14,193</b><p>Laurie</p><span>Dating coach 50+ · 60 days</span></div></article>
+      <article class="bbCard"><div class="bbCard__a"><img src="/images/home/angela.webp" alt="Angela" loading="lazy"></div><div><b>$12,000</b><p>Angela</p><span>Coach · 63 days</span></div></article>
+      <article class="bbCard"><div class="bbCard__a"><img src="/images/home/jeanne.webp" alt="Jeanne" loading="lazy"></div><div><b>$8,000</b><p>Jeanne</p><span>Coach · 56 days</span></div></article>
+    </div>
+    <div class="bbArr"><button type="button" id="bbPrev" aria-label="Previous">&larr;</button><button type="button" id="bbNext" aria-label="Next">&rarr;</button></div>
+    <p class="bbDisc">Client-reported results; individual results vary and depend on implementation. <a href="/results" style="text-decoration:underline">See every case study</a>.</p>
   </div>
-  <div class="kRail" data-reveal tabindex="0" aria-label="Client case studies, scroll sideways">
-    <article class="kPhoto c1"><div class="kPhoto__img"><span class="kMono">T</span></div><b>$210,000</b><p>Torill</p><span>Leadership coach · 3 months</span></article>
-    <article class="kPhoto c2"><div class="kPhoto__img"><img src="/images/home/shyama.webp" alt="Shyama, B2B growth consultant" width="520" height="640" loading="lazy"></div><b>$180,000</b><p>Shyama</p><span>Former Fortune 500 CEO · 5 months</span></article>
-    <article class="kPhoto c3"><div class="kPhoto__img"><img src="/images/home/gurpreet.webp" alt="Gurpreet, self-development coach" width="520" height="640" loading="lazy"></div><b>$18,000</b><p>Gurpreet</p><span>Self-development coach · 3 months</span></article>
-    <article class="kPhoto c4"><div class="kPhoto__img"><img src="/images/home/laurie.webp" alt="Laurie, dating coach" width="520" height="640" loading="lazy"></div><b>$14,193</b><p>Laurie</p><span>Dating coach 50+ · 60 days</span></article>
-    <article class="kPhoto c5"><div class="kPhoto__img"><img src="/images/home/angela.webp" alt="Angela, coach" width="520" height="640" loading="lazy"></div><b>$12,000</b><p>Angela</p><span>Coach · 63 days</span></article>
-    <article class="kPhoto c6"><div class="kPhoto__img"><img src="/images/home/jeanne.webp" alt="Jeanne, coach" width="520" height="640" loading="lazy"></div><b>$8,000</b><p>Jeanne</p><span>Coach · 56 days</span></article>
+</section>
+<section class="bbMq bbMq--b" aria-label="As seen in"><div class="bbMq__t"><img src="/images/press/forbes.webp" alt="Forbes"><img src="/images/press/new-york-times.webp" alt="The New York Times"><img src="/images/press/wall-street-journal.webp" alt="The Wall Street Journal"><img src="/images/press/yahoo-finance.webp" alt="Yahoo Finance"><img src="/images/press/huffpost.webp" alt="HuffPost"><img class=tall src="/images/press/psychology-today.webp" alt="Psychology Today"><img class=tall src="/images/press/guardian.webp" alt="The Guardian"><img class=tall src="/images/press/sydney-morning-herald.webp" alt="Sydney Morning Herald"><img src="/images/press/forbes.webp" alt="Forbes"><img src="/images/press/new-york-times.webp" alt="The New York Times"><img src="/images/press/wall-street-journal.webp" alt="The Wall Street Journal"><img src="/images/press/yahoo-finance.webp" alt="Yahoo Finance"><img src="/images/press/huffpost.webp" alt="HuffPost"><img class=tall src="/images/press/psychology-today.webp" alt="Psychology Today"><img class=tall src="/images/press/guardian.webp" alt="The Guardian"><img class=tall src="/images/press/sydney-morning-herald.webp" alt="Sydney Morning Herald"></div></section>
+<section class="bb bbStats" aria-label="By the numbers"><div class="bbW">
+  <div><b>$15M+</b><span>generated by clients, client-reported</span></div>
+  <div><b>79</b><span>experts coached</span></div>
+  <div><b>12</b><span>nations</span></div>
+  <div><b>~90</b><span>days average to first client</span></div>
+</div></section>
+
+<!-- FREE RESOURCES -->
+<section class="bb bbRes" id="res">
+  <div class="bbW bbRes__g">
+    <div>
+      <span class="bbLabel">Free resources</span>
+      <h2>the free <em>start here</em> shelf</h2>
+      <div class="bbList bbList--lg">
+        <span class="bbLabel" style="display:block;margin:0 0 14px">Where to begin:</span>
+        <a href="/quiz">the 2-minute diagnostic</a>
+        <a href="/10k-roadmap">the 10K Roadmap challenge</a>
+        <a href="/free-chapter">free chapter: expertise to income</a>
+        <a href="/research">our research hub</a>
+        <a href="/ai">try The5th AI</a>
+      </div>
+      <div class="bbBtns"><a class="bbBtn" href="/quiz">Take the quiz</a><a class="bbBtn" href="/resources">All resources</a></div>
+    </div>
+    <img class="bbRes__ph" src="/images/founder-golden-gate.webp" alt="Indrodip Ghosh" width="330" height="440" loading="lazy">
+    <div class="bbRes__r"><p>The place to start if you are an expert with a real body of work and an income that has not caught up. Every resource here is free, practical and built on the same method we use with clients.</p><img class="bbRes__m" src="/images/live-coaching.png" alt="Indrodip on camera" loading="lazy"></div>
   </div>
-  <div class="layout kCenter">
-    <a class="kBtn kBtn--lg" href="/results" data-cta="results-all" data-reveal>See every case study →</a>
-    <p class="kFine kFine--w">Client-reported results; individual results vary and depend on implementation.</p>
+</section>
+
+<!-- WORKSHOP -->
+<section class="bb bbWs" id="ws">
+  <div class="bbWs__img"><img class="a" src="/images/ebook-mockup.webp" alt="The Expertise to Income book" loading="lazy"><img class="b" src="/images/coaching-session.png" alt="A coaching session" loading="lazy"></div>
+  <div class="bbWs__t">
+    <span class="bbLabel">Want to turn expertise into income? Start here.</span>
+    <h2>How to package what you know into <em>one premium offer</em> (even with a small audience).</h2>
+    <p>You do not need to post every day, launch constantly or work evenings and weekends to keep clients coming in. Read the free chapter to see how to get paid predictably, in four simple stages.</p>
+    <p>Learn the proven <b>Client-to-Cash System</b>, built for coaches, consultants and experts.</p>
+    <a class="bbBtn" href="/free-chapter" data-cta="ws-chapter">Get the free chapter</a>
   </div>
+</section>
+
+<!-- CTA BANNER -->
+<section class="bb bbBan">
+  <span class="bbLabel">Free expert business resources:</span>
+  <h2>exclusive <em>frameworks, case studies and insider tips</em> for reaching your goals and falling in love with your business all over again.</h2>
+  <a class="bbBtn" href="/resources" data-cta="ban-resources">Unlock free access</a>
 </section>
 
 <!-- COMMUNITY WORDS -->
@@ -1403,6 +1577,10 @@ body{padding-bottom:70px}
 <div class="hDisc"><div class="layout"><p>Individual results vary and depend on each client's implementation and circumstances. The5th provides business coaching and education, not therapy, medical, legal, tax or financial advice. See our <a href="/disclaimer">earnings disclaimer</a>.</p></div></div>
 <div class="hSticky" id="hSticky"><a href="/quiz" class="btnGold" data-cta="sticky">Take the free 2-minute quiz →</a></div>
 
+<section class="bb bbStripN"><div class="bbW">
+  <h2>join the free diagnostic and get <em>your next step</em> to your first premium client.</h2>
+  <form action="/quiz" method="get"><input type="text" name="name" placeholder="NAME" aria-label="Name"><input type="email" name="email" placeholder="EMAIL" aria-label="Email" required><button class="bbBtn" type="submit" data-cta="strip-email">Become an insider</button></form>
+</div></section>
 <footer class="footer">
   <div class="footer-inner">
     <div class="footer-brand">
@@ -1548,5 +1726,6 @@ body{padding-bottom:70px}
 
 <script>window.intercomSettings={app_id:'zxfbm2s2'};</script>
 <script>(function(){var w=window;var ic=w.Intercom;if(typeof ic==='function'){ic('reattach_activator');ic('update',w.intercomSettings);}else{var d=document;var i=function(){i.c(arguments);};i.q=[];i.c=function(args){i.q.push(args);};w.Intercom=i;var l=function(){var s=d.createElement('script');s.type='text/javascript';s.async=true;s.src='https://widget.intercom.io/widget/zxfbm2s2';var x=d.getElementsByTagName('script')[0];x.parentNode.insertBefore(s,x);};if(document.readyState==='complete'){l();}else if(w.attachEvent){w.attachEvent('onload',l);}else{w.addEventListener('load',l,false);}}})();</script>
+<script>(function(){var t=document.getElementById('bbTrack');if(!t)return;function go(d){t.scrollBy({left:d*(t.firstElementChild.offsetWidth+46),behavior:'smooth'})}var p=document.getElementById('bbPrev'),n=document.getElementById('bbNext');p&&p.addEventListener('click',function(){go(-1)});n&&n.addEventListener('click',function(){go(1)})})()</script>
 <script src="/theme-fix.js" defer></script></body>
 </html>

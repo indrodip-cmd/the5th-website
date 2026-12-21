@@ -49,7 +49,7 @@
           var p = P[j]; p.y -= p.v; p.w += 0.02; p.x += Math.sin(p.w) * 0.35;
           if (p.y < -10) P[j] = p = mk(H + 10);
           var g = cx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r * 4);
-          g.addColorStop(0, 'rgba(255,226,150,' + p.a + ')'); g.addColorStop(1, 'rgba(228,200,121,0)');
+          g.addColorStop(0, 'rgba(255,226,150,' + p.a + ')'); g.addColorStop(1, 'rgba(253,125,82,0)');
           cx.fillStyle = g; cx.beginPath(); cx.arc(p.x, p.y, p.r * 4, 0, 6.283); cx.fill();
         }
       }

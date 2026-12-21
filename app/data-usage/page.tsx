@@ -43,7 +43,7 @@ export default function DataUsagePage() {
       <p style={prose.p}>
         When you chat with our AI concierge, your messages are processed to answer you and may be stored to improve
         our service and keep a record of your request. The AI is bound by our{' '}
-        <a href="/ethics" style={{ color: '#B0902F' }}>Code of Ethics</a>: it won&apos;t share one visitor&apos;s
+        <a href="/ethics" style={{ color: '#0A0A0A' }}>Code of Ethics</a>: it won&apos;t share one visitor&apos;s
         information with another, and it won&apos;t invent details about you.
       </p>
 
@@ -58,15 +58,15 @@ export default function DataUsagePage() {
         <li style={prose.li}>Manage cookies anytime through the banner or your browser settings.</li>
         <li style={prose.li}>Ask for a copy of your data, or ask us to correct or delete it.</li>
         <li style={prose.li}>Unsubscribe from emails using the link in any message.</li>
-        <li style={prose.li}>California residents have additional rights, see <a href="/california" style={{ color: '#B0902F' }}>California Privacy Rights</a>.</li>
+        <li style={prose.li}>California residents have additional rights, see <a href="/california" style={{ color: '#0A0A0A' }}>California Privacy Rights</a>.</li>
       </ul>
 
       <div style={{ ...prose.card, marginTop: 30 }}>
         <p style={{ ...prose.p, margin: 0 }}>
           Questions about your data, or want to make a request? Email{' '}
-          <a href="mailto:support@10kroadmap.org" style={{ color: '#B0902F', fontWeight: 700 }}>support@10kroadmap.org</a>{' '}
-          or open a ticket on our <a href="/support" style={{ color: '#B0902F', fontWeight: 700 }}>Help &amp; Support</a> page. For the
-          complete legal detail, read our <a href="/privacy" style={{ color: '#B0902F', fontWeight: 700 }}>Privacy Policy</a>.
+          <a href="mailto:support@10kroadmap.org" style={{ color: '#0A0A0A', fontWeight: 700 }}>support@10kroadmap.org</a>{' '}
+          or open a ticket on our <a href="/support" style={{ color: '#0A0A0A', fontWeight: 700 }}>Help &amp; Support</a> page. For the
+          complete legal detail, read our <a href="/privacy" style={{ color: '#0A0A0A', fontWeight: 700 }}>Privacy Policy</a>.
         </p>
       </div>
     </PageShell>

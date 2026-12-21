@@ -5,7 +5,7 @@
    Mirrors the homepage design system 1:1: warm parchment surfaces, plum
    Instrument Serif headings with italic emphasis, Instrument Sans body, GREEN as the
    primary CTA colour (gold is accent only), sharp-cornered cards with thin
-   #DDD8CF borders, and the signature house components — gold "chapter"
+   #E3D6C8 borders, and the signature house components — gold "chapter"
    eyebrow, featured-in marquee, ink proof-strip, and the scrolling client
    testimonial cards (real The5th client results, reused honestly).
 
@@ -15,20 +15,20 @@
 import { useEffect, useRef, useState, type ReactNode, type CSSProperties } from 'react'
 
 /* ── House tokens (from the homepage) ─────────────────────────────────────── */
-const PLUM = '#3D2645'
-const PLUM_DK = '#2E1A35'
-const GOLD = '#C9A84C'
-const GOLD_SOFT = 'rgba(201,168,76,0.12)'
-const GOLD_LINE = 'rgba(201,168,76,0.35)'
-const GREEN = '#1C4A32'
-const GREEN_DK = '#143826'
-const PARCH = '#FAF6F0'
-const PARCH_MID = '#F2EDE6'
-const PARCH_DEEP = '#EAE3D8'
-const INK = '#1A1A2E'
-const INK_MID = '#403b3b'
-const INK_MUTE = '#8A8075'
-const BORDER = '#DDD8CF'
+const PLUM = '#0A0A0A'
+const PLUM_DK = '#0A0A0A'
+const GOLD = '#FD7D52'
+const GOLD_SOFT = 'rgba(253,125,82,0.12)'
+const GOLD_LINE = 'rgba(253,125,82,0.35)'
+const GREEN = '#0A0A0A'
+const GREEN_DK = '#0A0A0A'
+const PARCH = '#F8F2ED'
+const PARCH_MID = '#F1E7DC'
+const PARCH_DEEP = '#F1E7DC'
+const INK = '#0A0A0A'
+const INK_MID = '#0A0A0A'
+const INK_MUTE = '#0A0A0A'
+const BORDER = '#E3D6C8'
 const WHITE = '#fff'
 
 const SERIF = "'Instrument Serif', Georgia, Times, serif"
@@ -56,7 +56,7 @@ function Reveal({ children, delay = 0, style }: { children: ReactNode; delay?: n
 function Btn({ label, href = '#buy', variant = 'green', size = 'lg', style }: { label: string; href?: string; variant?: 'green' | 'gold' | 'ghost'; size?: 'lg' | 'md'; style?: CSSProperties }) {
   const pad = size === 'lg' ? '1.125rem 2.75rem' : '.85rem 1.7rem'
   const base: CSSProperties = { display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 8, fontFamily: SANS, fontWeight: 700, fontSize: size === 'lg' ? '1rem' : '.8rem', letterSpacing: variant === 'gold' ? '.12em' : '.02em', textTransform: variant === 'gold' ? 'uppercase' : 'none', padding: pad, textDecoration: 'none', minHeight: 52, cursor: 'pointer', border: 'none', transition: 'transform .22s ease, box-shadow .22s ease, background .2s ease', ...style }
-  if (variant === 'gold') return <a href={href} className="ka-btn ka-btn-gold" style={{ ...base, background: 'linear-gradient(180deg,#E4C879 0%,#C9A84C 55%,#B8983F 100%)', color: PLUM_DK, boxShadow: '0 6px 18px rgba(201,168,76,0.28), inset 0 1px 0 rgba(255,255,255,0.45)' }}>{label}</a>
+  if (variant === 'gold') return <a href={href} className="ka-btn ka-btn-gold" style={{ ...base, background: 'linear-gradient(180deg,#FD7D52 0%,#FD7D52 55%,#FD7D52 100%)', color: PLUM_DK, boxShadow: '0 6px 18px rgba(253,125,82,0.28), inset 0 1px 0 rgba(255,255,255,0.45)' }}>{label}</a>
   if (variant === 'ghost') return <a href={href} className="ka-btn ka-btn-ghost" style={{ ...base, background: 'transparent', color: GREEN, boxShadow: `inset 0 0 0 1.5px rgba(28,74,50,0.4)` }}>{label}</a>
   return <a href={href} className="ka-btn ka-btn-green" style={{ ...base, background: GREEN, color: WHITE, boxShadow: '0 8px 32px rgba(28,74,50,0.4)' }}>{label} <span aria-hidden style={{ fontSize: '1.1em' }}>→</span></a>
 }
@@ -74,7 +74,7 @@ function BookShot({ w = 'min(340px, 76vw)' }: { w?: string }) {
     <div style={{ perspective: 1700, display: 'flex', justifyContent: 'center', width: '100%' }}>
       <div className="ka-book ka-float" style={{ position: 'relative', width: w, aspectRatio: '3 / 4.5', transformStyle: 'preserve-3d', transform: 'rotateY(-21deg) rotateX(5deg)' }}>
         <div style={{ position: 'absolute', top: 7, right: -14, width: 18, height: 'calc(100% - 14px)', background: 'linear-gradient(90deg,#f1e9d8,#d3c7ac)', transform: 'rotateY(90deg) translateZ(9px)', transformOrigin: 'right' }} />
-        <div style={{ position: 'absolute', inset: 0, background: `linear-gradient(160deg, ${PLUM} 0%, ${PLUM_DK} 62%, #241229 100%)`, boxShadow: `0 40px 70px rgba(46,26,53,.4), inset 0 0 0 1px ${GOLD_LINE}`, padding: '30px 26px', display: 'flex', flexDirection: 'column', color: PARCH }}>
+        <div style={{ position: 'absolute', inset: 0, background: `linear-gradient(160deg, ${PLUM} 0%, ${PLUM_DK} 62%, #0A0A0A 100%)`, boxShadow: `0 40px 70px rgba(10,10,10,.4), inset 0 0 0 1px ${GOLD_LINE}`, padding: '30px 26px', display: 'flex', flexDirection: 'column', color: PARCH }}>
           <div style={{ position: 'absolute', top: 0, left: 0, width: 11, height: '100%', background: 'linear-gradient(90deg, rgba(255,255,255,.16), rgba(255,255,255,0))' }} />
           <div style={{ position: 'absolute', inset: 13, border: `1px solid ${GOLD_LINE}`, pointerEvents: 'none' }} />
           <div style={{ fontFamily: SANS, fontSize: 9.5, fontWeight: 700, letterSpacing: '.24em', color: GOLD, textTransform: 'uppercase' }}>The 10K Roadmap Series</div>
@@ -156,10 +156,10 @@ function CheckoutEmbed({ planId, minHeight = 130 }: { planId: string; minHeight?
 /* ── Checkout card ────────────────────────────────────────────────────────── */
 function CheckoutCard({ planId }: { planId: string }) {
   return (
-    <div style={{ background: WHITE, border: `1px solid ${BORDER}`, boxShadow: '0 24px 60px rgba(46,26,53,.16)', padding: '1.8rem 1.7rem', position: 'relative' }}>
+    <div style={{ background: WHITE, border: `1px solid ${BORDER}`, boxShadow: '0 24px 60px rgba(10,10,10,.16)', padding: '1.8rem 1.7rem', position: 'relative' }}>
       <div style={{ position: 'absolute', top: 0, left: 0, right: 0, height: 3, background: GREEN }} />
       <div style={{ display: 'flex', gap: 16, alignItems: 'center' }}>
-        <div style={{ width: 56, height: 74, background: `linear-gradient(160deg,${PLUM},#241229)`, boxShadow: `inset 0 0 0 1px ${GOLD_LINE}`, flexShrink: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 4 }}>
+        <div style={{ width: 56, height: 74, background: `linear-gradient(160deg,${PLUM},#0A0A0A)`, boxShadow: `inset 0 0 0 1px ${GOLD_LINE}`, flexShrink: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 4 }}>
           <span style={{ fontFamily: SERIF, fontSize: 9, color: GOLD, textAlign: 'center', lineHeight: 1.05, fontWeight: 600 }}>THE<br />KNOWLEDGE<br />ASSET</span>
         </div>
         <div>
@@ -275,7 +275,7 @@ export default function Workbook({ planId }: { planId: string }) {
         html{scroll-behavior:smooth}
         .ka-btn:hover{transform:translateY(-2px)}
         .ka-btn-green:hover{background:${GREEN_DK}!important;box-shadow:0 14px 48px rgba(28,74,50,.5)!important}
-        .ka-btn-gold:hover{background:linear-gradient(180deg,#EFD89A 0%,#D4B45A 55%,#C2A446 100%)!important}
+        .ka-btn-gold:hover{background:linear-gradient(180deg,#FD7D52 0%,#FD7D52 55%,#FD7D52 100%)!important}
         .ka-btn-ghost:hover{box-shadow:inset 0 0 0 1.5px ${GREEN}!important;color:${GREEN_DK}!important}
         @keyframes ka-spin{to{transform:rotate(360deg)}}
         @keyframes ka-float{0%,100%{transform:rotateY(-21deg) rotateX(5deg) translateY(0)}50%{transform:rotateY(-18deg) rotateX(5deg) translateY(-12px)}}
@@ -287,7 +287,7 @@ export default function Workbook({ planId }: { planId: string }) {
         .ka-tmarq:hover{animation-play-state:paused}
         .ka-wrap{overflow:hidden;-webkit-mask-image:linear-gradient(to right,transparent,black 7%,black 93%,transparent);mask-image:linear-gradient(to right,transparent,black 7%,black 93%,transparent)}
         .ka-lift{transition:transform .3s ease, box-shadow .3s ease}
-        .ka-lift:hover{transform:translateY(-4px);box-shadow:0 20px 44px rgba(46,26,53,.12)}
+        .ka-lift:hover{transform:translateY(-4px);box-shadow:0 20px 44px rgba(10,10,10,.12)}
         .ka-hero{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(36px,5vw,72px);align-items:center}
         .ka-2col{display:grid;grid-template-columns:1fr 1fr;gap:28px}
         .ka-3col{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
@@ -325,7 +325,7 @@ export default function Workbook({ planId }: { planId: string }) {
       `}</style>
 
       {/* Nav — globalNav look */}
-      <header style={{ position: 'sticky', top: 0, zIndex: 40, background: `linear-gradient(180deg,${PLUM_DK} 0%,#241229 100%)`, borderBottom: `1px solid ${GOLD_LINE}` }}>
+      <header style={{ position: 'sticky', top: 0, zIndex: 40, background: `linear-gradient(180deg,${PLUM_DK} 0%,#0A0A0A 100%)`, borderBottom: `1px solid ${GOLD_LINE}` }}>
         <div style={{ maxWidth: 1200, margin: '0 auto', padding: '.7rem 1.25rem', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 16 }}>
           <a href="#top" style={{ display: 'flex', alignItems: 'center', gap: 12, textDecoration: 'none' }}>
             <img src="/images/the5th-global-logo-white-sm.png" alt="The5th Global Consulting" style={{ height: 62, width: 'auto' }} />
@@ -339,7 +339,7 @@ export default function Workbook({ planId }: { planId: string }) {
 
       {/* HERO — plum, editorial, green CTA, avatar proof */}
       <div id="top" />
-      <section style={{ position: 'relative', background: `radial-gradient(120% 100% at 80% 0%, ${PLUM} 0%, ${PLUM_DK} 55%, #241229 100%)`, color: WHITE, padding: 'clamp(52px,6vw,84px) 1.25rem clamp(44px,5vw,64px)', overflow: 'hidden' }}>
+      <section style={{ position: 'relative', background: `radial-gradient(120% 100% at 80% 0%, ${PLUM} 0%, ${PLUM_DK} 55%, #0A0A0A 100%)`, color: WHITE, padding: 'clamp(52px,6vw,84px) 1.25rem clamp(44px,5vw,64px)', overflow: 'hidden' }}>
         <div style={{ maxWidth: 1200, margin: '0 auto' }}>
           <div className="ka-hero">
             <div>
@@ -347,7 +347,7 @@ export default function Workbook({ planId }: { planId: string }) {
               <h1 style={{ fontFamily: SERIF, fontWeight: 600, fontSize: 'clamp(2.7rem, 5.8vw, 5rem)', lineHeight: 1.0, letterSpacing: '-.03em', margin: 0, color: WHITE }}>
                 Turn what you already <span style={{ display: 'inline' }}>know</span> into a <em style={{ fontStyle: 'italic', fontWeight: 400, color: GOLD }}>$5,000-a-month</em> business.
               </h1>
-              <div style={{ display: 'inline-flex', alignItems: 'center', gap: 10, marginTop: '1.5rem', background: 'rgba(201,168,76,.1)', border: `1px solid ${GOLD_LINE}`, borderRadius: 6, padding: '.7rem 1.1rem' }}>
+              <div style={{ display: 'inline-flex', alignItems: 'center', gap: 10, marginTop: '1.5rem', background: 'rgba(253,125,82,.1)', border: `1px solid ${GOLD_LINE}`, borderRadius: 6, padding: '.7rem 1.1rem' }}>
                 <span aria-hidden style={{ color: GOLD, fontSize: 18 }}>✦</span>
                 <span style={{ fontFamily: SANS, fontSize: 14.5, color: '#fff', fontWeight: 500, lineHeight: 1.4 }}><strong style={{ color: GOLD, fontWeight: 700 }}>Our promise:</strong> build it with this workbook, or get every penny back.</span>
               </div>
@@ -366,7 +366,7 @@ export default function Workbook({ planId }: { planId: string }) {
                   <div style={{ marginLeft: -12 }}><Avatar src="/images/christinee.png" initials="CM" name="Christinee Mathison" size={46} ring="rgba(255,255,255,.5)" /></div>
                 </div>
                 <div style={{ fontFamily: SANS, fontSize: 13.5, color: 'rgba(255,255,255,.82)', lineHeight: 1.45 }}>
-                  <span style={{ color: GOLD }}>★★★★</span><span style={{ color: 'rgba(201,168,76,.5)' }}>★</span> <strong style={{ color: '#fff' }}>4.8</strong> · By Indrodip Ghosh &amp; Christinee Mathison<br />
+                  <span style={{ color: GOLD }}>★★★★</span><span style={{ color: 'rgba(253,125,82,.5)' }}>★</span> <strong style={{ color: '#fff' }}>4.8</strong> · By Indrodip Ghosh &amp; Christinee Mathison<br />
                   <span style={{ color: 'rgba(255,255,255,.65)' }}>The5th clients have generated <strong style={{ color: '#fff' }}>$15M+</strong> across 12 nations.</span>
                 </div>
               </div>
@@ -625,7 +625,7 @@ export default function Workbook({ planId }: { planId: string }) {
             return (
               <Reveal key={t} delay={i * 60} style={{ display: 'flex', flexDirection: 'column' }}>
                 <div className="ka-lift" style={{ background: flagship ? `linear-gradient(160deg,${PLUM},${PLUM_DK})` : PARCH, color: flagship ? PARCH : INK, border: flagship ? `1px solid ${GOLD_LINE}` : `1px solid ${BORDER}`, padding: '1.7rem 1.5rem', flex: 1, position: 'relative' }}>
-                  <span style={{ display: 'inline-block', fontFamily: SANS, fontSize: 9.5, fontWeight: 700, letterSpacing: '.12em', textTransform: 'uppercase', color: flagship ? PLUM_DK : GOLD, background: flagship ? 'linear-gradient(180deg,#E4C879,#C9A84C)' : GOLD_SOFT, padding: '.35rem .8rem' }}>{tag}</span>
+                  <span style={{ display: 'inline-block', fontFamily: SANS, fontSize: 9.5, fontWeight: 700, letterSpacing: '.12em', textTransform: 'uppercase', color: flagship ? PLUM_DK : GOLD, background: flagship ? 'linear-gradient(180deg,#FD7D52,#FD7D52)' : GOLD_SOFT, padding: '.35rem .8rem' }}>{tag}</span>
                   <div style={{ fontFamily: SERIF, fontStyle: 'italic', fontSize: '2rem', fontWeight: 600, color: flagship ? GOLD : PLUM, marginTop: 14 }}>0{i + 1}</div>
                   <div style={{ fontFamily: SERIF, fontSize: '1.4rem', fontWeight: 600, color: flagship ? WHITE : INK, marginTop: 4, lineHeight: 1.12 }}>{t}</div>
                   <p style={{ fontFamily: SANS, fontSize: 13.5, color: flagship ? 'rgba(250,246,240,.82)' : INK_MUTE, marginTop: 10, lineHeight: 1.6 }}>{d}</p>
@@ -742,7 +742,7 @@ export default function Workbook({ planId }: { planId: string }) {
               <div style={{ margin: '1.4rem 0 0', paddingTop: '1.2rem', borderTop: `1px solid ${BORDER}`, display: 'grid', gap: 10 }}>
                 {['7-Day Free Trial of The5th AI', '90-Day Content Calendar', 'Product Blueprint Template', 'Offer Stack Builder'].map((t, i) => (
                   <div key={t} style={{ display: 'flex', alignItems: 'center', gap: 11, fontFamily: SANS, fontSize: 15, color: INK_MID }}>
-                    <span style={{ fontFamily: SANS, fontSize: 9.5, fontWeight: 700, letterSpacing: '.06em', color: PLUM_DK, background: 'linear-gradient(180deg,#E4C879,#C9A84C)', padding: '.28rem .6rem', whiteSpace: 'nowrap' }}>{i === 0 ? 'FREE 7 DAYS' : 'BONUS'}</span>{t}
+                    <span style={{ fontFamily: SANS, fontSize: 9.5, fontWeight: 700, letterSpacing: '.06em', color: PLUM_DK, background: 'linear-gradient(180deg,#FD7D52,#FD7D52)', padding: '.28rem .6rem', whiteSpace: 'nowrap' }}>{i === 0 ? 'FREE 7 DAYS' : 'BONUS'}</span>{t}
                   </div>
                 ))}
               </div>
@@ -757,7 +757,7 @@ export default function Workbook({ planId }: { planId: string }) {
       <Section bg={PLUM_DK} color={PARCH} style={{ padding: 'clamp(80px,10vw,140px) 1.25rem' }}>
         <div className="ka-guar">
           <Reveal style={{ display: 'flex', justifyContent: 'center' }}>
-            <div style={{ position: 'relative', width: 'min(300px,74vw)', aspectRatio: '1', display: 'flex', alignItems: 'center', justifyContent: 'center', borderRadius: '50%', background: `radial-gradient(circle at 50% 34%, #4E3158, ${PLUM_DK} 72%)`, boxShadow: `0 30px 70px rgba(15,6,20,.5), inset 0 0 0 2px ${GOLD}` }}>
+            <div style={{ position: 'relative', width: 'min(300px,74vw)', aspectRatio: '1', display: 'flex', alignItems: 'center', justifyContent: 'center', borderRadius: '50%', background: `radial-gradient(circle at 50% 34%, #1A1A1A, ${PLUM_DK} 72%)`, boxShadow: `0 30px 70px rgba(15,6,20,.5), inset 0 0 0 2px ${GOLD}` }}>
               <div style={{ position: 'absolute', inset: 18, borderRadius: '50%', border: `1px dashed ${GOLD_LINE}` }} />
               <div style={{ textAlign: 'center', color: PARCH, padding: '0 34px', maxWidth: '86%' }}>
                 <div style={{ fontFamily: SANS, fontSize: 11, fontWeight: 700, letterSpacing: '.18em', textTransform: 'uppercase', color: GOLD }}>Build to</div>
@@ -807,7 +807,7 @@ export default function Workbook({ planId }: { planId: string }) {
       </section>
 
       {/* Footer */}
-      <footer style={{ background: '#241229', color: 'rgba(250,246,240,.72)', padding: '3.6rem 1.25rem 2.6rem', borderTop: `1px solid ${GOLD_LINE}` }}>
+      <footer style={{ background: '#0A0A0A', color: 'rgba(250,246,240,.72)', padding: '3.6rem 1.25rem 2.6rem', borderTop: `1px solid ${GOLD_LINE}` }}>
         <div style={{ maxWidth: 1200, margin: '0 auto' }}>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: 24, justifyContent: 'space-between', alignItems: 'flex-start' }}>
             <div>
@@ -829,7 +829,7 @@ export default function Workbook({ planId }: { planId: string }) {
       </footer>
 
       {/* Sticky mobile CTA */}
-      <div className="ka-sticky" style={{ position: 'fixed', left: 0, right: 0, bottom: 0, zIndex: 50, background: `linear-gradient(180deg,${PLUM_DK},#241229)`, padding: '.6rem .9rem', borderTop: `1px solid ${GOLD_LINE}`, alignItems: 'center', justifyContent: 'center' }}>
+      <div className="ka-sticky" style={{ position: 'fixed', left: 0, right: 0, bottom: 0, zIndex: 50, background: `linear-gradient(180deg,${PLUM_DK},#0A0A0A)`, padding: '.6rem .9rem', borderTop: `1px solid ${GOLD_LINE}`, alignItems: 'center', justifyContent: 'center' }}>
         <a href="#buy" style={{ display: 'flex', width: '100%', minHeight: 52, alignItems: 'center', justifyContent: 'center', gap: 8, background: GREEN, color: WHITE, fontFamily: SANS, fontWeight: 700, fontSize: 15, textDecoration: 'none', boxShadow: '0 8px 32px rgba(28,74,50,.4)' }}>
           Get The Knowledge Asset — {PRICE} →
         </a>

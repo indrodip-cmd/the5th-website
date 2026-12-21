@@ -12,21 +12,21 @@ export const LANDING_PATH = '/interest'
    matching the marketing site (public/index.html) and Gelica display type
    (loaded in globals.css). */
 export const C = {
-  cream: '#FBF8F2',      // page paper
+  cream: '#F8F2ED',      // page paper
   creamAlt: '#F4EFE4',   // input / prefix fill
-  ink: '#2E1A35',        // aubergine — headings & primary buttons
+  ink: '#0A0A0A',        // aubergine — headings & primary buttons
   inkSoft: '#6B5E67',    // muted body
   line: '#E7DDCE',       // hairlines / borders
-  plum: '#2E1A35',
-  plumDeep: '#231029',   // footer base
-  plum2: '#3D2645',
+  plum: '#0A0A0A',
+  plumDeep: '#0A0A0A',   // footer base
+  plum2: '#0A0A0A',
   purple: '#8A5BB0',     // accent purple (wordmark gradient)
-  gold: '#C9A84C',       // primary gold
-  goldLight: '#F4DE93',
-  goldSoft: '#F6E29B',
+  gold: '#FD7D52',       // primary gold
+  goldLight: '#FD7D52',
+  goldSoft: '#FD7D52',
   white: '#FFFFFF',
   // purple→gold display gradient used for wordmark + progress + selection glow
-  grad: 'linear-gradient(100deg,#8A5BB0 0%,#C9A84C 48%,#F4DE93 62%,#8A5BB0 100%)',
+  grad: 'linear-gradient(100deg,#8A5BB0 0%,#FD7D52 48%,#FD7D52 62%,#8A5BB0 100%)',
 } as const
 
 /* Two-market country choice (drives the price shown + the phone dial code). */

@@ -61,7 +61,7 @@ export default function Agreement({ program, initialName, initialEmail }: { prog
     const r = c.getBoundingClientRect()
     c.width = r.width * dpr; c.height = r.height * dpr
     const x = c.getContext('2d')!
-    x.scale(dpr, dpr); x.lineWidth = 2.4; x.lineCap = 'round'; x.lineJoin = 'round'; x.strokeStyle = '#231029'
+    x.scale(dpr, dpr); x.lineWidth = 2.4; x.lineCap = 'round'; x.lineJoin = 'round'; x.strokeStyle = '#0A0A0A'
   }, [mode, readAll])
   const pos = (e: React.PointerEvent) => { const r = canvas.current!.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top] as const }
   const down = (e: React.PointerEvent) => { drawing.current = true; canvas.current!.setPointerCapture(e.pointerId); const x = canvas.current!.getContext('2d')!; const [px, py] = pos(e); x.beginPath(); x.moveTo(px, py) }

@@ -220,8 +220,8 @@ export const DATA: Record<string, Data2026> = {
     chart: {
       kind: 'lines', title: 'When might AI have subjective experience?', subtitle: 'Median probability (%) by year, researchers vs US public', unit: '%', xLabels: [2024, 2034],
       series: [
-        { name: 'AI researchers', color: '#3D2645', points: [[2024, 1], [2034, 25]] },
-        { name: 'US public', color: '#C9A84C', points: [[2024, 5], [2034, 30]] },
+        { name: 'AI researchers', color: '#0A0A0A', points: [[2024, 1], [2034, 25]] },
+        { name: 'US public', color: '#FD7D52', points: [[2024, 5], [2034, 30]] },
       ],
       src: 'Dreksler et al., 2025',
     },
@@ -280,7 +280,7 @@ export const DATA: Record<string, Data2026> = {
     ],
     chart: {
       kind: 'lines', title: 'ChatGPT use among US adults', subtitle: 'Share who have used ChatGPT (%)', unit: '%', xLabels: [2023, 2024, 2025, 2026],
-      series: [{ name: 'ChatGPT', color: '#3D2645', points: [[2023, 18], [2024, 23], [2025, 34], [2026, 44]] }],
+      series: [{ name: 'ChatGPT', color: '#0A0A0A', points: [[2023, 18], [2024, 23], [2025, 34], [2026, 44]] }],
       src: 'Pew Research Center, June 2026',
     },
     whyItMatters: 'Doubling is easy to underestimate. A horizon measured in hours becomes days after a few cycles, which is where tools start to behave like colleagues.',

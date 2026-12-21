@@ -163,8 +163,8 @@ export default function Article() {
           unit="%"
           xLabels={[2023, 2024, 2025, 2026]}
           series={[
-            { name: 'ChatGPT', color: '#3D2645', points: [[2023, 18], [2024, 23], [2025, 34], [2026, 44]] },
-            { name: 'Any AI chatbot', color: '#C9A84C', points: [[2024, 33], [2026, 49]] },
+            { name: 'ChatGPT', color: '#0A0A0A', points: [[2023, 18], [2024, 23], [2025, 34], [2026, 44]] },
+            { name: 'Any AI chatbot', color: '#FD7D52', points: [[2024, 33], [2026, 49]] },
           ]}
           src="Pew Research Center, Americans and AI, June 2026"
         />

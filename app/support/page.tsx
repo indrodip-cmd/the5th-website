@@ -10,7 +10,7 @@ export const metadata: Metadata = {
   twitter: { card: 'summary_large_image', title: 'Help & Support | The5th Global Consulting', description: 'Get help, find answers to common questions, or report a bug. Open a support ticket and a real person will get back to you.', images: ['/images/colored_dollar_10000_illustration.png'] },
 }
 
-const C = { plumDark: '#2E1A35', gold: '#B0902F', inkSoft: '#4a4038', muted: '#8A8075', border: '#E2DCD2', white: '#fff' }
+const C = { plumDark: '#0A0A0A', gold: '#0A0A0A', inkSoft: '#4a4038', muted: '#0A0A0A', border: '#E3D6C8', white: '#fff' }
 
 const QUICK: { title: string; body: string; href: string; cta: string }[] = [
   { title: 'Not sure if we can help?', body: 'Take the free 2-minute business quiz and get a personalised read on your next move.', href: '/quiz', cta: 'Take the quiz →' },

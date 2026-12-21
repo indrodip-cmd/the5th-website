@@ -27,7 +27,7 @@ export const metadata: Metadata = {
    honours as an opt-out. */
 export const viewport: Viewport = {
   colorScheme: 'light',
-  themeColor: '#FBF8F2',
+  themeColor: '#F8F2ED',
   width: 'device-width',
   initialScale: 1,
 }
@@ -36,11 +36,11 @@ export const viewport: Viewport = {
    third-party feedback/toolbar/chat widgets, pin the mobile theme colour). */
 const CSS = `
   :root { color-scheme: light; }
-  html, body { background:#FBF8F2 !important; overflow-x: hidden; max-width: 100%; }
+  html, body { background:#F8F2ED !important; overflow-x: hidden; max-width: 100%; }
   /* Keep the branded look identical under a device/browser dark theme —
      never let the page get auto-inverted. */
   @media (prefers-color-scheme: dark) {
-    html, body { background:#FBF8F2 !important; }
+    html, body { background:#F8F2ED !important; }
   }
   #vercel-toolbar, vercel-live-feedback, [data-vercel-toolbar-root],
   [aria-label="Feedback" i], iframe[title*="feedback" i], iframe[title*="survey" i] {
@@ -53,12 +53,12 @@ const CSS = `
     font-size: 16px; -webkit-tap-highlight-color: transparent;
     transition: border-color .15s ease, background .15s ease, box-shadow .15s ease, transform .08s ease;
   }
-  @media (hover: hover) { .io-card:hover { border-color: #D8C58E; box-shadow: 0 4px 16px rgba(46,26,53,0.06); } }
+  @media (hover: hover) { .io-card:hover { border-color: #FD7D52; box-shadow: 0 4px 16px rgba(10,10,10,0.06); } }
   .io-card:active { transform: scale(0.985); }
-  .io-card:focus-visible { outline: 2px solid #C9A84C; outline-offset: 2px; }
+  .io-card:focus-visible { outline: 2px solid #FD7D52; outline-offset: 2px; }
   .io-card--on {
-    border-color: #C9A84C; background: rgba(201,168,76,0.09);
-    box-shadow: 0 0 0 1px #C9A84C, 0 6px 18px rgba(201,168,76,0.14);
+    border-color: #FD7D52; background: rgba(253,125,82,0.09);
+    box-shadow: 0 0 0 1px #FD7D52, 0 6px 18px rgba(253,125,82,0.14);
   }
   .io-mark {
     flex: 0 0 auto; width: 24px; height: 24px; border: 2px solid #E7DDCE;
@@ -68,11 +68,11 @@ const CSS = `
   .io-btn { -webkit-tap-highlight-color: transparent; }
   .io-btn:active:not(:disabled) { transform: scale(0.98); }
   @media (hover: hover) {
-    .io-btn--primary:not(:disabled):hover { box-shadow: 0 10px 30px rgba(46,26,53,0.30); }
-    .io-btn--ghost:hover { color: #2E1A35; }
+    .io-btn--primary:not(:disabled):hover { box-shadow: 0 10px 30px rgba(10,10,10,0.30); }
+    .io-btn--ghost:hover { color: #0A0A0A; }
   }
-  .io-btn:focus-visible { outline: 2px solid #C9A84C; outline-offset: 3px; }
-  select:focus-visible { outline: 2px solid #C9A84C; outline-offset: 1px; }
+  .io-btn:focus-visible { outline: 2px solid #FD7D52; outline-offset: 3px; }
+  select:focus-visible { outline: 2px solid #FD7D52; outline-offset: 1px; }
   @media (max-width: 520px) {
     .io-card { padding: 16px 15px; font-size: 15.5px; border-radius: 14px; }
     .io-mark { width: 22px; height: 22px; }

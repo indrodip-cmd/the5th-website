@@ -7,13 +7,13 @@ import { useMemo } from 'react'
 
 const SERIF = "'Instrument Serif', Georgia, serif"
 const SANS = "'Instrument Sans', system-ui, -apple-system, sans-serif"
-const PLUM = '#2E1A35'
-const GOLD = '#C9A84C'
-const GOLD_L = '#E4C879'
-const GOLD_DK = '#B0902F'
-const PARCH = '#FAF6F0'
-const INK = '#1A1A2E'
-const MUTE = '#8A8075'
+const PLUM = '#0A0A0A'
+const GOLD = '#FD7D52'
+const GOLD_L = '#FD7D52'
+const GOLD_DK = '#0A0A0A'
+const PARCH = '#F8F2ED'
+const INK = '#0A0A0A'
+const MUTE = '#0A0A0A'
 const BORDER = '#E7E0D6'
 
 /* UTC times. 11:00 AM–12:30 PM PT during August (PDT = UTC-7) → 18:00–19:30 UTC.
@@ -40,7 +40,7 @@ function toIso(compact: string) {
 }
 
 const goldBtn: React.CSSProperties = {
-  background: `linear-gradient(180deg,${GOLD_L} 0%,${GOLD} 55%,#B8983F 100%)`,
+  background: `linear-gradient(180deg,${GOLD_L} 0%,${GOLD} 55%,#FD7D52 100%)`,
   color: PLUM,
   fontFamily: SANS,
   fontWeight: 700,
@@ -146,7 +146,7 @@ export default function ThankYouView() {
               justifyContent: 'center',
             }}
           >
-            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#1C4A32" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#0A0A0A" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
               <polyline points="20 6 9 17 4 12" />
             </svg>
           </div>

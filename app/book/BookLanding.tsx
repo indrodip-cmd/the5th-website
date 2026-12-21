@@ -81,8 +81,8 @@ export default function BookLanding({ exp }: { exp?: Assignment }) {
       <ProgressChip />
       <SpotlightLayer />
       <style>{`
-        .th-dark{--bg:#070A06;--bg2:var(--cardB);--surface:#121810;--surface2:#182014;--line:rgba(var(--inkRGB),.09);--lineStrong:rgba(var(--inkRGB),.18);--text:#F2F6EC;--text2:#9AA79A;--text3:#6F7D6F;--accent:#C9FF48;--accentInk:#C9FF48;--accentSoft:rgba(var(--limeRGB),.14);--accentText:#0B0F08;--accentHi:var(--accentHi);--limeRGB:201,255,72;--inkRGB:255,255,255;--cardA:var(--cardA);--cardB:var(--cardB);--body:var(--body);color:var(--text);background:var(--bg)}
-        .th-light{--bg:#FBF9F2;--bg2:#F3F0E6;--surface:#FFFFFF;--surface2:#F1F4EA;--line:rgba(12,40,24,.12);--lineStrong:rgba(12,40,24,.26);--text:#14201A;--text2:#44544B;--text3:#66766C;--accent:#B8F53A;--accentInk:#1B6B3A;--accentSoft:rgba(27,107,58,.10);--accentText:#0B0F08;--accentHi:#DFFB8F;--limeRGB:27,107,58;--inkRGB:12,40,24;--cardA:#FFFFFF;--cardB:#F4F7EC;--body:#2D3B33;color:var(--text);background:var(--bg)}
+        .th-dark{--bg:#0A0A0A;--bg2:var(--cardB);--surface:#0A0A0A;--surface2:#0A0A0A;--line:rgba(var(--inkRGB),.09);--lineStrong:rgba(var(--inkRGB),.18);--text:#FFFFFF;--text2:#9AA79A;--text3:#6F7D6F;--accent:#FD7D52;--accentInk:#FD7D52;--accentSoft:rgba(var(--limeRGB),.14);--accentText:#0A0A0A;--accentHi:var(--accentHi);--limeRGB:201,255,72;--inkRGB:255,255,255;--cardA:var(--cardA);--cardB:var(--cardB);--body:var(--body);color:var(--text);background:var(--bg)}
+        .th-light{--bg:#FBF9F2;--bg2:#F3F0E6;--surface:#FFFFFF;--surface2:#FFFFFF;--line:rgba(12,40,24,.12);--lineStrong:rgba(12,40,24,.26);--text:#0A0A0A;--text2:#1A1A1A;--text3:#66766C;--accent:#FD7D52;--accentInk:#1A1A1A;--accentSoft:rgba(27,107,58,.10);--accentText:#0A0A0A;--accentHi:#FD7D52;--limeRGB:27,107,58;--inkRGB:12,40,24;--cardA:#FFFFFF;--cardB:#FFFFFF;--body:#1A1A1A;color:var(--text);background:var(--bg)}
         .th-light .rm-eyebrow,.th-light .rm-mark{color:var(--accentInk)}
         .th-light .bk-spot,.th-light [class~=bk-card]{box-shadow:0 1px 2px rgba(12,40,24,.05)}
         .th-light .rm-btn,.th-light .bk-pulse a{box-shadow:0 10px 24px -10px rgba(12,40,24,.45),0 0 0 1px rgba(12,40,24,.12)}
@@ -107,8 +107,8 @@ export default function BookLanding({ exp }: { exp?: Assignment }) {
         .bk-range{-webkit-appearance:none;appearance:none;height:34px;background:transparent;outline:none;margin:0;touch-action:pan-y}
         .bk-range::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:rgba(var(--inkRGB),.16)}
         .bk-range::-moz-range-track{height:6px;border-radius:3px;background:rgba(var(--inkRGB),.16)}
-        .bk-range::-webkit-slider-thumb{-webkit-appearance:none;margin-top:-10px;width:26px;height:26px;border-radius:50%;background:var(--accent);border:3px solid #0a0e08;box-shadow:0 0 0 2px var(--accent);cursor:pointer}
-        .bk-range::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:var(--accent);border:3px solid #0a0e08;box-shadow:0 0 0 2px var(--accent);cursor:pointer}
+        .bk-range::-webkit-slider-thumb{-webkit-appearance:none;margin-top:-10px;width:26px;height:26px;border-radius:50%;background:var(--accent);border:3px solid #0A0A0A;box-shadow:0 0 0 2px var(--accent);cursor:pointer}
+        .bk-range::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:var(--accent);border:3px solid #0A0A0A;box-shadow:0 0 0 2px var(--accent);cursor:pointer}
         .bk-range:focus-visible{outline:2px solid var(--accent);outline-offset:6px}
         @keyframes bk-floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
         @keyframes bk-pulse{0%,100%{box-shadow:0 14px 30px -14px rgba(var(--limeRGB),.5),0 0 0 0 rgba(var(--limeRGB),.35)}50%{box-shadow:0 14px 30px -14px rgba(var(--limeRGB),.5),0 0 0 10px rgba(var(--limeRGB),0)}}

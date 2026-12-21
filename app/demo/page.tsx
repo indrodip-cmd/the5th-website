@@ -7,8 +7,8 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 
 interface Msg { role: 'user' | 'assistant'; content: string }
 
-const CREAM = '#FAF6F0', SIDE = '#F3ECE2', CARD = '#FFFDFA', LINE = '#EAE1D6'
-const FOREST = '#1C4A32', GOLD = '#C9A84C', GOLD_DK = '#a9862f', PLUM = '#3D2645', INK = '#2a2233', MUTE = '#57505f'
+const CREAM = '#F8F2ED', SIDE = '#F3ECE2', CARD = '#FFFDFA', LINE = '#EAE1D6'
+const FOREST = '#0A0A0A', GOLD = '#FD7D52', GOLD_DK = '#0A0A0A', PLUM = '#0A0A0A', INK = '#1A1A1A', MUTE = '#57505f'
 const PLATFORM = 'https://platform.the5thglobal.consulting'
 
 const PRESETS = ['Check my content', 'Plan my next $10K month', 'Fix my funnel leaks', 'Write a warm outreach', 'Package my offer']
@@ -192,8 +192,8 @@ function GateModal({ name, setName, email, setEmail, err, busy, onSubmit, onClos
     <div style={{ position: 'fixed', inset: 0, zIndex: 200, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 20 }} onClick={onClose}>
       <div style={{ position: 'absolute', inset: 0, background: 'rgba(28,20,40,.5)', backdropFilter: 'blur(7px)' }} />
       <div onClick={(e) => e.stopPropagation()} style={{ position: 'relative', background: CARD, borderRadius: 22, width: '100%', maxWidth: 420, boxShadow: '0 30px 90px rgba(20,10,30,.4)', border: `1px solid ${LINE}`, overflow: 'hidden', animation: 'rise .35s ease' }}>
-        <div style={{ background: `linear-gradient(150deg,${PLUM},#241428)`, padding: '26px 26px 22px', textAlign: 'center', color: '#fff' }}>
-          <div style={{ width: 52, height: 52, borderRadius: 15, margin: '0 auto 14px', background: 'rgba(201,168,76,.18)', border: '1px solid rgba(201,168,76,.4)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+        <div style={{ background: `linear-gradient(150deg,${PLUM},#0A0A0A)`, padding: '26px 26px 22px', textAlign: 'center', color: '#fff' }}>
+          <div style={{ width: 52, height: 52, borderRadius: 15, margin: '0 auto 14px', background: 'rgba(253,125,82,.18)', border: '1px solid rgba(253,125,82,.4)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke={GOLD} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" /><path d="M7 11V7a5 5 0 0 1 10 0v4" /></svg>
           </div>
           <h2 style={{ fontFamily: 'Gelica, Georgia, serif', fontSize: 23, fontWeight: 700, margin: 0 }}>Let’s keep going</h2>

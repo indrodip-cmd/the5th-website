@@ -4,11 +4,11 @@
    access via webhook; this is the celebratory hand-off. */
 import { useEffect, useState } from 'react'
 
-const FOREST = '#1C4A32'
+const FOREST = '#0A0A0A'
 const FOREST_2 = '#2d6a4f'
-const GOLD = '#C9A84C'
-const GOLD_DK = '#a9862f'
-const INK = '#2a2233'
+const GOLD = '#FD7D52'
+const GOLD_DK = '#0A0A0A'
+const INK = '#1A1A1A'
 const MUTE = '#57505f'
 
 const PLATFORM_URL = 'https://platform.the5thglobal.consulting'

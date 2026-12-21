@@ -1,6 +1,6 @@
 /* Large displays (QHD ultrawide, 4K / 42-inch): scale the whole page up so the
    layout keeps the same proportions instead of floating as a small column. */
-@media (min-width:2200px){html{background:#231029}body{zoom:1.35;max-width:none!important}}
+@media (min-width:2200px){html{background:#0A0A0A}body{zoom:1.35;max-width:none!important}}
 @media (min-width:2800px){body{zoom:1.75}}
 @media (min-width:3400px){body{zoom:2.1}}
 /* Touch targets on phones */
@@ -10,26 +10,26 @@
 }
 
 /* ── Site header (editorial): light bar, wordmark left, spaced uppercase links ── */
-html body .globalNav{height:4.5rem!important;background:#FAF6F0!important;background-image:none!important;border-bottom:1px solid #E7E0D4!important;box-shadow:none}
-html body .globalNav.scrolled{box-shadow:0 8px 24px -16px rgba(46,26,53,.35)}
+html body .globalNav{height:4.5rem!important;background:#F8F2ED!important;background-image:none!important;border-bottom:1px solid #E7E0D4!important;box-shadow:none}
+html body .globalNav.scrolled{box-shadow:0 8px 24px -16px rgba(10,10,10,.35)}
 html body .globalNav .layout{max-width:none!important;width:100%;padding:0 clamp(18px,4vw,64px)!important;display:flex;align-items:center;justify-content:space-between;gap:clamp(20px,4vw,70px)}
 html body .globalNav .gn__logo{display:flex!important;flex:0 0 auto}
 html body .globalNav .gn__logo-glass{display:none!important}
 html body .globalNav .gn__logo-img--dark{display:block!important;height:44px!important;width:auto!important;mix-blend-mode:normal!important}
 html body .globalNav .gn__logo-img--white{display:none!important}
 html body .globalNav .gn__logo{flex-direction:column;align-items:flex-start;gap:3px}
-html body .globalNav .gn__founder-name{display:block!important;font:700 .5rem/1 'Instrument Sans',Helvetica,Arial,sans-serif!important;letter-spacing:.2em!important;text-transform:uppercase;color:#B0902F!important;white-space:nowrap;margin-left:1px}
+html body .globalNav .gn__founder-name{display:block!important;font:700 .5rem/1 'Instrument Sans',Helvetica,Arial,sans-serif!important;letter-spacing:.2em!important;text-transform:uppercase;color:#0A0A0A!important;white-space:nowrap;margin-left:1px}
 @media(min-width:1100px){html body .globalNav .gn__founder-name{font-size:.58rem!important;letter-spacing:.22em!important}}
 html body .globalNav .gn__ctas{display:none!important}
 html body .gn__nav{display:none}
-html body .gn__nav a{display:inline-block;padding:0!important;color:#2E1A35!important;font:700 .74rem/1 'Instrument Sans',Helvetica,Arial,sans-serif!important;letter-spacing:.2em!important;text-transform:uppercase;background:none!important;transition:color .2s}
-html body .gn__nav a:hover{color:#B0902F!important}
+html body .gn__nav a{display:inline-block;padding:0!important;color:#0A0A0A!important;font:700 .74rem/1 'Instrument Sans',Helvetica,Arial,sans-serif!important;letter-spacing:.2em!important;text-transform:uppercase;background:none!important;transition:color .2s}
+html body .gn__nav a:hover{color:#0A0A0A!important}
 html body .gn__nav a:hover:before{display:none!important}
-html body .gn__toggle span{background:#2E1A35!important}
-html body .mobileMenu{top:4.5rem!important;background:#FAF6F0!important;border-bottom:1px solid #E7E0D4!important}
-html body .mobileMenu__nav a{color:#2E1A35!important;border-bottom:1px solid #E7E0D4!important;font:700 .86rem/1 'Instrument Sans',sans-serif!important;letter-spacing:.2em;text-transform:uppercase;padding:20px 4px!important}
+html body .gn__toggle span{background:#0A0A0A!important}
+html body .mobileMenu{top:4.5rem!important;background:#F8F2ED!important;border-bottom:1px solid #E7E0D4!important}
+html body .mobileMenu__nav a{color:#0A0A0A!important;border-bottom:1px solid #E7E0D4!important;font:700 .86rem/1 'Instrument Sans',sans-serif!important;letter-spacing:.2em;text-transform:uppercase;padding:20px 4px!important}
 html body .mobileMenu__ctas{padding:18px 4px 22px}
-html body .mobileMenu .gn__start{display:flex!important;justify-content:center;background:linear-gradient(180deg,#ecd391,#C9A84C 60%,#B0902F)!important;color:#2E1A35!important;border-radius:99px;padding:16px!important;font:700 .78rem/1 'Instrument Sans',sans-serif!important;letter-spacing:.18em;text-transform:uppercase}
+html body .mobileMenu .gn__start{display:flex!important;justify-content:center;background:linear-gradient(180deg,#FD7D52,#FD7D52 60%,#0A0A0A)!important;color:#0A0A0A!important;border-radius:99px;padding:16px!important;font:700 .78rem/1 'Instrument Sans',sans-serif!important;letter-spacing:.18em;text-transform:uppercase}
 html body .mobileMenu__backdrop{top:4.5rem!important}
 @media(min-width:1100px){
   html body .globalNav{height:5.25rem!important}

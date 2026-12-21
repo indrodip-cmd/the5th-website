@@ -103,7 +103,7 @@ export function Flipbook() {
         onPointerUp={(e) => { if (drag.current === null) return; const d = e.clientX - drag.current; drag.current = null; if (Math.abs(d) > 45) go(i + (d < 0 ? 1 : -1)) }}
         onPointerLeave={() => { drag.current = null }}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img key={i} className={dir > 0 ? 'bk-flip-r' : 'bk-flip-l'} src={`/images/book/flip-${FLIP[i].n}.webp`} alt={`Pages from the book: ${FLIP[i].c}`} width={1400} height={1000} draggable={false} style={{ width: '100%', height: 'auto', borderRadius: 14, display: 'block', boxShadow: '0 40px 90px -30px rgba(var(--limeRGB),.35)', border: `1px solid var(--line)`, background: '#DCE9D0' }} />
+        <img key={i} className={dir > 0 ? 'bk-flip-r' : 'bk-flip-l'} src={`/images/book/flip-${FLIP[i].n}.webp`} alt={`Pages from the book: ${FLIP[i].c}`} width={1400} height={1000} draggable={false} style={{ width: '100%', height: 'auto', borderRadius: 14, display: 'block', boxShadow: '0 40px 90px -30px rgba(var(--limeRGB),.35)', border: `1px solid var(--line)`, background: '#CFC8C0' }} />
         <button onClick={() => go(i - 1)} aria-label="Previous pages" className="bk-fl-btn" style={{ left: 10 }}>←</button>
         <button onClick={() => go(i + 1)} aria-label="Next pages" className="bk-fl-btn" style={{ right: 10 }}>→</button>
       </div>

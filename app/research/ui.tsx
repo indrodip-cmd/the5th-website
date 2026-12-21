@@ -4,9 +4,9 @@ import React from 'react'
    dependency-free. Math is set in a monospace "equation" card using unicode
    symbols (Φ, Σ, ∫, ∂, ≈, ⟨⟩) so we avoid pulling in a heavy math renderer. */
 export const C = {
-  cream: '#FAF6F0', plum: '#3D2645', plumDark: '#2E1A35', plumDeep: '#231029',
-  gold: '#C9A84C', goldDeep: '#B0902F', goldLine: 'rgba(201,168,76,.32)',
-  ink: '#1A1A2E', inkSoft: '#4a4038', muted: '#8A8075', border: '#E2DCD2', white: '#fff',
+  cream: '#F8F2ED', plum: '#0A0A0A', plumDark: '#0A0A0A', plumDeep: '#0A0A0A',
+  gold: '#FD7D52', goldDeep: '#0A0A0A', goldLine: 'rgba(253,125,82,.32)',
+  ink: '#0A0A0A', inkSoft: '#4a4038', muted: '#0A0A0A', border: '#E3D6C8', white: '#fff',
 }
 
 export const rp = {
@@ -32,7 +32,7 @@ export function Eq({ children, label }: { children: React.ReactNode; label?: str
 /* "In plain terms" aside, the layperson translation of a technical passage. */
 export function Plain({ children }: { children: React.ReactNode }) {
   return (
-    <div style={{ background: C.plumDark, color: '#fff', borderRadius: 18, padding: '20px 22px 20px 24px', margin: '8px 0 28px', borderLeft: `5px solid ${C.gold}`, boxShadow: '0 22px 50px -34px rgba(46,26,53,.7)' }}>
+    <div style={{ background: C.plumDark, color: '#fff', borderRadius: 18, padding: '20px 22px 20px 24px', margin: '8px 0 28px', borderLeft: `5px solid ${C.gold}`, boxShadow: '0 22px 50px -34px rgba(10,10,10,.7)' }}>
       <div style={{ display: 'inline-flex', alignItems: 'center', gap: 8, fontSize: 11.5, fontWeight: 800, letterSpacing: '.14em', textTransform: 'uppercase', color: C.gold, marginBottom: 10 }}>
         <span aria-hidden style={{ width: 22, height: 22, borderRadius: 22, background: C.gold, color: C.plumDark, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', fontSize: 13, fontWeight: 900 }}>i</span>
         In plain terms

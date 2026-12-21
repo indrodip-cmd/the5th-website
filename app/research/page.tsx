@@ -44,27 +44,27 @@ export default function ResearchIndex() {
   return (
     <ResearchPage>
       {/* Hero: dark, futuristic */}
-      <section style={{ position: 'relative', overflow: 'hidden', background: 'radial-gradient(90% 120% at 80% 0%, #4a2a5e 0%, #2a1433 40%, #140919 100%)', color: '#fff' }}>
-        <div aria-hidden style={{ position: 'absolute', inset: 0, backgroundImage: 'linear-gradient(rgba(228,200,121,.07) 1px, transparent 1px), linear-gradient(90deg, rgba(228,200,121,.07) 1px, transparent 1px)', backgroundSize: '56px 56px', maskImage: 'radial-gradient(70% 80% at 70% 30%, #000, transparent 75%)', WebkitMaskImage: 'radial-gradient(70% 80% at 70% 30%, #000, transparent 75%)' }} />
+      <section style={{ position: 'relative', overflow: 'hidden', background: 'radial-gradient(90% 120% at 80% 0%, #1A1A1A 0%, #0A0A0A 40%, #0A0A0A 100%)', color: '#fff' }}>
+        <div aria-hidden style={{ position: 'absolute', inset: 0, backgroundImage: 'linear-gradient(rgba(253,125,82,.07) 1px, transparent 1px), linear-gradient(90deg, rgba(253,125,82,.07) 1px, transparent 1px)', backgroundSize: '56px 56px', maskImage: 'radial-gradient(70% 80% at 70% 30%, #000, transparent 75%)', WebkitMaskImage: 'radial-gradient(70% 80% at 70% 30%, #000, transparent 75%)' }} />
         <div aria-hidden className="r-orbit" style={{ position: 'absolute', right: '-8%', top: '-12%', width: 'min(760px, 90vw)', aspectRatio: '1', pointerEvents: 'none' }}>
           <svg viewBox="0 0 400 400" style={{ width: '100%', height: '100%' }}>
-            <g fill="none" stroke="#E4C879" strokeWidth=".6">
+            <g fill="none" stroke="#FD7D52" strokeWidth=".6">
               <circle cx="200" cy="200" r="70" strokeOpacity=".5" /><circle cx="200" cy="200" r="110" strokeOpacity=".35" strokeDasharray="2 6" />
               <circle cx="200" cy="200" r="150" strokeOpacity=".28" /><circle cx="200" cy="200" r="190" strokeOpacity=".18" strokeDasharray="1 8" />
             </g>
-            <g fill="#E4C879"><circle cx="270" cy="200" r="4" /><circle cx="90" cy="200" r="3" opacity=".7" /><circle cx="200" cy="40" r="3.5" /><circle cx="330" cy="260" r="2.5" opacity=".6" /></g>
-            <circle cx="200" cy="200" r="16" fill="#C9A84C" opacity=".9" />
+            <g fill="#FD7D52"><circle cx="270" cy="200" r="4" /><circle cx="90" cy="200" r="3" opacity=".7" /><circle cx="200" cy="40" r="3.5" /><circle cx="330" cy="260" r="2.5" opacity=".6" /></g>
+            <circle cx="200" cy="200" r="16" fill="#FD7D52" opacity=".9" />
           </svg>
         </div>
         <div style={{ position: 'relative', maxWidth: MAXW, margin: '0 auto', padding: `clamp(48px,9vw,110px) ${PADX} clamp(40px,6vw,64px)` }}>
           <div className="r-hero" style={{ display: 'grid', gridTemplateColumns: 'minmax(0,1fr) auto', gap: 'clamp(28px,5vw,72px)', alignItems: 'center' }}>
             <div>
-              <div style={{ display: 'inline-flex', alignItems: 'center', gap: 10, fontSize: 11.5, letterSpacing: '.22em', textTransform: 'uppercase', color: C.gold, fontWeight: 700, border: '1px solid rgba(228,200,121,.35)', borderRadius: 999, padding: '7px 14px', background: 'rgba(255,255,255,.04)' }}>
+              <div style={{ display: 'inline-flex', alignItems: 'center', gap: 10, fontSize: 11.5, letterSpacing: '.22em', textTransform: 'uppercase', color: C.gold, fontWeight: 700, border: '1px solid rgba(253,125,82,.35)', borderRadius: 999, padding: '7px 14px', background: 'rgba(255,255,255,.04)' }}>
                 <span aria-hidden className="r-pulse" style={{ width: 7, height: 7, borderRadius: 7, background: C.gold }} />
                 The5th Research Lab · 2026
               </div>
               <h1 style={{ fontFamily: SERIF, fontSize: 'clamp(40px,8.4vw,96px)', lineHeight: 0.98, letterSpacing: '-.035em', margin: '26px 0 0', fontWeight: 400 }}>
-                Where AI meets<br /><span style={{ background: 'linear-gradient(90deg,#E4C879,#C9A84C 50%,#fff)', WebkitBackgroundClip: 'text', backgroundClip: 'text', color: 'transparent', fontStyle: 'italic' }}>the human mind.</span>
+                Where AI meets<br /><span style={{ background: 'linear-gradient(90deg,#FD7D52,#FD7D52 50%,#fff)', WebkitBackgroundClip: 'text', backgroundClip: 'text', color: 'transparent', fontStyle: 'italic' }}>the human mind.</span>
               </h1>
               <p style={{ fontSize: 'clamp(17px,2vw,21px)', lineHeight: 1.6, color: 'rgba(255,255,255,.74)', maxWidth: 600, margin: '26px 0 0' }}>
                 Independent research by Indrodip Ghosh on how artificial intelligence really works and what it is doing to the way we decide, buy, trust and think. Interactive data, sourced and updated for 2026.
@@ -81,7 +81,7 @@ export default function ResearchIndex() {
             </div>
             <aside className="r-hero-author" style={{ width: 240, textAlign: 'center', flexShrink: 0, background: 'rgba(255,255,255,.06)', border: '1px solid rgba(255,255,255,.16)', backdropFilter: 'blur(10px)', borderRadius: 22, padding: '26px 20px' }}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={AUTHOR_IMG} alt="Indrodip Ghosh" style={{ width: 120, height: 120, borderRadius: '50%', objectFit: 'cover', margin: '0 auto', display: 'block', border: '1px solid rgba(255,255,255,.3)', boxShadow: '0 0 0 5px rgba(201,168,76,.2), 0 0 50px rgba(201,168,76,.25)' }} />
+              <img src={AUTHOR_IMG} alt="Indrodip Ghosh" style={{ width: 120, height: 120, borderRadius: '50%', objectFit: 'cover', margin: '0 auto', display: 'block', border: '1px solid rgba(255,255,255,.3)', boxShadow: '0 0 0 5px rgba(253,125,82,.2), 0 0 50px rgba(253,125,82,.25)' }} />
               <div style={{ fontFamily: SERIF, fontSize: 20, marginTop: 16 }}>Indrodip Ghosh</div>
               <div style={{ fontSize: 13, color: 'rgba(255,255,255,.75)', marginTop: 5, lineHeight: 1.45 }}>Consumer Psychologist &amp; Independent AI Researcher</div>
               <div style={{ height: 1, width: 40, background: C.gold, margin: '12px auto' }} />
@@ -128,7 +128,7 @@ export default function ResearchIndex() {
       <section style={{ maxWidth: MAXW, margin: '0 auto', padding: `clamp(20px,3vw,28px) ${PADX} 0` }}>
         <a href="/research/study" className="r-study" style={{ display: 'flex', alignItems: 'center', gap: 16, flexWrap: 'wrap', textDecoration: 'none', color: 'inherit', border: `1px solid ${C.border}`, borderRadius: 14, padding: '16px 22px', background: C.white }}>
           <span style={{ display: 'inline-flex', alignItems: 'center', gap: 8, fontSize: 10.5, fontWeight: 700, letterSpacing: '.16em', textTransform: 'uppercase', color: C.goldDeep }}>
-            <span aria-hidden style={{ width: 7, height: 7, borderRadius: 7, background: C.gold, boxShadow: `0 0 0 4px rgba(201,168,76,.18)` }} />
+            <span aria-hidden style={{ width: 7, height: 7, borderRadius: 7, background: C.gold, boxShadow: `0 0 0 4px rgba(253,125,82,.18)` }} />
             Live study
           </span>
           <span style={{ fontSize: 15, color: C.inkSoft }}>Take part in the research: is AI changing how we think? About 6 minutes, fully anonymous.</span>
@@ -192,20 +192,20 @@ export default function ResearchIndex() {
         .r-pulse{animation:r-pulse 2s ease-in-out infinite}
         @keyframes r-spin{to{transform:rotate(360deg)}}
         @keyframes r-tick{to{transform:translateX(-50%)}}
-        @keyframes r-pulse{0%,100%{box-shadow:0 0 0 0 rgba(201,168,76,.6)}50%{box-shadow:0 0 0 7px rgba(201,168,76,0)}}
+        @keyframes r-pulse{0%,100%{box-shadow:0 0 0 0 rgba(253,125,82,.6)}50%{box-shadow:0 0 0 7px rgba(253,125,82,0)}}
         @media(prefers-reduced-motion:reduce){.r-orbit,.r-ticker,.r-pulse{animation:none}}
         .r-feat{transition:border-color .2s ease, box-shadow .3s ease}
-        .r-feat:hover{border-color:rgba(201,168,76,.55);box-shadow:0 40px 90px -60px rgba(46,26,53,.5)}
+        .r-feat:hover{border-color:rgba(253,125,82,.55);box-shadow:0 40px 90px -60px rgba(10,10,10,.5)}
         .r-feat:hover .r-feat-art :is(div,svg){filter:saturate(1.05)}
         .r-study{transition:border-color .18s ease, background .18s ease}
-        .r-study:hover{border-color:rgba(201,168,76,.55)}
+        .r-study:hover{border-color:rgba(253,125,82,.55)}
         .r-study:hover .r-study-cta{color:${C.goldDeep}}
         .r-card{transition:border-color .2s ease, transform .2s ease, box-shadow .3s ease}
-        .r-card::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .25s;background:radial-gradient(260px circle at var(--mx,50%) var(--my,50%),rgba(201,168,76,.18),transparent 70%)}
+        .r-card::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .25s;background:radial-gradient(260px circle at var(--mx,50%) var(--my,50%),rgba(253,125,82,.18),transparent 70%)}
         .r-card:hover::after{opacity:1}
-        .r-card:hover{border-color:rgba(201,168,76,.6);transform:translateY(-3px);box-shadow:0 30px 60px -40px rgba(46,26,53,.5)}
+        .r-card:hover{border-color:rgba(253,125,82,.6);transform:translateY(-3px);box-shadow:0 30px 60px -40px rgba(10,10,10,.5)}
         .r-row{transition:background .18s ease}
-        .r-row:hover{background:rgba(201,168,76,.05)}
+        .r-row:hover{background:rgba(253,125,82,.05)}
         .r-row:hover .r-row-title{color:${C.goldDeep}}
         .r-row:hover .r-row-cta{opacity:1}
         @media(max-width:820px){

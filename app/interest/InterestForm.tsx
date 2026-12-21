@@ -436,7 +436,7 @@ function Hero({ onStart }: { onStart: () => void }) {
         <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }} style={{ width: '100%', maxWidth: 640 }}>
           <span style={{
             display: 'inline-block', fontSize: 'clamp(10px,2.8vw,11.5px)', letterSpacing: 2.2, fontWeight: 700, fontFamily: SANS,
-            color: '#8A6D1F', background: 'rgba(201,168,76,0.14)', border: '1px solid rgba(201,168,76,0.32)',
+            color: '#0A0A0A', background: 'rgba(253,125,82,0.14)', border: '1px solid rgba(253,125,82,0.32)',
             padding: '7px 13px', borderRadius: 999, marginBottom: 22, maxWidth: '100%',
           }}>
             FOR COACHES · CONSULTANTS · EXPERTS
@@ -476,7 +476,7 @@ function Success({ name }: { name: string }) {
           <div style={{
             width: 66, height: 66, borderRadius: 999, background: C.plum, margin: '0 auto 30px',
             display: 'flex', alignItems: 'center', justifyContent: 'center',
-            boxShadow: '0 0 0 8px rgba(201,168,76,0.14), 0 14px 34px rgba(46,26,53,0.28)',
+            boxShadow: '0 0 0 8px rgba(253,125,82,0.14), 0 14px 34px rgba(10,10,10,0.28)',
           }}>
             <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
               <path d="M5 12.5 10 17.5 19.5 7" stroke={C.goldLight} strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />

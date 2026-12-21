@@ -41,7 +41,7 @@ function VideoReviewCard({ review, index }: { review: VideoReview; index: number
   const isFacebook = review.src.includes('facebook.com')
   const [loaded, setLoaded] = useState(!isFacebook)
   return (
-    <figure className="vw-card" style={{ breakInside: 'avoid', marginBottom: 20, background: '#231029', borderRadius: 16, overflow: 'hidden', boxShadow: '0 14px 34px -30px rgba(46,26,53,.6)' }}>
+    <figure className="vw-card" style={{ breakInside: 'avoid', marginBottom: 20, background: '#0A0A0A', borderRadius: 16, overflow: 'hidden', boxShadow: '0 14px 34px -30px rgba(10,10,10,.6)' }}>
       <div style={{ position: 'relative', width: '100%', aspectRatio: `${review.w} / ${review.h}` }}>
         {loaded ? (
           <iframe
@@ -59,7 +59,7 @@ function VideoReviewCard({ review, index }: { review: VideoReview; index: number
             aria-label={`Play client review ${index + 1}`}
             style={{
               position: 'absolute', inset: 0, width: '100%', height: '100%', border: 'none', cursor: 'pointer',
-              background: 'radial-gradient(130% 130% at 30% 20%, #3a1f45 0%, #231029 60%, #170a1c 100%)',
+              background: 'radial-gradient(130% 130% at 30% 20%, #1A1A1A 0%, #0A0A0A 60%, #0A0A0A 100%)',
               display: 'flex', alignItems: 'center', justifyContent: 'center',
             }}
           >
@@ -87,7 +87,7 @@ export default function VideoWall({ columns = 3, limit, reliableOnly = false }: 
       <style>{`
         .vw-masonry{column-count:${columns};column-gap:20px}
         .vw-card{transition:transform .2s ease, box-shadow .2s ease}
-        .vw-card:hover{transform:translateY(-3px);box-shadow:0 22px 46px -30px rgba(46,26,53,.6)}
+        .vw-card:hover{transform:translateY(-3px);box-shadow:0 22px 46px -30px rgba(10,10,10,.6)}
         @media(max-width:900px){.vw-masonry{column-count:2}}
         @media(max-width:560px){.vw-masonry{column-count:1}}
       `}</style>

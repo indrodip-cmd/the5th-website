@@ -8,9 +8,9 @@ import type { ResearchPost } from './posts'
 export const OG_SIZE = { width: 1200, height: 630 }
 export const OG_CONTENT_TYPE = 'image/png'
 
-const PLUM = '#3D2645'
-const PLUM_DARK = '#2E1A35'
-const GOLD = '#C9A84C'
+const PLUM = '#0A0A0A'
+const PLUM_DARK = '#0A0A0A'
+const GOLD = '#FD7D52'
 
 export function researchOg(post: ResearchPost) {
   const len = post.title.length
@@ -27,7 +27,7 @@ export function researchOg(post: ResearchPost) {
         <div
           style={{
             position: 'absolute', top: -190, left: 430, width: 720, height: 540,
-            background: 'radial-gradient(closest-side, rgba(201,168,76,0.24), transparent)', display: 'flex',
+            background: 'radial-gradient(closest-side, rgba(253,125,82,0.24), transparent)', display: 'flex',
           }}
         />
         <div style={{ display: 'flex', fontSize: 23, letterSpacing: 5, textTransform: 'uppercase', color: GOLD, fontWeight: 600 }}>

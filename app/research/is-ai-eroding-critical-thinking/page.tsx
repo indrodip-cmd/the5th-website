@@ -141,7 +141,7 @@ export default function Article() {
             get your own result: how your reasoning and your confidence line up. If you are 30 to 60, I would especially
             love your response. But everyone is welcome.
           </p>
-          <a href="/research/study" style={{ display: 'inline-flex', alignItems: 'center', background: `linear-gradient(180deg, #E4C879, ${C.gold})`, color: C.plumDark, fontWeight: 800, fontSize: 15.5, textDecoration: 'none', borderRadius: 999, padding: '13px 26px' }}>Take the study →</a>
+          <a href="/research/study" style={{ display: 'inline-flex', alignItems: 'center', background: `linear-gradient(180deg, #FD7D52, ${C.gold})`, color: C.plumDark, fontWeight: 800, fontSize: 15.5, textDecoration: 'none', borderRadius: 999, padding: '13px 26px' }}>Take the study →</a>
         </div>
 
         {/* 4 */}

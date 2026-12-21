@@ -4,11 +4,11 @@ import React, { useState } from 'react'
 
 /* Brand tokens (shared with /results, /quiz/results, AI Home). */
 const C = {
-  cream: '#FAF6F0', ivory: '#FBF8F2', creamDeep: '#EAE3D8',
-  plum: '#3D2645', plumDark: '#2E1A35',
-  gold: '#C9A84C', goldDeep: '#B0902F', goldLine: 'rgba(201,168,76,.32)',
-  ink: '#1A1A2E', inkSoft: '#5a5550', muted: '#8A8075', border: '#E2DCD2', white: '#fff',
-  green: '#1C4A32',
+  cream: '#F8F2ED', ivory: '#F8F2ED', creamDeep: '#F1E7DC',
+  plum: '#0A0A0A', plumDark: '#0A0A0A',
+  gold: '#FD7D52', goldDeep: '#0A0A0A', goldLine: 'rgba(253,125,82,.32)',
+  ink: '#0A0A0A', inkSoft: '#0A0A0A', muted: '#0A0A0A', border: '#E3D6C8', white: '#fff',
+  green: '#0A0A0A',
 }
 
 const CATEGORIES: { value: string; label: string }[] = [
@@ -69,7 +69,7 @@ export default function TicketForm({ compact = false }: { compact?: boolean }) {
       <div style={{
         background: C.white, border: `1px solid ${C.goldLine}`, borderRadius: 18,
         padding: compact ? '28px 24px' : '40px 34px', textAlign: 'center',
-        boxShadow: '0 18px 44px -22px rgba(61,38,69,0.22)',
+        boxShadow: '0 18px 44px -22px rgba(10,10,10,0.22)',
       }}>
         <div style={{
           width: 56, height: 56, borderRadius: '50%', background: 'rgba(28,74,50,0.10)',
@@ -100,7 +100,7 @@ export default function TicketForm({ compact = false }: { compact?: boolean }) {
     <form onSubmit={submit} style={{
       background: C.white, border: `1px solid ${C.border}`, borderRadius: 18,
       padding: compact ? '24px 22px' : '34px 32px',
-      boxShadow: '0 18px 44px -22px rgba(61,38,69,0.18)',
+      boxShadow: '0 18px 44px -22px rgba(10,10,10,0.18)',
     }}>
       <div style={{ marginBottom: 18 }}>
         <label style={labelStyle}>What can we help with?</label>
@@ -138,7 +138,7 @@ export default function TicketForm({ compact = false }: { compact?: boolean }) {
         width: '100%', padding: '14px 20px', borderRadius: 12, border: 'none',
         background: busy ? C.muted : `linear-gradient(135deg, ${C.gold}, ${C.goldDeep})`,
         color: C.plumDark, fontSize: 15, fontWeight: 700, letterSpacing: '.02em',
-        cursor: busy ? 'default' : 'pointer', boxShadow: '0 10px 24px -10px rgba(201,168,76,0.55)',
+        cursor: busy ? 'default' : 'pointer', boxShadow: '0 10px 24px -10px rgba(253,125,82,0.55)',
       }}>{busy ? 'Sending…' : 'Submit ticket'}</button>
 
       <p style={{ fontSize: 12.5, color: C.muted, textAlign: 'center', margin: '14px 0 0', lineHeight: 1.5 }}>

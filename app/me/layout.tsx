@@ -6,7 +6,7 @@ export const metadata: Metadata = {
   description: 'Your personal progress on The5th: your profile, what you have explored and your next best step. Stored on this device only.',
   robots: { index: false, follow: false },
 }
-export const viewport: Viewport = { themeColor: '#231029' }
+export const viewport: Viewport = { themeColor: '#0A0A0A' }
 
 /* Fonts load in the browser (same stylesheet as the static pages) so the build never depends on fetching Google Fonts. */
 export default function MeLayout({ children }: { children: React.ReactNode }) {

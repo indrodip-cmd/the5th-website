@@ -45,7 +45,7 @@ export default function CheckoutPanel({ viewEvent = 'visible' }: { viewEvent?: '
       </div>
       {b && (
         <label style={{ display: 'flex', gap: 14, alignItems: 'flex-start', padding: 16, marginBottom: 16, borderRadius: 14, cursor: 'pointer', border: `2px dashed ${withBump ? T.accent : T.lineStrong}`, background: withBump ? T.accentSoft : 'rgba(255,255,255,.03)', transition: 'all .2s' }}>
-          <input type="checkbox" checked={withBump} onChange={(e) => { setWithBump(e.target.checked); ftrack('book_bump_toggle', { on: e.target.checked, value: b.price }) }} style={{ width: 22, height: 22, marginTop: 2, accentColor: '#C9FF48', flexShrink: 0 }} />
+          <input type="checkbox" checked={withBump} onChange={(e) => { setWithBump(e.target.checked); ftrack('book_bump_toggle', { on: e.target.checked, value: b.price }) }} style={{ width: 22, height: 22, marginTop: 2, accentColor: '#FD7D52', flexShrink: 0 }} />
           <span style={{ fontSize: 15, lineHeight: 1.5 }}>
             <strong style={{ color: T.text }}>Yes, add {b.name} for just ${b.price.toFixed(2)} more.</strong>
             {b.tagline && <span style={{ display: 'block', color: T.text2, marginTop: 4, fontSize: 14 }}>{b.tagline}</span>}
@@ -83,7 +83,7 @@ function Fallback({ planId, why }: { planId: string; why: string }) {
     <div style={{ padding: 22, textAlign: 'center', background: '#fff', color: '#16181d' }}>
       <p style={{ margin: '0 0 6px', fontWeight: 700, fontSize: 15 }}>{why}</p>
       <p style={{ margin: '0 0 16px', fontSize: 13.5, color: '#4b5563', lineHeight: 1.5 }}>Your payment is not affected. Use Whop&rsquo;s secure checkout page instead:</p>
-      <a href={`https://whop.com/checkout/${planId}`} onClick={() => ftrack('book_cta_click', { where: 'checkout_fallback' })} style={{ display: 'inline-flex', padding: '14px 26px', borderRadius: 999, background: '#C9FF48', color: '#0B0F08', fontWeight: 800, textDecoration: 'none' }}>Pay securely on Whop →</a>
+      <a href={`https://whop.com/checkout/${planId}`} onClick={() => ftrack('book_cta_click', { where: 'checkout_fallback' })} style={{ display: 'inline-flex', padding: '14px 26px', borderRadius: 999, background: '#FD7D52', color: '#0A0A0A', fontWeight: 800, textDecoration: 'none' }}>Pay securely on Whop →</a>
     </div>
   )
 }

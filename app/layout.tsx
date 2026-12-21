@@ -133,7 +133,7 @@ export default function RootLayout({
         {/* Structured data: Organization + Person (Indrodip Ghosh) + WebSite with sameAs */}
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(SITE_JSONLD) }} />
       </head>
-      <body style={{ margin: 0, padding: 0, background: '#FAF6F0' }}>{children}<PageTracker /><Analytics /></body>
+      <body style={{ margin: 0, padding: 0, background: '#F8F2ED' }}>{children}<PageTracker /><Script src="/theme-fix.js" strategy="lazyOnload" /><Analytics /></body>
     </html>
   );
 }

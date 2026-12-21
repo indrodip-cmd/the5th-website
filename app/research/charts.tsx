@@ -66,7 +66,7 @@ export function TocSpy({ toc }: { toc: [string, string][] }) {
         return (
           <a key={id} href={`#${id}`} aria-current={on ? 'true' : undefined} style={{
             color: on ? C.plumDark : done ? C.goldDeep : C.inkSoft, fontSize: 13.5, lineHeight: 1.4, textDecoration: 'none', padding: '5px 0 5px 14px',
-            marginLeft: -1, borderLeft: `2px solid ${on ? C.gold : done ? 'rgba(201,168,76,.45)' : 'transparent'}`, fontWeight: on ? 700 : 400, transition: 'color .15s, border-color .15s',
+            marginLeft: -1, borderLeft: `2px solid ${on ? C.gold : done ? 'rgba(253,125,82,.45)' : 'transparent'}`, fontWeight: on ? 700 : 400, transition: 'color .15s, border-color .15s',
           }}>{label}</a>
         )
       })}
@@ -127,7 +127,7 @@ export function BarChart({ title, subtitle, unit, items, max, src }: { title: st
           <div style={{ fontSize: 13.5, color: C.muted, marginTop: 4, lineHeight: 1.5 }}>{subtitle}</div>
         </div>
         {items.length > 2 && (
-          <button type="button" onClick={() => setSorted((s) => !s)} aria-pressed={sorted} style={{ fontFamily: SANS, fontSize: 12.5, fontWeight: 700, color: C.plumDark, background: sorted ? 'rgba(201,168,76,.2)' : C.cream, border: `1px solid ${C.border}`, borderRadius: 999, padding: '7px 14px', cursor: 'pointer' }}>
+          <button type="button" onClick={() => setSorted((s) => !s)} aria-pressed={sorted} style={{ fontFamily: SANS, fontSize: 12.5, fontWeight: 700, color: C.plumDark, background: sorted ? 'rgba(253,125,82,.2)' : C.cream, border: `1px solid ${C.border}`, borderRadius: 999, padding: '7px 14px', cursor: 'pointer' }}>
             {sorted ? 'Sorted' : 'Sort by size'}
           </button>
         )}
@@ -144,7 +144,7 @@ export function BarChart({ title, subtitle, unit, items, max, src }: { title: st
                   <span style={{ fontWeight: r.highlight || on ? 700 : 500, color: r.highlight || on ? C.plumDark : C.inkSoft }}>{r.label}</span>
                   <span style={{ fontFamily: SERIF, color: C.plumDark, fontWeight: 700, whiteSpace: 'nowrap' }}>{fmt(r.value)}{unit}</span>
                 </div>
-                <div style={{ height: 14, background: 'rgba(61,38,69,.07)', borderRadius: 8, overflow: 'hidden' }}>
+                <div style={{ height: 14, background: 'rgba(10,10,10,.07)', borderRadius: 8, overflow: 'hidden' }}>
                   <div style={{ height: '100%', width: seen ? `${w}%` : 0, borderRadius: 8, background: r.highlight ? `linear-gradient(90deg, ${C.goldDeep}, ${C.gold})` : `linear-gradient(90deg, ${C.plumDark}, ${C.plum})`, opacity: sel === null || on ? 1 : 0.55, transition: `width .9s cubic-bezier(.2,.8,.2,1) ${i * 90}ms, opacity .18s` }} />
                 </div>
                 {r.note && <div style={{ fontSize: 12.5, color: C.goldDeep, marginTop: 6, minHeight: 16, opacity: on ? 1 : 0.0, transition: 'opacity .15s' }}>{r.note}</div>}

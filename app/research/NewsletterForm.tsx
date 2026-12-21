@@ -2,7 +2,7 @@
 
 import { useState } from 'react'
 
-const G = { gold: '#C9A84C', goldDeep: '#E4C879' }
+const G = { gold: '#FD7D52', goldDeep: '#FD7D52' }
 
 export default function NewsletterForm() {
   const [name, setName] = useState('')
@@ -54,7 +54,7 @@ export default function NewsletterForm() {
       </div>
       <button type="submit" disabled={state === 'loading'} style={{
         appearance: 'none', border: 'none', cursor: state === 'loading' ? 'wait' : 'pointer',
-        background: `linear-gradient(180deg, ${G.goldDeep}, ${G.gold})`, color: '#2E1A35', fontWeight: 800,
+        background: `linear-gradient(180deg, ${G.goldDeep}, ${G.gold})`, color: '#0A0A0A', fontWeight: 800,
         fontSize: 16, borderRadius: 12, padding: '15px 20px', fontFamily: 'inherit', letterSpacing: '.01em',
         opacity: state === 'loading' ? 0.7 : 1, transition: 'filter .15s ease',
       }}>

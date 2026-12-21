@@ -8,9 +8,9 @@ import { useState, useEffect } from 'react'
    then posts to /api/research/study which scores it server-side. */
 
 const C = {
-  cream: '#FAF6F0', plum: '#3D2645', plumDark: '#2E1A35', plumDeep: '#231029',
-  gold: '#C9A84C', goldDeep: '#B0902F', ink: '#1A1A2E', inkSoft: '#4a4038',
-  muted: '#8A8075', border: '#E2DCD2', white: '#fff', purple: '#5E2E86',
+  cream: '#F8F2ED', plum: '#0A0A0A', plumDark: '#0A0A0A', plumDeep: '#0A0A0A',
+  gold: '#FD7D52', goldDeep: '#0A0A0A', ink: '#0A0A0A', inkSoft: '#4a4038',
+  muted: '#0A0A0A', border: '#E3D6C8', white: '#fff', purple: '#5E2E86',
 }
 const SANS = "'Public Sans', system-ui, -apple-system, sans-serif"
 const SERIF = "Georgia, 'Times New Roman', serif"
@@ -134,7 +134,7 @@ export default function StudyPage() {
     }
   }
 
-  const card: React.CSSProperties = { background: C.white, border: `1px solid ${C.border}`, borderRadius: 18, padding: 'clamp(22px,4vw,34px)', boxShadow: '0 24px 60px -44px rgba(46,26,53,.5)' }
+  const card: React.CSSProperties = { background: C.white, border: `1px solid ${C.border}`, borderRadius: 18, padding: 'clamp(22px,4vw,34px)', boxShadow: '0 24px 60px -44px rgba(10,10,10,.5)' }
   const h2: React.CSSProperties = { fontFamily: SERIF, fontSize: 'clamp(22px,3.4vw,28px)', color: C.plumDark, margin: '0 0 8px', lineHeight: 1.15 }
   const p: React.CSSProperties = { fontSize: 15.5, lineHeight: 1.65, color: C.inkSoft, margin: '0 0 18px' }
   const btn = (primary = true): React.CSSProperties => ({

@@ -13,8 +13,8 @@ import { VIDEO_REVIEWS } from '@/components/VideoWall'
 
 /* Whop checkout config */
 const WHOP_PLAN_ID = 'plan_ZXh5ZISKwiWDy'
-const WHOP_ACCENT = '#c3a348' // gold accent
-const WHOP_BG = '#35213c' // dark plum checkout background
+const WHOP_ACCENT = '#FD7D52' // gold accent
+const WHOP_BG = '#1A1A1A' // dark plum checkout background
 const RETURN_URL = 'https://the5thglobal.consulting/event/the-shift/thank-you'
 const WHOP_HOSTED_URL = 'https://whop.com/10kroadmap-org/the-shift-b0/'
 
@@ -329,7 +329,7 @@ export default function TheShiftView() {
                 <h3 className="ts-day__title">{d.title}</h3>
                 <p className="ts-day__body">{d.body}</p>
                 <div className="ts-day__take">
-                  <span className="ts-day__takeMark">{CHECK('#1C4A32')}</span>
+                  <span className="ts-day__takeMark">{CHECK('#0A0A0A')}</span>
                   {d.take}
                 </div>
               </article>
@@ -349,7 +349,7 @@ export default function TheShiftView() {
           <ul className="ts-checklist">
             {WALKAWAY.map((f) => (
               <li key={f}>
-                <span className="ts-checklist__mark">{CHECK('#B0902F')}</span>
+                <span className="ts-checklist__mark">{CHECK('#0A0A0A')}</span>
                 {f}
               </li>
             ))}
@@ -369,7 +369,7 @@ export default function TheShiftView() {
           <div className="ts-stack">
             {VALUE_STACK.map((v) => (
               <div key={v.item} className="ts-stack__row">
-                <span className="ts-stack__mark">{CHECK('#B0902F')}</span>
+                <span className="ts-stack__mark">{CHECK('#0A0A0A')}</span>
                 <div className="ts-stack__body">
                   <div className="ts-stack__item">{v.item}</div>
                   <div className="ts-stack__desc">{v.desc}</div>
@@ -499,7 +499,7 @@ export default function TheShiftView() {
             <ul className="ts-checklist ts-checklist--tight">
               {INCLUDES.map((f) => (
                 <li key={f}>
-                  <span className="ts-checklist__mark ts-checklist__mark--green">{CHECK('#1C4A32')}</span>
+                  <span className="ts-checklist__mark ts-checklist__mark--green">{CHECK('#0A0A0A')}</span>
                   {f}
                 </li>
               ))}
@@ -634,11 +634,11 @@ const CSS = `
 @import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Instrument+Sans:wght@400;500;600;700&display=swap');
 
 .ts-root{
-  --plum:#3D2645;--plum-dark:#2E1A35;--plum-mid:#4E3158;
-  --gold:#C9A84C;--gold-dk:#B0902F;--gold-soft:rgba(201,168,76,.12);
-  --green:#1C4A32;--green-dk:#143826;
-  --ink:#1A1A2E;--ink-mid:#403b3b;--muted:#8A8075;
-  --parch:#FAF6F0;--parch-mid:#F2EDE6;--parch-deep:#EAE3D8;--border:#DDD8CF;
+  --plum:#0A0A0A;--plum-dark:#0A0A0A;--plum-mid:#1A1A1A;
+  --gold:#FD7D52;--gold-dk:#0A0A0A;--gold-soft:rgba(253,125,82,.12);
+  --green:#0A0A0A;--green-dk:#0A0A0A;
+  --ink:#0A0A0A;--ink-mid:#0A0A0A;--muted:#0A0A0A;
+  --parch:#F8F2ED;--parch-mid:#F1E7DC;--parch-deep:#F1E7DC;--border:#E3D6C8;
   --serif:'Instrument Serif',Georgia,Times,serif;
   --sans:'Instrument Sans',system-ui,-apple-system,sans-serif;
   background:var(--parch);color:var(--ink);font-family:var(--sans);
@@ -708,13 +708,13 @@ const CSS = `
 
 /* Hero */
 .ts-hero{position:relative;background:var(--plum);color:#fff;overflow:hidden}
-.ts-hero:before{content:'';position:absolute;inset:0;background:radial-gradient(120% 90% at 50% -20%,rgba(201,168,76,.16) 0%,transparent 55%);pointer-events:none}
+.ts-hero:before{content:'';position:absolute;inset:0;background:radial-gradient(120% 90% at 50% -20%,rgba(253,125,82,.16) 0%,transparent 55%);pointer-events:none}
 .ts-hero:after{content:'';position:absolute;left:0;right:0;bottom:0;height:70px;background:linear-gradient(to top,var(--parch),transparent);pointer-events:none}
 .ts-hero__in{position:relative;z-index:1;max-width:920px;margin:0 auto;padding:clamp(58px,9vw,96px) 24px clamp(60px,8vw,88px);text-align:center;animation:tsRise .6s ease}
 .ts-hero__title{margin:18px 0 0;color:#fff}
 .ts-hero__title em{color:var(--gold);white-space:nowrap}
 .ts-time-chip{display:inline-flex;align-items:center;gap:.6rem;margin-top:26px;padding:.6rem 1.15rem;border:1px solid rgba(255,255,255,.2);border-radius:999px;font-size:.82rem;letter-spacing:.02em;color:rgba(255,255,255,.85)}
-.ts-time-chip__dot{width:7px;height:7px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 4px rgba(201,168,76,.22);animation:tsPulse 2s ease-in-out infinite}
+.ts-time-chip__dot{width:7px;height:7px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 4px rgba(253,125,82,.22);animation:tsPulse 2s ease-in-out infinite}
 .ts-hero__cta{display:flex;align-items:center;justify-content:center;gap:1.6rem;flex-wrap:wrap;margin-top:30px}
 .ts-hero__proof{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;margin-top:34px}
 .ts-avatars{display:flex}
@@ -737,7 +737,7 @@ const CSS = `
 /* Days */
 .ts-days{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
 .ts-day{background:#fff;border:1px solid var(--border);padding:32px 30px;display:flex;flex-direction:column;transition:transform .2s ease,box-shadow .2s ease}
-.ts-day:hover{transform:translateY(-3px);box-shadow:0 22px 50px rgba(46,26,53,.1)}
+.ts-day:hover{transform:translateY(-3px);box-shadow:0 22px 50px rgba(10,10,10,.1)}
 .ts-day__top{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:14px}
 .ts-day__n{font-family:var(--serif);font-style:italic;font-weight:500;font-size:1.5rem;color:var(--gold-dk)}
 .ts-day__date{font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
@@ -755,7 +755,7 @@ const CSS = `
 .ts-checklist__mark--green{background:#eaf3ee}
 
 /* Value stack */
-.ts-stack{background:#fff;border:1px solid var(--border);padding:clamp(20px,4vw,36px) clamp(20px,4vw,40px);box-shadow:0 22px 56px rgba(46,26,53,.08)}
+.ts-stack{background:#fff;border:1px solid var(--border);padding:clamp(20px,4vw,36px) clamp(20px,4vw,40px);box-shadow:0 22px 56px rgba(10,10,10,.08)}
 .ts-stack__row{display:flex;align-items:flex-start;gap:16px;padding:18px 0;border-bottom:1px solid var(--border)}
 .ts-stack__mark{width:24px;height:24px;border-radius:50%;background:var(--gold-soft);flex-shrink:0;display:flex;align-items:center;justify-content:center;margin-top:2px}
 .ts-stack__body{flex:1}
@@ -771,7 +771,7 @@ const CSS = `
 .ts-bio-band{background:var(--parch);position:relative;overflow:hidden;padding-bottom:0}
 .ts-bio{display:grid;grid-template-columns:400px 1fr;gap:56px;align-items:end}
 .ts-bio__portrait{align-self:end;position:relative}
-.ts-bio__portrait:after{content:'';position:absolute;left:8%;right:8%;bottom:3%;height:20px;background:radial-gradient(50% 100% at 50% 0,rgba(46,26,53,.18),transparent 72%);filter:blur(3px)}
+.ts-bio__portrait:after{content:'';position:absolute;left:8%;right:8%;bottom:3%;height:20px;background:radial-gradient(50% 100% at 50% 0,rgba(10,10,10,.18),transparent 72%);filter:blur(3px)}
 .ts-bio__portrait img{width:400px;max-width:82vw;display:block;margin:0 auto;mix-blend-mode:multiply}
 .ts-bio__text{padding-bottom:clamp(52px,7vw,88px)}
 .ts-bio__text p{font-size:1.0625rem;line-height:1.75;color:var(--ink-mid);margin:16px 0 0}
@@ -780,24 +780,24 @@ const CSS = `
 
 /* Written testimonials — screenshot masonry */
 .ts-shots{column-count:2;column-gap:24px;margin-top:8px}
-.ts-shot{break-inside:avoid;margin:0 0 24px;background:#fff;border:1px solid rgba(201,168,76,.25);border-radius:14px;overflow:hidden;box-shadow:0 18px 40px -30px rgba(46,26,53,.5);transition:transform .2s ease,box-shadow .2s ease}
-.ts-shot:hover{transform:translateY(-3px);box-shadow:0 24px 50px -30px rgba(46,26,53,.55)}
+.ts-shot{break-inside:avoid;margin:0 0 24px;background:#fff;border:1px solid rgba(253,125,82,.25);border-radius:14px;overflow:hidden;box-shadow:0 18px 40px -30px rgba(10,10,10,.5);transition:transform .2s ease,box-shadow .2s ease}
+.ts-shot:hover{transform:translateY(-3px);box-shadow:0 24px 50px -30px rgba(10,10,10,.55)}
 .ts-shot img{width:100%;height:auto;display:block}
-.ts-shot--video{position:relative;background:#231029}
+.ts-shot--video{position:relative;background:#0A0A0A}
 .ts-shot__fill{position:absolute;inset:0}
 .ts-shot__fill iframe{width:100%;height:100%;border:0;display:block}
-.ts-shot__ph{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:radial-gradient(120% 90% at 50% 30%,#4a2f57 0%,#231029 70%)}
-.ts-shot__play{width:58px;height:58px;border-radius:50%;background:rgba(201,168,76,.16);border:1.5px solid var(--gold);color:var(--gold);display:flex;align-items:center;justify-content:center;font-size:1.3rem;padding-left:4px}
+.ts-shot__ph{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:radial-gradient(120% 90% at 50% 30%,#1A1A1A 0%,#0A0A0A 70%)}
+.ts-shot__play{width:58px;height:58px;border-radius:50%;background:rgba(253,125,82,.16);border:1.5px solid var(--gold);color:var(--gold);display:flex;align-items:center;justify-content:center;font-size:1.3rem;padding-left:4px}
 @media(max-width:560px){.ts-shots{column-count:1}}
 
 /* Guarantee (oversized) */
-.ts-guarantee .ts-seal{width:118px;height:118px;border-radius:50%;margin:0 auto 22px;background:rgba(255,255,255,.06);border:2px solid var(--gold);display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 0 0 8px rgba(201,168,76,.12)}
+.ts-guarantee .ts-seal{width:118px;height:118px;border-radius:50%;margin:0 auto 22px;background:rgba(255,255,255,.06);border:2px solid var(--gold);display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 0 0 8px rgba(253,125,82,.12)}
 .ts-seal__top{font-family:var(--serif);font-weight:700;font-size:2.1rem;line-height:1;color:var(--gold)}
 .ts-seal__bot{font-size:.62rem;letter-spacing:.18em;color:#D8E8DC;margin-top:4px}
 .ts-guarantee__h{font-family:var(--serif);font-weight:600;font-size:clamp(2rem,4.2vw,3.1rem);line-height:1.12;color:#fff;margin:12px auto 0;max-width:720px}
 .ts-guarantee__h em{color:var(--gold);font-style:italic}
 .ts-guarantee__p{font-size:1.12rem;line-height:1.7;color:#DCEAE0;max-width:600px;margin:18px auto 0}
-.ts-guarantee__box{margin:30px auto 0;padding:30px 34px;border:1.5px solid rgba(201,168,76,.55);background:rgba(0,0,0,.16);border-radius:14px;font-size:1.5rem;font-weight:600;line-height:1.55;color:#FFFFFF;max-width:720px;text-align:center;box-shadow:0 24px 60px -34px rgba(0,0,0,.55)}
+.ts-guarantee__box{margin:30px auto 0;padding:30px 34px;border:1.5px solid rgba(253,125,82,.55);background:rgba(0,0,0,.16);border-radius:14px;font-size:1.5rem;font-weight:600;line-height:1.55;color:#FFFFFF;max-width:720px;text-align:center;box-shadow:0 24px 60px -34px rgba(0,0,0,.55)}
 .ts-guarantee__box strong{font-weight:800;color:#FFFFFF}
 .ts-guarantee__box .ts-i-gold{color:var(--gold);font-style:italic}
 .ts-guarantee__punch{display:block;margin-top:14px;font-family:var(--serif);font-style:italic;font-weight:700;font-size:1.85rem;color:var(--gold)}
@@ -805,7 +805,7 @@ const CSS = `
 /* Reserve / checkout */
 .ts-checkout{display:grid;grid-template-columns:1fr minmax(0,430px);gap:56px;align-items:start}
 .ts-checkout__right{position:sticky;top:96px}
-.ts-price-card{background:linear-gradient(165deg,#402a4c 0%,var(--plum-dark) 60%,#251530 100%);border:1px solid rgba(201,168,76,.34);padding:28px 24px 24px;box-shadow:0 30px 70px rgba(46,26,53,.34)}
+.ts-price-card{background:linear-gradient(165deg,#1A1A1A 0%,var(--plum-dark) 60%,#0A0A0A 100%);border:1px solid rgba(253,125,82,.34);padding:28px 24px 24px;box-shadow:0 30px 70px rgba(10,10,10,.34)}
 .ts-price-card__eyebrow{text-align:center;font-family:var(--sans);font-size:.68rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
 .ts-price-card__value{text-align:center;font-size:.82rem;color:rgba(255,255,255,.55);text-decoration:line-through;margin-top:8px}
 .ts-price-card__price{display:flex;align-items:baseline;justify-content:center;gap:7px;margin-top:2px}
@@ -851,7 +851,7 @@ const CSS = `
 .ts-footer__links a:hover{color:var(--plum)}
 
 /* Sticky mobile CTA */
-.ts-mcta{position:fixed;left:0;right:0;bottom:0;z-index:50;display:none;align-items:center;justify-content:space-between;gap:14px;padding:10px 16px;background:rgba(46,26,53,.97);backdrop-filter:blur(8px);border-top:1px solid rgba(201,168,76,.3)}
+.ts-mcta{position:fixed;left:0;right:0;bottom:0;z-index:50;display:none;align-items:center;justify-content:space-between;gap:14px;padding:10px 16px;background:rgba(10,10,10,.97);backdrop-filter:blur(8px);border-top:1px solid rgba(253,125,82,.3)}
 .ts-mcta__price{display:flex;flex-direction:column;line-height:1.1}
 .ts-mcta__was{font-size:.68rem;color:rgba(255,255,255,.5);text-decoration:line-through}
 .ts-mcta__now{font-family:var(--serif);font-size:1.2rem;color:var(--gold);font-weight:600}

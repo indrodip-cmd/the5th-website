@@ -119,7 +119,7 @@ export function Field({
             border: `1px solid ${error ? '#C0392B' : C.line}`,
             borderRadius: prefix ? '0 12px 12px 0' : 12, outline: 'none',
           }}
-          onFocus={(e) => { e.target.style.borderColor = error ? '#C0392B' : C.gold; e.target.style.boxShadow = error ? 'none' : `0 0 0 3px rgba(201,168,76,0.18)` }}
+          onFocus={(e) => { e.target.style.borderColor = error ? '#C0392B' : C.gold; e.target.style.boxShadow = error ? 'none' : `0 0 0 3px rgba(253,125,82,0.18)` }}
           onBlur={(e) => { e.target.style.borderColor = error ? '#C0392B' : C.line; e.target.style.boxShadow = 'none' }}
         />
       </div>
@@ -151,7 +151,7 @@ export function Btn({
         background: primary ? (disabled ? '#C7BCC9' : C.plum) : 'transparent',
         color: primary ? '#fff' : C.inkSoft,
         opacity: disabled && !primary ? 0.55 : 1,
-        boxShadow: primary && !disabled ? '0 8px 22px rgba(46,26,53,0.22)' : 'none',
+        boxShadow: primary && !disabled ? '0 8px 22px rgba(10,10,10,0.22)' : 'none',
         transition: 'transform .12s ease, box-shadow .2s ease, background .2s ease',
       }}
     >
@@ -188,7 +188,7 @@ export function Logo({ variant = 'dark', height = 30 }: { variant?: 'dark' | 'wh
     // eslint-disable-next-line @next/next/no-img-element
     <span style={{ display: 'inline-flex', flexDirection: 'column', alignItems: 'flex-start', gap: 3 }}>
       <img src={src} alt="The5th Global Consulting" style={{ height, width: 'auto', display: 'block' }} />
-      <span style={{ fontSize: 10.5, letterSpacing: '.08em', fontWeight: 700, lineHeight: 1, color: variant === 'white' ? '#E8CF7A' : '#B0902F' }}>Indradip Ghosh™</span>
+      <span style={{ fontSize: 10.5, letterSpacing: '.08em', fontWeight: 700, lineHeight: 1, color: variant === 'white' ? '#FD7D52' : '#0A0A0A' }}>Indradip Ghosh™</span>
     </span>
   )
 }

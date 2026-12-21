@@ -55,8 +55,8 @@ export default function MePage() {
     const d = pts.map((p, i) => (i ? 'L' : 'M') + p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join(' ')
     return (
       <svg className="me-spark" viewBox="0 0 400 120" role="img" aria-label="Your blocker intensity over time">
-        <path d={d} fill="none" stroke="#E4C879" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
-        {pts.map((p, i) => <circle key={i} cx={p[0]} cy={p[1]} r="5" fill="#C9A84C" />)}
+        <path d={d} fill="none" stroke="#FD7D52" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
+        {pts.map((p, i) => <circle key={i} cx={p[0]} cy={p[1]} r="5" fill="#FD7D52" />)}
       </svg>
     )
   }

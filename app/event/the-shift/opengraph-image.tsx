@@ -7,9 +7,9 @@ export const alt = 'The 3-Day Breakthrough Intensive with Indrodip Ghosh'
 export const size = { width: 1200, height: 630 }
 export const contentType = 'image/png'
 
-const PLUM = '#3D2645'
-const PLUM_DARK = '#2E1A35'
-const GOLD = '#C9A84C'
+const PLUM = '#0A0A0A'
+const PLUM_DARK = '#0A0A0A'
+const GOLD = '#FD7D52'
 
 export default function OpengraphImage() {
   return new ImageResponse(
@@ -35,7 +35,7 @@ export default function OpengraphImage() {
             left: 380,
             width: 700,
             height: 500,
-            background: 'radial-gradient(closest-side, rgba(201,168,76,0.22), transparent)',
+            background: 'radial-gradient(closest-side, rgba(253,125,82,0.22), transparent)',
             display: 'flex',
           }}
         />

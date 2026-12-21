@@ -8,9 +8,9 @@ import { C } from './ui'
    numbered caption. */
 
 const F = {
-  plum: '#2E1A35', plum2: '#3D2645', purple: '#5E2E86', purpleSoft: 'rgba(94,46,134,.12)',
-  gold: '#C9A84C', goldDeep: '#B0902F', cream: '#FAF6F0', line: '#E2DCD2',
-  ink: '#4a4038', muted: '#8A8075', white: '#fff',
+  plum: '#0A0A0A', plum2: '#0A0A0A', purple: '#5E2E86', purpleSoft: 'rgba(94,46,134,.12)',
+  gold: '#FD7D52', goldDeep: '#0A0A0A', cream: '#F8F2ED', line: '#E3D6C8',
+  ink: '#4a4038', muted: '#0A0A0A', white: '#fff',
 }
 const SANS = "'Public Sans', system-ui, sans-serif"
 const SERIF = "Georgia, 'Times New Roman', serif"
@@ -151,7 +151,7 @@ export function FigAccessPhenomenal() {
     <Figure n={1} caption={<>Two senses of “consciousness” (Block). Access consciousness is information globally available for report and control; phenomenal consciousness is felt experience. Ordinary human awareness lives in the overlap, and the open question is whether a machine could occupy the left circle without the right.</>}>
       <svg viewBox="0 0 600 260" style={svgStyle} role="img" aria-label="Access versus phenomenal consciousness">
         <circle cx="240" cy="130" r="110" fill={F.purpleSoft} stroke={F.purple} strokeWidth="1.6" />
-        <circle cx="360" cy="130" r="110" fill="rgba(201,168,76,.14)" stroke={F.goldDeep} strokeWidth="1.6" />
+        <circle cx="360" cy="130" r="110" fill="rgba(253,125,82,.14)" stroke={F.goldDeep} strokeWidth="1.6" />
         <text x="165" y="90" fontFamily={SERIF} fontSize="18" fill={F.plum} textAnchor="middle" fontWeight="700">Access</text>
         <text x="165" y="112" fontFamily={SANS} fontSize="11.5" fill={F.ink} textAnchor="middle">reportable,</text>
         <text x="165" y="128" fontFamily={SANS} fontSize="11.5" fill={F.ink} textAnchor="middle">usable, global</text>
@@ -356,7 +356,7 @@ export function FigToneByLanguage() {
         {bubble(326, 112, 210, false, '#fff', F.ink, 'Bilkul! Aapke liye ye raha.', 'Koi baat nahi, ho jaata hai.')}
         <rect x="40" y="188" width="210" height="30" rx="8" fill="rgba(94,46,134,.10)" />
         <text x="145" y="207" fontFamily={SANS} fontSize="12" fill={F.purple} textAnchor="middle" fontWeight="700">tone: direct, efficient</text>
-        <rect x="326" y="188" width="210" height="30" rx="8" fill="rgba(201,168,76,.16)" />
+        <rect x="326" y="188" width="210" height="30" rx="8" fill="rgba(253,125,82,.16)" />
         <text x="431" y="207" fontFamily={SANS} fontSize="12" fill={F.goldDeep} textAnchor="middle" fontWeight="700">tone: warm, deferential</text>
         <text x="300" y="252" fontFamily={SANS} fontSize="11.5" fill={F.muted} textAnchor="middle">same request · same model · different register</text>
       </svg>
@@ -873,7 +873,7 @@ export function FigElmRoutes() {
         <rect x="300" y="30" width="280" height="52" rx="12" fill="rgba(94,46,134,.10)" stroke={F.purple} strokeWidth="1.2" />
         <text x="440" y="52" fontFamily={SERIF} fontSize="15" fill={F.plum} textAnchor="middle" fontWeight="700">Central route</text>
         <text x="440" y="70" fontFamily={SANS} fontSize="11.5" fill={F.ink} textAnchor="middle">arguments, evidence, effortful thought</text>
-        <rect x="300" y="128" width="280" height="52" rx="12" fill="rgba(201,168,76,.14)" stroke={F.goldDeep} strokeWidth="1.2" />
+        <rect x="300" y="128" width="280" height="52" rx="12" fill="rgba(253,125,82,.14)" stroke={F.goldDeep} strokeWidth="1.2" />
         <text x="440" y="150" fontFamily={SERIF} fontSize="15" fill={F.goldDeep} textAnchor="middle" fontWeight="700">Peripheral route</text>
         <text x="440" y="168" fontFamily={SANS} fontSize="11.5" fill={F.ink} textAnchor="middle">confidence, fluency, warmth, authority</text>
         <line x1="140" y1="100" x2="298" y2="60" stroke={F.goldDeep} strokeWidth="1.6" markerEnd="url(#elm)" />
@@ -985,7 +985,7 @@ export function FigVegaStack() {
             <g key={r.t}>
               <rect x="60" y={y} width="480" height="44" rx="10" fill={i === 3 ? F.gold : F.plum2} opacity={i === 3 ? 1 : 0.72 + i * 0.06} />
               <text x="80" y={y + 22} fontFamily={SERIF} fontSize="16" fill={i === 3 ? F.plum : '#fff'} fontWeight="700">{r.t}</text>
-              <text x="80" y={y + 37} fontFamily={SANS} fontSize="11.5" fill={i === 3 ? 'rgba(46,26,53,.8)' : 'rgba(255,255,255,.82)'}>{r.s}</text>
+              <text x="80" y={y + 37} fontFamily={SANS} fontSize="11.5" fill={i === 3 ? 'rgba(10,10,10,.8)' : 'rgba(255,255,255,.82)'}>{r.s}</text>
             </g>
           )
         })}
@@ -1015,7 +1015,7 @@ export function FigVegaVsGeneral() {
           return (
             <g key={r}>
               <text x="20" y={y + 15} fontFamily={SANS} fontSize="13" fill={F.ink}>{r}</text>
-              <rect x="286" y={y} width="72" height="26" rx="13" fill="#f2ede6" />
+              <rect x="286" y={y} width="72" height="26" rx="13" fill="#F1E7DC" />
               <text x="322" y={y + 17} fontFamily={SANS} fontSize="13" fill={F.muted} textAnchor="middle" fontWeight="700">✕</text>
               <rect x="434" y={y} width="72" height="26" rx="13" fill={F.gold} />
               <text x="470" y={y + 17} fontFamily={SANS} fontSize="13" fill={F.plum} textAnchor="middle" fontWeight="800">✓</text>

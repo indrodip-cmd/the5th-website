@@ -13,13 +13,13 @@
 import { useState } from 'react'
 
 // ---- Brand tokens (shared with the rest of the site) ---------------------
-const CREAM = '#FAF6F0'
-const FOREST = '#1C4A32'
-const GOLD = '#C9A84C'
-const GOLD_DK = '#a9862f'
-const PLUM = '#3D2645'
-const INK = '#2a2233'
-const MUTE = '#57505f'
+const CREAM = '#F8F2ED'
+const FOREST = '#0A0A0A'
+const GOLD = '#FD7D52'
+const GOLD_DK = '#0A0A0A'
+const PLUM = '#0A0A0A'
+const INK = '#1A1A1A'
+const MUTE = '#0A0A0A'
 
 // Whop plan configured as: $1 today → $47/mo starting day 7.
 const PLAN_ID = process.env.NEXT_PUBLIC_WHOP_TRIAL_PLAN_ID || 'plan_falzVWtF41bQS'
@@ -273,18 +273,18 @@ const css = `
   .bo-h2{font-family:Gelica,Georgia,serif;font-size:clamp(28px,4.4vw,42px);font-weight:700;letter-spacing:-.02em;line-height:1.08;color:${INK};margin:0 0 16px}
   .bo-lede{font-size:16px;color:${MUTE};line-height:1.65;margin:0 0 14px}
   .bo-price{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:22px 0 18px}
-  .bo-strike{font-size:22px;color:#b3abbb;text-decoration:line-through;font-weight:600}
+  .bo-strike{font-size:22px;color:#F1E7DC;text-decoration:line-through;font-weight:600}
   .bo-now{font-family:Gelica,Georgia,serif;font-size:34px;font-weight:700;color:${FOREST}}
   .bo-price-note{font-size:13px;color:${MUTE}}
   .bo-cta{display:inline-block;background:linear-gradient(145deg,${GOLD},${GOLD_DK});color:#1a1206;font-weight:800;font-size:17px;letter-spacing:.01em;padding:17px 34px;border-radius:14px;text-decoration:none;box-shadow:0 12px 34px rgba(169,134,47,.34);transition:transform .18s ease,box-shadow .18s ease;border:none;cursor:pointer;font-family:inherit}
   .bo-cta:hover{transform:translateY(-2px);box-shadow:0 18px 44px rgba(169,134,47,.42)}
-  .bo-cta-off{background:#e7e2ec;color:#9c94a6;box-shadow:none;cursor:not-allowed}
+  .bo-cta-off{background:#F1E7DC;color:#F1E7DC;box-shadow:none;cursor:not-allowed}
   .bo-cta-off:hover{transform:none;box-shadow:none}
   .bo-microtrust{font-size:12.5px;color:${MUTE};margin-top:12px}
 
   .bo-book-wrap{position:relative;display:flex;justify-content:center}
   .bo-book{perspective:1200px}
-  .bo-book-cover{width:240px;height:330px;border-radius:6px 12px 12px 6px;background:linear-gradient(135deg,${PLUM} 0%,#241428 100%);box-shadow:0 30px 60px rgba(40,20,50,.4),inset 8px 0 14px rgba(0,0,0,.35),inset -1px 0 0 rgba(255,255,255,.06);transform:rotateY(-16deg) rotateX(3deg);transform-style:preserve-3d;padding:30px 26px 26px 34px;display:flex;flex-direction:column;color:#fff;position:relative}
+  .bo-book-cover{width:240px;height:330px;border-radius:6px 12px 12px 6px;background:linear-gradient(135deg,${PLUM} 0%,#0A0A0A 100%);box-shadow:0 30px 60px rgba(40,20,50,.4),inset 8px 0 14px rgba(0,0,0,.35),inset -1px 0 0 rgba(255,255,255,.06);transform:rotateY(-16deg) rotateX(3deg);transform-style:preserve-3d;padding:30px 26px 26px 34px;display:flex;flex-direction:column;color:#fff;position:relative}
   .bo-book-cover::before{content:'';position:absolute;left:14px;top:0;bottom:0;width:2px;background:rgba(255,255,255,.10)}
   .bo-book-emblem{font-size:11px;font-weight:700;letter-spacing:4px;color:${GOLD}}
   .bo-book-title{font-family:Gelica,Georgia,serif;font-size:30px;font-weight:700;line-height:1.08;margin-top:auto;color:#fff}
@@ -293,7 +293,7 @@ const css = `
   .bo-book-author{margin-top:16px;font-size:10.5px;font-weight:700;letter-spacing:2.5px;color:${GOLD}}
   .bo-book-badge{position:absolute;right:-6px;top:-14px;background:linear-gradient(145deg,${GOLD},${GOLD_DK});color:#1a1206;font-size:12px;line-height:1.2;text-align:center;padding:12px 14px;border-radius:50%;width:78px;height:78px;display:flex;flex-direction:column;justify-content:center;box-shadow:0 10px 24px rgba(169,134,47,.4);transform:rotate(8deg)}
 
-  .bo-card{background:#fff;border:1px solid #ece7f0;border-radius:20px;padding:30px 34px;box-shadow:0 10px 34px rgba(40,20,50,.05);margin:30px 0}
+  .bo-card{background:#fff;border:1px solid #F1E7DC;border-radius:20px;padding:30px 34px;box-shadow:0 10px 34px rgba(40,20,50,.05);margin:30px 0}
   .bo-story{font-size:15.5px;color:${MUTE};line-height:1.7}
   .bo-story p{margin:0 0 14px}
   .bo-story b{color:${INK}}
@@ -301,29 +301,29 @@ const css = `
   .bo-h3{font-family:Gelica,Georgia,serif;font-size:clamp(22px,3vw,28px);font-weight:700;color:${INK};text-align:center;margin:44px 0 8px}
   .bo-sub{font-size:15px;color:${MUTE};line-height:1.6;text-align:center;max-width:640px;margin:0 auto 24px}
   .bo-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-  .bo-chip{display:flex;gap:14px;align-items:flex-start;background:#fff;border:1px solid #ece7f0;border-radius:14px;padding:16px 18px;box-shadow:0 6px 20px rgba(40,20,50,.04)}
+  .bo-chip{display:flex;gap:14px;align-items:flex-start;background:#fff;border:1px solid #F1E7DC;border-radius:14px;padding:16px 18px;box-shadow:0 6px 20px rgba(40,20,50,.04)}
   .bo-chip-num{font-family:Gelica,Georgia,serif;font-size:20px;font-weight:700;color:${GOLD};flex-shrink:0;line-height:1.2}
   .bo-chip-t{font-size:15px;font-weight:700;color:${INK};margin-bottom:3px}
   .bo-chip-d{font-size:13.5px;color:${MUTE};line-height:1.5}
 
   .bo-bonus-list{display:flex;flex-direction:column;gap:12px}
-  .bo-bonus{display:flex;gap:16px;align-items:center;background:#fff;border:1px solid #ece7f0;border-radius:14px;padding:16px 20px;box-shadow:0 6px 20px rgba(40,20,50,.04)}
+  .bo-bonus{display:flex;gap:16px;align-items:center;background:#fff;border:1px solid #F1E7DC;border-radius:14px;padding:16px 20px;box-shadow:0 6px 20px rgba(40,20,50,.04)}
   .bo-bonus-check{color:${GOLD};font-size:20px;flex-shrink:0}
   .bo-bonus-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:3px}
-  .bo-bonus-tag{font-size:10px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:${FOREST};background:#eaf7ef;padding:3px 8px;border-radius:999px}
+  .bo-bonus-tag{font-size:10px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:${FOREST};background:#FFFFFF;padding:3px 8px;border-radius:999px}
   .bo-bonus-t{font-size:15.5px;font-weight:700;color:${INK}}
   .bo-bonus-d{font-size:13.5px;color:${MUTE};line-height:1.5}
   .bo-bonus-v{font-size:13px;font-weight:700;color:${GOLD_DK};white-space:nowrap;flex-shrink:0}
   .bo-exclude{font-size:13px;color:${MUTE};text-align:center;margin:16px auto 0;max-width:560px}
 
-  .bo-guarantee{display:flex;gap:22px;align-items:center;background:linear-gradient(135deg,#f2f8f4,#fff)}
+  .bo-guarantee{display:flex;gap:22px;align-items:center;background:linear-gradient(135deg,#FFFFFF,#fff)}
   .bo-seal{width:78px;height:78px;flex-shrink:0;border-radius:50%;border:3px solid ${FOREST};color:${FOREST};font-family:Gelica,Georgia,serif;font-weight:700;font-size:26px;display:flex;align-items:center;justify-content:center;box-shadow:inset 0 0 0 3px #fff,0 8px 20px rgba(28,74,50,.14)}
   .bo-guarantee-t{font-family:Gelica,Georgia,serif;font-size:19px;font-weight:700;color:${FOREST};margin-bottom:6px}
   .bo-guarantee p{font-size:14.5px;color:${MUTE};line-height:1.65}
 
-  .bo-final{background:#fff;border:1px solid #ece7f0;border-radius:22px;padding:32px 34px;box-shadow:0 18px 50px rgba(40,20,50,.08);margin:40px 0 0}
-  .bo-stack{border:1px dashed #ded7e4;border-radius:14px;padding:6px 18px;margin-bottom:22px}
-  .bo-stack-row{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid #f1edf4;font-size:14.5px;color:${MUTE}}
+  .bo-final{background:#fff;border:1px solid #F1E7DC;border-radius:22px;padding:32px 34px;box-shadow:0 18px 50px rgba(40,20,50,.08);margin:40px 0 0}
+  .bo-stack{border:1px dashed #F1E7DC;border-radius:14px;padding:6px 18px;margin-bottom:22px}
+  .bo-stack-row{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid #F1E7DC;font-size:14.5px;color:${MUTE}}
   .bo-stack-total{display:flex;justify-content:space-between;align-items:center;padding:14px 0 12px;font-size:16px;font-weight:700;color:${INK}}
   .bo-stack-price{font-family:Gelica,Georgia,serif;font-size:30px;font-weight:700;color:${FOREST}}
 
@@ -331,7 +331,7 @@ const css = `
   .bo-disclosure-h{font-size:11px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:${GOLD_DK};margin-bottom:8px}
   .bo-disclosure p{font-size:14px;color:#4a4130;line-height:1.6;margin:0}
 
-  .bo-ack{display:flex;gap:12px;align-items:flex-start;font-size:14px;color:${INK};line-height:1.55;background:${CREAM};border:1px solid #ece7f0;border-radius:12px;padding:14px 16px;margin-bottom:18px;cursor:pointer}
+  .bo-ack{display:flex;gap:12px;align-items:flex-start;font-size:14px;color:${INK};line-height:1.55;background:${CREAM};border:1px solid #F1E7DC;border-radius:12px;padding:14px 16px;margin-bottom:18px;cursor:pointer}
   .bo-ack input{width:20px;height:20px;flex-shrink:0;margin-top:1px;accent-color:${FOREST};cursor:pointer}
 
   .bo-cta-final{width:100%;text-align:center;box-sizing:border-box}
@@ -339,10 +339,10 @@ const css = `
   .bo-after{font-size:14px;color:${MUTE};line-height:1.6;text-align:center;margin:18px auto 0;max-width:600px}
   .bo-after b{color:${PLUM}}
 
-  .bo-legal{font-size:11.5px;color:#a99fb2;line-height:1.6;text-align:center;max-width:680px;margin:22px auto 0}
+  .bo-legal{font-size:11.5px;color:#F1E7DC;line-height:1.6;text-align:center;max-width:680px;margin:22px auto 0}
 
   .bo-modal{position:fixed;inset:0;z-index:3000;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(28,20,40,.55);backdrop-filter:blur(6px);animation:rise .25s ease}
-  .bo-modal-card{position:relative;background:${CREAM};border-radius:22px;width:100%;max-width:560px;max-height:92vh;overflow:auto;padding:26px 24px 28px;box-shadow:0 30px 90px rgba(20,10,30,.4);border:1px solid #ece7f0}
+  .bo-modal-card{position:relative;background:${CREAM};border-radius:22px;width:100%;max-width:560px;max-height:92vh;overflow:auto;padding:26px 24px 28px;box-shadow:0 30px 90px rgba(20,10,30,.4);border:1px solid #F1E7DC}
   .bo-modal-x{position:absolute;top:14px;right:16px;width:32px;height:32px;border-radius:50%;border:none;background:#fff;color:${MUTE};font-size:15px;cursor:pointer;box-shadow:0 4px 12px rgba(40,20,50,.1)}
   .bo-modal-head{text-align:center;margin-bottom:18px}
   .bo-modal-eyebrow{font-size:10.5px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:${FOREST}}

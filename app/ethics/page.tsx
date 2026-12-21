@@ -18,8 +18,8 @@ export default function CodeOfEthicsPage() {
     >
       <p style={prose.p}>
         Confidence converts; pressure destroys trust. Everything below flows from that belief. If you ever feel
-        we&apos;ve fallen short of it, tell us at <a href="mailto:support@10kroadmap.org" style={{ color: '#B0902F' }}>support@10kroadmap.org</a> or
-        through our <a href="/support" style={{ color: '#B0902F' }}>Help &amp; Support</a> page.
+        we&apos;ve fallen short of it, tell us at <a href="mailto:support@10kroadmap.org" style={{ color: '#0A0A0A' }}>support@10kroadmap.org</a> or
+        through our <a href="/support" style={{ color: '#0A0A0A' }}>Help &amp; Support</a> page.
       </p>
 
       <h2 style={prose.h2}>1. Honesty over hype</h2>
@@ -58,8 +58,8 @@ export default function CodeOfEthicsPage() {
       <h2 style={prose.h2}>6. We protect your data</h2>
       <p style={prose.p}>
         We collect only what we need, we tell you how we use it, and we never sell it. For the full picture, see our{' '}
-        <a href="/data-usage" style={{ color: '#B0902F' }}>Data Usage</a> and{' '}
-        <a href="/privacy" style={{ color: '#B0902F' }}>Privacy Policy</a> pages.
+        <a href="/data-usage" style={{ color: '#0A0A0A' }}>Data Usage</a> and{' '}
+        <a href="/privacy" style={{ color: '#0A0A0A' }}>Privacy Policy</a> pages.
       </p>
 
       <h2 style={prose.h2}>7. We answer for our mistakes</h2>
@@ -68,10 +68,10 @@ export default function CodeOfEthicsPage() {
         off, report it and a real person will look into it.
       </p>
 
-      <div style={{ ...prose.card, marginTop: 30, background: 'rgba(201,168,76,0.06)', borderColor: 'rgba(201,168,76,0.32)' }}>
+      <div style={{ ...prose.card, marginTop: 30, background: 'rgba(253,125,82,0.06)', borderColor: 'rgba(253,125,82,0.32)' }}>
         <p style={{ ...prose.p, margin: 0 }}>
           Holding us accountable is part of the deal. If any interaction, human or AI, ever breaks one of these
-          principles, please <a href="/support" style={{ color: '#B0902F', fontWeight: 700 }}>let us know</a>. We take it seriously.
+          principles, please <a href="/support" style={{ color: '#0A0A0A', fontWeight: 700 }}>let us know</a>. We take it seriously.
         </p>
       </div>
     </PageShell>

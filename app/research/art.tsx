@@ -4,9 +4,9 @@ import React from 'react'
    Pure SVG, deterministic, no assets. Each is drawn in a 1200x500 field
    and scaled with preserveAspectRatio="xMidYMid slice". */
 
-const GOLD = '#C9A84C'
-const GOLD_L = '#E4C879'
-const BG = ['#3a2145', '#241129', '#160a1b']
+const GOLD = '#FD7D52'
+const GOLD_L = '#FD7D52'
+const BG = ['#1A1A1A', '#0A0A0A', '#0A0A0A']
 
 function rnd(seed: number) {
   let s = seed >>> 0
@@ -83,7 +83,7 @@ function Funnel() {
   return (<>
     {Array.from({ length: layers }, (_, i) => {
       const w = 980 - i * 130, y = 60 + i * 58
-      return <g key={i}><path d={`M${600 - w / 2},${y} L${600 + w / 2},${y} L${600 + w / 2 - 65},${y + 44} L${600 - w / 2 + 65},${y + 44} Z`} fill={i % 2 ? 'rgba(255,255,255,.05)' : 'rgba(201,168,76,.12)'} stroke={GOLD} strokeOpacity={0.55 - i * 0.05} /></g>
+      return <g key={i}><path d={`M${600 - w / 2},${y} L${600 + w / 2},${y} L${600 + w / 2 - 65},${y + 44} L${600 - w / 2 + 65},${y + 44} Z`} fill={i % 2 ? 'rgba(255,255,255,.05)' : 'rgba(253,125,82,.12)'} stroke={GOLD} strokeOpacity={0.55 - i * 0.05} /></g>
     })}
     {Array.from({ length: 26 }, (_, i) => { const r = rnd(i + 3); return <circle key={i} cx={260 + r() * 680} cy={20 + (i * 16) % 360} r="3" fill={GOLD_L} opacity={0.25 + r() * .55} /> })}
     <circle cx="600" cy="452" r="12" fill={GOLD} />
@@ -94,7 +94,7 @@ function Agents() {
   return (<>
     {steps.map((i) => (
       <g key={i}>
-        <rect x={80 + i * 218} y={330 - i * 62} width="170" height={90 + i * 62} rx="14" fill={`rgba(201,168,76,${0.05 + i * 0.05})`} stroke={GOLD} strokeOpacity={0.3 + i * 0.12} />
+        <rect x={80 + i * 218} y={330 - i * 62} width="170" height={90 + i * 62} rx="14" fill={`rgba(253,125,82,${0.05 + i * 0.05})`} stroke={GOLD} strokeOpacity={0.3 + i * 0.12} />
         {i > 0 && <path d={`M${80 + i * 218 - 30},${340 - (i - 1) * 62} L${80 + i * 218 - 4},${340 - i * 62}`} stroke={GOLD_L} strokeWidth="2" markerEnd="none" strokeOpacity=".7" />}
         <circle cx={165 + i * 218} cy={354 - i * 62} r={5 + i * 2} fill={i === 4 ? GOLD : '#fff'} opacity={i === 4 ? 1 : 0.5} />
       </g>
@@ -119,7 +119,7 @@ function Agencies() {
     {Array.from({ length: 9 }, (_, row) => Array.from({ length: 22 }, (_, col) => {
       const gone = col > 5 + row * 1.3 && r() > 0.25
       const x = 80 + col * 50, y = 50 + row * 46
-      return <rect key={row + '-' + col} x={x} y={gone ? y + (r() * 40) : y} width="34" height="30" rx="6" fill={gone ? 'none' : 'rgba(201,168,76,.16)'} stroke={GOLD} strokeOpacity={gone ? 0.25 : 0.6} strokeDasharray={gone ? '3 4' : undefined} opacity={gone ? 0.6 : 1} />
+      return <rect key={row + '-' + col} x={x} y={gone ? y + (r() * 40) : y} width="34" height="30" rx="6" fill={gone ? 'none' : 'rgba(253,125,82,.16)'} stroke={GOLD} strokeOpacity={gone ? 0.25 : 0.6} strokeDasharray={gone ? '3 4' : undefined} opacity={gone ? 0.6 : 1} />
     }))}
     <circle cx="1050" cy="110" r="46" fill="none" stroke={GOLD_L} strokeOpacity=".5" /><circle cx="1050" cy="110" r="10" fill={GOLD} />
   </>)
@@ -136,7 +136,7 @@ function Cart() {
     <g fill="none" stroke={GOLD_L} strokeOpacity=".5">
       {[60, 100, 140, 190].map((q) => <circle key={q} cx="910" cy="235" r={q + 120} />)}
     </g>
-    <circle cx="930" cy="240" r="30" fill={GOLD} opacity=".9" /><circle cx="930" cy="240" r="12" fill="#2a1433" />
+    <circle cx="930" cy="240" r="30" fill={GOLD} opacity=".9" /><circle cx="930" cy="240" r="12" fill="#0A0A0A" />
     {Array.from({ length: 8 }, (_, i) => <path key={i} d={`M${200 + i * 60},${100 + i * 40} C 500,${60 + i * 50} 700,${220} 900,240`} fill="none" stroke={GOLD_L} strokeOpacity=".3" />)}
   </>)
 }
@@ -161,7 +161,7 @@ export function HeroArt({ slug, height = 280, rounded = 0, label }: { slug: stri
     <div role="img" aria-label={label ?? 'Illustration for this research'} style={{ position: 'relative', height, overflow: 'hidden', borderRadius: rounded, background: `linear-gradient(150deg, ${BG[0]} 0%, ${BG[1]} 58%, ${BG[2]} 100%)` }}>
       <svg viewBox="0 0 1200 500" preserveAspectRatio="xMidYMid slice" aria-hidden style={{ position: 'absolute', inset: 0, width: '100%', height: '100%' }}>
         <defs>
-          <radialGradient id={gid} cx="72%" cy="30%" r="70%"><stop offset="0" stopColor="#E4C879" stopOpacity=".22" /><stop offset="1" stopColor="#E4C879" stopOpacity="0" /></radialGradient>
+          <radialGradient id={gid} cx="72%" cy="30%" r="70%"><stop offset="0" stopColor="#FD7D52" stopOpacity=".22" /><stop offset="1" stopColor="#FD7D52" stopOpacity="0" /></radialGradient>
         </defs>
         <rect width="1200" height="500" fill={`url(#${gid})`} />
         {Motif ? <Motif /> : null}

@@ -126,7 +126,7 @@ export default function ReaderTools({ title }: { title: string }) {
         <button type="button" aria-label="Back to top" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })} style={b}>Top</button>
       </div>
       {sel && (
-        <div style={{ position: 'fixed', left: sel.x, top: sel.y, transform: 'translate(-50%,-100%)', zIndex: 70, display: 'flex', gap: 2, background: C.plumDark, borderRadius: 999, padding: 5, boxShadow: '0 16px 40px -12px rgba(0,0,0,.6)', border: '1px solid rgba(201,168,76,.5)' }} onMouseDown={(e) => e.preventDefault()}>
+        <div style={{ position: 'fixed', left: sel.x, top: sel.y, transform: 'translate(-50%,-100%)', zIndex: 70, display: 'flex', gap: 2, background: C.plumDark, borderRadius: 999, padding: 5, boxShadow: '0 16px 40px -12px rgba(0,0,0,.6)', border: '1px solid rgba(253,125,82,.5)' }} onMouseDown={(e) => e.preventDefault()}>
           <button type="button" onClick={copy} style={b}>{copied ? 'Copied' : 'Copy quote'}</button>
           <a style={{ ...b, textDecoration: 'none' }} target="_blank" rel="noopener noreferrer" href={`https://twitter.com/intent/tweet?text=${encodeURIComponent(`"${sel.t.slice(0, 220)}"`)}&url=${encodeURIComponent(typeof location !== 'undefined' ? location.href : '')}`}>Post on X</a>
         </div>

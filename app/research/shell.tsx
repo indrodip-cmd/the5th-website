@@ -22,10 +22,10 @@ export const AUTHOR_DEGREE = 'University of California, Berkeley'
 
 /* ── Branded generative card art (deterministic per slug) ──────────────────*/
 const GRADS = [
-  'linear-gradient(150deg, #3a2145 0%, #241129 58%, #1b0d20 100%)',
-  'linear-gradient(150deg, #472a5c 0%, #2a1633 60%, #1b0d20 100%)',
-  'linear-gradient(150deg, #2e1a35 0%, #20101f 100%)',
-  'linear-gradient(150deg, #331d3f 0%, #231029 100%)',
+  'linear-gradient(150deg, #1A1A1A 0%, #0A0A0A 58%, #0A0A0A 100%)',
+  'linear-gradient(150deg, #1A1A1A 0%, #0A0A0A 60%, #0A0A0A 100%)',
+  'linear-gradient(150deg, #0A0A0A 0%, #0A0A0A 100%)',
+  'linear-gradient(150deg, #1A1A1A 0%, #0A0A0A 100%)',
 ]
 function hash(s: string): number {
   let h = 0
@@ -43,10 +43,10 @@ export function CardArt({ seed, height = 190, tall = false }: { seed: string; he
   return (
     <div style={{ position: 'relative', height: tall ? '100%' : height, minHeight: height, background: g, overflow: 'hidden' }}>
       {/* soft gold glow */}
-      <div style={{ position: 'absolute', inset: 0, background: `radial-gradient(70% 70% at ${cx}% ${cy}%, rgba(228,200,121,.20), transparent 72%)` }} />
+      <div style={{ position: 'absolute', inset: 0, background: `radial-gradient(70% 70% at ${cx}% ${cy}%, rgba(253,125,82,.20), transparent 72%)` }} />
       {/* fine concentric arcs */}
       <svg viewBox="0 0 500 300" preserveAspectRatio="xMidYMid slice" aria-hidden style={{ position: 'absolute', inset: 0, width: '100%', height: '100%' }}>
-        <g fill="none" stroke="#C9A84C" strokeWidth="0.75">
+        <g fill="none" stroke="#FD7D52" strokeWidth="0.75">
           {[54, 96, 142, 192, 246].map((r, i) => (
             <circle key={r} cx={ox} cy={oy} r={r} strokeOpacity={0.3 - i * 0.05} />
           ))}
@@ -56,7 +56,7 @@ export function CardArt({ seed, height = 190, tall = false }: { seed: string; he
       <div style={{ position: 'absolute', inset: 0, boxShadow: 'inset 0 0 0 1px rgba(255,255,255,.05), inset 0 -60px 80px -40px rgba(0,0,0,.35)' }} />
       {/* wordmark */}
       <span style={{ position: 'absolute', left: 20, bottom: 16, fontFamily: SERIF, fontStyle: 'italic', fontSize: 14, color: 'rgba(255,255,255,.34)', letterSpacing: '.03em' }}>
-        the<span style={{ color: 'rgba(228,200,121,.7)' }}>5</span>th research
+        the<span style={{ color: 'rgba(253,125,82,.7)' }}>5</span>th research
       </span>
     </div>
   )
@@ -109,7 +109,7 @@ export function ResearchFooter() {
           <div style={{ maxWidth: 320 }}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src="/images/the5th-global-logo-white.png" alt="The5th Global Consulting" style={{ height: 62, width: 'auto', opacity: 0.9, marginBottom: 6 }} />
-            <div style={{ fontSize: 12, letterSpacing: '.08em', color: '#C9A84C', fontWeight: 700, marginBottom: 14 }}>Indradip Ghosh™</div>
+            <div style={{ fontSize: 12, letterSpacing: '.08em', color: '#FD7D52', fontWeight: 700, marginBottom: 14 }}>Indradip Ghosh™</div>
             <p style={{ fontSize: 14.5, lineHeight: 1.7, color: 'rgba(255,255,255,.6)', margin: 0 }}>
               Research at the edge of artificial intelligence, neuroscience, and human behaviour.
             </p>
@@ -159,7 +159,7 @@ export function ResearchArticleLayout({
       <ReadingProgress />
       <ReaderTools title={post.title} />
       {/* Hero: dark editorial band */}
-      <div style={{ background: 'radial-gradient(90% 140% at 85% 0%, #4a2a5e 0%, #2a1433 45%, #160a1b 100%)', color: '#fff', position: 'relative', overflow: 'hidden' }}>
+      <div style={{ background: 'radial-gradient(90% 140% at 85% 0%, #1A1A1A 0%, #0A0A0A 45%, #0A0A0A 100%)', color: '#fff', position: 'relative', overflow: 'hidden' }}>
         <HeroCanvas />
         <div className="rsch-hero" style={{ position: 'relative', maxWidth: 1240, margin: '0 auto', padding: 'clamp(30px,5vw,76px) clamp(18px,4vw,40px)', display: 'grid', gridTemplateColumns: 'minmax(0,1.1fr) minmax(0,.9fr)', gap: 'clamp(24px,4vw,60px)', alignItems: 'center' }}>
           <div>
@@ -172,7 +172,7 @@ export function ResearchArticleLayout({
             <h1 style={{ fontFamily: SANS, fontWeight: 800, fontSize: 'clamp(30px,5vw,58px)', lineHeight: 1.04, letterSpacing: '-.03em', color: '#fff', margin: '0 0 24px' }}>{post.title}</h1>
             <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={AUTHOR_IMG} alt={post.author} style={{ width: 54, height: 54, borderRadius: '50%', objectFit: 'cover', border: '1px solid rgba(255,255,255,.35)', boxShadow: '0 0 0 3px rgba(201,168,76,.3)', flexShrink: 0 }} />
+              <img src={AUTHOR_IMG} alt={post.author} style={{ width: 54, height: 54, borderRadius: '50%', objectFit: 'cover', border: '1px solid rgba(255,255,255,.35)', boxShadow: '0 0 0 3px rgba(253,125,82,.3)', flexShrink: 0 }} />
               <div style={{ fontSize: 13.5, color: 'rgba(255,255,255,.7)', lineHeight: 1.5 }}>
                 <div><strong style={{ color: '#fff', fontSize: 15 }}>{post.author}</strong> · {post.authorRole}</div>
                 <div>{AUTHOR_DEGREE}</div>
@@ -224,7 +224,7 @@ export function ResearchArticleLayout({
               <ul style={{ margin: 0, padding: 0, listStyle: 'none', display: 'grid', gap: 11 }}>
                 {d.takeaways.map((t, i) => (
                   <li key={i} style={{ display: 'grid', gridTemplateColumns: '26px 1fr', gap: 10, fontSize: 16, lineHeight: 1.6, color: C.inkSoft }}>
-                    <span aria-hidden style={{ width: 24, height: 24, borderRadius: 24, background: 'rgba(201,168,76,.2)', color: C.plumDark, fontSize: 12.5, fontWeight: 800, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', marginTop: 2 }}>{i + 1}</span>
+                    <span aria-hidden style={{ width: 24, height: 24, borderRadius: 24, background: 'rgba(253,125,82,.2)', color: C.plumDark, fontSize: 12.5, fontWeight: 800, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', marginTop: 2 }}>{i + 1}</span>
                     <span>{t}</span>
                   </li>
                 ))}
@@ -265,7 +265,7 @@ export function ResearchArticleLayout({
               {d.projector && <div style={{ marginTop: 20 }}><HorizonProjector /></div>}
 
               <div style={{ marginTop: 20, display: 'grid', gap: 14 }}>
-                <div style={{ background: 'rgba(201,168,76,.09)', border: `1px solid ${C.goldLine}`, borderRadius: 14, padding: '18px 22px' }}>
+                <div style={{ background: 'rgba(253,125,82,.09)', border: `1px solid ${C.goldLine}`, borderRadius: 14, padding: '18px 22px' }}>
                   <div style={{ ...eyebrow, marginBottom: 8 }}>Why it matters</div>
                   <div style={{ fontSize: 16.5, lineHeight: 1.7, color: C.inkSoft }}>{d.whyItMatters}</div>
                 </div>
@@ -344,7 +344,7 @@ export function ResearchArticleLayout({
           {/* Author box */}
           <section style={{ margin: '40px 0 0', background: C.white, border: `1px solid ${C.border}`, borderRadius: 20, padding: 'clamp(20px,4vw,30px)', display: 'flex', gap: 20, alignItems: 'center', flexWrap: 'wrap' }}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={AUTHOR_IMG} alt={post.author} style={{ width: 96, height: 96, borderRadius: '50%', objectFit: 'cover', boxShadow: `0 0 0 4px rgba(201,168,76,.25)`, flexShrink: 0 }} />
+            <img src={AUTHOR_IMG} alt={post.author} style={{ width: 96, height: 96, borderRadius: '50%', objectFit: 'cover', boxShadow: `0 0 0 4px rgba(253,125,82,.25)`, flexShrink: 0 }} />
             <div style={{ flex: '1 1 260px' }}>
               <div style={{ ...eyebrow, marginBottom: 6 }}>Written by</div>
               <div style={{ fontFamily: SERIF, fontSize: 24, color: C.plumDark }}>{post.author}</div>
@@ -373,11 +373,11 @@ export function ResearchArticleLayout({
 
       <style>{`
         .rsch-rel{transition:border-color .18s, transform .18s}
-        .rsch-rel:hover{border-color:rgba(201,168,76,.6);transform:translateY(-2px)}
+        .rsch-rel:hover{border-color:rgba(253,125,82,.6);transform:translateY(-2px)}
         .rsch-art p,.rsch-art li{font-size:calc(18px * var(--rsch-z,1))!important;line-height:1.8!important}
         .rsch-rv{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
         .rsch-in{opacity:1;transform:none}
-        .rsch-say{background:rgba(201,168,76,.22);box-shadow:0 0 0 6px rgba(201,168,76,.22);border-radius:6px;transition:background .3s}
+        .rsch-say{background:rgba(253,125,82,.22);box-shadow:0 0 0 6px rgba(253,125,82,.22);border-radius:6px;transition:background .3s}
         .rsch-chap-art>div{will-change:translate}
         .rsch-next{transition:transform .25s}.rsch-next:hover{transform:translateY(-3px)}
         @media(prefers-reduced-motion:reduce){.rsch-rv{opacity:1;transform:none}}
@@ -385,13 +385,13 @@ export function ResearchArticleLayout({
         .rsch-art h2::before{display:none}
         .rsch-art h3{font-family:${SANS}!important;font-weight:700!important}
         .rsch-art p a,.rsch-art li a{color:${C.plum};text-decoration:underline;text-decoration-color:${C.gold};text-underline-offset:3px;text-decoration-thickness:2px}
-        .rsch-art figure{box-shadow:0 24px 60px -36px rgba(46,26,53,.5);border-radius:18px!important}
-        .rsch-chap{position:relative;height:130px;border-radius:20px;overflow:hidden;margin:64px 0 0;background:#2a1433;box-shadow:0 22px 50px -34px rgba(46,26,53,.6)}
+        .rsch-art figure{box-shadow:0 24px 60px -36px rgba(10,10,10,.5);border-radius:18px!important}
+        .rsch-chap{position:relative;height:130px;border-radius:20px;overflow:hidden;margin:64px 0 0;background:#0A0A0A;box-shadow:0 22px 50px -34px rgba(10,10,10,.6)}
         .rsch-chap-art{position:absolute;inset:0}
         .rsch-chap-art>div>div{height:300px!important;border-radius:0!important}
         .rsch-chap::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(22,10,27,.78),rgba(22,10,27,.1) 70%)}
         .rsch-chap-tag{position:absolute;z-index:2;left:20px;bottom:16px;font-family:${SANS};font-size:11.5px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:${C.plumDark};background:${C.gold};border-radius:999px;padding:6px 14px}
-        .rsch-cta{margin:64px 0 0;background:linear-gradient(120deg,${C.plumDark},#4a2a5e);border-radius:20px;padding:clamp(20px,4vw,30px);display:flex;gap:18px;align-items:center;justify-content:space-between;flex-wrap:wrap;border-top:3px solid ${C.gold};color:#fff}
+        .rsch-cta{margin:64px 0 0;background:linear-gradient(120deg,${C.plumDark},#1A1A1A);border-radius:20px;padding:clamp(20px,4vw,30px);display:flex;gap:18px;align-items:center;justify-content:space-between;flex-wrap:wrap;border-top:3px solid ${C.gold};color:#fff}
         .rsch-cta-k{font-size:11.5px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:${C.gold};margin-bottom:6px}
         .rsch-cta-t{font-family:${SERIF};font-size:clamp(19px,2.6vw,24px);line-height:1.25;max-width:420px}
         .rsch-cta a{background:${C.gold};color:${C.plumDark};font-weight:800;text-decoration:none;border-radius:999px;padding:13px 22px;font-size:15px;white-space:nowrap}

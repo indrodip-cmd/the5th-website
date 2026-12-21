@@ -58,7 +58,7 @@ export default function ThankYou() {
         </div>
 
         {next.map((p) => (
-          <div key={p.slug} style={{ textAlign: 'left', borderRadius: 20, padding: 'clamp(20px,3.4vw,30px)', marginBottom: 16, border: '1px solid rgba(201,255,72,.35)', background: 'linear-gradient(160deg, rgba(201,255,72,.10), rgba(201,255,72,.02))' }}>
+          <div key={p.slug} style={{ textAlign: 'left', borderRadius: 20, padding: 'clamp(20px,3.4vw,30px)', marginBottom: 16, border: '1px solid rgba(253,125,82,.35)', background: 'linear-gradient(160deg, rgba(253,125,82,.10), rgba(253,125,82,.02))' }}>
             <div className="rm-eyebrow" style={{ marginBottom: 8 }}>{p.slug === AUDIT.slug ? 'Want help applying it?' : 'Recommended next'}</div>
             <h2 className="rm-serif" style={{ fontSize: 'clamp(22px,3.2vw,30px)', margin: '0 0 8px' }}>{p.name}</h2>
             <p style={{ color: T.text2, fontSize: 16, lineHeight: 1.65, margin: '0 0 18px' }}>{p.tagline}</p>

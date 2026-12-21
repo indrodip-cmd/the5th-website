@@ -38,12 +38,12 @@ export default function HeroCanvas() {
       for (let i = 0; i < pts.length; i++) {
         for (let j = i + 1; j < pts.length; j++) {
           const d = Math.hypot(pts[i].x - pts[j].x, pts[i].y - pts[j].y)
-          if (d < 120) { ctx.strokeStyle = `rgba(228,200,121,${0.22 * (1 - d / 120)})`; ctx.lineWidth = 0.8; ctx.beginPath(); ctx.moveTo(pts[i].x, pts[i].y); ctx.lineTo(pts[j].x, pts[j].y); ctx.stroke() }
+          if (d < 120) { ctx.strokeStyle = `rgba(253,125,82,${0.22 * (1 - d / 120)})`; ctx.lineWidth = 0.8; ctx.beginPath(); ctx.moveTo(pts[i].x, pts[i].y); ctx.lineTo(pts[j].x, pts[j].y); ctx.stroke() }
         }
         const md = Math.hypot(mouse.x - pts[i].x, mouse.y - pts[i].y)
         if (md < 150) { ctx.strokeStyle = `rgba(255,255,255,${0.35 * (1 - md / 150)})`; ctx.beginPath(); ctx.moveTo(pts[i].x, pts[i].y); ctx.lineTo(mouse.x, mouse.y); ctx.stroke() }
       }
-      for (const p of pts) { ctx.fillStyle = p.g ? 'rgba(228,200,121,.95)' : 'rgba(255,255,255,.55)'; ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 6.2832); ctx.fill() }
+      for (const p of pts) { ctx.fillStyle = p.g ? 'rgba(253,125,82,.95)' : 'rgba(255,255,255,.55)'; ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 6.2832); ctx.fill() }
       if (!still && vis) raf = requestAnimationFrame(draw)
     }
     const move = (e: PointerEvent) => { const r = cv.getBoundingClientRect(); mouse.x = e.clientX - r.left; mouse.y = e.clientY - r.top }

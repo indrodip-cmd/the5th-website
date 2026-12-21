@@ -9,9 +9,9 @@ import { useSearchParams } from 'next/navigation'
    handles the invalid-link and resubscribed outcomes so every path is pretty. */
 
 const C = {
-  cream: '#FAF6F0', white: '#fff', plum: '#3D2645', plumDark: '#2E1A35',
-  gold: '#C9A84C', goldDeep: '#B0902F', ink: '#1A1A2E', inkSoft: '#5a5550',
-  muted: '#8A8075', border: '#ECE4DA',
+  cream: '#F8F2ED', white: '#fff', plum: '#0A0A0A', plumDark: '#0A0A0A',
+  gold: '#FD7D52', goldDeep: '#0A0A0A', ink: '#0A0A0A', inkSoft: '#0A0A0A',
+  muted: '#0A0A0A', border: '#ECE4DA',
 }
 
 type Mode = 'gone' | 'invalid' | 'resub'
@@ -43,7 +43,7 @@ function UnsubscribedInner() {
     <div style={{ minHeight: '100vh', background: `linear-gradient(160deg, ${C.cream} 0%, #F3ECF1 55%, #EFE7EE 100%)`, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '40px 20px', fontFamily: "'Instrument Sans', system-ui, -apple-system, sans-serif" }}>
       <style>{`@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Instrument+Sans:wght@400;500;600;700&display=swap');*{box-sizing:border-box}`}</style>
 
-      <div style={{ maxWidth: 520, width: '100%', background: C.white, border: `1px solid ${C.border}`, borderRadius: 22, padding: '48px 44px', textAlign: 'center', boxShadow: '0 40px 90px -50px rgba(46,26,53,.55)' }}>
+      <div style={{ maxWidth: 520, width: '100%', background: C.white, border: `1px solid ${C.border}`, borderRadius: 22, padding: '48px 44px', textAlign: 'center', boxShadow: '0 40px 90px -50px rgba(10,10,10,.55)' }}>
         <div style={{ display: 'flex', justifyContent: 'center', marginBottom: 34 }}>
           <Image src="/logo-the5th.png" alt="The5th" width={260} height={66} style={{ objectFit: 'contain', height: 78, width: 'auto', maxWidth: '80%' }} priority />
         </div>
@@ -78,7 +78,7 @@ function UnsubscribedInner() {
             <p style={{ fontSize: 16, color: C.inkSoft, lineHeight: 1.7, margin: '0 auto 20px', maxWidth: 420 }}>
               You&apos;ve been unsubscribed, and you won&apos;t receive any more emails from us. It was a real pleasure having you along, and we hope the work served you well.
             </p>
-            <div style={{ display: 'inline-flex', alignItems: 'center', gap: 8, background: '#F3F8F4', border: '1px solid #D6E7DC', color: '#1C4A32', fontSize: 13, fontWeight: 600, padding: '9px 16px', borderRadius: 40 }}>
+            <div style={{ display: 'inline-flex', alignItems: 'center', gap: 8, background: '#F3F8F4', border: '1px solid #D6E7DC', color: '#0A0A0A', fontSize: 13, fontWeight: 600, padding: '9px 16px', borderRadius: 40 }}>
               <span>✓</span> Unsubscribed — no more emails
             </div>
 
@@ -99,7 +99,7 @@ function UnsubscribedInner() {
                 <textarea value={comment} onChange={e => setComment(e.target.value)} placeholder="Anything we could have done better? (optional)" rows={3}
                   style={{ width: '100%', padding: '13px 15px', fontSize: 14, border: `1px solid ${C.border}`, borderRadius: 12, outline: 'none', color: C.ink, background: C.cream, resize: 'vertical', fontFamily: 'inherit', marginBottom: 14 }} />
                 <button onClick={send} disabled={busy || rating < 1}
-                  style={{ width: '100%', padding: '14px 16px', fontSize: 15, fontWeight: 700, color: C.plumDark, background: rating < 1 ? '#EDE6DB' : `linear-gradient(180deg,#E4C879,${C.gold} 60%,${C.goldDeep})`, border: 'none', borderRadius: 12, cursor: rating < 1 ? 'default' : 'pointer', transition: 'background .2s' }}>
+                  style={{ width: '100%', padding: '14px 16px', fontSize: 15, fontWeight: 700, color: C.plumDark, background: rating < 1 ? '#EDE6DB' : `linear-gradient(180deg,#FD7D52,${C.gold} 60%,${C.goldDeep})`, border: 'none', borderRadius: 12, cursor: rating < 1 ? 'default' : 'pointer', transition: 'background .2s' }}>
                   {busy ? 'Sending…' : 'Share feedback'}
                 </button>
               </>

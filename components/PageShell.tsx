@@ -2,9 +2,9 @@ import React from 'react'
 
 /* Shared shell for the help / legal content pages. Server component. */
 const C = {
-  cream: '#FAF6F0', plum: '#3D2645', plumDark: '#2E1A35', plumDeep: '#231029',
-  gold: '#C9A84C', goldDeep: '#B0902F', goldLine: 'rgba(201,168,76,.32)',
-  ink: '#1A1A2E', inkSoft: '#4a4038', muted: '#8A8075', border: '#E2DCD2', white: '#fff',
+  cream: '#F8F2ED', plum: '#0A0A0A', plumDark: '#0A0A0A', plumDeep: '#0A0A0A',
+  gold: '#FD7D52', goldDeep: '#0A0A0A', goldLine: 'rgba(253,125,82,.32)',
+  ink: '#0A0A0A', inkSoft: '#4a4038', muted: '#0A0A0A', border: '#E3D6C8', white: '#fff',
 }
 
 const FOOTER_LINKS: { href: string; label: string }[] = [

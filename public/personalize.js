@@ -85,13 +85,13 @@
     st.textContent =
       '#t5-rib{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translate(-50%,20px);z-index:2147482900;max-width:min(94vw,440px);' +
       'display:flex;align-items:center;gap:12px;padding:12px 14px 12px 16px;border-radius:16px;' +
-      'background:linear-gradient(135deg,#3D2645,#2E1A35);color:#fff;font:400 13.5px/1.35 Inter,system-ui,sans-serif;' +
-      'box-shadow:0 22px 55px -18px rgba(35,16,41,.7);border:1px solid rgba(201,168,76,.38);' +
+      'background:linear-gradient(135deg,#0A0A0A,#0A0A0A);color:#fff;font:400 13.5px/1.35 Inter,system-ui,sans-serif;' +
+      'box-shadow:0 22px 55px -18px rgba(10,10,10,.7);border:1px solid rgba(253,125,82,.38);' +
       'opacity:0;transition:opacity .5s ease,transform .55s cubic-bezier(.22,1,.36,1)}' +
       '#t5-rib.show{opacity:1;transform:translate(-50%,0)}' +
-      '#t5-rib .t5-av{width:34px;height:34px;border-radius:50%;flex:0 0 auto;background:linear-gradient(180deg,#E4C879,#B0902F);color:#2E1A35;font:700 15px Inter;display:flex;align-items:center;justify-content:center}' +
-      '#t5-rib .t5-tx{flex:1;min-width:0}#t5-rib .t5-tx b{color:#E4C879;font-weight:700}#t5-rib .t5-tx i{font-style:normal;opacity:.82;display:block;font-size:12px;margin-top:1px}' +
-      '#t5-rib .t5-go{flex:0 0 auto;background:linear-gradient(180deg,#E4C879,#C9A84C 60%,#B0902F);color:#2E1A35;border:none;border-radius:999px;padding:8px 14px;font:700 12.5px Inter;cursor:pointer;white-space:nowrap}' +
+      '#t5-rib .t5-av{width:34px;height:34px;border-radius:50%;flex:0 0 auto;background:linear-gradient(180deg,#FD7D52,#0A0A0A);color:#0A0A0A;font:700 15px Inter;display:flex;align-items:center;justify-content:center}' +
+      '#t5-rib .t5-tx{flex:1;min-width:0}#t5-rib .t5-tx b{color:#FD7D52;font-weight:700}#t5-rib .t5-tx i{font-style:normal;opacity:.82;display:block;font-size:12px;margin-top:1px}' +
+      '#t5-rib .t5-go{flex:0 0 auto;background:linear-gradient(180deg,#FD7D52,#FD7D52 60%,#0A0A0A);color:#0A0A0A;border:none;border-radius:999px;padding:8px 14px;font:700 12.5px Inter;cursor:pointer;white-space:nowrap}' +
       '#t5-rib .t5-x{flex:0 0 auto;background:none;border:none;color:rgba(255,255,255,.6);font-size:18px;line-height:1;cursor:pointer;padding:2px 4px}' +
       // On phones, dock to the TOP so it never overlaps Carolina's launcher.
       '@media(max-width:480px){#t5-rib{left:12px;right:12px;bottom:auto;top:calc(12px + env(safe-area-inset-top));transform:translateY(-20px);max-width:none}#t5-rib.show{transform:translateY(0)}#t5-rib .t5-tx i{display:none}}' +

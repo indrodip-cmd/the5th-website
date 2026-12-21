@@ -12,7 +12,7 @@ const reduced = () => typeof window !== 'undefined' && window.matchMedia('(prefe
 /* ── confetti burst (Web Animations API, self-cleaning) ── */
 export function burst(x: number, y: number, n = 46) {
   if (typeof document === 'undefined' || reduced()) return
-  const colors = ['#C9FF48', '#E8FFA6', '#2FA866', '#FFC94A', '#ffffff']
+  const colors = ['#FD7D52', '#FD7D52', '#FD7D52', '#FD7D52', '#ffffff']
   for (let i = 0; i < n; i++) {
     const d = document.createElement('i')
     const s = 5 + Math.random() * 7

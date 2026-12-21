@@ -45,7 +45,7 @@ export default function Browser({ posts, fresh }: { posts: ResearchPost[]; fresh
               <h3 className="r-card-title" style={{ fontFamily: SERIF, fontSize: 21, lineHeight: 1.2, letterSpacing: '-.01em', color: C.plumDark, margin: '0 0 12px', fontWeight: 400, display: '-webkit-box', WebkitLineClamp: 4, WebkitBoxOrient: 'vertical', overflow: 'hidden' }}>{p.title}</h3>
               <p style={{ fontSize: 14.5, lineHeight: 1.6, color: C.inkSoft, margin: '0 0 16px', display: '-webkit-box', WebkitLineClamp: 3, WebkitBoxOrient: 'vertical', overflow: 'hidden' }}>{p.excerpt}</p>
               {fresh[p.slug] && (
-                <div style={{ fontSize: 12.5, lineHeight: 1.5, color: C.plumDark, background: 'rgba(201,168,76,.14)', border: `1px solid ${C.goldLine}`, borderRadius: 10, padding: '8px 11px', marginBottom: 14 }}>
+                <div style={{ fontSize: 12.5, lineHeight: 1.5, color: C.plumDark, background: 'rgba(253,125,82,.14)', border: `1px solid ${C.goldLine}`, borderRadius: 10, padding: '8px 11px', marginBottom: 14 }}>
                   <strong style={{ color: C.goldDeep }}>New in 2026:</strong> {fresh[p.slug]}
                 </div>
               )}

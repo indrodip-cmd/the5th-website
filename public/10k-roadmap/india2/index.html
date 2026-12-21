@@ -52,7 +52,7 @@ fbq('init','1588284333057366');fbq('track','PageView');
    ===================================================================== */
 :root{
   --plum:#EA580C; --plum-deep:#C2410C; --plum-ink:#7C2D12; --plum-soft:#FFF4EC; --plum-line:#FED7BD;
-  --gold:#F4B63F; --gold-deep:#E09A12; --ink:#1C1410; --muted:#6B5D55; --line:#ECE6EE; --bg:#fff;
+  --gold:#FD7D52; --gold-deep:#FD7D52; --ink:#1C1410; --muted:#6B5D55; --line:#ECE6EE; --bg:#fff;
   --ok:#14915A; --hot:#E2483D;
   --f-d:Fraunces,Georgia,serif; --f-b:Figtree,system-ui,-apple-system,sans-serif;
   --r:18px; --r-lg:26px; --sh:0 1px 2px rgb(124 45 18/.05),0 16px 40px -18px rgb(124 45 18/.28);
@@ -80,7 +80,7 @@ a{color:inherit}
 .dark .head p{color:rgb(255 255 255/.75)}
 .kicker{display:inline-block;font-weight:800;font-size:14px;color:var(--plum);margin-bottom:14px}
 .dark .kicker{color:var(--gold)}
-.ph{outline:2px dashed #F5A524;background:rgb(245 165 36/.16);border-radius:6px;padding:0 .3em}
+.ph{outline:2px dashed #FD7D52;background:rgb(245 165 36/.16);border-radius:6px;padding:0 .3em}
 svg.i{width:20px;height:20px;flex:none;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .grad-u{background:linear-gradient(transparent 62%,rgb(244 182 63/.55) 62%);padding:0 .06em}
 
@@ -272,7 +272,7 @@ svg.i{width:20px;height:20px;flex:none;stroke:currentColor;fill:none;stroke-widt
 .q .by b{display:block;font-size:15px}.q .by small{color:var(--muted)}
 .vids-h{text-align:center;margin-top:64px;font-size:clamp(24px,3vw,32px)}
 .vids{display:flex;gap:18px;margin-top:24px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px}
-.vid{flex:0 0 min(82%,360px);scroll-snap-align:start;aspect-ratio:16/9;border-radius:var(--r);overflow:hidden;background:#1d1420;box-shadow:var(--sh)}
+.vid{flex:0 0 min(82%,360px);scroll-snap-align:start;aspect-ratio:16/9;border-radius:var(--r);overflow:hidden;background:#0A0A0A;box-shadow:var(--sh)}
 .vid iframe{width:100%;height:100%;border:0;display:block}
 .vnav{display:flex;justify-content:center;gap:10px;margin-top:10px}
 .vnav button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:#fff;cursor:pointer;display:grid;place-items:center;color:var(--plum)}
@@ -503,7 +503,7 @@ footer .legal{margin-top:20px;font-size:12.5px;line-height:1.55;color:rgb(255 25
 .hero .sub,.proofrow p{color:var(--muted)}.proofrow b{color:var(--ink)}
 .proofrow{border-top-color:var(--line)}
 .hero .under{color:var(--muted)}.hero .under svg{color:var(--ok)}
-.hero .stars{color:#F59E0B}
+.hero .stars{color:#FD7D52}
 .pill{background:#FFF4EC;border-color:#FED7BD;color:#9A3412}
 .pill .dot{background:#EA580C}
 .both{background:#EA580C;color:#fff}
@@ -864,5 +864,5 @@ const sticky=$('#sticky'),heroBtn=$('.hero .btn.bigcta');
 const so=new IntersectionObserver(([x])=>sticky.classList.toggle('show',!x.isIntersecting&&x.boundingClientRect.top<0));so.observe(heroBtn);
 }
 </script>
-</body>
+<script src="/theme-fix.js" defer></script></body>
 </html>

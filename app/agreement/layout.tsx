@@ -17,7 +17,7 @@ export const metadata: Metadata = {
   description: 'Read, tick and sign your Programme Participation Agreement with The5th Global Consulting, then download your signed copy.',
   robots: { index: false, follow: false, nocache: true, googleBot: { index: false, follow: false, noimageindex: true, nosnippet: true } },
 }
-export const viewport: Viewport = { themeColor: '#231029' }
+export const viewport: Viewport = { themeColor: '#0A0A0A' }
 
 export default function AgreementLayout({ children }: { children: React.ReactNode }) {
   return <div className={`${serif.variable} ${sans.variable} sg-root`}>{children}</div>

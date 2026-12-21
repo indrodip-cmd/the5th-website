@@ -9,21 +9,21 @@
 import { useEffect, useState } from 'react'
 import Cal, { getCalApi } from '@calcom/embed-react'
 
-const PLUM = '#3D2645'
-const PLUM_DK = '#2E1A35'
-const PLUM_DEEP = '#241229'
-const GOLD = '#C9A84C'
-const GOLD_DK = '#8a6f22'
-const GOLD_LT = '#E4C879'
-const GOLD_SOFT = 'rgba(201,168,76,0.12)'
-const GOLD_LINE = 'rgba(201,168,76,0.35)'
-const GREEN = '#1C4A32'
-const GREEN_DK = '#143826'
-const PARCH = '#FAF6F0'
-const INK = '#1A1A2E'
-const INK_MID = '#403b3b'
-const INK_MUTE = '#8A8075'
-const BORDER = '#DDD8CF'
+const PLUM = '#0A0A0A'
+const PLUM_DK = '#0A0A0A'
+const PLUM_DEEP = '#0A0A0A'
+const GOLD = '#FD7D52'
+const GOLD_DK = '#0A0A0A'
+const GOLD_LT = '#FD7D52'
+const GOLD_SOFT = 'rgba(253,125,82,0.12)'
+const GOLD_LINE = 'rgba(253,125,82,0.35)'
+const GREEN = '#0A0A0A'
+const GREEN_DK = '#0A0A0A'
+const PARCH = '#F8F2ED'
+const INK = '#0A0A0A'
+const INK_MID = '#0A0A0A'
+const INK_MUTE = '#0A0A0A'
+const BORDER = '#E3D6C8'
 const WHITE = '#fff'
 const CREAM = '#F6EFE3'
 const SERIF = "'Instrument Serif', Georgia, Times, serif"
@@ -81,7 +81,7 @@ export default function ThankYou() {
       {/* Hero — confirmation + instant download */}
       <section style={{ background: `radial-gradient(120% 100% at 80% 0%, ${PLUM} 0%, ${PLUM_DK} 55%, ${PLUM_DEEP} 100%)`, color: CREAM, padding: 'clamp(48px,8vw,80px) 1.25rem clamp(40px,6vw,64px)', textAlign: 'center' }}>
         <div style={{ maxWidth: 640, margin: '0 auto' }}>
-          <div style={{ width: 76, height: 76, margin: '0 auto 22px', borderRadius: '50%', background: `radial-gradient(circle at 50% 35%, ${GOLD_LT}, ${GOLD} 55%, #B8983F)`, display: 'flex', alignItems: 'center', justifyContent: 'center', boxShadow: '0 20px 50px rgba(184,152,63,.45), inset 0 2px 5px rgba(255,255,255,.5)' }}>
+          <div style={{ width: 76, height: 76, margin: '0 auto 22px', borderRadius: '50%', background: `radial-gradient(circle at 50% 35%, ${GOLD_LT}, ${GOLD} 55%, #FD7D52)`, display: 'flex', alignItems: 'center', justifyContent: 'center', boxShadow: '0 20px 50px rgba(184,152,63,.45), inset 0 2px 5px rgba(255,255,255,.5)' }}>
             <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke={PLUM_DK} strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden><polyline points="20 6 9 17 4 12" /></svg>
           </div>
           <div style={{ fontSize: 11, fontWeight: 700, letterSpacing: '.22em', textTransform: 'uppercase', color: GOLD_LT }}>The Knowledge Asset</div>

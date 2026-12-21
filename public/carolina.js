@@ -436,7 +436,7 @@
       '.cw{--bg:#0D0D0D;--bg2:#151515;--card:#1B1B1B;--bd:rgba(255,255,255,.07);--hover:rgba(255,255,255,.05);--tx:#FFFFFF;--tx2:#A1A1AA;--mut:#71717A;--acc:#C9FF48;--acc2:#D4FF8A;--plum:#182014;--sp:cubic-bezier(.22,1,.36,1);font-family:"Inter",system-ui,-apple-system,sans-serif;}',
       '.cw *{box-sizing:border-box;}',
       // launcher
-      '.cw-launcher{position:fixed;right:24px;bottom:24px;z-index:2147482500;width:60px;height:60px;border-radius:50%;cursor:pointer;border:1px solid rgba(201,255,72,.28);background:radial-gradient(120% 120% at 30% 20%,#241528,#0D0D0D);box-shadow:0 12px 34px rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center;transition:transform .25s var(--sp),box-shadow .25s;}',
+      '.cw-launcher{position:fixed;right:24px;bottom:24px;z-index:2147482500;width:60px;height:60px;border-radius:50%;cursor:pointer;border:1px solid rgba(201,255,72,.28);background:radial-gradient(120% 120% at 30% 20%,#0A0A0A,#0D0D0D);box-shadow:0 12px 34px rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center;transition:transform .25s var(--sp),box-shadow .25s;}',
       '.cw-launcher:hover{transform:translateY(-2px) scale(1.05);box-shadow:0 18px 44px rgba(0,0,0,.6);}',
       '.cw-launcher:active{transform:scale(.96);}',
       '.cw-launcher svg{width:26px;height:26px;color:var(--acc);transition:opacity .2s,transform .3s var(--sp);position:absolute;}',
@@ -444,7 +444,7 @@
       '.cw-open .l-chat{opacity:0;transform:rotate(40deg) scale(.6);}',
       // Launcher name tag ("Carolina") — sits to the left of the FAB when closed.
       '.cw-nametag{position:fixed;right:94px;bottom:39px;z-index:2147482499;display:flex;align-items:center;gap:7px;background:#fff;color:#182014;font:700 13px/1 "Inter",system-ui,sans-serif;letter-spacing:.01em;padding:10px 15px;border-radius:999px;box-shadow:0 10px 26px rgba(0,0,0,.2);border:1px solid rgba(201,255,72,.4);pointer-events:none;white-space:nowrap;transition:opacity .25s var(--sp),transform .25s var(--sp);}',
-      '.cw-nametag .cw-nt-dot{width:8px;height:8px;border-radius:50%;background:#1C4A32;box-shadow:0 0 0 3px rgba(28,74,50,.16);flex-shrink:0;}',
+      '.cw-nametag .cw-nt-dot{width:8px;height:8px;border-radius:50%;background:#0A0A0A;box-shadow:0 0 0 3px rgba(28,74,50,.16);flex-shrink:0;}',
       '.cw-launcher.cw-open ~ .cw-nametag{opacity:0;transform:translateX(10px);pointer-events:none;}',
       '@media(max-width:600px){.cw-nametag{right:88px;bottom:34px;padding:8px 13px;font-size:12px;}}',
       '@media(max-width:420px){.cw-nametag{display:none;}}',
@@ -760,7 +760,7 @@
       '.cw-abody h5{font:600 15px/1.35 "Inter";color:#fff;margin:0 0 4px;}',
       // skeleton
       '.cw-skel{pointer-events:none;}',
-      '.cw-sk{position:relative;overflow:hidden;background:#1a1a1a;}',
+      '.cw-sk{position:relative;overflow:hidden;background:#0A0A0A;}',
       '.cw-sk::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.05),transparent);animation:cwShine 1.4s infinite;}',
       '@keyframes cwShine{from{transform:translateX(-100%);}to{transform:translateX(100%);}}',
       '.cw-sk-line{height:12px;border-radius:6px;margin:10px 0;}',
@@ -873,7 +873,7 @@
       // ── Part 2A5 Home content ──
       '.cw-ssub{font:400 13.5px/1.5 "Inter";color:var(--tx2);margin:-8px 2px 14px;}',
       // The5th AI product card (distinct)
-      '.cw-product{position:relative;overflow:hidden;background:linear-gradient(150deg,#1a1030,#141b2e 60%,#141414);border:1px solid rgba(201,255,72,.18);border-radius:22px;padding:22px;box-shadow:0 16px 42px rgba(0,0,0,.4);}',
+      '.cw-product{position:relative;overflow:hidden;background:linear-gradient(150deg,#0A0A0A,#141b2e 60%,#141414);border:1px solid rgba(201,255,72,.18);border-radius:22px;padding:22px;box-shadow:0 16px 42px rgba(0,0,0,.4);}',
       '.cw-product-glow{position:absolute;top:-40%;right:-20%;width:70%;height:120%;background:radial-gradient(ellipse,rgba(201,255,72,.16),transparent 70%);pointer-events:none;animation:cwGlow 6s ease-in-out infinite;}',
       '@keyframes cwGlow{0%,100%{opacity:.7;}50%{opacity:1;}}',
       '.cw-product-top{position:relative;z-index:1;margin-bottom:12px;}',
@@ -994,7 +994,7 @@
       '.cw-list li.cw-li-check{list-style:none;margin-left:-20px;display:flex;gap:8px;align-items:flex-start;}',
       '.cw-cbx{width:18px;height:18px;border-radius:5px;border:1.5px solid var(--bd);flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:12px;color:#1a1206;margin-top:1px;}',
       '.cw-cbx.on{background:var(--acc);border-color:var(--acc);}',
-      '.cw-ic{background:rgba(255,255,255,.08);border:1px solid var(--bd);border-radius:6px;padding:1px 6px;font:500 12.5px ui-monospace,Menlo,monospace;color:#f0d98a;}',
+      '.cw-ic{background:rgba(255,255,255,.08);border:1px solid var(--bd);border-radius:6px;padding:1px 6px;font:500 12.5px ui-monospace,Menlo,monospace;color:#FD7D52;}',
       '.cw-code{border:1px solid var(--bd);border-radius:14px;overflow:hidden;margin:10px 0;background:#0f0f0f;}',
       '.cw-code-top{display:flex;justify-content:space-between;align-items:center;padding:8px 12px;background:rgba(255,255,255,.03);border-bottom:1px solid var(--bd);}',
       '.cw-code-top span{font:600 11px ui-monospace,Menlo,monospace;color:var(--mut);text-transform:uppercase;letter-spacing:.05em;}',
@@ -1179,7 +1179,7 @@
       '.cw-seg-b.on{background:var(--acc);color:#1a1206;}',
       '.cw-langsel{background:var(--bg2);border:1px solid var(--bd);border-radius:9px;color:var(--tx);font:500 13px "Inter";padding:7px 10px;cursor:pointer;outline:none;}',
       // ── light theme ──
-      '.cw-win.cw-light{--bg:#FFFFFF;--bg2:#F4F4F3;--card:#FFFFFF;--bd:rgba(0,0,0,.09);--hover:rgba(0,0,0,.045);--tx:#1A1A2E;--tx2:#57534E;--mut:#8A8075;--acc:#5C8A1E;--acc2:#5C8A1E;box-shadow:0 40px 100px rgba(0,0,0,.22);border-color:rgba(0,0,0,.09);}',
+      '.cw-win.cw-light{--bg:#FFFFFF;--bg2:#F4F4F3;--card:#FFFFFF;--bd:rgba(0,0,0,.09);--hover:rgba(0,0,0,.045);--tx:#0A0A0A;--tx2:#57534E;--mut:#0A0A0A;--acc:#5C8A1E;--acc2:#5C8A1E;box-shadow:0 40px 100px rgba(0,0,0,.22);border-color:rgba(0,0,0,.09);}',
       '.cw-win.cw-light h1,.cw-win.cw-light h3,.cw-win.cw-light h4,.cw-win.cw-light h5{color:var(--tx);}',
       '.cw-win.cw-light .cw-cover-title,.cw-win.cw-light .cw-cover-cap h4,.cw-win.cw-light .cw-cover-sub{color:#fff;}',
       '.cw-win.cw-light .cw-logo,.cw-win.cw-light .cw-h3,.cw-win.cw-light .cw-greet,.cw-win.cw-light .cw-hg2,.cw-win.cw-light .cw-chead-tx h4,.cw-win.cw-light .cw-welcome h3,.cw-win.cw-light .cw-acct-id h4,.cw-win.cw-light .cw-sc-tx b{color:var(--tx);}',
@@ -1223,7 +1223,7 @@
   // Premium generative cover — luxury gradient + glow orb + glass ring + glyph.
   // Used whenever there's no uploaded image, so every product looks intentional.
   function genCover(m, big) {
-    var ac = m.accent || '#C9FF48', grad = m.cover || 'linear-gradient(158deg,#2A1830,#160D1A 55%,#0D0D0D)';
+    var ac = m.accent || '#C9FF48', grad = m.cover || 'linear-gradient(158deg,#0A0A0A,#0A0A0A 55%,#0D0D0D)';
     return '<div class="cw-cover cw-cart' + (big ? ' cw-cover-lg' : '') + '" style="--ca:' + ac + ';--cag:' + hexA(ac, .32) + ';background:' + grad + '">'
       + '<span class="cw-cart-orb"></span><span class="cw-cart-ring"></span>'
       + '<span class="cw-cart-glyph">' + (m.emoji || '✦') + '</span><div class="cw-cover-grad"></div></div>';
@@ -1314,7 +1314,7 @@
   var PROGRAMS = {
     'fast-forward': {
       id: 'fastforward', type: 'hero', emoji: '🚀', badge: '🔥', category: 'Featured Program',
-      cover: 'linear-gradient(158deg,#2A1830 0%,#3D2645 48%,#160D1A 100%)', coverImage: null, accent: '#C9FF48',
+      cover: 'linear-gradient(158deg,#0A0A0A 0%,#0A0A0A 48%,#0A0A0A 100%)', coverImage: null, accent: '#C9FF48',
       title: 'Fast Forward', sub: 'Backed by a 100% Money-Back Guarantee',
       desc: "Build a scalable coaching or service business using proven systems, AI-powered workflows, modern marketing strategies, and direct implementation support. If you meet the guarantee requirements and don't achieve the agreed outcome, we'll refund your investment according to our policy.",
       features: ['Weekly Coaching', 'AI Tools', 'Sales Systems', 'Marketing Strategy', 'Funnel Templates', 'Lifetime Community'],
@@ -1325,7 +1325,7 @@
     },
     'the5th-ai': {
       id: 'the5th-ai', type: 'promotion', emoji: '🤖', badge: '✨', category: 'AI Assistant',
-      cover: 'linear-gradient(158deg,#1A1330 0%,#2A1840 48%,#0D0D14 100%)', coverImage: null, accent: '#B98CD9',
+      cover: 'linear-gradient(158deg,#1A1330 0%,#1A1A1A 48%,#0D0D14 100%)', coverImage: null, accent: '#B98CD9',
       title: 'The5th AI', sub: 'Your complete marketing team, powered by AI',
       desc: 'Generate landing pages, sales funnels, email campaigns, webinar scripts, offers, ad copy, content calendars, business strategies, client proposals and much more — all within one intelligent workspace.',
       features: ['Marketing', 'Funnels', 'Content', 'Emails', 'Sales', 'Automation', 'AI Agents', 'Business Plans'],
@@ -1335,7 +1335,7 @@
     },
     'the-collective': {
       id: 'the-collective', type: 'promotion', emoji: '✨', badge: 'COMMUNITY', category: 'Program',
-      cover: 'linear-gradient(158deg,#14231D 0%,#2A1830 52%,#0D0D0D 100%)', coverImage: null, accent: '#C9FF48',
+      cover: 'linear-gradient(158deg,#14231D 0%,#0A0A0A 52%,#0D0D0D 100%)', coverImage: null, accent: '#C9FF48',
       title: 'The Collective', sub: 'Scale toward and past $10K/month',
       desc: 'The ongoing community and coaching that takes you toward — and beyond — consistent $10K months, surrounded by professionals building on their own terms.',
       features: ['Group Coaching', 'Community 40+', 'Accountability', 'Live Sessions'],
@@ -1519,7 +1519,7 @@
   function heroCover(m, big) {
     var sub = m.sub || m.subtitle || '';
     var eyebrow = (m.badge ? m.badge + ' ' : '') + (m.category || '');
-    var ac = m.accent || '#C9FF48', grad = m.cover || 'linear-gradient(158deg,#2A1830,#160D1A 55%,#0D0D0D)';
+    var ac = m.accent || '#C9FF48', grad = m.cover || 'linear-gradient(158deg,#0A0A0A,#0A0A0A 55%,#0D0D0D)';
     var art = m.coverImage
       ? '<img class="cw-cov-img" src="' + esc(m.coverImage) + '" alt="" loading="lazy" onerror="this.style.display=\'none\'" />'
       : '<span class="cw-cart-orb"></span><span class="cw-cart-ring"></span><span class="cw-cart-glyph">' + (m.emoji || '✦') + '</span>';
@@ -1655,7 +1655,7 @@
     var ac = p.accent || '#C9FF48';
     var art = p.coverImage
       ? '<div class="cw-cm-art"><img class="cw-cov-img" src="' + esc(p.coverImage) + '" alt="" loading="lazy" onerror="this.style.display=\'none\'" /><div class="cw-cover-grad"></div></div>'
-      : '<div class="cw-cm-art cw-cart" style="--ca:' + ac + ';--cag:' + hexA(ac, .32) + ';background:' + (p.cover || 'linear-gradient(158deg,#14231D,#2A1830 52%,#0D0D0D)') + '"><span class="cw-cart-orb"></span><span class="cw-cart-ring"></span><span class="cw-cart-glyph">' + (p.emoji || '◆') + '</span><div class="cw-cover-grad"></div></div>';
+      : '<div class="cw-cm-art cw-cart" style="--ca:' + ac + ';--cag:' + hexA(ac, .32) + ';background:' + (p.cover || 'linear-gradient(158deg,#14231D,#0A0A0A 52%,#0D0D0D)') + '"><span class="cw-cart-orb"></span><span class="cw-cart-ring"></span><span class="cw-cart-glyph">' + (p.emoji || '◆') + '</span><div class="cw-cover-grad"></div></div>';
     return '<div class="cw-community" data-ak="article" data-av="collective" tabindex="0" role="button">'
       + art
       + '<div class="cw-cm-head"><div class="cw-card-ic">' + ICON.users + '</div>'

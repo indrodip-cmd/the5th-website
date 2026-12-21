@@ -1401,6 +1401,60 @@ html body .globalNav .gn__logo-img{height:60px}
 .hDisc{background:#F8F2ED}.hDisc p{color:#0A0A0A!important}
 .kFinal em,.kFinal .kH em,.kH em,.kH2 em{background:none!important;-webkit-text-fill-color:#0A0A0A!important;color:#0A0A0A!important}
 .hDisc a,.kFinal a{color:#0A0A0A!important;text-decoration:underline}
+
+/* v3: gif hero, work pictures, mobile */
+.bbHero__img{display:none!important}
+.bbHero::after{display:none}
+.bbHero{background:#5E6872}
+.bbHero__g{grid-column:1;display:flex;align-items:center;justify-content:center}
+.bbHero__g img{width:min(100%,560px);height:auto;display:block}
+.bbHero__in{align-items:center}
+.bbWork__p{margin:0 0 26px 28px;border:2px solid #0A0A0A;border-radius:22px;overflow:hidden;box-shadow:0 6px 0 #0A0A0A;aspect-ratio:4/5;background:#F1E7DC}
+.bbWork__p img{width:100%;height:100%;object-fit:cover;display:block;filter:grayscale(1) contrast(1.05);mix-blend-mode:multiply}
+.bbWork__c:nth-child(1) .bbWork__p{background:#CFC6F0}.bbWork__c:nth-child(2) .bbWork__p{background:#EAF6B5}.bbWork__c:nth-child(3) .bbWork__p{background:#FD7D52}
+.bbWork__n{z-index:3}
+.bbWork__c:nth-child(3) .bbWork__p{background:#F8F2ED;display:flex;align-items:center}.bbWork__c:nth-child(3) .bbWork__p img{filter:none;mix-blend-mode:normal;height:auto;object-fit:contain}
+.bbWork__c:nth-child(2) .bbWork__p img{object-position:50% 35%}
+.bbBadge{display:none!important}
+.bbMq__t span{flex:0 0 auto;white-space:nowrap}
+@media(min-width:861px){.bbHero{padding-bottom:230px}.bbHero__g img{width:min(100%,600px)}}
+@media(max-width:860px){
+ .bbHero{padding-bottom:70px}.bbNews{margin-top:-30px!important}
+ .bbAnn{padding:10px 14px;gap:10px}.bbAnn span{display:none}
+ .bbIg,.bbRes,.kWords,.kVideos,.kLight--g,.bbStripN,.hDisc{display:none!important}
+ .bbWork{padding:56px 0 64px}.bbWork h2{margin-bottom:44px;font-size:2.6rem}
+ .bbWork__g{gap:48px}.bbWork__p{aspect-ratio:4/3;margin-bottom:20px}
+ .bbWork__n{font-size:6rem;top:-30px;left:10px}.bbWork__c{padding-top:34px!important}
+ .bbDef,.bbTest,.bbPod,.bbWs,.bbBan{padding-top:56px!important;padding-bottom:56px!important}
+ .bbBan{min-height:0}
+ .bbMq{padding:14px 0}.bbMq__t span{font-size:2rem}
+ .kLight,.kDark,.kSlate{padding-top:56px!important;padding-bottom:56px!important}
+ .footer{padding:3rem 1.5rem 2rem}
+ .footer-inner{grid-template-columns:1fr 1fr!important;gap:1.8rem 1.2rem}
+ .footer-brand{grid-column:1/-1}
+}
+
+.bbMq{display:flex}.bbMq__t{flex:0 0 auto;display:flex;width:max-content;-webkit-animation:bbScroll 28s linear infinite;animation:bbScroll 28s linear infinite}
+.bbMq--b .bbMq__t{-webkit-animation-duration:36s;animation-duration:36s}
+@-webkit-keyframes bbScroll{to{-webkit-transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.bbMq__t{animation-duration:60s!important}}
+@media(max-width:860px){
+ .bbHero__in{grid-template-columns:1fr;padding-top:36px;gap:8px}
+ .bbHero__g{grid-column:1;order:2}.bbHero__t{order:1}
+ .bbHero__g img{width:78%;max-width:340px}
+ .bbHero{padding-bottom:60px;min-height:0}
+ .bbHero h1{font-size:2.7rem;margin-bottom:22px}
+ .bbHero p{font-size:1.15rem;margin:0 0 22px;max-width:none}
+ .bbHero .bbBtn{display:block;max-width:none;margin:0;width:100%}
+ .bbBadge{display:none}
+ .bbWork__g{gap:64px}.bbWork__p,.bbWork__c .bbLabel,.bbWork__c h3,.bbWork__c p,.bbWork__c .bbBtn{margin-left:0}
+ .bbWork__n{left:-2px;top:-34px;font-size:7rem}
+ .bbWork__p{aspect-ratio:1/1}
+ .bbWork__c{padding-top:34px}
+ .bbWork__c p{max-width:none;font-size:1.1rem}
+ .bbWork__c h3{font-size:2.6rem}
+ .bbWork__c .bbBtn{display:block;text-align:center;width:100%}
+}
 </style>
 </head>
 <body>
@@ -1449,8 +1503,9 @@ html body .globalNav .gn__logo-img{height:60px}
 
 <!-- HERO -->
 <section class="bb bbHero" id="top">
-  <a class="bbBadge" href="/quiz" aria-label="Free 2-minute diagnostic"><svg viewBox="0 0 150 150"><defs><path id="bbc" d="M75,75 m-58,0 a58,58 0 1,1 116,0 a58,58 0 1,1 -116,0"/></defs><circle cx="75" cy="75" r="73" fill="#EAF6B5" stroke="#0A0A0A" stroke-width="2"/><text font-family="Instrument Sans" font-weight="800" font-size="11.5" letter-spacing="3" fill="#0A0A0A"><textPath href="#bbc">FIND CLIENTS FAST * FREE QUIZ * 2 MINUTES *</textPath></text></svg><b>2<br>min</b></a><div class="bbHero__img" role="img" aria-label="Indrodip Ghosh"></div>
+  <a class="bbBadge" href="/quiz" aria-label="Free 2-minute diagnostic"><svg viewBox="0 0 150 150"><defs><path id="bbc" d="M75,75 m-58,0 a58,58 0 1,1 116,0 a58,58 0 1,1 -116,0"/></defs><circle cx="75" cy="75" r="73" fill="#EAF6B5" stroke="#0A0A0A" stroke-width="2"/><text font-family="Instrument Sans" font-weight="800" font-size="11.5" letter-spacing="3" fill="#0A0A0A"><textPath href="#bbc">FIND CLIENTS FAST * FREE QUIZ * 2 MINUTES *</textPath></text></svg><b>2<br>min</b></a>
   <div class="bbW bbHero__in">
+    <div class="bbHero__g"><img src="/images/home/hero-loop.webp" alt="" width="560" height="560" decoding="async"></div>
     <div class="bbHero__t">
       <h1>we help experts turn <em>what they know</em> into a premium business and get paid like it.</h1>
       <p>Whether you have been coaching for years or are just starting to charge for your experience, we make the path clearer, more predictable and a lot more fun.</p>
@@ -1508,9 +1563,9 @@ html body .globalNav .gn__logo-img{height:60px}
   <div class="bbW">
     <h2>how to <em>work with</em> The5th</h2>
     <div class="bbWork__g">
-      <div class="bbWork__c"><span class="bbWork__n">01</span><span class="bbLabel">Work with me privately</span><h3>1:1 fast forward</h3><p>Six months of private advisory on your offer, the money beliefs that cap your income and your client engine. By application, under a signed agreement.</p><a class="bbBtn" href="/fast-forward" data-cta="eng-1to1">Learn more</a></div>
-      <div class="bbWork__c"><span class="bbWork__n">02</span><span class="bbLabel">Learn it live, with a room</span><h3>the collective</h3><p>A year of weekly live sessions with Indrodip, the complete curriculum and a private room of experts doing the work beside you.</p><a class="bbBtn" href="/collective" data-cta="eng-group">Learn more</a></div>
-      <div class="bbWork__c"><span class="bbWork__n">03</span><span class="bbLabel">Start today, on your own</span><h3>the5th AI</h3><p>A business coach trained on our frameworks and real coaching calls. It diagnoses first, builds your 90-day plan and follows up, day or night.</p><a class="bbBtn" href="/ai" data-cta="eng-ai">Get access</a></div>
+      <div class="bbWork__c"><span class="bbWork__n">01</span><div class="bbWork__p"><img src="/images/coaching-session.png" alt="Private 1:1 coaching session" loading="lazy"></div><span class="bbLabel">Work with me privately</span><h3>1:1 fast forward</h3><p>Six months of private advisory on your offer, the money beliefs that cap your income and your client engine. By application, under a signed agreement.</p><a class="bbBtn" href="/fast-forward" data-cta="eng-1to1">Learn more</a></div>
+      <div class="bbWork__c"><span class="bbWork__n">02</span><div class="bbWork__p"><img src="/images/founder-mastermind-event.webp" alt="Live group coaching session" loading="lazy"></div><span class="bbLabel">Learn it live, with a room</span><h3>the collective</h3><p>A year of weekly live sessions with Indrodip, the complete curriculum and a private room of experts doing the work beside you.</p><a class="bbBtn" href="/collective" data-cta="eng-group">Learn more</a></div>
+      <div class="bbWork__c"><span class="bbWork__n">03</span><div class="bbWork__p"><img src="/images/the5th-ai-answer.webp" alt="The5th AI business coach" loading="lazy"></div><span class="bbLabel">Start today, on your own</span><h3>the5th AI</h3><p>A business coach trained on our frameworks and real coaching calls. It diagnoses first, builds your 90-day plan and follows up, day or night.</p><a class="bbBtn" href="/ai" data-cta="eng-ai">Get access</a></div>
     </div>
   </div>
 </section>

@@ -22,196 +22,172 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#F8F2ED;--bg2:#F1E7DC;--ink:#0A0A0A;--org:#FD7D52;--org-h:#F26A3C;--lime:#EAF6B5;--lav:#E9E4FA;--line:#E4D8CC;
+:root{--bg:#F8F2ED;--bg2:#F1E7DC;--ink:#0A0A0A;--org:#FD7D52;--org-h:#F26A3C;--lime:#EAF6B5;--lav:#E9E4FA;
 --serif:"Instrument Serif",Georgia,serif;--sans:"Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
 *,*::before,*::after{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;background:var(--bg)}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 18px/1.65 var(--sans);overflow-x:hidden}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.65 var(--sans);overflow-x:hidden}
 img,svg{max-width:100%;display:block}
-a{color:var(--ink)}
-h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.04;margin:0;letter-spacing:-.01em}
-h1 em,h2 em{font-style:italic}
-p{margin:0 0 1em}
+a{color:inherit}
+h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.06;margin:0;letter-spacing:-.01em}
+p{margin:0 0 1em}main,.four,.how,.ai{text-align:left}.four *,.how *,.ai *{text-align:left}.four .cta,.four .cta *,.ai .cta{text-align:center}.hero,.apply,.cta{text-align:center}.steady p{text-align:left}
 :focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:4px}
-.wrap{width:100%;max-width:1040px;margin:0 auto;padding:0 20px}
-.narrow{max-width:760px}
-.skip{position:absolute;left:-999px;top:8px;background:var(--org);color:var(--ink);padding:10px 14px;border-radius:8px;z-index:100;font-weight:700}
+.wrap{width:100%;max-width:1080px;margin:0 auto;padding:0 22px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--org);padding:10px 14px;border-radius:8px;z-index:100;font-weight:700}
 .skip:focus{left:8px}
-header.top{padding:14px 0;text-align:center}
-header.top img{margin:0 auto;width:110px;height:auto}
-.kick{font:700 13px/1.3 var(--sans);letter-spacing:.2em;text-transform:uppercase;margin:0 0 18px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:60px;padding:16px 36px;border-radius:999px;border:2px solid var(--ink);background:var(--org);color:var(--ink);font:700 17px/1.2 var(--sans);letter-spacing:.06em;text-transform:uppercase;text-decoration:none;box-shadow:0 3px 0 var(--ink);transition:transform .15s,background .15s}
+.hl{font-style:italic;background:linear-gradient(transparent 58%,var(--lime) 58%,var(--lime) 92%,transparent 92%);padding:0 .08em}
+/* top bar */
+.bar{display:flex;align-items:center;justify-content:space-between;padding:14px 22px;max-width:1240px;margin:0 auto}
+.bar img{width:96px;height:auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:14px 34px;border-radius:999px;border:2px solid var(--ink);background:var(--org);color:var(--ink);font:700 15px/1.2 var(--sans);letter-spacing:.07em;text-transform:uppercase;text-decoration:none;box-shadow:0 3px 0 var(--ink);transition:transform .15s,background .15s}
 .btn:hover{background:var(--org-h);transform:translateY(-1px)}
-.btn.xl{min-height:72px;font-size:clamp(16px,2.6vw,20px);padding:18px 44px}
-.cta{text-align:center;margin-top:30px}
-.cta small{display:block;margin-top:14px;font-size:15px}
+.btn.sm{min-height:42px;padding:9px 20px;font-size:12px}
+.btn.xl{min-height:66px;padding:16px 46px;font-size:clamp(15px,2.4vw,18px)}
+.cta{text-align:center;margin-top:26px}
+.cta small{display:block;margin-top:12px;font-size:14px}
 /* hero */
-.hero{text-align:center;padding:26px 0 56px}
-.hero h1{font-size:clamp(38px,6.6vw,78px);max-width:16ch;margin:0 auto 20px}
-.hero .sub{font-size:clamp(18px,2.3vw,22px);max-width:54ch;margin:0 auto 34px}
-.player{max-width:840px;margin:0 auto;border:2px solid var(--ink);border-radius:20px;box-shadow:0 6px 0 var(--ink);overflow:hidden;background:var(--ink)}
-.stage{aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;color:#F8F2ED;position:relative;background:radial-gradient(circle at 28% 22%,#2a2a2a,#0A0A0A)}
-.stage .tag{position:absolute;top:12px;left:12px;background:var(--org);color:var(--ink);font:700 11px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;padding:8px 12px;border-radius:999px}
-.stage .pl{width:78px;height:78px;border-radius:50%;background:var(--org);color:var(--ink);font-size:28px;display:flex;align-items:center;justify-content:center;margin:0 auto 12px;border:2px solid #F8F2ED}
-.stage p{margin:0;font-size:15px;color:#E9E2DA}
-.press{margin:44px auto 0;max-width:1000px;background:var(--ink);border-radius:18px;padding:22px 0 26px}
-.plbl{font:700 12px/1.3 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:#CFC8C0;margin:0 0 16px}
+.hero{text-align:center;padding:22px 0 60px}
+.kick{font:700 12px/1.3 var(--sans);letter-spacing:.22em;text-transform:uppercase;margin:0 0 16px}
+.hero h1{font-size:clamp(36px,6vw,68px);max-width:17ch;margin:0 auto 18px}
+.hero .sub{font-size:clamp(16px,2vw,19px);max-width:56ch;margin:0 auto 30px}
+.player{max-width:720px;margin:0 auto;border:2px solid var(--ink);border-radius:16px;box-shadow:0 6px 0 var(--ink);overflow:hidden;background:#fff}
+.stage{aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;text-align:center;padding:22px;position:relative;background:#fff}
+.stage .tag{position:absolute;top:10px;left:10px;background:var(--org);font:700 10px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;padding:7px 11px;border-radius:999px}
+.stage .big{font:400 clamp(34px,6.4vw,66px)/1 var(--serif)}
+.stage .big span{background:var(--lime);padding:0 .1em}
+.stage p{margin:10px 0 0;font-size:15px}
+.stage .pl{position:absolute;left:12px;bottom:12px;width:34px;height:34px;border-radius:50%;background:var(--org);display:flex;align-items:center;justify-content:center;font-size:13px}
+.press{margin:40px auto 0;max-width:900px;background:var(--ink);border-radius:16px;padding:20px 0 22px;color:#fff}
+.plbl{font:700 11px/1.3 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:#CFC8C0;margin:0 0 14px}
 .pmask{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
 .ptrack{display:flex;width:max-content;animation:pslide 40s linear infinite}
 .pset{display:flex;align-items:center;gap:56px;padding-right:56px}
 .pset img{width:auto;max-width:none;opacity:.85;flex:none}
 @keyframes pslide{to{transform:translateX(-50%)}}
 @media (prefers-reduced-motion:reduce){.ptrack{animation:none;width:auto;flex-wrap:wrap;justify-content:center}.pset[aria-hidden=true]{display:none}.pset{flex-wrap:wrap;justify-content:center;padding:0}}
-/* sections */
-section{padding:72px 0}
-.alt{background:var(--bg2)}
-.h2{font-size:clamp(34px,5.4vw,60px);text-align:center;margin:0 auto 22px;max-width:18ch}
-.lead{text-align:center;max-width:58ch;margin:0 auto 14px}
-.prose p{text-align:left;font-size:clamp(18px,2.2vw,21px)}
-.steps{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin:34px 0 0;padding:0;list-style:none}
-.steps li,.get li,.box{text-align:left}.steps li{background:#fff;border:2px solid var(--ink);border-radius:22px;box-shadow:0 5px 0 var(--ink);padding:26px 24px}
-.steps li:nth-child(1){background:var(--lime)}.steps li:nth-child(2){background:var(--lav)}.steps li:nth-child(3){background:#FFE1D6}.steps li:nth-child(4){background:#fff}
-.steps i{font:400 italic 46px/1 var(--serif);display:block;margin-bottom:8px}
-.steps h3{font-size:32px;margin-bottom:8px}
-.steps p{margin:0;font-size:17px}
-.get{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin:32px 0 0;padding:0;list-style:none}
-.get li{background:#fff;border:2px solid var(--ink);border-radius:18px;padding:20px 22px;font-size:17px}
-.get b{display:block;font:400 26px/1.1 var(--serif);margin-bottom:6px}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:30px}
-.box{border:2px solid var(--ink);border-radius:22px;padding:26px 24px;background:#fff}
-.box h3{font-size:30px;margin-bottom:12px}
-.box ul{margin:0;padding-left:20px;display:grid;gap:8px;font-size:17px}
-.faq{max-width:780px;margin:30px auto 0;display:grid;gap:12px}
-.faq details{background:#fff;border:2px solid var(--ink);border-radius:16px;padding:0 20px}
-.faq summary{text-align:left;cursor:pointer;font:700 17px/1.4 var(--sans);padding:18px 0;min-height:44px}
-.faq p{text-align:left;margin:0 0 18px;font-size:17px}
-.final{background:var(--ink);color:#F8F2ED;text-align:center}
-.final .h2{color:#fff}
-.final .lead{color:#E9E2DA}
-.final .btn{border-color:#F8F2ED;box-shadow:0 3px 0 #F8F2ED}
-.final .cta small{color:#E9E2DA}
-footer{padding:34px 0 46px;text-align:center;font-size:14px}
-.fdisc{max-width:80ch;margin:0 auto 20px}
+/* steady */
+.steady{background:var(--lav);padding:64px 0}
+.steady .in{max-width:680px;margin:0 auto}
+.steady h2{font-size:clamp(34px,5vw,54px);text-align:center;margin-bottom:22px}
+.steady p{font-size:17px}
+.quote{border-left:4px solid var(--org);background:#fff;border-radius:0 14px 14px 0;padding:16px 20px;margin:22px 0 0;font-size:17px}
+/* four things */
+.four{background:var(--ink);color:#F8F2ED;padding:68px 0}
+.four .grid{display:grid;grid-template-columns:1fr 1.4fr;gap:44px;align-items:start}
+.four h2{font-size:clamp(34px,4.6vw,52px);color:#fff}
+.four .lead{margin-top:16px;color:#E3DCD3;font-size:16px}
+.items{display:grid;grid-template-columns:1fr 1fr;gap:26px 30px;margin:0;padding:0;list-style:none}
+.items li{position:relative;padding-left:22px}
+.items li::before{content:"";position:absolute;left:0;top:.62em;width:9px;height:9px;border-radius:50%;background:var(--lime)}
+.items h3{font:italic 400 26px/1.1 var(--serif);color:#fff;margin-bottom:6px}
+.items p{margin:0;font-size:15.5px;color:#E3DCD3}
+.four .cta{text-align:left;margin-top:34px}
+.four .btn{border-color:#F8F2ED;box-shadow:0 3px 0 #F8F2ED}
+/* ai */
+.ai{background:var(--lav);padding:68px 0}
+.ai .grid{display:grid;grid-template-columns:1fr 1.1fr;gap:44px;align-items:center}
+.ai .kick{margin-bottom:12px}
+.ai h2{font-size:clamp(34px,4.6vw,52px);margin-bottom:16px}
+.ai p{font-size:17px}
+.ai .shot{border:2px solid var(--ink);border-radius:18px;box-shadow:0 6px 0 var(--ink);overflow:hidden;background:#fff}
+.ai .shot img{width:100%;height:auto}
+.ai .cta{text-align:left}
+/* how */
+.how{padding:68px 0}
+.how .grid{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:start}
+.how h2{font-size:clamp(34px,4.6vw,52px);margin-bottom:16px}
+.how p{font-size:17px}
+.chips{display:grid;gap:12px;margin:0;padding:0;list-style:none}
+.chips li{background:#fff;border:2px solid var(--ink);border-radius:16px;padding:14px 18px;font-size:16px}
+.chips b{font:400 22px/1.1 var(--serif);display:block;margin-bottom:2px}
+/* apply */
+.apply{background:var(--lime);padding:60px 0;text-align:center}
+.apply h2{font-size:clamp(32px,4.6vw,50px);margin-bottom:22px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:760px;margin:0 auto;text-align:left}
+.two div{background:#fff;border:2px solid var(--ink);border-radius:18px;padding:18px 20px}
+.two b{font:italic 400 26px/1.1 var(--serif);display:block;margin-bottom:4px}
+.two p{margin:0;font-size:16px}
+footer{padding:30px 0 44px;text-align:center;font-size:13px}
+.fdisc{max-width:84ch;margin:0 auto 16px}
 .flinks a{margin:0 10px}
-@media (max-width:820px){.steps,.get,.two{grid-template-columns:1fr}section{padding:52px 0}}
+@media (max-width:820px){.ai .grid{grid-template-columns:1fr}.ai{padding:48px 0}.ai .cta{text-align:center}.four .grid,.how .grid,.two,.items{grid-template-columns:1fr}.four,.how,.steady,.apply{padding:48px 0}.four .cta{text-align:center}.bar img{width:84px}}
 </style>
 </head>
 <body>
 <a class="skip" href="#cta">Skip to the apply button</a>
-<header class="top"><a href="/" aria-label="The5th Global Consulting home"><img src="/free-gift/the5th-global-consulting-logo-primary.svg" alt="The5th Global Consulting" width="110" height="54"></a></header>
+<header class="bar"><a href="/" aria-label="The5th Global Consulting home"><img src="/free-gift/the5th-global-consulting-logo-primary.svg" alt="The5th Global Consulting" width="96" height="47"></a><a class="btn sm" href="https://cal.com/indrodip-ghosh-ut1vxh/1-1-consultation" data-cta="quantum-apply-top">See if you qualify</a></header>
 <main>
-
-<div class="hero">
-  <div class="wrap">
-    <p class="kick">Women coaches, consultants and experts: watch this</p>
-    <h1>How to build a coaching business that pays you <em>steady</em> $5,000 months.</h1>
-    <p class="sub">You do not need a big following, an agency or a seven-day work week. Watch the free training to see how to book the right clients on a predictable rhythm, with your own AI team doing the busywork.</p>
-    <!-- VIDEO PLACEHOLDER: replace this block with the real training video. No autoplay with sound. -->
-    <div class="player"><div class="stage" role="img" aria-label="Placeholder for the free training video. No video yet.">
-      <span class="tag">Placeholder, no video yet</span>
-      <div><div class="pl" aria-hidden="true">&#9654;</div><p>The free training video will appear here.</p></div>
-    </div></div>
-    <div class="cta" id="cta"><a class="btn xl" href="https://cal.com/indrodip-ghosh-ut1vxh/1-1-consultation" data-cta="quantum-apply-hero">See if you qualify <span aria-hidden="true">&rarr;</span></a><small>If it looks like a fit, you will book a call with Indrodip.</small></div>
-    <div class="press" aria-label="Our clients have been featured in">
+<div class="hero"><div class="wrap">
+  <p class="kick">Want a business that pays steadily? Watch this.</p>
+  <h1>How to build a coaching business that pays you <span class="hl">steady $5K months</span>, without a big following.</h1>
+  <p class="sub">You do not need to post daily, launch constantly or work every evening. Watch to see how to book the right clients on a predictable rhythm, with your own AI team doing the busywork.</p>
+  <!-- VIDEO PLACEHOLDER: replace the .stage block with the real training video. No autoplay with sound. -->
+  <div class="player"><div class="stage" role="img" aria-label="Placeholder for the free training video. No video yet.">
+    <span class="tag">Placeholder, no video yet</span>
+    <div><div class="big">Steady <span>$5K</span> months</div><p>for women coaches, consultants and experts</p></div>
+    <span class="pl" aria-hidden="true">&#9654;</span>
+  </div></div>
+  <div class="cta" id="cta"><a class="btn xl" href="https://cal.com/indrodip-ghosh-ut1vxh/1-1-consultation" data-cta="quantum-apply-hero">See if you qualify <span aria-hidden="true">&rarr;</span></a><small>If it looks like a fit, you will book a call with Indrodip.</small></div>
+  <div class="press" aria-label="Our clients have been featured in">
       <p class="plbl">Our clients have been featured in</p>
       <div class="pmask"><div class="ptrack"><div class="pset"><img src="/images/press/forbes.webp" alt="Forbes" style="height:30px" loading="lazy" decoding="async"><img src="/images/press/new-york-times.webp" alt="The New York Times" style="height:24px" loading="lazy" decoding="async"><img src="/images/press/huffpost.webp" alt="HuffPost" style="height:22px" loading="lazy" decoding="async"><img src="/images/press/psychology-today.webp" alt="Psychology Today" style="height:34px" loading="lazy" decoding="async"><img src="/images/press/wall-street-journal.webp" alt="The Wall Street Journal" style="height:20px" loading="lazy" decoding="async"><img src="/images/press/guardian.webp" alt="The Guardian" style="height:38px" loading="lazy" decoding="async"><img src="/images/press/yahoo-finance.webp" alt="Yahoo Finance" style="height:26px" loading="lazy" decoding="async"><img src="/images/press/sydney-morning-herald.webp" alt="The Sydney Morning Herald" style="height:28px" loading="lazy" decoding="async"></div><div class="pset" aria-hidden="true"><img src="/images/press/forbes.webp" alt="" style="height:30px" loading="lazy" decoding="async"><img src="/images/press/new-york-times.webp" alt="" style="height:24px" loading="lazy" decoding="async"><img src="/images/press/huffpost.webp" alt="" style="height:22px" loading="lazy" decoding="async"><img src="/images/press/psychology-today.webp" alt="" style="height:34px" loading="lazy" decoding="async"><img src="/images/press/wall-street-journal.webp" alt="" style="height:20px" loading="lazy" decoding="async"><img src="/images/press/guardian.webp" alt="" style="height:38px" loading="lazy" decoding="async"><img src="/images/press/yahoo-finance.webp" alt="" style="height:26px" loading="lazy" decoding="async"><img src="/images/press/sydney-morning-herald.webp" alt="" style="height:28px" loading="lazy" decoding="async"></div></div></div>
-  </div>
-</div>
+</div></div>
 
-<section class="alt" aria-labelledby="p-h">
-  <div class="wrap narrow prose">
-    <h2 class="h2" id="p-h">Not one great month. <em>Steady</em> ones.</h2>
-    <p>You are good at what you do. Your clients say so. And still, your income swings: a full month, then a quiet one, then a scramble to fill your calendar again.</p>
-    <p>Every client you win means more time spent on posting, replying, following up and chasing. Your business only runs when you are working in it, so rest feels risky and a sick week feels expensive.</p>
-    <p>The usual advice is to post more and launch more. It adds more work, and the same worry returns every month.</p>
-    <p>What most women we speak to want is simpler: a premium offer people understand, a steady flow of the right conversations, and time left over for their health, their family and their life. That is what this training is about.</p>
-    <div class="cta"><a class="btn" href="https://cal.com/indrodip-ghosh-ut1vxh/1-1-consultation" data-cta="quantum-apply-problem">I want steady months <span aria-hidden="true">&rarr;</span></a></div>
-  </div>
-</section>
+<section class="steady" aria-labelledby="s-h"><div class="wrap"><div class="in">
+  <h2 id="s-h">Not just a good month. <span class="hl">Steady</span> ones.</h2>
+  <p>You are good at what you do, and your clients say so. Still, one month is full, the next is quiet, and every client you win means more posting, replying and chasing.</p>
+  <p>What most women we speak to want is simple: a premium offer people understand, a steady flow of the right conversations, and room left for their health, their family and their life.</p>
+  <p class="quote">If you want that too, a profitable business that supports your life instead of consuming it, that is what we build together.</p>
+  <div class="cta"><a class="btn" href="https://cal.com/indrodip-ghosh-ut1vxh/1-1-consultation" data-cta="quantum-apply-steady">I want steady months <span aria-hidden="true">&rarr;</span></a></div>
+</div></div></section>
 
-<section aria-labelledby="f-h">
-  <div class="wrap">
-    <h2 class="h2" id="f-h">The 4 things a steady coaching business needs</h2>
-    <p class="lead">Built in this order, whatever you sell and whoever you sell to. This is the Client-to-Cash System.</p>
-    <ol class="steps">
-      <li><i>1</i><h3>Package</h3><p>Turn what you know into one premium offer: one person you help, one result, one clear price.</p></li>
-      <li><i>2</i><h3>Position</h3><p>Be the obvious choice for the right clients, so people can say in one sentence what you do and who it is for.</p></li>
-      <li><i>3</i><h3>Attract</h3><p>Create a simple, repeatable way for qualified people to find you and start a conversation, without living on social media.</p></li>
-      <li><i>4</i><h3>Convert</h3><p>Turn those conversations into paying clients with honest sales conversations you feel good about.</p></li>
-    </ol>
-    <div class="cta"><a class="btn" href="https://cal.com/indrodip-ghosh-ut1vxh/1-1-consultation" data-cta="quantum-apply-steps">Build my client system <span aria-hidden="true">&rarr;</span></a></div>
-  </div>
-</section>
-
-<section class="alt" aria-labelledby="a-h">
-  <div class="wrap">
-    <h2 class="h2" id="a-h">Your own AI team, so you are not doing it all</h2>
-    <p class="lead">Most owners stall because they are the strategist, the writer, the follow-up and the salesperson. We set up AI helpers for the repeat work, so you make the decisions and they do the legwork.</p>
-    <ul class="get">
-      <li><b>Content</b>Drafts that sound like you, ready for you to review.</li>
-      <li><b>Research</b>Who your ideal clients are and what they are asking for.</li>
-      <li><b>Follow-up</b>Replies and reminders so no warm conversation goes quiet.</li>
-      <li><b>Your client list</b>A simple CRM that shows who to talk to today.</li>
+<section class="four" aria-labelledby="f-h"><div class="wrap"><div class="grid">
+  <div><h2 id="f-h">The 4 things a steady business needs</h2><p class="lead">Built in this order, whatever you sell. This is the Client-to-Cash System.</p></div>
+  <div>
+    <ul class="items">
+      <li><h3>Package</h3><p>Turn what you know into one premium offer: one person, one result, one clear price.</p></li>
+      <li><h3>Position</h3><p>Be the obvious choice for the right clients, in one sentence.</p></li>
+      <li><h3>Attract</h3><p>A simple, repeatable way for the right people to start a conversation.</p></li>
+      <li><h3>Convert</h3><p>Turn conversations into paying clients, honestly and without pressure.</p></li>
     </ul>
-    <p class="lead" style="margin-top:22px;font-size:15px">AI supports your work. You stay in charge of every message and every decision.</p>
+    <div class="cta"><a class="btn" href="https://cal.com/indrodip-ghosh-ut1vxh/1-1-consultation" data-cta="quantum-apply-four">Build my client system <span aria-hidden="true">&rarr;</span></a></div>
   </div>
-</section>
+</div></div></section>
 
-<section aria-labelledby="h-h">
-  <div class="wrap">
-    <h2 class="h2" id="h-h">How we work together</h2>
-    <p class="lead">After the training, you can apply to work with me one to one. Up to 90 days, a check-in every week, and the whole system built with you, step by step.</p>
-    <ul class="get">
-      <li><b>Your premium offer</b>Written, priced and ready to explain.</li>
-      <li><b>Your AI team</b>Set up and running, not just explained.</li>
-      <li><b>Your client flow</b>A repeatable way to reach the right people.</li>
-      <li><b>Your sales conversations</b>Practised with feedback until you are comfortable.</li>
-      <li><b>Your numbers</b>Price, clients and conversations needed, worked out with your own figures.</li>
-      <li><b>Yours to keep</b>Everything we build is yours to run after the 90 days.</li>
-    </ul>
-    <div class="cta"><a class="btn xl" href="https://cal.com/indrodip-ghosh-ut1vxh/1-1-consultation" data-cta="quantum-apply-how">Apply to work with me <span aria-hidden="true">&rarr;</span></a><small>A short call to see if we are a fit. You will know the details and price before you decide.</small></div>
+<section class="ai" aria-labelledby="ai-h"><div class="wrap"><div class="grid">
+  <div>
+    <p class="kick">Inside the platform</p>
+    <h2 id="ai-h">Meet The5th AI, your personal marketing team</h2>
+    <p>Ask it what is going wrong in your business and it gives you a clear answer and a next step, then drafts the work with you: your offer, your follow-up, your content.</p>
+    <p>You do not need to be technical. You make the decisions, and it does the legwork.</p>
+    <div class="cta"><a class="btn" href="https://cal.com/indrodip-ghosh-ut1vxh/1-1-consultation" data-cta="quantum-apply-ai">See if you qualify <span aria-hidden="true">&rarr;</span></a></div>
   </div>
-</section>
+  <div class="shot"><img src="/images/the5th-ai-answer.webp" alt="Example of The5th AI answering a coach whose discovery calls end with 'let me think about it', with a next step and options to draft versions or build a follow-up sequence" width="1080" height="822" loading="lazy"></div>
+</div></div></section>
 
-<section class="alt" aria-labelledby="w-h">
-  <div class="wrap">
-    <h2 class="h2" id="w-h">Is this for you?</h2>
-    <div class="two">
-      <div class="box"><h3>A good fit if you</h3><ul>
-        <li>have real expertise and want to be paid well for it</li>
-        <li>coach, consult or sell expert services</li>
-        <li>want a simple system, not another pile of tactics</li>
-        <li>will make time each week to do the work</li></ul></div>
-      <div class="box"><h3>Not a fit if you</h3><ul>
-        <li>want results with no effort</li>
-        <li>need a promise of income or a set timeline</li>
-        <li>are not ready to talk to potential clients</li>
-        <li>want someone to run your business for you</li></ul></div>
-    </div>
+<section class="how" aria-labelledby="h-h"><div class="wrap"><div class="grid">
+  <div>
+    <h2 id="h-h">How it works</h2>
+    <p>We work one to one for up to 90 days, with a check-in every week. Together we build your offer, set up your own AI team, create your client flow and practise your sales conversations, step by step.</p>
+    <p>Everything we build is yours to keep and run afterwards. AI supports your work, and you stay in charge of every message and decision.</p>
   </div>
-</section>
+  <ul class="chips">
+    <li><b>Your premium offer</b>Written, priced and ready to explain.</li>
+    <li><b>Your AI team</b>Content, research, follow-up and your client list, set up and running.</li>
+    <li><b>Your client flow</b>A repeatable way to reach the right people.</li>
+    <li><b>Your sales conversations</b>Practised with feedback until you feel comfortable.</li>
+  </ul>
+</div></div></section>
 
-<section aria-labelledby="q-h">
-  <div class="wrap">
-    <h2 class="h2" id="q-h">Questions</h2>
-    <div class="faq">
-      <details><summary>Do I need a big audience?</summary><p>No. The system starts with your offer and the conversations you have with the right people. A large following helps some businesses, but it is not the starting point.</p></details>
-      <details><summary>Do I need to be technical to use AI?</summary><p>No. We set it up with you in plain steps. If you can write an email, you can work with your AI team.</p></details>
-      <details><summary>Will I make $5,000 a month?</summary><p>Nobody can promise that, and we do not. $5,000 a month is a target to work toward. Your results depend on your skills, your offer, your market and the work you do.</p></details>
-      <details><summary>What happens on the call?</summary><p>We talk about your business and where you want it to go, and we decide together whether working together makes sense. If it does not, I will tell you honestly.</p></details>
-      <details><summary>What does it cost?</summary><p>We cover the details on the call, so you know exactly what it is before you decide. There is no pressure to join.</p></details>
-    </div>
+<section class="apply" aria-labelledby="a-h"><div class="wrap">
+  <h2 id="a-h">What happens after you apply</h2>
+  <div class="two">
+    <div><b>One</b><p>You choose a time for a short call. No pressure, and no surprises on price.</p></div>
+    <div><b>Two</b><p>If it looks like a fit, we plan your first steps together. If not, I will tell you honestly.</p></div>
   </div>
-</section>
-
-<section class="final" aria-labelledby="c-h">
-  <div class="wrap narrow">
-    <h2 class="h2" id="c-h">Ready for steadier months?</h2>
-    <p class="lead">Watch the training, then see if you qualify to work with me.</p>
-    <div class="cta"><a class="btn xl" href="https://cal.com/indrodip-ghosh-ut1vxh/1-1-consultation" data-cta="quantum-apply-final">See if you qualify <span aria-hidden="true">&rarr;</span></a><small>If it looks like a fit, you will book a call with Indrodip.</small></div>
-  </div>
-</section>
+  <div class="cta"><a class="btn xl" href="https://cal.com/indrodip-ghosh-ut1vxh/1-1-consultation" data-cta="quantum-apply-final">See if you qualify <span aria-hidden="true">&rarr;</span></a></div>
+</div></section>
 </main>
 <footer><div class="wrap">
   <p class="fdisc"><b>Disclaimer:</b> Income and results are not guaranteed and vary. No income, clients or timeline is guaranteed or promised. $5,000 a month is a target to work toward, not an expected or typical result. Results depend on your skills, offer, market, and the work you do.</p>

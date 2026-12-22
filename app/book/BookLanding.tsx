@@ -69,28 +69,28 @@ export default function BookLanding({ exp }: { exp?: Assignment }) {
   // visitor's variant (no flicker, no layout shift).
   const V: Assignment = exp || DEFAULTS
   useEffect(() => { ftrackOnce('landing', 'book_landing_view') }, [])
-  const TH = V.theme === 'dark' ? 'th-dark' : 'th-light'
+  const TH = 'th-light'
   const proof = REAL_PROOF.filter((p) => ['Shyama Prasad Goswami', 'Girish', 'Laurie'].includes(p.name))
 
   return (
     <VarCtx.Provider value={V}>
-    <div className="th-dark" style={{ background: 'var(--bg)', color: 'var(--text)', fontFamily: T.sans, paddingBottom: 76, overflowX: 'clip' }}>
+    <div className="th-light" style={{ background: 'var(--bg)', color: 'var(--text)', fontFamily: T.sans, paddingBottom: 76, overflowX: 'clip' }}>
       <Fonts external={false} />
       <ScrollBar />
       <SectionTracker />
       <ProgressChip />
       <SpotlightLayer />
       <style>{`
-        .th-dark{--bg:#0A0A0A;--bg2:var(--cardB);--surface:#0A0A0A;--surface2:#0A0A0A;--line:rgba(var(--inkRGB),.09);--lineStrong:rgba(var(--inkRGB),.18);--text:#FFFFFF;--text2:#9AA79A;--text3:#6F7D6F;--accent:#FD7D52;--accentInk:#FD7D52;--accentSoft:rgba(var(--limeRGB),.14);--accentText:#0A0A0A;--accentHi:var(--accentHi);--limeRGB:201,255,72;--inkRGB:255,255,255;--cardA:var(--cardA);--cardB:var(--cardB);--body:var(--body);color:var(--text);background:var(--bg)}
-        .th-light{--bg:#FBF9F2;--bg2:#F3F0E6;--surface:#FFFFFF;--surface2:#FFFFFF;--line:rgba(12,40,24,.12);--lineStrong:rgba(12,40,24,.26);--text:#0A0A0A;--text2:#1A1A1A;--text3:#66766C;--accent:#FD7D52;--accentInk:#1A1A1A;--accentSoft:rgba(27,107,58,.10);--accentText:#0A0A0A;--accentHi:#FD7D52;--limeRGB:27,107,58;--inkRGB:12,40,24;--cardA:#FFFFFF;--cardB:#FFFFFF;--body:#1A1A1A;color:var(--text);background:var(--bg)}
+        .th-dark{--bg:#0A0A0A;--bg2:#141414;--surface:#141414;--surface2:#1A1A1A;--line:rgba(255,255,255,.14);--lineStrong:rgba(255,255,255,.28);--text:#FFFFFF;--text2:#E4DDD5;--text3:#BDB5AC;--accent:#FD7D52;--accentInk:#FD7D52;--accentSoft:rgba(253,125,82,.16);--accentText:#0A0A0A;--accentHi:#FD7D52;--limeRGB:253,125,82;--inkRGB:255,255,255;--cardA:#1A1A1A;--cardB:#141414;--body:#E4DDD5;color:var(--text);background:var(--bg)}
+        .th-light{--bg:#F8F2ED;--bg2:#F1E7DC;--surface:#FFFFFF;--surface2:#FBF7F2;--line:rgba(10,10,10,.14);--lineStrong:rgba(10,10,10,.3);--text:#0A0A0A;--text2:#1A1A1A;--text3:#3D3D3D;--accent:#FD7D52;--accentInk:#0A0A0A;--accentSoft:#EAF6B5;--accentText:#0A0A0A;--accentHi:#FD7D52;--limeRGB:253,125,82;--inkRGB:10,10,10;--cardA:#FFFFFF;--cardB:#F1E7DC;--body:#1A1A1A;color:var(--text);background:var(--bg)}
         .th-light .rm-eyebrow,.th-light .rm-mark{color:var(--accentInk)}
-        .th-light .bk-spot,.th-light [class~=bk-card]{box-shadow:0 1px 2px rgba(12,40,24,.05)}
-        .th-light .rm-btn,.th-light .bk-pulse a{box-shadow:0 10px 24px -10px rgba(12,40,24,.45),0 0 0 1px rgba(12,40,24,.12)}
+        .th-light .bk-spot,.th-light [class~=bk-card]{box-shadow:0 3px 0 #0A0A0A;border-color:#0A0A0A!important}
+        .th-light .rm-btn,.th-light .bk-pulse a{border:2px solid #0A0A0A;box-shadow:0 3px 0 #0A0A0A}
         .bk-hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,5vw,64px);align-items:center}
         .bk-2{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,4vw,48px);align-items:center}
         .bk-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
         .bk-ch{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-        .bk-sticky{position:fixed;left:0;right:0;bottom:0;z-index:60;display:none;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(7,10,6,.94);border-top:1px solid var(--line);backdrop-filter:blur(10px)}
+        .bk-sticky{position:fixed;left:0;right:0;bottom:0;z-index:60;display:none;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(248,242,237,.97);border-top:2px solid #0A0A0A;backdrop-filter:blur(10px)}
         .bk-faq summary{list-style:none;cursor:pointer}.bk-faq summary::-webkit-details-marker{display:none}
         .bk-faq[open] .bk-plus{transform:rotate(45deg)}
         @media(max-width:900px){.bk-hero,.bk-2{grid-template-columns:1fr}.bk-3,.bk-ch{grid-template-columns:1fr 1fr}.bk-sticky{display:block}}
@@ -165,7 +165,7 @@ export default function BookLanding({ exp }: { exp?: Assignment }) {
 
       <main>
       {/* ── Hero ── */}
-      <section data-sec="hero" className="th-dark" id="bk-hero" style={{ position: 'relative', padding: 'clamp(34px,6vw,76px) 0 clamp(44px,6vw,84px)', background: 'radial-gradient(70% 60% at 78% 20%, rgba(var(--limeRGB),.12), transparent 60%), radial-gradient(50% 50% at 8% 90%, rgba(47,168,102,.14), transparent 70%)', overflow: 'hidden' }}>
+      <section data-sec="hero" className="th-light" id="bk-hero" style={{ position: 'relative', padding: 'clamp(34px,6vw,76px) 0 clamp(44px,6vw,84px)', background: 'radial-gradient(60% 60% at 80% 20%, rgba(207,198,240,.55), transparent 65%), radial-gradient(50% 50% at 8% 90%, rgba(234,246,181,.7), transparent 70%)', overflow: 'hidden' }}>
         <div className="bk-grid-bg" style={{ position: 'absolute', inset: 0, pointerEvents: 'none' }} />
         <div style={{ ...WRAP, position: 'relative' }} className="bk-hero">
           <Reveal eager>
@@ -215,9 +215,9 @@ export default function BookLanding({ exp }: { exp?: Assignment }) {
               <img src="/images/book/spread-53.webp" alt="" aria-hidden="true" fetchPriority="low" decoding="async" width={1400} height={1000} style={{ position: 'absolute', right: '-14%', bottom: '10%', width: '62%', height: 'auto', borderRadius: 10, transform: 'rotate(8deg)', boxShadow: '0 30px 60px -20px rgba(0,0,0,.8)', opacity: 0.92 }} />
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <TiltBook><img className="bk-book" src="/images/book/book-3d.webp" alt={`${BOOK_TITLE}: ${BOOK_SUBTITLE}, book cover`} width={794} height={986} fetchPriority="high" draggable={false} style={{ position: 'relative', width: '100%', height: 'auto', display: 'block' }} /></TiltBook>
-              <div style={{ position: 'absolute', left: '4%', top: '8%', ...CARD, padding: '10px 14px', fontSize: 13, fontWeight: 700, background: 'rgba(18,24,16,.94)' }}><span style={{ color: 'var(--accentInk)' }}>{BOOK_CHAPTERS}</span> chapters</div>
-              <div style={{ position: 'absolute', right: '2%', top: '30%', ...CARD, padding: '10px 14px', fontSize: 13, fontWeight: 700, background: 'rgba(18,24,16,.94)' }}><span style={{ color: 'var(--accentInk)' }}>{BOOK_PAGES}</span> pages</div>
-              <div style={{ position: 'absolute', left: '8%', bottom: '2%', ...CARD, padding: '10px 14px', fontSize: 13, fontWeight: 700, background: 'rgba(18,24,16,.94)' }}>Instant <span style={{ color: 'var(--accentInk)' }}>PDF</span> download</div>
+              <div style={{ position: 'absolute', left: '4%', top: '8%', ...CARD, padding: '10px 14px', fontSize: 13, fontWeight: 700, background: '#FFFFFF' }}><span style={{ color: 'var(--accentInk)' }}>{BOOK_CHAPTERS}</span> chapters</div>
+              <div style={{ position: 'absolute', right: '2%', top: '30%', ...CARD, padding: '10px 14px', fontSize: 13, fontWeight: 700, background: '#FFFFFF' }}><span style={{ color: 'var(--accentInk)' }}>{BOOK_PAGES}</span> pages</div>
+              <div style={{ position: 'absolute', left: '8%', bottom: '2%', ...CARD, padding: '10px 14px', fontSize: 13, fontWeight: 700, background: '#FFFFFF' }}>Instant <span style={{ color: 'var(--accentInk)' }}>PDF</span> download</div>
             </div>
           </Reveal>
         </div>
@@ -436,7 +436,7 @@ export default function BookLanding({ exp }: { exp?: Assignment }) {
       </section>
 
       {/* ── Checkout, embedded: the form is on the page, not a click away ── */}
-      <section id="checkout" data-sec="checkout" className="th-dark" style={{ ...SEC, background: 'radial-gradient(60% 70% at 50% 0%, rgba(var(--limeRGB),.12), transparent 70%), var(--bg)', scrollMarginTop: 80 }}>
+      <section id="checkout" data-sec="checkout" className="th-light" style={{ ...SEC, background: 'radial-gradient(60% 70% at 50% 0%, rgba(207,198,240,.55), transparent 70%), var(--bg)', scrollMarginTop: 80 }}>
         <div style={WRAP}>
           <Reveal><Head eyebrow="Get it now" title={<>Get <span className="rm-mark">Expertise to Income</span> in the next two minutes</>} sub={`Instant PDF download, then read Chapter 1 tonight. Covered by a ${BOOK_GUARANTEE_DAYS}-day money-back guarantee, which means a full year.`} /></Reveal>
           <div className="bk-2" style={{ marginTop: 40, alignItems: 'start' }}>

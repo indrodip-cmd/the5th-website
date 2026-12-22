@@ -44,13 +44,24 @@ export default function QuizApp() {
   const [breakPart, setBreakPart] = useState<PartId>('business')
   const [saved, setSaved] = useState<{ code: string; name: string; email: string } | null>(null)
   const [pop, setPop] = useState(0)
+  const [prefilled, setPrefilled] = useState(false)
   const lock = useRef(false)
   const started = useRef(false)
 
   useEffect(() => {
     try {
-      const pe = new URLSearchParams(window.location.search).get('email')
-      if (pe && /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(pe)) Promise.resolve().then(() => setEmail(pe.trim()))
+      const sp = new URLSearchParams(window.location.search)
+      const pe = sp.get('email'), pn = (sp.get('name') || '').trim().slice(0, 80)
+      if (pe && /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(pe)) {
+        Promise.resolve().then(() => {
+          setEmail(pe.trim())
+          if (pn) { setFirst(pn.split(/\s+/)[0]); setLast(pn.split(/\s+/).slice(1).join(' ')) }
+          // Details already collected on the landing form: go straight to the questions.
+          setPrefilled(true)
+          if (!started.current) { started.current = true; whopTrack('quiz_started'); gt('quiz_start') }
+          setPhase('q')
+        })
+      }
     } catch { /* ignore */ }
   }, [])
 
@@ -124,7 +135,7 @@ export default function QuizApp() {
     const f = first.trim(), l = last.trim(), em = email.trim().toLowerCase()
     const nm = `${f} ${l}`.trim()
     if (!f) return setErr('Please add your first name.')
-    if (!l) return setErr('Please add your last name.')
+    if (!l && !prefilled) return setErr('Please add your last name.')
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)) return setErr('Please enter a valid email so we can send your report.')
     setBusy(true)
     const r = score(answers)
@@ -313,12 +324,12 @@ export default function QuizApp() {
               </div>
               <div className="qz-gate__form">
                 <span className="qz-chip">All 4 badges unlocked</span>
-                <h2>Where should we send your profile?</h2>
-                <p className="qz-sub">You will see it instantly on the next screen, and we will email you a branded PDF of your profile so you can keep it, plus a link to come back and track your progress.</p>
+                <h2>{prefilled ? 'Confirm where to send your profile' : 'Where should we send your profile?'}</h2>
+                <p className="qz-sub">{prefilled ? 'These are the details you gave us. Edit them if anything is wrong, then reveal your profile. ' : ''}You will see it instantly on the next screen, and we will email you a branded PDF of your profile so you can keep it, plus a link to come back and track your progress.</p>
                 <form onSubmit={submit} noValidate className="qz-form">
                   <div className="qz-form__row">
                     <Field label="First name" icon="user" value={first} onChange={setFirst} autoComplete="given-name" ok={first.trim().length > 0} />
-                    <Field label="Last name" icon="user" value={last} onChange={setLast} autoComplete="family-name" ok={last.trim().length > 0} />
+                    <Field label={prefilled ? "Last name (optional)" : "Last name"} icon="user" value={last} onChange={setLast} autoComplete="family-name" ok={last.trim().length > 0} />
                   </div>
                   <Field label="Email address" icon="mail" type="email" value={email} onChange={setEmail} autoComplete="email" ok={/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email.trim())} />
                   <input type="text" tabIndex={-1} autoComplete="off" value={trap} onChange={(e) => setTrap(e.target.value)} className="qz-trap" aria-hidden="true" />

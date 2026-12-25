@@ -104,7 +104,7 @@
 .qz-gate form{margin-top:22px;display:grid;gap:12px}
 .qz-gate label{display:grid;gap:6px;font-size:.78rem;letter-spacing:.06em;font-weight:700;color:#0A0A0A}
 .qz-trap{position:absolute!important;left:-9999px!important;width:1px!important;height:1px!important;opacity:0!important}
-.qz-err{color:#ffb4a8;font-size:.86rem;line-height:1.5}
+.qz-err{color:#9B1C31;font-size:.86rem;line-height:1.5}
 /* build */
 .qz-build{max-width:460px;margin:60px auto;text-align:center}
 .qz-build h2{font-size:2.4rem}
@@ -418,7 +418,7 @@
 }
 
 .qz-basis{margin:18px 0 6px;padding:12px 16px;border:1px solid rgba(253,125,82,.35);border-radius:12px;background:rgba(253,125,82,.07);color:#0A0A0A;font-size:.92rem;line-height:1.5;max-width:560px}.qz-basis b{color:#0A0A0A}
-.qz-basis span{display:block;margin-top:8px;color:#f1ecf7}
+.qz-basis span{display:block;margin-top:8px;color:#0A0A0A}
 .qz-intro .qz-basis{display:block;box-sizing:border-box;margin:30px 0 30px!important;padding:18px 22px!important;width:100%;max-width:560px}
 @media(max-width:759px){.qz-intro .qz-basis{margin:30px 0 32px!important;padding:16px 18px!important;font-size:.88rem;line-height:1.55;border-radius:14px}.qz-intro .qz-basis b{display:inline}.qz-intro .qz-basis span{margin-top:10px;font-size:.88rem}}
 

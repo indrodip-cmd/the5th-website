@@ -27,6 +27,8 @@ async function recipients(): Promise<string[]> {
 /* The form stores short labels; the email shows the question as it was asked. */
 const QUESTIONS: Record<string, string> = {
   'Work': 'What do you do?',
+  'Sells': 'What do you sell?',
+  'In their words': 'In their own words: what they sell and who it is for',
   'Clients come from': 'How do clients find you right now?',
   'Country': 'Which country is your business in?',
   'Monthly income (USD)': 'How much money is your business making each month?',

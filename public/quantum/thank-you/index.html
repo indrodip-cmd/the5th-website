@@ -119,6 +119,8 @@ function tick(){var now=Date.now(),t=Math.max(0,Math.ceil((shown.st-now)/1000)),
  else{$('live').textContent=over?'This call has finished':'Your call is starting now';if(over){clearInterval(timer);$('move').hidden=true}}}
 function none(){if(shown)return;$('when').textContent='Your call time and join link are in the email we just sent you. If you can\u2019t see it, check your spam folder.'}
 if(saved&&ok(saved.start))show(saved);
+// Only for someone who just came from the form, not for a shared or reopened link.
+if(saved&&saved.uid&&saved.uid===uid&&!saved.told)setTimeout(function(){fetch('/api/quantum/booked',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({uid:uid,email:saved.email||'',answers:saved.answers||''})}).then(function(r){if(r.status!==200)return;saved.told=1;try{sessionStorage.setItem('quantum_booking',JSON.stringify(saved))}catch(_){}}).catch(function(){})},4000);
 // The booking can take a moment to appear, and the join link comes with it.
 var tries=0;(function look(){if(!uid){none();return}
  fetch('/api/10k-roadmap/booking-lookup?uid='+encodeURIComponent(uid),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){var b=j&&j.booking;if(b&&ok(b.start))show(b);return b&&ok(b.start)&&https(b.meetingUrl)},function(){return false})

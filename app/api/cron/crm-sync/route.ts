@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { syncCalcomBookings, syncFathomRecordings } from '@/lib/meetings'
+import { sweepQuantumBookings } from '@/lib/quantum-booking'
 import { runAllSyncs } from '@/lib/integrations'
 import { refreshContentStats } from '@/lib/content-attribution'
 import { whopSyncProducts, whopSyncMembers } from '@/lib/connectors/whop'
@@ -23,6 +24,7 @@ export async function GET(req: NextRequest) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
   }
   const calcom = await syncCalcomBookings().catch((e) => ({ error: String(e) }))
+  const quantum = await sweepQuantumBookings().catch((e) => ({ error: String(e) }))
   const fathom = await syncFathomRecordings().catch((e) => ({ error: String(e) }))
   const integrations = await runAllSyncs().catch((e) => ({ error: String(e) })) // includes whop balances
   const whopProducts = await whopSyncProducts().catch((e) => ({ error: String(e) }))
@@ -44,5 +46,5 @@ export async function GET(req: NextRequest) {
   // AI Decision Engine: refresh Next-Best-Action recommendations.
   const decisions = await refreshRecommendations(50).catch((e) => ({ error: String(e) }))
   const alerts = await runHealthAlerts().catch((e) => ({ error: String(e) }))
-  return NextResponse.json({ ok: true, calcom, fathom, integrations, whopProducts, whopMembers, content, coaching, automation, memory, memorySummary, campaigns, sequences, comms, decisions, alerts })
+  return NextResponse.json({ ok: true, calcom, quantum, fathom, integrations, whopProducts, whopMembers, content, coaching, automation, memory, memorySummary, campaigns, sequences, comms, decisions, alerts })
 }

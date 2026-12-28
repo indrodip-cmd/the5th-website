@@ -261,7 +261,9 @@ function embed(){var w=window,d=document;w.Cal=w.Cal||function(){var c=w.Cal,ar=
  q('on',{action:'bookingSuccessfulV2',callback:booked});q('on',{action:'bookingSuccessful',callback:booked})}
 var sent=false;
 function booked(e){if(sent)return;sent=true;var x=(e&&e.detail&&e.detail.data)||{},b=x.booking||x,uid=String(b.uid||x.uid||'');
- try{sessionStorage.setItem('quantum_booking',JSON.stringify({uid:uid,name:A.first,start:b.startTime||x.date||'',end:b.endTime||'',meetingUrl:b.videoCallUrl||x.videoCallUrl||''}))}catch(_){}
+ try{sessionStorage.setItem('quantum_booking',JSON.stringify({uid:uid,name:A.first,start:b.startTime||x.date||'',end:b.endTime||'',meetingUrl:b.videoCallUrl||x.videoCallUrl||'',email:A.email,answers:lines()}))}catch(_){}
+ // Saves the booking to the CRM and emails the team. The thank-you page repeats it in case this one is cut off.
+ if(uid)try{fetch('/api/quantum/booked',{method:'POST',keepalive:true,headers:{'Content-Type':'application/json'},body:JSON.stringify({uid:uid,email:A.email,answers:lines()})}).catch(function(){})}catch(_){}
  ev('quantum_booked');location.href='/quantum/thank-you'+(uid?'?uid='+encodeURIComponent(uid):'')}
 function go(){$('go').href=calUrl();i=order.indexOf('done');render();try{embed()}catch(_){location.href=calUrl()}}
 $('f').addEventListener('submit',function(e){e.preventDefault();if(order[i]!=='phone'||$('sub').disabled)return;

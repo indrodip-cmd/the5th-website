@@ -255,10 +255,13 @@ export async function setTags(contactId: string, names: string[]) {
 // ── Notes (with version history) ──
 export async function addNote(contactId: string, body: string, opts: { author?: string; pinned?: boolean; private?: boolean } = {}) {
   const db = getSupabaseAdmin()
-  const { data } = await db.from('crm_notes').insert({
-    contact_id: contactId, body, author: opts.author || null,
+  // contact_email is required on crm_notes; without it every insert is rejected.
+  const { data: contact } = await db.from('crm_contacts').select('email').eq('id', contactId).maybeSingle()
+  const { data, error } = await db.from('crm_notes').insert({
+    contact_id: contactId, contact_email: (contact?.email as string) || '', body, author: opts.author || null,
     pinned: !!opts.pinned, private: !!opts.private,
   }).select('*').single()
+  if (error || !data) { console.error('crm addNote failed', error); return null }
   emitEvent('note_created', { contact_id: contactId })
   await audit(opts.author || null, 'note.created', 'note', (data?.id as string) || null, contactId, null, data)
   return data

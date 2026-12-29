@@ -35,7 +35,7 @@ const QUESTIONS: Record<string, string> = {
   'Paying clients': 'Do you have paying clients right now?',
   'Monthly goal (USD)': 'How much do you want to make each month?',
   'Price per client (USD)': 'What is the price of your main offer?',
-  'Can invest': 'Could you invest $2,500 to $3,000 in your business without stress?',
+  'Can invest': 'Could you invest $3,000 in your business without stress?',
   'Obstacle': 'Which of these feels most like you right now?',
   'Start': 'Are you ready to start in January or February?',
   'Readiness (1-10)': 'From 1 to 10, how ready are you to change how your business runs?',

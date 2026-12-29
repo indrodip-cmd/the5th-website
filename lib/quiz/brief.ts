@@ -92,17 +92,17 @@ export function salesBrief(r: Result): Brief {
   ]
 
   const objections = [
-    { q: '"I need to think about it."', a: `Ask what exactly they need to think through. Usually it is ${P.name.toLowerCase()}. Offer the $29 audit as the low-risk way to get clarity, with the 7-day money-back guarantee.` },
+    { q: '"I need to think about it."', a: `Ask what exactly they need to think through. Usually it is ${P.name.toLowerCase()}. Offer the free call as the low-risk way to get clarity.` },
     { q: '"I can do it myself with the plan."', a: 'Agree the plan helps. Then ask how many times they have started alone and stalled. The audit adds an outside view of their numbers.' },
-    { q: '"I do not have the money right now."', a: r.invest === 'tight' ? 'They told us budget is tight. Lead with the $29 audit only, not a larger program.' : '$29 is the smallest step. Do not discount. Ask what outcome would make it worth it.' },
+    { q: '"I do not have the money right now."', a: r.invest === 'tight' ? 'They told us budget is tight. Lead with the free call only, not a larger program.' : 'The call is free. Do not discount the programs. Ask what outcome would make it worth it.' },
     { q: '"I have tried this before."', a: `That matches their pattern (${r.tried.length} things tried). Ask what was missing: usually a diagnosis of the real block, which is what the report and audit provide.` },
     { q: 'Blocker-specific', a: t.objection },
   ]
 
   const rec = (() => {
-    if (r.readiness === 'hot' && r.invest !== 'tight') return { next: 'Book the $29 audit now. After it, propose Fast Forward.', why: `Urgency ${r.urgency}/5 and willing to invest. Strike while the report is fresh.`, offers: ['$29 Private Business Audit (this call)', 'Fast Forward 1:1: now $2,500 (standard $5,500), only after the audit'] }
-    if (r.readiness === 'warm') return { next: 'Book the $29 audit and a follow-up in 3 days.', why: 'Interested but needs a clear next step and a small commitment.', offers: ['$29 Private Business Audit', 'The Collective as a gentler follow-on'] }
-    return { next: 'Send the report link and the 7-day plan, then invite to the $29 audit.', why: 'Still exploring. Build trust before asking for a commitment.', offers: ['7-day plan first', '$29 audit when ready'] }
+    if (r.readiness === 'hot' && r.invest !== 'tight') return { next: 'Book the free call now. After it, propose Fast Forward.', why: `Urgency ${r.urgency}/5 and willing to invest. Strike while the report is fresh.`, offers: ['Free call and 16-page plan (this call)', 'Fast Forward 1:1: now $2,500 (standard $5,500), only after the audit'] }
+    if (r.readiness === 'warm') return { next: 'Book the free call and a follow-up in 3 days.', why: 'Interested but needs a clear next step and a small commitment.', offers: ['Free call and 16-page plan', 'The Collective as a gentler follow-on'] }
+    return { next: 'Send the report link and the 7-day plan, then invite to the free call.', why: 'Still exploring. Build trust before asking for a commitment.', offers: ['7-day plan first', 'free call when ready'] }
   })()
 
   const discovery = [...t.ask, ...hint.ask.slice(0, 2)]

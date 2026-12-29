@@ -7,6 +7,7 @@ import { PROVIDERS, getProvider } from '@/lib/comm/providers'
 import { emitEvent } from '@/lib/events'
 import { isUnsubscribed, unsubscribeUrl } from '@/lib/comm/unsubscribe'
 import { marketingFooter } from '@/lib/email-templates'
+import { isOptedOut } from '@/lib/gravity-texts'
 
 type Row = Record<string, unknown>
 const MAX_ATTEMPTS = 3
@@ -54,6 +55,11 @@ export async function sendMessage(m: SendMessage): Promise<{ id: string | null; 
   if (channel === 'email' && recipEmail && m.source !== 'system' && await isUnsubscribed(recipEmail)) {
     const { data } = await db.from('comm_messages').insert({ channel, direction: 'outbound', to_addr: m.to, subject: m.subject || null, status: 'suppressed', contact_id: (contact?.id as string) || null, contact_email: recipEmail, source: m.source || 'manual', error: 'recipient unsubscribed' }).select('id').single()
     return { id: (data?.id as string) || null, status: 'suppressed' }
+  }
+  // Nobody who replied STOP gets another text or WhatsApp message, from any campaign.
+  if ((channel === 'sms' || channel === 'whatsapp') && await isOptedOut(m.to)) {
+    const { data } = await db.from('comm_messages').insert({ channel, direction: 'outbound', to_addr: m.to, body: m.text || '', status: 'suppressed', error: 'replied STOP', contact_id: (contact?.id as string) || null, source: m.source || 'manual' }).select('id').single()
+    return { id: (data?.id as string) || null, status: 'suppressed', error: 'replied STOP' }
   }
   // WhatsApp template (business-initiated) messages require a recorded opt-in and no opt-out.
   if (channel === 'whatsapp' && m.metadata?.wa_template && m.source !== 'system') {

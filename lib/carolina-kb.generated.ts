@@ -182,59 +182,29 @@ export const GENERATED_KB: GenEntry[] = [
   "src": "public/index.html"
  },
  {
-  "q": "What exactly am I paying $29 for?",
-  "a": "A private 60-minute business audit, personally conducted by Indrodip and Manisha, plus your personalized audit PDF, your 100-day roadmap and an AI implementation toolkit. That’s the entire product.",
-  "src": "app/10k-roadmap/config.ts"
+  "q": "Is the call really free?",
+  "a": "Yes. The call is free and the 16-page plan is free. You don’t need a card.",
+  "src": "public/gravity/index.html"
  },
  {
-  "q": "Who conducts the session?",
-  "a": "Indrodip Ghosh, founder, and Manisha Satpute, director of The5th Global Consulting, together on every call. Not a sales rep, not a junior coach.",
-  "src": "app/10k-roadmap/config.ts"
+  "q": "Will you try to sell me something?",
+  "a": "If I think I can help you, I will tell you how, and what it costs. You can say no. The plan is still yours to keep.",
+  "src": "public/gravity/index.html"
  },
  {
-  "q": "Will I receive the recording?",
-  "a": "Yes, if you consent to being recorded. We ask explicitly before the session starts. If you’d rather not be recorded, the session still runs, you just won’t get a video back.",
-  "src": "app/10k-roadmap/config.ts"
+  "q": "What happens on the call?",
+  "a": "You tell me about your business. We find what is holding it back. Then I write your plan from what I heard.",
+  "src": "public/gravity/index.html"
  },
  {
-  "q": "When will I receive my PDF?",
-  "a": "Your personalized business audit PDF and 100-day roadmap land in your inbox within 48 hours of the session.",
-  "src": "app/10k-roadmap/config.ts"
+  "q": "Why do I have to answer questions first?",
+  "a": "So I don’t waste your time. If a call is not right for you today, I will tell you, and give you free tools instead.",
+  "src": "public/gravity/index.html"
  },
  {
-  "q": "Is this a sales call?",
-  "a": "No. It’s a working session, not a pitch. If it becomes clear that working together further would genuinely help, I’ll say so directly, there’s no surprise pitch and no pressure either way.",
-  "src": "app/10k-roadmap/config.ts"
- },
- {
-  "q": "What if I’ve already spent thousands on coaching?",
-  "a": "That’s exactly who this is built for. The audit isn’t another program to buy into, it’s a second, honest set of eyes on what you’ve already built, from someone with no stake in repeating advice you’ve already paid for.",
-  "src": "app/10k-roadmap/config.ts"
- },
- {
-  "q": "What if the session isn’t worth $29 to me?",
-  "a": "Tell me within 7 days and I’ll refund you in full. You keep the written plan regardless. If you book a program with us within 14 days, the $29 is credited toward it.",
-  "src": "app/10k-roadmap/config.ts"
- },
- {
-  "q": "Can you guarantee $10K/month?",
-  "a": "No, and anyone who promises that is selling you something other than an honest audit. We’ll show you documented results from real clients, your own results depend on your effort, your offer and your market.",
-  "src": "app/10k-roadmap/config.ts"
- },
- {
-  "q": "What happens after the session?",
-  "a": "You leave with a specific bottleneck identified, a written plan within 48 hours, and a few AI prompts for the next 30 days. For some people, that’s enough to execute alone. For others, we’ll talk about what working together further could look like.",
-  "src": "app/10k-roadmap/config.ts"
- },
- {
-  "q": "Do I need to turn my camera on?",
-  "a": "No. Audio-only is completely fine. If you’d rather not get on a call at all, tell us and we’ll run it as a written-only audit instead, for the same price.",
-  "src": "app/10k-roadmap/config.ts"
- },
- {
-  "q": "Where are you based?",
-  "a": "Kolkata, India. I work with coaches and consultants across the US, UK, Canada and Australia, on your time zone.",
-  "src": "app/10k-roadmap/config.ts"
+  "q": "What if I already paid for coaching and it didn’t work?",
+  "a": "Then start here, before you pay anyone again. First find out what is really wrong. Then decide.",
+  "src": "public/gravity/index.html"
  },
  {
   "q": "What exactly happens during the ₹199 business audit?",

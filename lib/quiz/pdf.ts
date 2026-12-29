@@ -35,6 +35,7 @@ export async function buildReportPdf({ name, result: r, date = new Date(), bookU
   const cur = curFor(r.country)
   const money = (n: number) => fmtLocal(n, cur)
   const PRICE = cur.audit.label
+  const FREE = cur.audit.global // free call everywhere except India
   const first = (name || '').trim().split(' ')[0] || 'You'
   const P = BLOCKERS[r.primary]
   const S = BLOCKERS[r.secondary]
@@ -72,10 +73,10 @@ export async function buildReportPdf({ name, result: r, date = new Date(), bookU
     doc.rect(0, 0, W, H).fill(kind === 'dark' ? C.night : C.cream)
     if (kind === 'light') {
       doc.rect(0, 0, W, 5).fill(C.gold)
-      // $29 call promo strip on every interior page
+      // call promo strip on every interior page
       doc.roundedRect(M, H - 88, W - M * 2, 32, 16).fill(C.plum)
       text('Ready to remove your block?', M + 20, H - 77, { font: 'semi', size: 9.5, color: C.white, width: 200 })
-      text(`60-minute call  \u00B7  ${PRICE}  \u00B7  7-day guarantee`, M + 196, H - 76.5, { size: 8.2, color: '#CFC6DA', width: W - M * 2 - 196 - 140, align: 'left' })
+      text(FREE ? 'Free call  \u00B7  Free 16-page plan' : `60-minute call  \u00B7  ${PRICE}  \u00B7  7-day guarantee`, M + 196, H - 76.5, { size: 8.2, color: '#CFC6DA', width: W - M * 2 - 196 - 140, align: 'left' })
       doc.roundedRect(W - M - 130, H - 84, 122, 24, 12).fill(C.gold)
       text('Book my call  \u2192', W - M - 130, H - 77, { font: 'bold', size: 9, color: C.night, width: 122, align: 'center' })
       doc.link(M, H - 88, W - M * 2, 32, book)
@@ -133,7 +134,7 @@ export async function buildReportPdf({ name, result: r, date = new Date(), bookU
     text(v, cx + 17, cy + 27, { font: 'semi', size: 11, color: C.white })
     cx += cw + 12
   }
-  text(`Book your 60-minute call with both founders: ${PRICE}, 7-day money-back guarantee.`, M, H - 112, { font: 'semi', size: 9.5, color: C.goldLight, width: W - M * 2 })
+  text(FREE ? 'Your next step: a free one-to-one call and a free 16-page plan. No obligation to buy.' : `Book your 60-minute call with both founders: ${PRICE}, 7-day money-back guarantee.`, M, H - 112, { font: 'semi', size: 9.5, color: C.goldLight, width: W - M * 2 })
   doc.link(M, H - 114, 420, 16, book)
   text(`Prepared for ${name || first}  ·  ${dateStr}`, M, H - 82, { size: 9, color: '#A99BB8' })
   text('Based entirely on the 19 answers you gave. Confidential: this report is yours alone.', M, H - 66, { size: 8.5, color: '#8C7FA0' })
@@ -313,13 +314,13 @@ export async function buildReportPdf({ name, result: r, date = new Date(), bookU
   doc.rect(M, 60, 34, 1.6).fill(C.gold)
   text('YOUR NEXT STEP', M, 76, { font: 'semi', size: 9, color: C.goldLight, spacing: 3 })
   text('A report finds the block.', M, 104, { font: 'serif', size: 30, color: '#E9E2F0', width: W - M * 2, lineGap: 0 })
-  text('A 60-minute call removes it.', M, 142, { font: 'serifb', size: 30, color: C.goldLight, width: W - M * 2, lineGap: 0 })
-  const pitch = `${first}, your main blocker is ${P.name}, and your second is ${S.name}. On your call, Indrodip Ghosh and Manisha Satpute open this exact profile (${r.profileId}), look at your real numbers, and build the plan with you. Two people can share the same score and need different next steps. That is what the call is for.`
+  text(FREE ? 'A free call shows you how to move it.' : 'A 60-minute call removes it.', M, 142, { font: 'serifb', size: 30, color: C.goldLight, width: W - M * 2, lineGap: 0 })
+  const pitch = `${first}, your main blocker is ${P.name}, and your second is ${S.name}. On your call, ${FREE ? 'Indrodip Ghosh will open' : 'Indrodip Ghosh and Manisha Satpute open'} this exact profile (${r.profileId}), look at your real numbers, and ${FREE ? 'write you a free 16-page plan' : 'build the plan with you'}. Two people can share the same score and need different next steps. That is what the call is for.`
   text(pitch, M, 200, { size: 11.5, color: '#CFC6DA', width: W - M * 2, lineGap: 6 })
   const py = 200 + heightOf(pitch, W - M * 2, 'body', 11.5, 6) + 26
   text('ON YOUR CALL WE WILL', M, py, { font: 'semi', size: 8, color: C.gold, spacing: 2 })
   let ly = py + 22
-  const items = [...P.audit, 'Leave you with a written audit and a 100-day roadmap']
+  const items = [...P.audit, FREE ? 'Write you a free 16-page plan, yours to keep' : 'Leave you with a written audit and a 100-day roadmap']
   for (const it of items) {
     doc.circle(M + 6, ly + 6, 6).fill(C.gold)
     doc.lineWidth(1.6).strokeColor(C.night).moveTo(M + 3, ly + 6).lineTo(M + 5.5, ly + 8.5).lineTo(M + 9.5, ly + 3.5).stroke()
@@ -330,9 +331,9 @@ export async function buildReportPdf({ name, result: r, date = new Date(), bookU
   const by = Math.max(ly + 22, 520)
   doc.roundedRect(M, by, W - M * 2, 146, 12).fill('#2A1736')
   doc.roundedRect(M, by, W - M * 2, 146, 12).lineWidth(1).strokeColor(C.gold).stroke()
-  text('PRIVATE BUSINESS AUDIT CALL', M + 26, by + 22, { font: 'semi', size: 8, color: C.gold, spacing: 2 })
+  text(FREE ? 'FREE ONE-TO-ONE CALL AND PLAN' : 'PRIVATE BUSINESS AUDIT CALL', M + 26, by + 22, { font: 'semi', size: 8, color: C.gold, spacing: 2 })
   text(PRICE, M + 26, by + 40, { font: 'serifb', size: 40, color: C.white, lineGap: 0 })
-  text('60 minutes with both founders.\n7-day money-back guarantee. You keep the written audit either way.', M + 26, by + 92, { size: 9, color: '#BDB1CB', width: 270, lineGap: 4 })
+  text(FREE ? 'One-to-one with Indrodip.\nNo card. No obligation to buy. You keep the plan either way.' : '60 minutes with both founders.\n7-day money-back guarantee. You keep the written audit either way.', M + 26, by + 92, { size: 9, color: '#BDB1CB', width: 270, lineGap: 4 })
   // button
   const bx = W - M - 232, bY = by + 40, bw = 206, bh = 48
   doc.roundedRect(bx, bY, bw, bh, 24).fill(C.gold)

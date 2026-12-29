@@ -94,7 +94,7 @@ p{margin:0 0 1em}
 /* sticky nav */
 .snav{position:sticky;top:0;z-index:50;background:rgba(251,249,252,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 .snav .wrap{display:flex;gap:6px;overflow-x:auto;padding-top:8px;padding-bottom:8px;scrollbar-width:thin}
-.snav a{white-space:nowrap;text-decoration:none;color:var(--p700);font:600 14px var(--sans);padding:9px 14px;border-radius:999px;min-height:40px;display:inline-flex;align-items:center}
+.snav a{flex:none;white-space:nowrap;text-decoration:none;color:var(--p700);font:600 14px var(--sans);padding:9px 14px;border-radius:999px;min-height:40px;display:inline-flex;align-items:center}
 .snav a:hover{background:var(--lav)}
 /* sections */
 section.tool{padding:clamp(48px,7vw,84px) 0;border-bottom:1px solid var(--line)}
@@ -301,7 +301,7 @@ noscript .card{margin:16px 0}
 
 <nav class="snav" aria-label="Jump to a tool">
   <div class="wrap">
-    <a href="#effort-map">1 Effort Map</a><a href="#four-locks">2 Four Locks</a><a href="#exact-words">3 Exact Words</a><a href="#planner">4 30-Day Planner</a><a href="#downloads">Downloads</a><a href="#audit">The $29 audit</a>
+    <a href="#effort-map">1 Effort Map</a><a href="#four-locks">2 Four Locks</a><a href="#exact-words">3 Exact Words</a><a href="#planner">4 30-Day Planner</a><a href="#downloads">Downloads</a><a href="#audit">The free call</a>
   </div>
 </nav>
 
@@ -450,17 +450,16 @@ noscript .card{margin:16px 0}
   <div class="wrap">
     <img class="logo" src="/free-gift/the5th-global-consulting-logo-primary.svg" alt="The5th Global Consulting" width="150" height="73">
     <p class="eyebrow">Optional next step</p>
-    <h2 id="au-h">The $29 audit. 40% of it done personally.</h2>
+    <h2 id="au-h">Talk to Indrodip. The call is free.</h2>
     <p class="intro" style="max-width:62ch;font-size:18px;color:var(--ink)">The tools above can do the first part. The personal part is looking at your ledger, your six rows, and your one step up with fresh eyes. A video cannot see your exact offer, price, words, or blind spot. Decide after you finish the map. No pressure from this page.</p>
-    <ul class="terms" aria-label="Audit terms">
-      <li><b>$29</b><span>One session.</span></li>
-      <li><b>60 minutes</b><span>One-to-one with Indrodip.</span></li>
-      <li><b>48 hours</b><span>Your written plan arrives within 48 hours.</span></li>
-      <li><b>7-day refund</b><span>Ask for a refund within 7 days.</span></li>
-      <li><b>30 days</b><span>If you join within 30 days, your $29 is credited.</span></li>
+    <ul class="terms" aria-label="About the call">
+      <li><b>Free</b><span>No card needed.</span></li>
+      <li><b>One to one</b><span>With Indrodip.</span></li>
+      <li><b>16-page plan</b><span>Written for your business. Yours to keep.</span></li>
+      <li><b>No obligation</b><span>You never have to buy.</span></li>
     </ul>
-    <div class="row"><a class="btn" href="/audit-checkout" data-cta="free-gift-audit">Book the $29 audit</a><span style="font-size:15px">Book only if you are ready to do the work. If not, finish your first 7 days first.</span></div>
-    <p class="disc">These tools are educational planning aids. They do not guarantee clients, income, or any specific result. Maria in the Effort Map worked example is fictional and shown only to explain the method. Results depend on your skill, offer, market, and the conversations you actually have. Only invest in any programme or audit if it fits your situation and budget.</p>
+    <div class="row"><a class="btn" href="/gravity" data-cta="free-gift-audit">Check if I qualify</a><span style="font-size:15px">The call is for women coaches who already have paying clients. If that is not you yet, finish your first 7 days first.</span></div>
+    <p class="disc">These tools are educational planning aids. They do not guarantee clients, income, or any specific result. Maria in the Effort Map worked example is fictional and shown only to explain the method. Results depend on your skill, offer, market, and the conversations you actually have. Only invest in any programme if it fits your situation and budget.</p>
   </div>
 </section>
 
@@ -691,7 +690,7 @@ var P=[
 ['Invitation','Not ready to invest? Start here, free, and do the 30 days.','FREE',['Who should wait (no skill yet, no savings, rent money)','The free path','Come back when ready']],
 ['Story','I come from a small town. Nobody handed me a network.','START',['Adapt: where you started','The one channel that actually brought clients','What you would do first if you started today']],
 ['Diagnosis','Two clients at $2,500 is a $5,000 month. You do not need a stadium.','MATHS',['The napkin maths','Why volume thinking paralyses coaches','Two right people, one clear offer']],
-['Invitation','One honest hour ends six months of guessing which lock is closed.','HOUR',['What guessing has cost','What the audit actually does','The $29 audit. 40% of it done personally.']],
+['Invitation','One honest hour ends six months of guessing which lock is closed.','HOUR',['What guessing has cost','What the call actually does','The call is free. So is the plan.']],
 ['Story','The call I still think about ended with \'not right now.\'','NOTNOW',['What she said','What you answered (logic)','What she actually needed to hear']],
 ['Diagnosis','Your lowest lock is where your next client is hiding.','LOCKS',['Mindset, offer, content, sales scored 1 to 10','Most coaches have one or two open','Fix the lowest first']],
 ['Invitation','Coaches over 40: your experience is the asset. Your invitation is the gap.','EXPERIENCE',['Identity call-out','Life experience as proof','One clear next step']],

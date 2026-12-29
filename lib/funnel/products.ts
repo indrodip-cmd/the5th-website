@@ -63,16 +63,16 @@ export function bump(): (Product & { bundlePlanId: string; total: number }) | nu
   }
 }
 
-/* The existing $29 private audit is the natural next step after the book. */
+/* The free call (/gravity) is the natural next step after the book. */
 export const AUDIT: Product = {
-  slug: 'private-audit',
+  slug: 'free-call',
   kind: 'upsell',
-  name: 'Private 60-Minute Business Audit',
-  tagline: 'Indrodip and Manisha go through your business with you, then you get a written audit and a 100-day roadmap.',
-  price: 29,
-  path: '/10k-roadmap',
-  checkoutPath: '/audit-checkout',
-  planId: t(process.env.NEXT_PUBLIC_WHOP_AUDIT_DIRECT_PLAN_ID) || 'plan_27RBggiz8MDCo',
+  name: 'A free call with Indrodip',
+  tagline: 'Talk to Indrodip one to one and get a free 16-page plan for your business. No obligation to buy.',
+  price: 0,
+  path: '/gravity',
+  checkoutPath: '/gravity',
+  planId: '',
   active: true,
 }
 

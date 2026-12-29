@@ -20,7 +20,7 @@ const TIMELINE: Record<string, { type: string; title: string }> = {
   checkout_started: { type: 'program_view', title: 'Started diagnostic checkout' },
   full_report_viewed: { type: 'program_view', title: 'Opened their full diagnostic report' },
   strategy_call_booked: { type: 'call_booked', title: 'Booked a strategy call from the report' },
-  audit_cta_clicked: { type: 'program_view', title: 'Clicked Book my $29 audit from their Income Blocker Report' },
+  audit_cta_clicked: { type: 'program_view', title: 'Clicked the call button in their Income Blocker Report' },
 }
 
 export async function POST(req: NextRequest) {

@@ -142,7 +142,7 @@ function normalizeBooking(b: Record<string, unknown>): CalBooking | null {
   if (!start) return null
   const attendees = (b.attendees as Array<Record<string, unknown>>) || []
   const a = attendees[0] || {}
-  const noShow = attendees.some((x) => x && (x as { noShow?: boolean }).noShow === true)
+  const noShow = attendees.some((x) => x && ((x as { noShow?: boolean }).noShow === true || (x as { absent?: boolean }).absent === true)) // Cal.com's v2 API calls it "absent"
   return {
     uid: String(b.uid || b.id || ''),
     title: String(b.title || 'Strategy call'),

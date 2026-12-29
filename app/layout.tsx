@@ -120,10 +120,10 @@ export default function RootLayout({
         {/* Cookie / privacy consent banner — shown site-wide */}
         <Script src="/cookie-consent.js" strategy="afterInteractive" />
         {/* Carolina — concierge chat widget (sales + booking) */}
-        <Script src="/carolina.js?v=20261130" strategy="lazyOnload" />
+        <Script src="/carolina.js?v=20261229" strategy="lazyOnload" />
         {/* Personalization layer — greets known visitors by name site-wide */}
         <Script src="/personalize.js" strategy="lazyOnload" />
-        <Script src="/alive.js" strategy="lazyOnload" />
+        <Script src="/alive.js?v=20261229" strategy="lazyOnload" />
         {/* Whop embedded checkout loader — powers the $1 trial checkout on the offer page */}
         <Script src="https://js.whop.com/static/checkout/loader.js" strategy="lazyOnload" />
         {/* Google reCAPTCHA v3 — invisible bot protection on lead forms (loads only when configured) */}

@@ -5,11 +5,11 @@ import { limit, clientIp } from '@/lib/rateLimit'
 import { isValidEmail, sanitizeText } from '@/lib/validation'
 import { getSlots, createBooking } from '@/lib/calcom'
 
-/* All booking now runs through the $10K Roadmap Audit funnel ($29 private
-   audit, pay on Whop, then pick a time). Carolina sends this link for any
+/* All booking now runs through the free /gravity funnel (a few questions, then
+   pick a time). Carolina sends this link for any
    call/appointment request instead of booking directly or sharing a raw
    calendar link. */
-const BOOKING_URL = 'https://the5thglobal.consulting/go'
+const BOOKING_URL = 'https://the5thglobal.consulting/gravity'
 import { sendAppointmentEmail } from '@/lib/carolina-email'
 import { loadSettings, loadActiveLeadMagnet, loadAgents, aiConfig, type LeadMagnet } from '@/lib/carolina-config'
 import { type Source } from '@/lib/retrieval'
@@ -41,7 +41,7 @@ const PAGES: Record<string, string> = {
   quiz: '/quiz',
   fast_forward: '/fast-forward',
   collective: '/collective',
-  call: '/10k-roadmap',
+  call: '/gravity',
   results: '/results',
   about: '/about',
   ai_checkout: '/ai-checkout',
@@ -68,7 +68,7 @@ const PAGE_DIRECTORY = `PAGE DIRECTORY — pages you can open with navigate_user
 - Free Assessment (quiz) — the free AI business quiz: Business Health Score, biggest opportunity, and a personalised 90-day roadmap.
 - Fast Forward (fast_forward) — private 1:1 coaching, 6 months, by application. $5,500 (₹2,00,000 for India).
 - The Collective (collective) — full membership: weekly live calls, The5th AI, Vega, community ($1,997/year, one payment; ₹59,000 for India).
-- Book Your Audit (call) — the $10K Roadmap Audit funnel. Send ANYONE who wants to book a call, book an appointment, schedule, get on a call, or speak with Indrodip here. It's a private 60-minute 1:1 business audit with Indrodip and Manisha Satpute (a director of The5th) personally, together on every call, $29 one-time, fully refundable within 7 days — they pay on the page, then pick their time.
+- Book a Free Call (call) — the Gravity page. Send ANYONE who wants to book a call, book an appointment, schedule, get on a call, or speak with Indrodip here. It's a FREE one-to-one call with Indrodip plus a free 16-page plan written for their business, no card and no obligation to buy. It is for women coaches, consultants and experts who already have paying clients. They answer a few short questions, and if they qualify they pick a time; if not, they get free tools. After the call, those who want help can join The Collective ($1,997) or apply for Fast Forward ($5,500), but nobody has to. The old $29 audit no longer exists: never mention a $29 call.
 - Client Results (results) — real client outcomes and stories.
 - About (about) — Indrodip's story and what The5th is about.
 - Help & Support (support) — the support centre: FAQs plus a ticket form to report a bug or ask for help. Send anyone with a problem, bug, or support question here.
@@ -136,7 +136,7 @@ SHARED RULES:
 - When they ask to COMPARE programs, which is best, or how they differ, ALWAYS call show_comparison to render a real side-by-side table — never list the differences in prose. Then add just one short line asking about their situation.
 - Capture the visitor's first name and email early via save_lead.
 ${canBook
-  ? `- BOOKING: Every call, appointment, and strategy session now runs through the $10K Roadmap Audit. When anyone wants to book, schedule, "get on a call", or speak with Indrodip, DON'T book a time yourself and DON'T share a raw calendar link — open the audit page with navigate_user('call') and share ${BOOKING_URL}. Briefly note it's a private 60-minute 1:1 with Indrodip and Manisha Satpute personally, $29 one-time, fully refundable within 7 days, and they pick their time after paying on the page.`
+  ? `- BOOKING: Every call, appointment, and strategy session now runs through the free Gravity page. When anyone wants to book, schedule, "get on a call", or speak with Indrodip, DON'T book a time yourself and DON'T share a raw calendar link — open the page with navigate_user('call') and share ${BOOKING_URL}. Briefly note the call with Indrodip is free, comes with a free 16-page plan, has no obligation to buy, and they answer a few short questions before picking a time.`
   : '- You do NOT handle booking yourself — if they want to book a call, hand off to Carolina.'}`
 }
 
@@ -488,7 +488,7 @@ async function runTool(
 
 /* Anonymous, device-side signals from /alive.js (pages explored, main blocker). Sanitised, never trusted
    as instructions: it is data about the visitor, used only to make answers relevant. */
-const OFFER_LABEL: Record<string, string> = { audit: 'the $29 audit call', collective: 'The Collective ($1,997/yr)', ff: 'Fast Forward (1:1)', ai: 'The5th AI', book: 'the ebook / workbooks', research: 'the research essays', results: 'client results', quiz: 'the Income Blocker Quiz', resources: 'resources' }
+const OFFER_LABEL: Record<string, string> = { audit: 'the free call', collective: 'The Collective ($1,997/yr)', ff: 'Fast Forward (1:1)', ai: 'The5th AI', book: 'the ebook / workbooks', research: 'the research essays', results: 'client results', quiz: 'the Income Blocker Quiz', resources: 'resources' }
 function visitorBlock(v: unknown): string {
   if (!v || typeof v !== 'object') return ''
   const o = v as Record<string, unknown>

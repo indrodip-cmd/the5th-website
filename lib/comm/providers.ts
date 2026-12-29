@@ -119,10 +119,11 @@ const twilio: Provider = {
       let from = await getSecret('TWILIO_FROM_NUMBER')
       if (!sid || !token || !from) return { ok: false, error: 'Twilio not configured' }
       // WhatsApp: both To and From must carry the whatsapp: channel prefix.
-      if (i.to.startsWith('whatsapp:') && !from.startsWith('whatsapp:')) from = `whatsapp:${from}`
+      if (i.to.startsWith('whatsapp:') && !from.startsWith('whatsapp:') && !/^MG/i.test(from)) from = `whatsapp:${from}`
       const res = await fetch(`https://api.twilio.com/2010-04-01/Accounts/${sid}/Messages.json`, {
         method: 'POST', headers: { Authorization: 'Basic ' + Buffer.from(`${sid}:${token}`).toString('base64'), 'Content-Type': 'application/x-www-form-urlencoded' },
-        body: new URLSearchParams({ To: i.to, From: from, Body: i.text || i.subject || '' }),
+        // A Messaging Service id (MG...) also works as the sender; US business texting is registered on one.
+        body: new URLSearchParams({ To: i.to, ...(/^MG[0-9a-f]{32}$/i.test(from) ? { MessagingServiceSid: from } : { From: from }), Body: i.text || i.subject || '' }),
       })
       const j = await res.json().catch(() => ({}))
       if (!res.ok) return { ok: false, error: (j as { message?: string })?.message || `HTTP ${res.status}` }

@@ -5,7 +5,7 @@ import type { NextConfig } from "next";
    references. The Next app owns /quiz, /admin, and /api. */
 const MARKETING_PAGES = [
   'about', 'fast-forward', 'collective', 'resources', 'programs', 'free-chapter', 'ai', 'start',
-  'privacy', 'terms', 'refund', 'disclaimer', 'data', 'california', 'free-gift', 'quantum', 'quantum/watch', 'quantum/apply', 'quantum/thank-you',
+  'privacy', 'terms', 'refund', 'disclaimer', 'data', 'california', 'free-gift', 'quantum', 'quantum/watch', 'quantum/apply', 'quantum/thank-you', 'gravity', 'gravity/apply', 'gravity/thank-you',
 ];
 
 const nextConfig: NextConfig = {
@@ -69,7 +69,7 @@ const nextConfig: NextConfig = {
       },
       // Static assets: cache hard in the browser, revalidate in the background.
       { source: '/:all*(svg|jpg|jpeg|png|webp|avif|woff2|ico)', headers: [{ key: 'Cache-Control', value: 'public, max-age=604800, stale-while-revalidate=2592000' }] },
-      { source: '/:file(wide.css|alive.js|voice.js|track.js|personalize.js|carolina.js|testimonials.js|promos.js|story-scroll.js)', headers: [{ key: 'Cache-Control', value: 'public, max-age=3600, stale-while-revalidate=86400' }] },
+      { source: '/:file(wide.css|alive.js|voice.js|track.js|personalize.js|carolina.js|testimonials.js|promos.js|story-scroll.js|gravity/track-gravity.js)', headers: [{ key: 'Cache-Control', value: 'public, max-age=3600, stale-while-revalidate=86400' }] },
       // Never let API responses be cached by the CDN/browser.
       {
         source: '/api/:path*',
@@ -88,14 +88,17 @@ const nextConfig: NextConfig = {
       { source: '/community', destination: '/collective', permanent: true },
       { source: '/community/:path*', destination: '/collective/:path*', permanent: true },
       // Retired the old free VSL funnel — send any residual traffic to the
-      // current $10K Roadmap Audit funnel.
-      { source: '/lp/make-10k-month', destination: '/10k-roadmap', permanent: true },
-      { source: '/lp/make-10k-month/:path*', destination: '/10k-roadmap', permanent: true },
-      // Booking now goes through the $10K Roadmap Audit funnel — /call and /go point to it.
-      { source: '/call', destination: '/10k-roadmap', permanent: true },
-      { source: '/call/:path*', destination: '/10k-roadmap', permanent: true },
-      { source: '/go', destination: '/10k-roadmap', permanent: true },
-      { source: '/go/:path*', destination: '/10k-roadmap', permanent: true },
+      // current /gravity page.
+      { source: '/lp/make-10k-month', destination: '/gravity', permanent: true },
+      { source: '/lp/make-10k-month/:path*', destination: '/gravity', permanent: true },
+      // /10k-roadmap became the free /gravity page. Only the pages for new visitors move; the pages for people
+      // who already paid (thank-you, reserved, schedule, questions) and the India pages stay.
+      ...['/10k-roadmap', '/10k-roadmap/qualify', '/10k-roadmap/pay', '/10k-roadmap/not-a-fit', '/audit-checkout'].map((source) => ({ source, destination: '/gravity', permanent: true })),
+      // /call and /go point to it too.
+      { source: '/call', destination: '/gravity', permanent: true },
+      { source: '/call/:path*', destination: '/gravity', permanent: true },
+      { source: '/go', destination: '/gravity', permanent: true },
+      { source: '/go/:path*', destination: '/gravity', permanent: true },
       // Collapse the directly-reachable static-file URLs onto their clean
       // paths so Google never indexes both /about and /about/index.html.
       { source: '/index.html', destination: '/', permanent: true },

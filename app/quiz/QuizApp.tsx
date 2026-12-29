@@ -1,7 +1,7 @@
 'use client'
 /* The5th Income OS: the Income Blocker Assessment.
    Game-style, one screen at a time, live charts, real client data, zero AI.
-   intro → 19 screens in 4 parts (with chart breaks) → email gate → reveal → report → $29 audit. */
+   intro → 19 screens in 4 parts (with chart breaks) → email gate → reveal → report → call (free; paid audit in India). */
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { QUESTIONS, PARTS, DIM_IDS, type Answers, type Opt, type PartId, type Q } from '@/lib/quiz/questions'

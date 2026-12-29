@@ -114,6 +114,7 @@ async function makeCard(r: Result, first: string): Promise<Blob | null> {
 export default function ReportView({ r, name, email, auditHref }: { r: Result; name: string; email?: string; auditHref: string }) {
   const first = (name || '').trim().split(' ')[0]
   const cur = curFor(r.country)
+  const free = cur.audit.global // free call everywhere except India
   const P = BLOCKERS[r.primary]
   const S = BLOCKERS[r.secondary]
   const [pick, setPick] = useState<BlockerId>(r.primary)
@@ -185,7 +186,7 @@ export default function ReportView({ r, name, email, auditHref }: { r: Result; n
           <p className="qz-rep-lead">{P.tagline}</p>
           <p className="qz-rep-pair">{r.pair}</p>
           <div className="qz-rep-tags"><span style={{ borderColor: P.color, color: '#0A0A0A' }}>Main blocker: {P.name}</span><span style={{ borderColor: S.color, color: '#0A0A0A' }}>Second: {S.name}</span><span style={{ borderColor: 'rgba(10,10,10,.4)', color: '#0A0A0A' }}>{ready}</span></div>
-          <div className="qz-rep-actions"><a href="#audit" className="qz-btn qz-btn--gold" onClick={() => auditClick('hero')}>Book my 60-minute call <i>→</i></a><a className="qz-btn qz-btn--ghost" href={`/api/quiz/pdf?r=${r.code}${first ? `&n=${encodeURIComponent(first)}` : ''}`} download onClick={() => { try { (window as unknown as { gtag?: (...a: unknown[]) => void }).gtag?.('event', 'quiz_pdf_download', { primary: r.primary }) } catch { /* ignore */ } }}>Download my PDF report</a><button type="button" className="qz-btn qz-btn--ghost" onClick={share}><Ic name="gift" size={18} />Share my profile card</button></div>
+          <div className="qz-rep-actions"><a href="#audit" className="qz-btn qz-btn--gold" onClick={() => auditClick('hero')}>{free ? 'Get my free call' : 'Book my 60-minute call'} <i>→</i></a><a className="qz-btn qz-btn--ghost" href={`/api/quiz/pdf?r=${r.code}${first ? `&n=${encodeURIComponent(first)}` : ''}`} download onClick={() => { try { (window as unknown as { gtag?: (...a: unknown[]) => void }).gtag?.('event', 'quiz_pdf_download', { primary: r.primary }) } catch { /* ignore */ } }}>Download my PDF report</a><button type="button" className="qz-btn qz-btn--ghost" onClick={share}><Ic name="gift" size={18} />Share my profile card</button></div>
         </div>
         <div className="qz-rep-hero__vis">
           <Radar r={r} active={pick} onPick={setPick} />
@@ -312,8 +313,8 @@ export default function ReportView({ r, name, email, auditHref }: { r: Result; n
         <div className="qz-audit__in">
           <div className="qz-audit__head">
             <span className="qz-chip">The next step</span>
-            <h2>A report finds the block. <em>A 60-minute call removes it.</em></h2>
-            <p>You now know your main blocker is <b>{P.name}</b> and your second is <b>{S.name}</b>. On the call, Indrodip and Manisha open your profile <b>({r.profileId})</b>, look at your real numbers and turn it into a plan for your business.</p>
+            <h2>A report finds the block. <em>{free ? 'A free call shows you how to move it.' : 'A 60-minute call removes it.'}</em></h2>
+            <p>You now know your main blocker is <b>{P.name}</b> and your second is <b>{S.name}</b>. On the call, {free ? 'Indrodip will' : 'Indrodip and Manisha'} open your profile <b>({r.profileId})</b>, look at your real numbers and turn it into {free ? 'a free 16-page plan' : 'a plan'} for your business.</p>
           </div>
           <div className="qz-audit__grid">
             <div className="qz-audit__card">
@@ -321,18 +322,18 @@ export default function ReportView({ r, name, email, auditHref }: { r: Result; n
               <ul>
                 <li><Ic name="doc" size={22} />Open this profile and confirm what is really behind your <b>{P.name.toLowerCase()}</b> block</li>
                 {P.audit.map((a) => <li key={a}><Ic name="check" size={22} />{a}</li>)}
-                <li><Ic name="map" size={22} />Leave you with a written audit and a 100-day roadmap</li>
+                <li><Ic name="map" size={22} />{free ? 'Write you a free 16-page plan, yours to keep' : 'Leave you with a written audit and a 100-day roadmap'}</li>
               </ul>
-              <p className="qz-audit__bonus">After your session you also receive the 104-page <i>Expertise to Income</i> workbook and access to The5th AI.</p>
+              {!free && <p className="qz-audit__bonus">After your session you also receive the 104-page <i>Expertise to Income</i> workbook and access to The5th AI.</p>}
             </div>
             <div className="qz-audit__buy">
-              <div className="qz-audit__who"><img src="/images/founder-og.jpg" alt="Indrodip Ghosh" width={52} height={52} /><img src="/images/manisha-avatar.jpg" alt="Manisha Satpute" width={52} height={52} /><span><b>Indrodip Ghosh &amp; Manisha Satpute</b><small>60 minutes, 1:1, on video</small></span></div>
-              <div className="qz-audit__price"><b>{cur.audit.label}</b><span>Private Business Audit</span></div>
-              <a href={auditHref} className="qz-btn qz-btn--gold qz-btn--xl" onClick={() => auditClick('buy-card')}>Book my 60-minute call <i>→</i></a>
+              <div className="qz-audit__who"><img src="/images/founder-og.jpg" alt="Indrodip Ghosh" width={52} height={52} />{!free && <img src="/images/manisha-avatar.jpg" alt="Manisha Satpute" width={52} height={52} />}<span><b>Indrodip Ghosh{!free && <> &amp; Manisha Satpute</>}</b><small>{free ? 'One to one, on video' : '60 minutes, 1:1, on video'}</small></span></div>
+              <div className="qz-audit__price"><b>{cur.audit.label}</b><span>{free ? 'One-to-one call and 16-page plan' : 'Private Business Audit'}</span></div>
+              <a href={auditHref} className="qz-btn qz-btn--gold qz-btn--xl" onClick={() => auditClick('buy-card')}>{free ? 'Check if I qualify' : 'Book my 60-minute call'} <i>→</i></a>
               <ul className="qz-audit__trust">
-                <li><Ic name="shield" size={18} />7-day money-back guarantee</li>
-                <li><Ic name="lock" size={18} />Secure checkout, powered by Whop</li>
-                <li><Ic name="clock" size={18} />Pick your time right after booking</li>
+                <li><Ic name="shield" size={18} />{free ? 'No obligation to buy' : '7-day money-back guarantee'}</li>
+                <li><Ic name="lock" size={18} />{free ? 'No card needed' : 'Secure checkout, powered by Whop'}</li>
+                <li><Ic name="clock" size={18} />{free ? 'Answer a few questions, then pick your time' : 'Pick your time right after booking'}</li>
               </ul>
               <p className="qz-fine">Your profile is linked to your booking by email, so we arrive prepared. Have your last 90 days of revenue and your current offer and price ready.</p>
             </div>
@@ -340,9 +341,13 @@ export default function ReportView({ r, name, email, auditHref }: { r: Result; n
           <div className="qz-audit__why">
             <h3>Why a call, and not another course?</h3>
             <div>
-              <p><b>Because the block is personal.</b> Two people with the same score can need different next steps. The audit is where your numbers, your offer and your profile come together.</p>
-              <p><b>Because it costs less than one coffee a week.</b> It is a {cur.audit.label} decision with a 7-day guarantee, so the risk is small and the clarity is immediate.</p>
-              <p><b>Because it is not a sales pitch.</b> It is a working session. You keep the written audit and roadmap whatever you decide next.</p>
+              <p><b>Because the block is personal.</b> Two people with the same score can need different next steps. The {free ? 'call' : 'audit'} is where your numbers, your offer and your profile come together.</p>
+              {free
+                ? <p><b>Because it costs you nothing.</b> The call is free and the plan is free. You do not need a card.</p>
+                : <p><b>Because it costs less than one coffee a week.</b> It is a {cur.audit.label} decision with a 7-day guarantee, so the risk is small and the clarity is immediate.</p>}
+              {free
+                ? <p><b>Because you keep the plan either way.</b> If Indrodip can help you further, he will tell you how and what it costs. You can say no.</p>
+                : <p><b>Because it is not a sales pitch.</b> It is a working session. You keep the written audit and roadmap whatever you decide next.</p>}
             </div>
           </div>
         </div>
@@ -353,7 +358,7 @@ export default function ReportView({ r, name, email, auditHref }: { r: Result; n
         <p className="qz-fine">This assessment is educational and based only on the answers you gave. It is not a clinical or validated psychological test, not a guarantee of results, and not therapy, medical, legal or financial advice. Individual results vary.</p>
       </section>
 
-      <div className="qz-sticky"><a href={auditHref} className="qz-btn qz-btn--gold" onClick={() => auditClick('sticky')}>Book my call, {cur.audit.label} →</a></div>
+      <div className="qz-sticky"><a href={auditHref} className="qz-btn qz-btn--gold" onClick={() => auditClick('sticky')}>{free ? 'Get my free call' : `Book my call, ${cur.audit.label}`} →</a></div>
     </div>
   )
 }

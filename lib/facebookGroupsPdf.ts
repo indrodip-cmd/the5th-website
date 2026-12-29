@@ -147,7 +147,7 @@ export async function buildFacebookGroupsPdf(): Promise<Buffer> {
   let cy = doc.y + 26
   const cards: { eyebrow: string; title: string; body: string; href: string }[] = [
     { eyebrow: 'Free workbook', title: 'Expertise to Income: The 10K Roadmap Workbook', body: 'A step-by-step workbook to turn what you know into a digital product, an offer and a 7-day launch plan.', href: `${SITE}/book` },
-    { eyebrow: '1:1 strategy call', title: 'The 10K Roadmap Business Assessment', body: 'A personalized Business Health Score and a 90-day roadmap for coaches and consultants.', href: `${SITE}/10k-roadmap` },
+    { eyebrow: '1:1 strategy call', title: 'A free call and a free 16-page plan', body: 'Talk to Indrodip one to one and find what is holding your business back. No obligation to buy.', href: `${SITE}/gravity` },
     { eyebrow: 'Research', title: 'How People Actually Buy Expertise', body: 'Fifty years of behavioral science on what makes someone trust and pay for an expert.', href: `${SITE}/research` },
   ]
   for (const c of cards) {

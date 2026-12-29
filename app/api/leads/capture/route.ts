@@ -5,6 +5,7 @@ import { upsertContact, logActivity } from '@/lib/crm'
 import { emitEvent } from '@/lib/events'
 import { identify } from '@/lib/identity'
 import { checkEmailQuality } from '@/lib/email-quality'
+import { recordGravityLead } from '@/lib/gravity-texts'
 
 export const dynamic = 'force-dynamic'
 
@@ -22,8 +23,8 @@ export async function POST(req: NextRequest) {
 
   const name = sanitizeText(b?.name, 120) || null
   const source = sanitizeText(b?.source, 40) || 'website'
-  // The Quantum form checks the email on its own step; this catches anyone who got past it.
-  if (source === 'quantum-apply') {
+  // The Quantum and Gravity forms check the email themselves; this catches anyone who got past it.
+  if (source === 'quantum-apply' || source === 'gravity-apply') {
     const verdict = await checkEmailQuality(email)
     if (!verdict.ok && verdict.reason !== 'check') return NextResponse.json({ error: 'Please use a real email address.', reason: verdict.reason }, { status: 422 })
   }
@@ -32,8 +33,15 @@ export async function POST(req: NextRequest) {
   const tags = Array.isArray(b?.tags) ? b.tags.slice(0, 10).map((t: unknown) => sanitizeText(t, 40)).filter(Boolean) : []
   const finalTags = Array.from(new Set([source, ...tags])).filter(Boolean)
 
-  await upsertContact(email, { name, source, interest, tags: finalTags })
+  const ad = (source === 'gravity-apply' && b?.ad && typeof b.ad === 'object' ? b.ad : {}) as Record<string, unknown>
+  const utm = Object.fromEntries((['utm_source', 'utm_medium', 'utm_campaign'] as const).map((k) => [k, sanitizeText(ad[k], 150)]).filter(([, v]) => v))
+  await upsertContact(email, { name, source, interest, tags: finalTags, ...utm })
   await logActivity(email, 'lead', `New lead — ${source}`, message || interest || undefined)
+  // Permission to text (or its absence) is stored with the exact words shown on the form.
+  if (source === 'gravity-apply' && b?.sms && typeof b.sms === 'object') {
+    try { await recordGravityLead({ email, name: name || '', phone: String(b.sms.phone || ''), agreed: b.sms.agreed === true, text: sanitizeText(b.sms.text, 800), timezone: sanitizeText(b.sms.timezone, 60), userAgent: sanitizeText(req.headers.get('user-agent') || '', 300) }) }
+    catch (e) { console.error('gravity consent failed', e) }
+  }
   emitEvent('lead_captured', { email, name, source, interest })
   if (b?.visitor_id) identify({ visitorId: String(b.visitor_id), email, name: name || undefined, source }).catch(() => {})
 

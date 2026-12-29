@@ -1,4 +1,4 @@
-/* Booking follow-through for the /quantum funnel. When an applicant books, the
+/* Booking follow-through for the /quantum and /gravity funnels. When an applicant books, the
    booking, their phone and every application answer go on their CRM record, and
    the owner gets one "New appointment Booked" email with all of it.
    Safe to call repeatedly for the same booking: the page calls it right after
@@ -9,12 +9,16 @@ import { addNote, logActivity, normPhone, resolveOrCreateContact, updateContact 
 import { upsertMeeting } from '@/lib/meetings'
 import { notify } from '@/lib/notifications'
 import { getSupabaseAdmin } from '@/lib/supabase'
+import { scheduleCallTexts, sendDueTexts } from '@/lib/gravity-texts'
 
 const FROM = 'The5th Global Consulting <indrodip@10kroadmap.org>'
 const OWNER_TZ = 'Asia/Kolkata'
 const SITE = 'https://the5thglobal.consulting'
 const DONE = 'quantum_booking_notified'
+export type Funnel = 'quantum' | 'gravity'
 export const LEAD_TITLE = 'New lead — quantum-apply'
+const GRAVITY_TITLE = 'New lead — gravity-apply'
+const LEAD_TITLES = [LEAD_TITLE, GRAVITY_TITLE]
 
 /* This repository is public, so the recipient list lives in the database: vanguard_config,
    key booking_notify_emails, comma separated. (platform_settings is readable by anyone.) */
@@ -40,6 +44,15 @@ const QUESTIONS: Record<string, string> = {
   'Start': 'Are you ready to start in January or February?',
   'Readiness (1-10)': 'From 1 to 10, how ready are you to change how your business runs?',
   'Heard via': 'Where did you first hear about us?',
+  // Gravity form
+  'Offer': 'What is your offer?',
+  'Has clients': 'Do you have paying clients?',
+  'Income range': 'How much does your business make each month right now?',
+  'Offer price': 'What does one client pay you?',
+  'Invest': 'Can you invest without borrowing money or missing bills?',
+  'Ready': 'Are you ready to start in the next 30 days?',
+  'Texts': 'Can we text them?',
+  'Came from': 'Which ad or link did they come from?',
   'Will show up': 'If you book a call, will you show up at the time you choose?',
 }
 
@@ -79,10 +92,10 @@ export function bookingEmail(b: CalBooking, phone: string, answers: [string, str
   return { subject: 'New appointment Booked', html, text }
 }
 
-async function latestApplication(email: string): Promise<string> {
-  const { data } = await getSupabaseAdmin().from('crm_activities').select('detail')
-    .eq('contact_email', email).eq('title', LEAD_TITLE).order('created_at', { ascending: false }).limit(1).maybeSingle()
-  return typeof data?.detail === 'string' ? data.detail : ''
+async function latestApplication(email: string): Promise<{ text: string; funnel?: Funnel }> {
+  const { data } = await getSupabaseAdmin().from('crm_activities').select('detail,title')
+    .eq('contact_email', email).in('title', LEAD_TITLES).order('created_at', { ascending: false }).limit(1).maybeSingle()
+  return { text: typeof data?.detail === 'string' ? data.detail : '', funnel: data ? (data.title === GRAVITY_TITLE ? 'gravity' : 'quantum') : undefined }
 }
 async function alreadyDone(uid: string): Promise<boolean> {
   const { data } = await getSupabaseAdmin().from('crm_activities').select('id').eq('type', DONE).eq('detail', uid).limit(1)
@@ -91,14 +104,16 @@ async function alreadyDone(uid: string): Promise<boolean> {
 
 /* appliedAs / answersText come from the visitor's browser. They only matter when
    Cal.com was given a different email or the form's own save did not get through. */
-export async function handleQuantumBooking(b: CalBooking, opts: { appliedAs?: string; answersText?: string } = {}): Promise<{ ok: boolean; status: string }> {
+export async function handleQuantumBooking(b: CalBooking, opts: { appliedAs?: string; answersText?: string; funnel?: Funnel } = {}): Promise<{ ok: boolean; status: string }> {
   if (!b.uid || !b.email) return { ok: false, status: 'incomplete_booking' }
   if (b.status === 'cancelled' || b.status === 'rejected' || +new Date(b.start) < Date.now()) return { ok: false, status: 'not_upcoming' }
   if (await alreadyDone(b.uid)) return { ok: true, status: 'already_sent' }
 
-  const stored = (await latestApplication(b.email)) || (opts.appliedAs && opts.appliedAs !== b.email ? await latestApplication(opts.appliedAs) : '')
-  const { phone, answers } = parseAnswers(stored || opts.answersText || '')
-  const contact = await resolveOrCreateContact({ email: b.email, name: b.name, source: 'quantum-apply', call_booked: true, booking_start: b.start })
+  let stored = await latestApplication(b.email)
+  if (!stored.text && opts.appliedAs && opts.appliedAs !== b.email) stored = await latestApplication(opts.appliedAs)
+  const funnel: Funnel = stored.funnel || opts.funnel || 'quantum'
+  const { phone, answers } = parseAnswers(stored.text || opts.answersText || '')
+  const contact = await resolveOrCreateContact({ email: b.email, name: b.name, source: `${funnel}-apply`, call_booked: true, booking_start: b.start })
   const contactId = (contact?.id as string) || ''
 
   // The email goes first, so a CRM problem can never hide a booking. Resend drops
@@ -118,7 +133,7 @@ export async function handleQuantumBooking(b: CalBooking, opts: { appliedAs?: st
   // Independent steps: one failing must not lose the others. Answers first.
   const step = async (name: string, run: () => Promise<unknown>) => { try { await run() } catch (e) { console.error(`quantum booking: ${name} failed`, e) } }
   if (contactId) {
-    await step('note', () => addNote(contactId, [`Quantum call booked: ${when(b.start, OWNER_TZ)}`, phone ? `Phone: ${phone}` : '', '', ...answers.map(([q, a]) => `${q}\n${a}\n`)].join('\n').trim(), { author: 'system', pinned: true }))
+    await step('note', () => addNote(contactId, [`${funnel === 'gravity' ? 'Gravity' : 'Quantum'} call booked: ${when(b.start, OWNER_TZ)}`, phone ? `Phone: ${phone}` : '', '', ...answers.map(([q, a]) => `${q}\n${a}\n`)].join('\n').trim(), { author: 'system', pinned: true }))
     await step('phone', async () => {
       // Never move a number that already belongs to another contact.
       const p = normPhone(phone)
@@ -129,20 +144,22 @@ export async function handleQuantumBooking(b: CalBooking, opts: { appliedAs?: st
   }
   await step('meeting', () => upsertMeeting({
     provider: 'calcom', external_id: b.uid, contactEmail: b.email, contactName: b.name, title: b.title, starts_at: b.start, ends_at: b.end,
-    status: 'upcoming', timezone: b.timeZone, join_url: b.meetingUrl, attendees: [{ name: b.name, email: b.email }], source: 'quantum', advanceStageKey: 'discovery_scheduled',
+    status: 'upcoming', timezone: b.timeZone, join_url: b.meetingUrl, attendees: [{ name: b.name, email: b.email }], source: funnel, advanceStageKey: 'discovery_scheduled',
   }))
+  // Texts go out only to people who ticked the box on the Gravity form.
+  if (funnel === 'gravity') await step('texts', async () => { if (await scheduleCallTexts(b, [b.email, opts.appliedAs || ''])) await sendDueTexts(5) })
   await notify('booking', `New appointment Booked: ${b.name || b.email}`, when(b.start, OWNER_TZ))
   return { ok: true, status: 'sent' }
 }
 
-export async function handleQuantumUid(uid: string, opts: { appliedAs?: string; answersText?: string } = {}) {
+export async function handleQuantumUid(uid: string, opts: { appliedAs?: string; answersText?: string; funnel?: Funnel } = {}) {
   let b: CalBooking | null = null
   // A new booking can take a moment to be readable.
   for (let n = 0; n < 4 && !b; n++) { if (n) await new Promise((r) => setTimeout(r, 1500)); b = await getBookingByUid(uid) }
   return b ? handleQuantumBooking(b, opts) : { ok: false, status: 'not_found' }
 }
 
-/* Daily safety net: upcoming bookings by people who applied on /quantum but
+/* Daily safety net: upcoming bookings by people who applied on /quantum or /gravity but
    closed the page before it could report the booking. */
 export async function sweepQuantumBookings(): Promise<{ checked: number; sent: number }> {
   const { upcoming } = await getBookingsOverview()
@@ -150,7 +167,7 @@ export async function sweepQuantumBookings(): Promise<{ checked: number; sent: n
   let checked = 0, sent = 0
   for (const b of upcoming) {
     if (!b.email) continue
-    const { data } = await getSupabaseAdmin().from('crm_activities').select('id').eq('contact_email', b.email).eq('title', LEAD_TITLE).gte('created_at', since).limit(1)
+    const { data } = await getSupabaseAdmin().from('crm_activities').select('id').eq('contact_email', b.email).in('title', LEAD_TITLES).gte('created_at', since).limit(1)
     if (!data?.length) continue
     checked++
     if ((await handleQuantumBooking(b)).status === 'sent') sent++

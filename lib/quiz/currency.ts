@@ -10,11 +10,11 @@ export interface Cur {
   rate: number
   /** Locale used for digit grouping (en-IN gives lakh grouping). */
   locale: string
-  /** Price of the 60-minute audit call in this visitor's market. */
+  /** The call offered in this visitor's market: free (/gravity) everywhere except India (paid audit). */
   audit: { label: string; amount: string; note: string; href: string; global: boolean }
 }
 
-const GLOBAL_AUDIT = { label: '$29', amount: '$29', note: 'charged in US dollars', href: '/audit-checkout', global: true }
+const GLOBAL_AUDIT = { label: 'Free', amount: 'Free', note: 'no obligation to buy', href: '/gravity', global: true }
 const INDIA_AUDIT = { label: '₹199', amount: '₹199', note: 'one-time', href: 'https://rzp.io/rzp/the5thglobal', global: false }
 
 const USD: Cur = { code: 'USD', symbol: '$', rate: 1, locale: 'en-US', audit: GLOBAL_AUDIT }

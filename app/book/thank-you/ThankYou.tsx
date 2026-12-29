@@ -63,7 +63,7 @@ export default function ThankYou() {
             <h2 className="rm-serif" style={{ fontSize: 'clamp(22px,3.2vw,30px)', margin: '0 0 8px' }}>{p.name}</h2>
             <p style={{ color: T.text2, fontSize: 16, lineHeight: 1.65, margin: '0 0 18px' }}>{p.tagline}</p>
             <div style={{ display: 'flex', alignItems: 'center', gap: 16, flexWrap: 'wrap' }}>
-              <Btn href={p.checkoutPath} onClick={() => ftrack('book_upsell_click', { upsell: p.slug, value: p.price })}>Add it now: ${p.price}</Btn>
+              <Btn href={p.checkoutPath} onClick={() => ftrack('book_upsell_click', { upsell: p.slug, value: p.price })}>{p.price ? `Add it now: $${p.price}` : 'Check if I qualify'}</Btn>
               <a href={p.path} onClick={() => ftrack('book_upsell_click', { upsell: p.slug, action: 'details' })} style={{ color: T.accentInk, fontWeight: 700, fontSize: 15 }}>See what is included</a>
             </div>
           </div>

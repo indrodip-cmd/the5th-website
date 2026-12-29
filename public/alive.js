@@ -23,12 +23,12 @@
   var path = '/';
   try { path = location.pathname.replace(/\/+$/, '') || '/'; } catch (e) {}
 
-  var QUIET = /^\/(admin|api|event|lp|10k-roadmap|india|workbook\/success|unsubscribed|privacy|terms|refund|disclaimer|data|california|support|ethics|data-usage)(\/|$)|checkout|^\/quiz(\/|$)/;
+  var QUIET = /^\/(admin|api|event|lp|10k-roadmap|gravity|india|workbook\/success|unsubscribed|privacy|terms|refund|disclaimer|data|california|support|ethics|data-usage)(\/|$)|checkout|^\/quiz(\/|$)/;
   var quiet = QUIET.test(path);
 
   /* ── offers ─────────────────────────────────────────────────────────── */
   var OFFERS = {
-    audit:      { url: '/audit-checkout',  go: 'Book the $29 audit call',        short: 'Book the audit',     ask: 'the $29 Private Business Audit call' },
+    audit:      { url: '/gravity',         go: 'Get a free call',                short: 'Get a free call',    ask: 'the free call' },
     collective: { url: '/collective',      go: 'See The Collective · $1,997/year', short: 'The Collective',     ask: 'The Collective membership', buy: '/collective-checkout', buyGo: 'Join The Collective · $1,997/year' },
     ff:         { url: '/fast-forward',    go: 'See Fast Forward',               short: 'Fast Forward',       ask: 'Fast Forward 1:1 coaching', buy: '/fast-forward-checkout', buyGo: 'Apply for Fast Forward' },
     ai:         { url: '/ai',              go: 'Try The5th AI free',             short: 'Try The5th AI',      ask: 'The5th AI' },
@@ -40,7 +40,7 @@
     quiz:       { url: '/quiz',            go: 'Find your biggest income blocker', short: 'Find my blocker',  ask: 'the Income Blocker Quiz' }
   };
   function offerOfPath(p) {
-    if (/^\/audit-checkout/.test(p)) return 'audit';
+    if (/^\/gravity/.test(p)) return 'audit';
     if (/^\/collective/.test(p)) return 'collective';
     if (/^\/fast-forward/.test(p)) return 'ff';
     if (/^\/ai(\/|$)/.test(p)) return 'ai';
@@ -117,7 +117,7 @@
       else if (t2 && t2[1] >= 3) { pick = t2[0]; }
     }
     // 2) a known profile points to a person-specific step
-    if (!pick && pr && pr.primaryName) { pick = 'audit'; why = 'Built around your main blocker: ' + pr.primaryName.toLowerCase() + '. An hour on your real numbers is the fastest way to move it.'; }
+    if (!pick && pr && pr.primaryName) { pick = 'audit'; why = 'Built around your main blocker: ' + pr.primaryName.toLowerCase() + '. A free call on your real numbers is the fastest way to move it.'; }
     // 3) nothing learned yet: the best general starting point
     if (!pick) { pick = here === 'quiz' ? 'resources' : 'quiz'; }
     // On research pages, swap the AI product offer for taking part in the real study.

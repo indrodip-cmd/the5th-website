@@ -3,6 +3,7 @@ import crypto from 'crypto'
 import { getSupabaseAdmin } from '@/lib/supabase'
 import { getSecret } from '@/lib/comm/config'
 import { emitEvent } from '@/lib/events'
+import { textKeyword, optOut, optIn } from '@/lib/gravity-texts'
 
 export const dynamic = 'force-dynamic'
 
@@ -55,6 +56,13 @@ export async function POST(req: NextRequest) {
 
   // Idempotency — Twilio can retry; don't double-store the same MessageSid.
   if (sid) { const { data: dup } = await db.from('comm_messages').select('id').eq('provider_message_id', sid).maybeSingle(); if (dup) return twiml() }
+
+  // STOP and START. Twilio itself sends the standard reply to these words, so we only record it.
+  const word = textKeyword(body)
+  try {
+    if (word === 'stop' && authToken) await optOut(phone, channel)
+    else if (word === 'start' && authToken) await optIn(phone)
+  } catch (e) { console.error('text opt-out failed', e) }
 
   // Link to a CRM contact by phone (best effort).
   let contactId: string | null = null, contactEmail: string | null = null

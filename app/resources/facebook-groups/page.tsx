@@ -68,10 +68,10 @@ export default function FacebookGroupsPage() {
             />
             <CtaCard
               eyebrow="1:1 strategy call"
-              title="The 10K Roadmap Business Assessment"
-              body="A personalized Business Health Score and a 90-day roadmap, built for coaches and consultants turning expertise into income."
-              href="/10k-roadmap"
-              cta="Get your roadmap →"
+              title="A free call and a free 16-page plan"
+              body="Talk to Indrodip one to one, find what is holding your business back, and keep the plan. No obligation to buy."
+              href="/gravity"
+              cta="Check if I qualify →"
             />
             <CtaCard
               eyebrow="Research"

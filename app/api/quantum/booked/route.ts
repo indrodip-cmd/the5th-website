@@ -7,7 +7,7 @@ export const runtime = 'nodejs'
 export const dynamic = 'force-dynamic'
 export const maxDuration = 60
 
-/* Called by /quantum/apply and /quantum/thank-you once a call is booked. Only
+/* Called by the apply and thank-you pages of /quantum and /gravity once a call is booked. Only
    the uid is trusted: the booking itself is read back from Cal.com, so nobody
    can trigger an email for a call that does not exist. Returns no details. */
 export async function POST(req: NextRequest) {
@@ -18,7 +18,7 @@ export async function POST(req: NextRequest) {
   if (!/^[A-Za-z0-9_-]{6,64}$/.test(uid)) return NextResponse.json({ ok: false }, { status: 400 })
   const email = typeof b?.email === 'string' ? b.email.trim().toLowerCase() : ''
   try {
-    const r = await handleQuantumUid(uid, { appliedAs: isValidEmail(email) ? email : undefined, answersText: sanitizeText(b?.answers, 2000) })
+    const r = await handleQuantumUid(uid, { appliedAs: isValidEmail(email) ? email : undefined, answersText: sanitizeText(b?.answers, 2000), funnel: b?.funnel === 'gravity' ? 'gravity' : 'quantum' })
     return NextResponse.json({ ok: r.ok }, { status: r.ok ? 200 : 202 })
   } catch (e) {
     console.error('quantum booked failed', e)

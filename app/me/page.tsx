@@ -10,7 +10,7 @@ type Mind = { w: Record<string, number> }
 type Visitor = { visitCount?: number; firstSeen?: number; pages?: string[] }
 declare global { interface Window { The5thMind?: { next: () => Step; weights: () => Record<string, number> }; The5thVoice?: { open: (s?: string) => void } } }
 
-const LABEL: Record<string, string> = { collective: 'The Collective', ff: 'Fast Forward', audit: 'The $29 audit call', ai: 'The5th AI', book: 'Ebook and workbooks', research: 'Research essays', results: 'Client results', quiz: 'Income Blocker Quiz' }
+const LABEL: Record<string, string> = { collective: 'The Collective', ff: 'Fast Forward', audit: 'The free call', ai: 'The5th AI', book: 'Ebook and workbooks', research: 'Research essays', results: 'Client results', quiz: 'Income Blocker Quiz' }
 function read<T>(k: string, d: T): T { try { const v = localStorage.getItem(k); return v ? (JSON.parse(v) as T) : d } catch { return d } }
 
 export default function MePage() {

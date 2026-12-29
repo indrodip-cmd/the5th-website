@@ -88,7 +88,7 @@ export function fallbackReply(raw: string, opts: { path?: string; saved?: boolea
   if (india) return indiaReply(raw, opts)
   const auditLine = india
     ? 'The private 60-minute Business Audit is ₹199 and is fully refundable within 7 days if it is not worth it to you. You can book it on this page.'
-    : 'The private 60-minute Business Audit is $29, with a written audit and a 100-day roadmap. You can book it from the audit page.'
+    : 'The call with Indrodip is free, and you also get a free 16-page plan for your business. No obligation to buy. You answer a few short questions, then pick a time.'
 
   if (opts.saved) {
     return {
@@ -117,7 +117,7 @@ export function fallbackReply(raw: string, opts: { path?: string; saved?: boolea
   if (has(t, /\b(price|prices|pricing|cost|costs|how much|fee|fees|rupee|inr|plans?)\b/)) {
     return {
       intent: 'pricing', cards: [{ type: 'compare' }], actions: [],
-      reply: `Here is the short version. The free quiz costs nothing. ${india ? 'The 60-minute Business Audit is ₹199.' : 'The 60-minute Business Audit is $29.'} The Expertise to Income ebook is $4.99, The5th AI is $47 a month with a 3-day free trial, The Collective is ${india ? '₹59,000' : '$1,997'} a year, and Fast Forward 1:1 is by application at ${india ? '₹2,00,000' : '$5,500'}. The cards below show how they compare.`,
+      reply: `Here is the short version. The free quiz costs nothing. ${india ? 'The 60-minute Business Audit is ₹199.' : 'The call with Indrodip and the 16-page plan are free.'} The Expertise to Income ebook is $4.99, The5th AI is $47 a month with a 3-day free trial, The Collective is ${india ? '₹59,000' : '$1,997'} a year, and Fast Forward 1:1 is by application at ${india ? '₹2,00,000' : '$5,500'}. The cards below show how they compare.`,
     }
   }
   if (has(t, /\b(audit|book|booking|appointment|schedule|call|consult|session)\b/)) {

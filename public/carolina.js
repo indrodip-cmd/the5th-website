@@ -12,16 +12,16 @@
   // /quiz/results) is likewise widget-free so nothing competes with the quiz —
   // the ONLY exception is the post-booking /quiz/thank-you page, where Carolina
   // returns to thank the visitor and point them to the case-study library.
-  // The $10K Roadmap Audit LANDING page (/10k-roadmap exactly) is the one
+  // The $10K Roadmap Audit LANDING page (/gravity exactly) is the one
   // exception to its own funnel-exclusion rule: it's a sales/decision page
   // where a concierge genuinely helps, so Carolina is on there (with
-  // page-specific knowledge of the $29 offer, see PAGE_CTX.audit below).
+  // page-specific knowledge of the free call, see PAGE_CTX.audit below).
   // Every step AFTER that — payment, the intake questions, booking,
   // confirmation — stays widget-free so nothing competes with checkout.
   try {
     var _cp = location.pathname.replace(/\/+$/, '') || '/';
     if (_cp.indexOf('/lp/') === 0 || _cp.indexOf('/event/') === 0) return;
-    if (_cp.indexOf('/10k-roadmap') === 0 && _cp !== '/10k-roadmap') return;
+    if (_cp.indexOf('/10k-roadmap') === 0 || _cp.indexOf('/gravity') === 0) return;
     if (_cp.indexOf('/quiz') === 0 && _cp.indexOf('/quiz/thank') !== 0) return;
   } catch (e) {}
   window.__carolinaLoaded = true;
@@ -61,7 +61,7 @@
     india: 'the India page for the ₹199 Business Audit (60-min 1:1 with Indrodip and Manisha, refundable within 7 days). ONLY discuss that audit, the company, the founders and client results. Never mention or price any other program, book, quiz, membership or AI product.',
     training: 'the free 12-minute training on turning expertise into a $10K-a-month business. Your ONLY goal: get them to start the free training and opt in. Answer questions about it briefly, then guide them to press play. Do not pitch other programs, books, or calls here.',
     casestudies: 'the Client Case Studies page — real, documented client wins across many niches. The visitor wants proof this works for someone like them. Learn their niche, point them to the closest real story, then guide them to the free assessment or a strategy call. Never assume they took the quiz.',
-    audit: 'the $29 Private Business Strategy Audit (10k-roadmap). One-time $29, refundable in 7 days. 60-min 1:1 with founder Indrodip: diagnosis, bottleneck, 100-day roadmap, audit PDF, recording if consented, growth calculators, AI prompts. Direct booking to the page’s button, never book free.'
+    audit: 'the free call page (/gravity). A free one-to-one call with Indrodip and a free 16-page plan, for women coaches, consultants and experts who already have paying clients. No card, no obligation to buy. They answer a few questions with the page’s button, then pick a time. After the call they may choose The Collective ($1,997) or apply for Fast Forward ($5,500), never required.',
   };
 
   // The team. Carolina (sales) → Natasha (support) → Priya (technical) → Marcus (product).
@@ -2992,9 +2992,9 @@
       msgs: ['Want me to find the client result closest to your niche — and show you how they did it?', "Tell me your niche and I'll pull up the most similar client win, then map your next step.", 'Curious if we’ve done this in your space? Tell me your business and I’ll show you the closest real result.'] },
     booked: { agent: 'natasha', cta: 'Help me prep', seed: 'I have a call booked — can you help me prepare and make the most of it?',
       msgs: ["You're all set for your call 🎉 Anything I can help you prep in the meantime?"] },
-    audit: { agent: 'carolina', cta: 'What do I get for $29?', seed: 'What exactly do I get for the $29 Business Strategy Audit, and how does booking work?',
-      returning: 'Welcome back 👋 Still deciding on the $29 audit? Happy to answer anything before you book.',
-      msgs: ['Questions about the $29 Business Audit — what you get, the refund policy, or how booking works? I can walk you through it.', 'Curious exactly what’s included in the 60 minutes with Indrodip for $29? Ask me anything.'] }
+    audit: { agent: 'carolina', cta: 'What do I get for free?', seed: 'What do I get on the free call, and how does booking work?',
+      returning: 'Welcome back 👋 Still thinking about the free call? Happy to answer anything before you book.',
+      msgs: ['Questions about the free call and the 16-page plan? I can walk you through it.', 'Curious what happens on the free call with Indrodip? Ask me anything.'] }
   };
 
   function hasBooked() { try { return localStorage.getItem('cw_booked') === '1'; } catch (e) { return false; } }
@@ -3003,7 +3003,7 @@
     if (/^\/india(\/|$)/.test(p)) return 'india';
     // The audit landing page is its own, most-specific context — checked
     // first so a previous booking elsewhere (hasBooked()) never overrides it.
-    if (p.replace(/\/+$/, '') === '/10k-roadmap') return 'audit';
+    if (p.replace(/\/+$/, '') === '/gravity') return 'audit';
     if (/lp\/make-10k-month/.test(p)) return 'training';   // VSL funnel — promote the free training only
     // Post-booking thank-you page: thank them + guide to the case-study library.
     // Checked before hasBooked()/quizdone so it always wins here.

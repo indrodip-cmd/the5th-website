@@ -4,6 +4,7 @@ import { isValidEmail, sanitizeText } from '@/lib/validation'
 import { upsertContact, logActivity } from '@/lib/crm'
 import { emitEvent } from '@/lib/events'
 import { identify } from '@/lib/identity'
+import { checkEmailQuality } from '@/lib/email-quality'
 
 export const dynamic = 'force-dynamic'
 
@@ -21,6 +22,11 @@ export async function POST(req: NextRequest) {
 
   const name = sanitizeText(b?.name, 120) || null
   const source = sanitizeText(b?.source, 40) || 'website'
+  // The Quantum form checks the email on its own step; this catches anyone who got past it.
+  if (source === 'quantum-apply') {
+    const verdict = await checkEmailQuality(email)
+    if (!verdict.ok && verdict.reason !== 'check') return NextResponse.json({ error: 'Please use a real email address.', reason: verdict.reason }, { status: 422 })
+  }
   const interest = sanitizeText(b?.interest, 200) || null
   const message = sanitizeText(b?.message, 2000)
   const tags = Array.isArray(b?.tags) ? b.tags.slice(0, 10).map((t: unknown) => sanitizeText(t, 40)).filter(Boolean) : []

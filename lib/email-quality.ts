@@ -1,4 +1,5 @@
 import { promises as dns } from 'dns'
+import { blacklist } from 'mailchecker'
 
 /* Server-side check that an email looks real: not a temporary/disposable
    inbox, not an obvious placeholder, and on a domain that can receive mail.
@@ -54,7 +55,42 @@ const PLACEHOLDER_LOCALS = new Set([
   'no-reply', 'example', 'sample', 'dummy', 'null', 'aaa', 'xxx', 'test123', '123', '1234',
 ])
 
-export type EmailVerdict = { ok: true } | { ok: false; reason: 'disposable' | 'fake' | 'typo' | 'no_mail' }
+// Real, lasting inboxes and forwarding services that the public temporary-mail
+// list includes. People keep these, so they are allowed.
+const NOT_TEMPORARY = new Set([
+  'duck.com', 'mozmail.com', 'relay.firefox.com', 'simplelogin.com', 'passmail.net', 'aleeas.com',
+  'consultant.com', 'myself.com',
+])
+
+// Providers people most often mistype, and real domains that merely look like them.
+const PROVIDERS = ['gmail.com', 'googlemail.com', 'yahoo.com', 'hotmail.com', 'outlook.com', 'icloud.com', 'yahoo.co.uk', 'hotmail.co.uk']
+const ALWAYS_LIVE = new Set([...PROVIDERS, 'ymail.com', 'live.com', 'msn.com', 'me.com', 'mac.com', 'aol.com', 'proton.me', 'protonmail.com', 'gmx.com', 'mail.com', 'zoho.com'])
+const LOOKALIKES = new Set(['mail.com', 'ymail.com', 'email.com', 'gmx.com', 'yahoo.ca', 'yahoo.cn', 'hotmail.ca'])
+
+/* 'check' means the address may be real but looks like a slip of a big
+   provider, so the form asks once instead of refusing. */
+export type EmailVerdict =
+  | { ok: true }
+  | { ok: false; reason: 'disposable' | 'fake' | 'typo' | 'no_mail' | 'check'; suggestion?: string }
+
+/* Number of slips (missing, extra, wrong or swapped letters) between two words. */
+function slips(a: string, b: string): number {
+  const d = Array.from({ length: a.length + 1 }, (_, i) => [i, ...Array<number>(b.length).fill(0)])
+  for (let j = 0; j <= b.length; j++) d[0][j] = j
+  for (let i = 1; i <= a.length; i++) for (let j = 1; j <= b.length; j++) {
+    d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1))
+    if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) d[i][j] = Math.min(d[i][j], d[i - 2][j - 2] + 1)
+  }
+  return d[a.length][b.length]
+}
+
+function closestProvider(domain: string, max: number): string | null {
+  if (PROVIDERS.includes(domain) || LOOKALIKES.has(domain)) return null
+  let best: string | null = null
+  let least = max + 1
+  for (const p of PROVIDERS) { const n = slips(domain, p); if (n < least) { least = n; best = p } }
+  return best
+}
 
 function inList(domain: string, list: Set<string>): boolean {
   if (list.has(domain)) return true
@@ -68,29 +104,18 @@ function withTimeout<T>(p: Promise<T>, ms: number): Promise<T | 'timeout'> {
   return Promise.race([p, new Promise<'timeout'>((r) => setTimeout(() => r('timeout'), ms))])
 }
 
-/* True when the domain has mail servers (MX), or at least an address record
-   (mail can fall back to A/AAAA). Unknown (DNS timeout/error other than
-   "not found") counts as deliverable so real people are never blocked by a
-   DNS hiccup. */
+/* True when the domain has mail servers (MX). A website alone is not enough:
+   parked and made-up domains have one too. Unknown (DNS timeout, or any error
+   other than "not found") counts as deliverable, so real people are never
+   blocked by a DNS hiccup. */
 async function domainReceivesMail(domain: string): Promise<boolean> {
-  const notFound = (e: unknown) => {
-    const code = (e as { code?: string })?.code
-    return code === 'ENOTFOUND' || code === 'ENODATA'
-  }
   try {
-    const mx = await withTimeout<{ exchange: string }[]>(dns.resolveMx(domain), 2500)
+    const mx = await withTimeout<{ exchange: string }[]>(dns.resolveMx(domain), 3000)
     if (mx === 'timeout') return true
-    if (mx.some((r) => r.exchange && r.exchange !== '.')) return true
-    if (mx.length > 0) return false // null MX ("."): domain explicitly accepts no mail
+    return mx.some((r) => r.exchange && r.exchange !== '.') // "." means the domain accepts no mail
   } catch (e) {
-    if (!notFound(e)) return true
-  }
-  try {
-    const a = await withTimeout<string[]>(dns.resolve4(domain), 2000)
-    if (a === 'timeout') return true
-    return a.length > 0
-  } catch (e) {
-    return !notFound(e)
+    const code = (e as { code?: string })?.code
+    return code !== 'ENOTFOUND' && code !== 'ENODATA'
   }
 }
 
@@ -99,10 +124,22 @@ export async function checkEmailQuality(email: string): Promise<EmailVerdict> {
   const at = e.lastIndexOf('@')
   const local = e.slice(0, at)
   const domain = e.slice(at + 1)
-  if (!local || !domain) return { ok: false, reason: 'fake' }
-  if (TYPOS.has(domain)) return { ok: false, reason: 'typo' }
-  if (inList(domain, DISPOSABLE)) return { ok: false, reason: 'disposable' }
-  if (inList(domain, PLACEHOLDER_DOMAINS) || PLACEHOLDER_LOCALS.has(local.replace(/\+.*$/, ''))) return { ok: false, reason: 'fake' }
-  if (!(await domainReceivesMail(domain))) return { ok: false, reason: 'no_mail' }
+  if (at < 1 || !/^([a-z0-9]([a-z0-9-]*[a-z0-9])?\.)+[a-z][a-z0-9-]*[a-z0-9]$/.test(domain) || /^\.|\.\.|\.$/.test(local)) return { ok: false, reason: 'fake' }
+  const near = closestProvider(domain, 2)
+  const hint = near ? { suggestion: `${local}@${near}` } : {}
+  // Gmail and iCloud only exist as .com, so gmail.cpm or gmail.co is always a slip.
+  if (TYPOS.has(domain) || (/^(gmail|googlemail|icloud)\./.test(domain) && !PROVIDERS.includes(domain))) return { ok: false, reason: 'typo', ...hint }
+  // Copies of big providers (gmaul.com) are on the temporary-mail list, but the person usually just mistyped.
+  const slip = closestProvider(domain, 1)
+  if (slip && inList(domain, blacklist())) return { ok: false, reason: 'typo', ...hint }
+  if (inList(domain, DISPOSABLE) || (!NOT_TEMPORARY.has(domain) && inList(domain, blacklist()))) return { ok: false, reason: 'disposable' }
+  const user = local.replace(/\+.*$/, '')
+  if (inList(domain, PLACEHOLDER_DOMAINS) || PLACEHOLDER_LOCALS.has(user)) return { ok: false, reason: 'fake' }
+  // Gmail's own rule for names: 6 to 30 letters and numbers. Dots do not count.
+  if (/^(gmail|googlemail)\.com$/.test(domain) && !/^[a-z0-9]{6,30}$/.test(user.replace(/\./g, ''))) return { ok: false, reason: 'fake' }
+  // The big providers always receive mail, so a DNS fault can never lock their users out.
+  if (ALWAYS_LIVE.has(domain)) return { ok: true }
+  if (!(await domainReceivesMail(domain))) return { ok: false, reason: 'no_mail', ...hint }
+  if (slip) return { ok: false, reason: 'check', suggestion: `${local}@${slip}` }
   return { ok: true }
 }

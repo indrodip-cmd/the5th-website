@@ -23,7 +23,7 @@ export async function POST(req: NextRequest) {
   if (body?.strict === true) {
     if (!isValidEmail(email)) return NextResponse.json({ ok: false, reason: 'fake' }, { status: 422 })
     const verdict = await checkEmailQuality(email)
-    if (!verdict.ok) return NextResponse.json({ ok: false, reason: verdict.reason }, { status: 422 })
+    if (!verdict.ok && verdict.reason !== 'check') return NextResponse.json({ ok: false, reason: verdict.reason }, { status: 422 })
     if (!visitorId) return NextResponse.json({ ok: true })
   }
   if (!isValidEmail(email) || !visitorId) return NextResponse.json({ ok: false }, { status: 400 })

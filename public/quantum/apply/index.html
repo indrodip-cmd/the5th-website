@@ -99,6 +99,7 @@ svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-lin
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 footer{padding:22px;text-align:center;font-size:14px;color:var(--mut)}footer a{display:inline-block;margin:0 10px;padding:6px 0}
 #cal{max-width:1040px;min-height:560px;margin:24px auto 0;text-align:left}#wait{margin-top:24px}
+.fixem{display:block;width:100%;margin:12px 0 0;padding:14px;border:2px solid #0A0A0A;border-radius:14px;background:#fff;color:#0A0A0A;font-family:inherit;font-weight:600;font-size:17px;line-height:1.35;overflow-wrap:anywhere;cursor:pointer}.fixem[hidden]{display:none}
 @media (max-width:900px){.p3{grid-template-columns:1fr 1fr}}
 @media (max-width:760px){.start{grid-template-columns:1fr;gap:34px}}
 @media (max-width:640px){.why{font-size:15px;padding:10px 14px}.top{min-height:60px}.top img{width:76px}.back span{position:absolute;left:-9999px}.dots{margin-top:24px}.dots i{width:14px;height:14px}main{padding:26px 18px 48px}.p3,.p2{grid-template-columns:1fr;gap:10px}.pill{min-height:60px;padding-block:8px;font-size:17px}.p2{gap:10px}.card{gap:14px;padding:13px}.card .ic{width:50px;height:50px}.card span b{font-size:19px}.card span small{font-size:15px}.cards{gap:12px}.tools{grid-template-columns:1fr}.btn{min-height:66px;font-size:20px}input:not([type=checkbox]),select{min-height:64px;padding-inline:18px;font-size:18px}.almost{font-size:12px;letter-spacing:.08em;padding:10px 16px}}
@@ -129,7 +130,7 @@ footer{padding:22px;text-align:center;font-size:14px;color:var(--mut)}footer a{d
 <section class="step" data-step="email" hidden>
 <h2>Lovely to meet you, <span class="nm" data-name></span>!<br>What&rsquo;s your best email?</h2>
 <div class="box"><input type="email" id="em" maxlength="160" placeholder="Your best email" autocomplete="email" inputmode="email" aria-label="Email address"></div><div class="hp" aria-hidden="true"><label>Leave blank<input type="text" id="hp" tabindex="-1" autocomplete="off"></label></div><button class="btn" type="button" data-next>Continue <svg width="30" height="22" viewBox="0 0 30 22" aria-hidden="true"><path d="M2 11h25M19 3l8 8-8 8"/></svg></button>
-<p class="err" role="alert" hidden></p>
+<p class="err" role="alert" hidden></p><button class="fixem" type="button" id="fixem" hidden></button>
 </section>
 <section class="step" data-step="role" data-q="Work" hidden>
 <p class="why"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h5"/></svg><span>Your answers show us if we can help. <b>No writing from here, just tap.</b></span></p>
@@ -286,7 +287,17 @@ function hear(){var heard=false,x=new SR();rec=x;x.lang=navigator.language||'en-
 if(SR){$('say').hidden=false;$('mic').addEventListener('click',function(){if(rec){hush();return}err('');said=kept='';until=Date.now()+60000;$('mic').className='mic on';$('mict').textContent='Starting...';$('sayn').textContent='Speak normally. You have up to one minute.';show();
  try{hear()}catch(_){idle('Speaking does not work in this browser. Please tap your answers above.')}});
  $('unsay').addEventListener('click',function(){said=kept='';idle('Removed. Tap the microphone to try again.')})}
-function next(){if(!valid()||stop())return;i++;render()}
+// The server checks that the email is real. If the check itself cannot be reached, nobody is held up by it.
+var MSG={typo:'This email looks mistyped. Please check it.',check:'Please check your email. If it is right, tap Continue again.',disposable:'Please use your real email. Temporary email addresses do not work here.',no_mail:'This email address cannot receive mail. Please check the spelling.',fake:'Please enter your real email, so we can send your call details.'},okMail='',asked='';
+function badMail(d){err(MSG[d.reason]||MSG.fake);var b=$('fixem');b.hidden=!d.suggestion;b.textContent=d.suggestion?'Use '+d.suggestion:'';b.value=d.suggestion||'';ev('quantum_email_refused',{reason:d.reason})}
+function mail(){var v=A.email,b=steps[i].querySelector('[data-next]'),old=b.innerHTML,ctl=window.AbortController?new AbortController():null,t=setTimeout(function(){if(ctl)ctl.abort()},7000);
+ busy=true;b.disabled=true;$('em').readOnly=true;b.textContent='Checking...';$('fixem').hidden=true;
+ function end(d){clearTimeout(t);busy=false;b.disabled=false;$('em').readOnly=false;b.innerHTML=old;if(order[i]!=='email')return;
+  if(d&&d.ok===false){if(d.reason==='check')asked=v;badMail(d);return}okMail=v;i++;render()}
+ fetch('/api/quantum/email',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:v,confirmed:asked===v}),signal:ctl?ctl.signal:undefined}).then(function(r){return r.ok?r.json():null}).then(end,function(){end(null)})}
+$('em').addEventListener('input',function(){$('fixem').hidden=true;err('')});
+$('fixem').addEventListener('click',function(){$('em').value=this.value;this.hidden=true;next()});
+function next(){if(busy||!valid()||stop())return;if(order[i]==='email'&&okMail!==A.email){mail();return}i++;render()}
 $('change').addEventListener('click',function(){i=from;render()});
 $('back').addEventListener('click',function(){hush();if(i>0){i--;render()}});
 $('f').addEventListener('click',function(e){var t=e.target.closest('[data-next],[role=radio],[role=checkbox]');if(!t||busy)return;
@@ -316,7 +327,7 @@ function embed(){var w=window,d=document;w.Cal=w.Cal||function(){var c=w.Cal,ar=
  q('on',{action:'linkReady',callback:function(){$('wait').hidden=true}});
  q('on',{action:'bookingSuccessfulV2',callback:booked});q('on',{action:'bookingSuccessful',callback:booked})}
 function save(tags,note){var ctl=window.AbortController?new AbortController():null,t=setTimeout(function(){if(ctl)ctl.abort()},8000);
- return fetch('/api/leads/capture',{method:'POST',keepalive:true,headers:{'Content-Type':'application/json'},body:JSON.stringify({email:A.email,name:A.name,source:'quantum-apply',interest:A.q_role||'',tags:tags,message:lines()+' | '+note}),signal:ctl?ctl.signal:undefined}).then(function(){clearTimeout(t)})}
+ return fetch('/api/leads/capture',{method:'POST',keepalive:true,headers:{'Content-Type':'application/json'},body:JSON.stringify({email:A.email,name:A.name,source:'quantum-apply',interest:A.q_role||'',tags:tags,message:lines()+' | '+note}),signal:ctl?ctl.signal:undefined}).then(function(r){clearTimeout(t);return r.status})}
 var sent=false;
 function booked(e){if(sent)return;sent=true;var x=(e&&e.detail&&e.detail.data)||{},b=x.booking||x,uid=String(b.uid||x.uid||'');
  try{sessionStorage.setItem('quantum_booking',JSON.stringify({uid:uid,name:A.first,start:b.startTime||x.date||'',end:b.endTime||'',meetingUrl:b.videoCallUrl||x.videoCallUrl||'',email:A.email,answers:lines()}))}catch(_){}
@@ -329,7 +340,7 @@ $('f').addEventListener('submit',function(e){e.preventDefault();if(order[i]!=='p
  A.phone=blank?'':phone($('ph').value);if(!blank&&!A.phone){err('Please check your number, like +1 555 000 0000. Or leave it empty.');return}
  $('sub').disabled=true;$('back').hidden=true;ev('quantum_apply_submit');
  if($('hp').value){go();return}
- save(['quantum-apply','quantum-qualified',/^Yes, I/.test(A.q_ready||'')?'apply-asap':'apply-later'],'Result: qualified for a call').then(go,go)});
+ save(['quantum-apply','quantum-qualified',/^Yes, I/.test(A.q_ready||'')?'apply-asap':'apply-later'],'Result: qualified for a call').then(function(s){if(s!==422){go();return}okMail='';$('sub').disabled=false;i=order.indexOf('email');render();badMail({reason:'fake'})},go)});
 render(true);
 })();
 </script>

@@ -258,7 +258,7 @@ export const CASE_STUDIES: Study[] = [
       "She had deep expertise but no clear offer and no framework for understanding her audience's real pain points.",
     whatWeDid:
       "Over 3 months of coaching, we defined her offer, clarified her audience's pain, and rebuilt her messaging to speak to it directly.",
-    headline: { v: '$2,500', period: 'first revenue, in 2 months' },
+    headline: { v: '$12,500', period: 'in revenue' },
     bullets: [
       'First sale closed within 2 months of joining',
       '$2,500 in first revenue',
@@ -302,7 +302,7 @@ export const CASE_STUDIES: Study[] = [
       'Her first program launch converted at zero.',
     whatWeDid:
       'Inside the community program, we rebuilt her audience targeting, her offer, and her content strategy.',
-    headline: { v: '$2,500', period: 'first revenue' },
+    headline: { v: '$11,500', period: 'in revenue' },
     bullets: [
       'First $2,500 in revenue after a zero-conversion launch',
       'Right audience and offer identified and validated',

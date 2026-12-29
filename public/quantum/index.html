@@ -159,13 +159,17 @@ footer{padding:30px 0 44px;text-align:center;font-size:13px}
 /* tablets: upright gets two columns, sideways keeps the button on the first screen */
 .pf-s,.four .lead,.promise p{text-wrap:balance}.flinks a{display:inline-block;padding:12px 6px;margin:0 4px}.four .wrap{max-width:980px}
 @media (min-width:600px) and (max-width:820px){.rs{grid-template-columns:1fr 1fr;gap:14px}.rs li:last-child{grid-column:1/-1}.deal{grid-template-columns:1fr 1fr;gap:14px}.seat:first-child{grid-column:1/-1}.three{grid-template-columns:repeat(3,1fr)!important}.two{gap:12px}.about .grid{grid-template-columns:.7fr 1fr;gap:28px;align-items:start}.about img{aspect-ratio:auto}.pf-view{min-height:0}}
-@media (orientation:landscape) and (min-width:900px) and (max-height:860px){.player{max-width:460px}.poster .pt b{font-size:44px}.poster .pt>span{margin:6px 0 12px}.hero{padding-top:16px}.hero .sub{margin-bottom:20px}.hero .cta{margin-top:20px}}
+/* the video is the main thing on the first screen, on every device */
+.player{max-width:1036px}.pt b{font-size:clamp(32px,8vw,96px)}.pt>span{font-size:clamp(16px,2.4vw,24px)}
+@media (min-width:900px){.pl{width:96px;height:96px}.pl svg{width:38px;height:38px}.hero .sub{max-width:none}}
+@media (max-width:820px){.player{margin-inline:-10px}}
+@media (orientation:landscape) and (min-width:900px) and (max-height:900px){.hero{padding-top:14px}.kick{margin-bottom:10px}.hero h1{font-size:clamp(44px,4.6vw,56px);margin-bottom:10px}.hero .sub{font-size:17px;margin-bottom:18px}}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Service", "name": "Fast Forward one-to-one coaching", "serviceType": "Business coaching for coaches, consultants and experts", "url": "https://the5thglobal.consulting/quantum", "description": "A free one-to-one call and a written 16-page plan for women coaches, consultants and experts, with no obligation to buy. Paid options are The Collective and Fast Forward.", "provider": {"@type": "Organization", "name": "The5th Global Consulting", "url": "https://the5thglobal.consulting/", "founder": {"@type": "Person", "name": "Indrodip Ghosh"}}, "audience": {"@type": "Audience", "audienceType": "Women coaches, consultants and experts"}, "offers": [{"@type": "Offer", "name": "Free call and 16-page plan", "price": "0", "priceCurrency": "USD", "description": "A free one-to-one call and a written plan to keep. No obligation to buy.", "url": "https://the5thglobal.consulting/quantum"}, {"@type": "Offer", "name": "The Collective", "price": "1997", "priceCurrency": "USD", "description": "One year. A live group call every week, a private Skool community and The5th AI.", "url": "https://the5thglobal.consulting/quantum"}, {"@type": "Offer", "name": "Fast Forward", "price": "3000", "priceCurrency": "USD", "description": "3 months one to one with a private call every week, unlimited support between weekly calls, 6 months in The Collective and the best AI models. $100 reserves a seat. January or February start.", "url": "https://the5thglobal.consulting/quantum"}]}</script>
 </head>
 <body>
 <a class="skip" href="#cta">Skip to the apply button</a>
-<header class="top"><div class="bar"><a href="/" aria-label="The5th Global Consulting home"><img src="/free-gift/the5th-global-consulting-logo-primary.svg" alt="The5th Global Consulting" width="96" height="47"></a><a class="btn sm" href="/quantum/apply" data-cta="quantum-apply-top">Check if I qualify</a></div></header>
+<header class="top"><div class="bar"><a href="/" aria-label="The5th Global Consulting home"><img src="/free-gift/the5th-global-consulting-logo-primary.svg" alt="The5th Global Consulting" width="96" height="47"></a><a class="btn sm" href="/quantum/apply" data-cta="quantum-apply-top">Apply for FREE Call</a></div></header>
 <main>
 <div class="hero"><div class="wrap">
   <p class="kick">If we&rsquo;ve been talking, this is the next step.</p>
@@ -177,8 +181,8 @@ footer{padding:30px 0 44px;text-align:center;font-size:13px}
     <span class="pt"><b>Watch this first</b><span>8 minutes</span><i class="pl" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z" fill="currentColor"/></svg></i></span>
     <img src="/quantum/img/video-poster.webp" alt="" width="520" height="520" fetchpriority="high">
   </button></div>
-  <p class="soon" id="soon" role="status" hidden>The video is not ready yet. You can still check if you qualify below.</p>
-  <div class="cta" id="cta"><a class="btn xl" href="/quantum/apply" data-cta="quantum-apply-hero">Check if I qualify <span aria-hidden="true">&rarr;</span></a><small>Fast Forward is $3,000 for three months. The call is free. <a href="#terms">See the money-back terms</a></small></div>
+  <p class="soon" id="soon" role="status" hidden>The video is not ready yet. You can still apply below.</p>
+  <div class="cta" id="cta"><a class="btn xl" href="/quantum/apply" data-cta="quantum-apply-hero">Apply for FREE Call <span aria-hidden="true">&rarr;</span></a><small>Fast Forward is $3,000 for three months. The call is free. <a href="#terms">See the money-back terms</a></small></div>
   <p class="proof"><b>72 women</b> have changed their life working with Indrodip.</p>
   <div class="press" aria-label="Our clients have been featured in">
       <p class="plbl">Our clients have been featured in</p>
@@ -283,7 +287,7 @@ var pr=document.getElementById('pr');function calc(){var n=Math.ceil(10000/pr.va
     <ol><li><b>You attend your calls.</b></li><li><b>You do the work we agree on.</b></li><li><b>If you haven&rsquo;t made $10,000 in 120 days, you get a full refund.</b></li></ol>
     <p>We work together for 90 days, and you have 30 more to use what we built. You get the terms in writing before you pay. The Collective has its own terms.</p>
   </div>
-  <div class="cta"><a class="btn" href="/quantum/apply" data-cta="quantum-apply-offer">Check if I qualify <span aria-hidden="true">&rarr;</span></a><small>The call is free.</small></div>
+  <div class="cta"><a class="btn" href="/quantum/apply" data-cta="quantum-apply-offer">Apply for FREE Call <span aria-hidden="true">&rarr;</span></a><small>The call is free.</small></div>
 </div></section>
 
 <section class="plan" aria-labelledby="p-h"><div class="wrap">
@@ -305,7 +309,7 @@ var pr=document.getElementById('pr');function calc(){var n=Math.ceil(10000/pr.va
     <div><b>You decide</b><p>Yes, no or not now. You keep the plan either way.</p></div>
   </div>
   <p class="pre">No paying clients yet? This isn&rsquo;t the right step. The form will show you our free tools.</p>
-  <div class="cta"><a class="btn xl" href="/quantum/apply" data-cta="quantum-apply-final">Check if I qualify <span aria-hidden="true">&rarr;</span></a><small>Fast Forward is $3,000. The Collective is $1,997 a year. The call is free.</small></div>
+  <div class="cta"><a class="btn xl" href="/quantum/apply" data-cta="quantum-apply-final">Apply for FREE Call <span aria-hidden="true">&rarr;</span></a><small>Fast Forward is $3,000. The Collective is $1,997 a year. The call is free.</small></div>
 </div></section>
 </main>
 <footer><div class="wrap">

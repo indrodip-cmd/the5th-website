@@ -23,6 +23,8 @@ export type CheckoutConfig = {
   plans: CheckoutPlan[]
   returnUrl: string
   guarantee?: string
+  /** Last item of the small line under the payment box. */
+  refundNote?: string
   backHref: string
   backLabel: string
   /* When set, prefill the Whop checkout with the quiz taker's email (from
@@ -180,7 +182,7 @@ export default function CheckoutView({ config }: { config: CheckoutConfig }) {
               </div>
 
               <p style={{ textAlign: 'center', fontSize: 11.5, color: '#a99fb2', marginTop: 12, lineHeight: 1.5 }}>
-                Secure checkout · Powered by Whop · Apple&nbsp;Pay &amp; Google&nbsp;Pay · Instant access · 7-day guarantee
+                Secure checkout · Powered by Whop · Apple&nbsp;Pay &amp; Google&nbsp;Pay · Instant access · {config.refundNote || '7-day guarantee'}
               </p>
             </div>
           </div>

@@ -25,7 +25,8 @@ const config: CheckoutConfig = {
     { key: 'yearly', label: 'One-year membership', price: '$1,997', cadence: '/year', note: 'One payment · 365 days of access', planId: PLAN_ID },
   ],
   returnUrl: 'https://the5thglobal.consulting/checkout/complete?type=collective',
-  guarantee: '365-day money-back guarantee: do the work for a full year and if you do not get results, we refund every penny.',
+  guarantee: 'We work with you until you get there: come to the live coaching, do the work, and we keep working with you until you reach a $10,000 month. The Collective does not offer refunds.',
+  refundNote: 'No refunds',
   backHref: '/collective',
   backLabel: 'Back to The Collective',
 }

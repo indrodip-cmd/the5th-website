@@ -63,7 +63,7 @@ export const GENERATED_KB: GenEntry[] = [
  },
  {
   "q": "What if it does not work for me?",
-  "a": "The Collective is a one-year membership with a 365-day money-back guarantee. Show up to the live coaching and work the method for a full year. If you do the work and still do not get results, email us and we refund every penny.",
+  "a": "Come to the live coaching and do the work. If you have not reached a $10,000 month, we keep working with you until you do, at no extra cost. The Collective does not offer refunds.",
   "src": "public/collective/index.html"
  },
  {

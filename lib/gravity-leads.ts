@@ -14,6 +14,7 @@ const WHY: Record<string, string> = {
   invest: 'Will not invest in their growth',
   urgent: 'Fixing this is not important to them right now',
   offer: 'No offer yet',
+  price: 'No offer yet',
   clients: 'No paying clients yet',
   ready: 'Not ready to start in the next 30 days',
 }

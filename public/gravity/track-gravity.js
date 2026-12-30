@@ -5,10 +5,12 @@
    Events go only to the Gravity pixel (trackSingle), even if another pixel is ever loaded on the same page.
    Every browser event has an event ID, and the server sends the same event with the same ID, so Meta counts it once.
    The browser pixel never gets names, emails, phones or answers. The server sends email, phone and name to Meta only as
-   SHA-256 hashes, for matching. A browser that sends Global Privacy Control gets no Meta tracking, in the browser or from the server. */
+   SHA-256 hashes, for matching. A browser that sends Global Privacy Control, or a visitor who turned off Marketing in the cookie
+   settings, gets no Meta tracking, in the browser or from the server. */
 (function(w,d){
 var PIXEL='1232038699341968',KEYS=['utm_source','utm_medium','utm_campaign','utm_content','utm_term','fbclid','gclid'];
-var off=w.navigator.globalPrivacyControl===true;
+// Off for Global Privacy Control, or for a visitor who turned off Marketing in the site's cookie settings.
+var off=w.navigator.globalPrivacyControl===true;try{var cc=JSON.parse(localStorage.getItem('the5th_cookie_consent_v1')||'null');if(cc&&cc.categories&&cc.categories.marketing===false)off=true}catch(_){}
 var q=new URLSearchParams(location.search),now={},got=false;
 KEYS.forEach(function(k){var v=(q.get(k)||'').replace(/[|\r\n]/g,' ').trim().slice(0,150);if(v){now[k]=v;got=true}});
 var ad={};try{if(got)sessionStorage.setItem('gravity_ad',JSON.stringify(now));ad=JSON.parse(sessionStorage.getItem('gravity_ad')||'{}')}catch(_){ad=now}

@@ -12,7 +12,7 @@
 | Old India pixel | `1588284333057366` | Only `lib/meta-pixel.ts` (India Next.js pages) and `public/10k-roadmap/india2/index.html`. Not loaded on any /gravity page. |
 
 The four Gravity pages (/gravity, /gravity/apply, /gravity/thank-you, /gravity/not-yet) load only Google tag G-T45WJY6Q2W, /track.js (first-party analytics, no Meta) and /gravity/track-gravity.js. All Meta calls use `trackSingle` with the Gravity pixel, so they reach only that pixel even if another pixel were ever loaded on the page.
-Not checked from the code: whether the Cal.com event type has its own Meta Pixel app installed. If it does, the booking page inside the calendar fires that pixel too.
+Cal.com: the event type the form books (1:1 Consultation, id 8141715, slug 1-1-consultation) has no apps in its metadata, so no Meta Pixel app fires inside the calendar (checked Dec 30, 2026 through the Cal.com API).
 
 ## Environment variables (server only)
 
@@ -38,7 +38,7 @@ Never prefix either with `NEXT_PUBLIC_`. The token is sent to Meta in the reques
 Optimise ads on Lead (or Schedule once bookings build up). CompleteRegistration also counts people the form turns away, so it is for reporting only.
 If someone qualifies but closes the page on the last question, the server still sends CompleteRegistration and Lead (the browser cannot), and Meta has nothing to deduplicate them against.
 
-Matching: browser and server events share event_name and event_id, action_source `website`, the page URL, `_fbp` and `_fbc` (or one built from `fbclid`). The server adds client IP, user agent and, where the form collected them, SHA-256 hashes of email, phone, first and last name, country and the site's visitor id. The browser pixel gets none of the personal fields. Global Privacy Control turns off Meta tracking in the browser and on the server.
+Matching: browser and server events share event_name and event_id, action_source `website`, the page URL, `_fbp` and `_fbc` (or one built from `fbclid`). The server adds client IP, user agent and, where the form collected them, SHA-256 hashes of email, phone, first and last name, country and the site's visitor id. The browser pixel gets none of the personal fields. Global Privacy Control, or a saved Marketing opt-out in the site's cookie settings (localStorage the5th_cookie_consent_v1), turns off Meta tracking in the browser and on the server. The Privacy Policy (section 6), Data & Cookies Policy and California notice describe this.
 
 ## Purchase (Whop)
 
@@ -48,6 +48,17 @@ Matching: browser and server events share event_name and event_id, action_source
 - Who counts: only buyers whose email matches a CRM contact tagged gravity-apply. A buyer who pays with a different email is missed.
 - Refunds: not sent. Meta cannot take a Purchase back.
 - Every successful payment counts, including subscription renewals.
+
+## Adding the token (Indrodip or Hope only, never in chat)
+
+1. Meta Events Manager, portfolio The5th Global Consulting (1041352725688081) > Data sources > pixel 1232038699341968 > Settings > Conversions API > Generate access token. Copy it straight into Vercel in the next step.
+2. Vercel > indrodip-cmd's projects > the5th-website > Settings > Environment Variables > Add: key `META_CAPI_TOKEN`, paste the token, environments Production and Preview only, Sensitive on, Save.
+3. Events Manager > the same pixel > Test events > copy the test code. In Vercel add key `META_TEST_EVENT_CODE`, environment Preview only, Save.
+4. Redeploy the branch preview (Deployments > the newest claude/gravity-meta-capi deployment > Redeploy), or ask Danny to push a commit, which redeploys it.
+
+## Domain verification (Indrodip or Hope)
+
+Business settings > portfolio 1041352725688081 > Brand safety and suitability > Domains > Add > the5thglobal.consulting. Either add the TXT record it shows at the domain's DNS provider, or choose the meta-tag method and send Danny the tag's content value (it is public, not a secret) to add to the home page; it verifies after the merge is live.
 
 ## Test events checklist (after the token and test code are added to Preview)
 

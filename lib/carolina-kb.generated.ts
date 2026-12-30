@@ -198,7 +198,7 @@ export const GENERATED_KB: GenEntry[] = [
  },
  {
   "q": "Why do I have to answer questions first?",
-  "a": "I write every audit for one person, so I can only do it for women it will really help. If it is not right for you today, I will tell you and give you free tools instead.",
+  "a": "I write every audit for one person, so I can only do it for people it will really help. If it is not right for you today, I will tell you and give you free tools instead.",
   "src": "public/gravity/index.html"
  },
  {

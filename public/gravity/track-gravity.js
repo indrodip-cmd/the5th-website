@@ -5,7 +5,9 @@
 var PIXEL='1588284333057366',KEYS=['utm_source','utm_medium','utm_campaign','utm_content','utm_term','fbclid','gclid'];
 var off=w.navigator.globalPrivacyControl===true;
 if(!off){!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(w,d,'script','https://connect.facebook.net/en_US/fbevents.js');
-fbq('init',PIXEL);fbq('track','PageView')}
+// Off: Meta's automatic click tracking. It would send the text of every answer people tap, their income included.
+// disablePushState: one PageView for each page, not a second one when the form changes its own address.
+fbq.disablePushState=true;fbq('set','autoConfig',false,PIXEL);fbq('init',PIXEL);fbq('track','PageView')}
 var q=new URLSearchParams(location.search),now={},got=false;
 KEYS.forEach(function(k){var v=(q.get(k)||'').replace(/[|\r\n]/g,' ').trim().slice(0,150);if(v){now[k]=v;got=true}});
 var ad={};try{if(got)sessionStorage.setItem('gravity_ad',JSON.stringify(now));ad=JSON.parse(sessionStorage.getItem('gravity_ad')||'{}')}catch(_){ad=now}

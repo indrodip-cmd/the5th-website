@@ -10,7 +10,7 @@ import { DONE, FROM, GRAVITY_TITLE, OWNER_TZ, SITE, ownerEmail, parseAnswers, pa
 const REJECTED = 'gravity_rejection_notified'
 const DAY = 86400000
 const WHY: Record<string, string> = {
-  income: 'Not enough income (business, job and household)',
+  income: 'Coaching business earns less than $2,000 a month',
   invest: 'Will not invest in their growth',
   urgent: 'Fixing this is not important to them right now',
   offer: 'No offer yet',
@@ -56,7 +56,7 @@ export function rejectionEmail(x: { email: string; name: string; message: string
     subject: `Application Rejected: ${x.name || x.email} (${reason})`,
     ...ownerEmail({
       title: 'Application Rejected',
-      top: [['Why', reason], ['Date and time', when(x.at, OWNER_TZ)], ['Name', x.name || '-'], ['Email', x.email], ['Phone', phone || '-'], ['What happened', 'They were sent to the page that asks them to take the free quiz. They did not see your calendar.']],
+      top: [['Why', reason], ['Date and time', when(x.at, OWNER_TZ)], ['Name', x.name || '-'], ['Email', x.email], ['Phone', phone || '-'], ['What happened', 'They were sent to the free tools page. They did not see your calendar.']],
       buttons: [['Open in CRM', `${SITE}/admin/crm?q=${encodeURIComponent(x.email)}`, '#EAF6B5']],
       listTitle: 'Their answers', list: answers, none: 'No answers were saved.',
     }),

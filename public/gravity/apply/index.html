@@ -55,10 +55,10 @@ footer{padding:22px;text-align:center;font-size:14px;color:var(--mut)}footer a{d
 </head>
 <body>
 <header class="top"><button type="button" class="back" id="back" hidden><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span>Back</span></button><a href="/gravity" aria-label="The5th Global Consulting"><img src="/free-gift/the5th-global-consulting-logo-primary.svg" alt="The5th Global Consulting" width="100" height="49"></a></header>
-<div class="dots" id="bar" role="progressbar" aria-label="Your progress" aria-valuemin="0" aria-valuemax="9" aria-valuenow="0"><i></i><b></b><i></i><b></b><i></i><b></b><i></i><b></b><i></i><b></b><i></i><b></b><i></i><b></b><i></i><b></b><i></i></div>
+<div class="dots" id="bar" role="progressbar" aria-label="Your progress" aria-valuemin="0" aria-valuemax="8" aria-valuenow="0"><i></i><b></b><i></i><b></b><i></i><b></b><i></i><b></b><i></i><b></b><i></i><b></b><i></i><b></b><i></i></div>
 <main id="main"><form id="f" novalidate>
 <section class="step" data-step="name">
-<h1><label for="fn">First, what is your name?</label></h1><p class="sub">Nine quick steps. Most are one tap. The audit and the call are free.</p>
+<h1><label for="fn">First, what is your name?</label></h1><p class="sub">Eight quick steps. Most are one tap. The audit and the call are free.</p>
 <div class="box"><input class="t" id="fn" autocomplete="name" maxlength="100" placeholder="Your full name"></div><p class="err" role="alert" hidden></p>
 <button class="btn" type="button" data-next><span>Continue</span> <svg width="30" height="22" viewBox="0 0 30 22" aria-hidden="true"><path d="M2 11h25M19 3l8 8-8 8"/></svg></button>
 </section>
@@ -72,11 +72,6 @@ footer{padding:22px;text-align:center;font-size:14px;color:var(--mut)}footer a{d
 <p class="why"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6"/></svg><span>Fills in: <b>the offer your audit is built around</b></span></p>
 <h2>What is your offer?</h2><p class="sub">Pick the one that brings in most of your money.</p>
 <div class="pills" role="radiogroup" aria-label="What is your offer?"><button type="button" class="pill" role="radio" aria-checked="false" data-v="One-to-one coaching"><i class="ck" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" stroke-width="3"><path d="M5 13l4 4L19 7"/></svg></i><span>One-to-one coaching</span></button><button type="button" class="pill" role="radio" aria-checked="false" data-v="A group program"><i class="ck" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" stroke-width="3"><path d="M5 13l4 4L19 7"/></svg></i><span>A group program</span></button><button type="button" class="pill" role="radio" aria-checked="false" data-v="Consulting or done-for-you work"><i class="ck" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" stroke-width="3"><path d="M5 13l4 4L19 7"/></svg></i><span>Consulting or done-for-you work</span></button><button type="button" class="pill" role="radio" aria-checked="false" data-v="A course or membership"><i class="ck" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" stroke-width="3"><path d="M5 13l4 4L19 7"/></svg></i><span>A course or membership</span></button><button type="button" class="pill" role="radio" aria-checked="false" data-v="Something else"><i class="ck" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" stroke-width="3"><path d="M5 13l4 4L19 7"/></svg></i><span>Something else</span></button><button type="button" class="pill" role="radio" aria-checked="false" data-v="I have no offer yet"><i class="ck" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" stroke-width="3"><path d="M5 13l4 4L19 7"/></svg></i><span>I have no offer yet</span></button></div>
-</section>
-<section class="step" data-step="clients" data-q="Has clients" hidden>
-<p class="why"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6"/></svg><span>Fills in: <b>your starting point</b></span></p>
-<h2>Do you have paying clients?</h2>
-<div class="pills" role="radiogroup" aria-label="Do you have paying clients?"><button type="button" class="pill" role="radio" aria-checked="false" data-v="Yes"><i class="ck" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" stroke-width="3"><path d="M5 13l4 4L19 7"/></svg></i><span>Yes</span></button><button type="button" class="pill" role="radio" aria-checked="false" data-v="No, not yet"><i class="ck" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" stroke-width="3"><path d="M5 13l4 4L19 7"/></svg></i><span>No, not yet</span></button></div>
 </section>
 <section class="step" data-step="income" data-q="Monthly income (business, job, household)" hidden>
 <p class="why"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6"/></svg><span>Fills in: <b>your starting point</b></span></p>
@@ -125,11 +120,11 @@ footer{padding:22px;text-align:center;font-size:14px;color:var(--mut)}footer a{d
 (function(){
 var CAL='https://cal.com/indrodip-ghosh-ut1vxh/1-1-consultation',$=function(x){return document.getElementById(x)},steps=[].slice.call(document.querySelectorAll('.step')),order=steps.map(function(s){return s.getAttribute('data-step')}),i=0,from=0,A={},busy=false,okMail='',asked='',sent=false;
 // These answers lead to /gravity/not-yet and never to the calendar. The reason for each is written on that page.
-var STOP={offer:['I have no offer yet'],clients:['No, not yet'],income:['No income','Less than $2,000'],invest:['No, I will not invest right now'],ready:['No, not yet']};
+var STOP={offer:['I have no offer yet'],income:['No income','Less than $2,000'],invest:['No, I will not invest right now'],ready:['No, not yet']};
 function hit(n,k){if(window.gravity)gravity.event(n,k)}
 function ev(n,p){try{if(window.gtag)gtag('event',n,p||{})}catch(_){}}
-function render(first){var k=order[i],n=k==='free'?0:Math.min(i+1,9);
- steps.forEach(function(s,j){s.hidden=j!==i});[].forEach.call($('bar').children,function(e,j){e.className=j<=(n-(k==='calendar'?0:1))*2||n>=9?'on':''});$('bar').setAttribute('aria-valuenow',n);$('bar').style.visibility=k==='free'?'hidden':'';
+function render(first){var k=order[i],n=k==='free'?0:Math.min(i+1,8);
+ steps.forEach(function(s,j){s.hidden=j!==i});[].forEach.call($('bar').children,function(e,j){e.className=j<=(n-(k==='calendar'?0:1))*2||n>=8?'on':''});$('bar').setAttribute('aria-valuenow',n);$('bar').style.visibility=k==='free'?'hidden':'';
  $('back').hidden=i===0||k==='calendar'||k==='free';
  [].forEach.call(document.querySelectorAll('[data-name]'),function(e){e.textContent=A.first||''});window.scrollTo(0,0);busy=false;
  if(!first){var h=steps[i].querySelector('input.t')||steps[i].querySelector('h1,h2');if(!h.matches('input'))h.tabIndex=-1;try{h.focus({preventScroll:true})}catch(_){}ev('gravity_step',{step:k})}}

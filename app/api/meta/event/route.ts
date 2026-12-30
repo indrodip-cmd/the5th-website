@@ -5,17 +5,17 @@ import { sendCapi, readBrowserMeta, requestContext, validEventId, type CapiEvent
 export const runtime = 'nodejs'
 export const dynamic = 'force-dynamic'
 
-/* Server copy of the Gravity pages' browser-only Meta events (PageView, ViewContent,
-   Contact), sent to the Conversions API with the browser's event ID so Meta counts
+/* Server copy of the Gravity pages' browser-only Meta events (PageView, ViewContent), sent to the Conversions API with the browser's event ID so Meta counts
    each one once. Lead, CompleteRegistration and Schedule are sent from the routes
    that save the form and the booking, and Purchase from the Whop webhook, so they
    are not accepted here. Carries no personal details; public and rate-limited. */
-const ALLOWED: CapiEventName[] = ['PageView', 'ViewContent', 'Contact']
+const ALLOWED: CapiEventName[] = ['PageView', 'ViewContent']
 
 export async function POST(req: NextRequest) {
   const rl = await limit(`meta-event:ip:${clientIp(req)}`, 60, 600)
   if (!rl.ok) return NextResponse.json({ ok: false }, { status: 429 })
-  const b = await req.json().catch(() => ({}))
+  // The page sends it with sendBeacon as text/plain, so read the text.
+  const b = await req.text().then((t) => JSON.parse(t)).catch(() => ({}))
   const name = String(b?.name || '') as CapiEventName
   if (!ALLOWED.includes(name) || !validEventId(b?.id)) return NextResponse.json({ ok: false }, { status: 400 })
   const meta = readBrowserMeta(b)

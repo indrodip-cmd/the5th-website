@@ -12,13 +12,17 @@ import crypto from 'crypto'
    SHA-256 hashes, which is the form Meta requires for matching.
 
    META_TEST_EVENT_CODE (from Events Manager > Test events) routes events to the
-   Test events tab. It is ignored in production, so a forgotten code can never
-   hide live conversions. */
+   Test events tab. It is read only on Vercel Preview deployments (VERCEL_ENV
+   "preview"), so it can never hide live conversions.
 
-export const GRAVITY_PIXEL_ID = process.env.META_GRAVITY_PIXEL_ID || '1232038699341968'
-const GRAPH_VERSION = process.env.META_GRAPH_VERSION || 'v24.0'
+   The pixel id is fixed here and in public/gravity/track-gravity.js, on purpose:
+   no setting can point the server at a different pixel from the browser. */
 
-export type CapiEventName = 'PageView' | 'ViewContent' | 'Lead' | 'CompleteRegistration' | 'Schedule' | 'Contact' | 'Purchase'
+export const GRAVITY_PIXEL_ID = '1232038699341968'
+const GRAPH_VERSION = 'v24.0'
+
+// Contact is not used: no Gravity page has an email, phone or chat link to click.
+export type CapiEventName = 'PageView' | 'ViewContent' | 'Lead' | 'CompleteRegistration' | 'Schedule' | 'Purchase'
 
 export interface CapiUser {
   email?: string
@@ -134,7 +138,7 @@ export async function sendCapi(events: CapiEvent[], opts: { timeoutMs?: number }
   // Website events without a browser cannot be matched and Meta rejects them.
   const usable = events.filter((e) => validEventId(e.id) && (e.source === 'system_generated' || e.user.ua))
   if (!usable.length) return { ok: false, skipped: 'nothing_to_send' }
-  const testCode = process.env.VERCEL_ENV === 'production' ? undefined : process.env.META_TEST_EVENT_CODE || undefined
+  const testCode = process.env.VERCEL_ENV === 'preview' ? process.env.META_TEST_EVENT_CODE || undefined : undefined
   const body = { ...buildPayload(usable, testCode), access_token: token }
   const ctl = new AbortController()
   const timer = setTimeout(() => ctl.abort(), opts.timeoutMs ?? 4000)
@@ -155,4 +159,23 @@ export async function sendCapi(events: CapiEvent[], opts: { timeoutMs?: number }
   } finally {
     clearTimeout(timer)
   }
+}
+
+/* Lead is the event the ads optimise on, so the server checks the answers itself before sending it.
+   These are the same answers that send someone to /gravity/not-yet on the form
+   (STOP in public/gravity/apply/index.html); keep the two lists the same. */
+const GRAVITY_STOP: Record<string, string[]> = {
+  'Monthly income (business, job, household)': ['No income', 'Less than $2,000'],
+  'Importance (1-10)': ['1', '2', '3', '4'],
+  Ready: ['No, not yet'],
+  Invest: ['No, I will not invest right now'],
+}
+export function gravityQualifies(message: string): boolean {
+  if (!/\| Result: qualified for a call\s*$/.test(message)) return false
+  const got: Record<string, string> = {}
+  for (const part of message.split(' | ')) {
+    const at = part.indexOf(': ')
+    if (at > 0) got[part.slice(0, at).trim()] = part.slice(at + 2).trim()
+  }
+  return Object.entries(GRAVITY_STOP).every(([q, stop]) => Boolean(got[q]) && !stop.includes(got[q]))
 }

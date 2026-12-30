@@ -21,7 +21,10 @@ export async function POST(req: NextRequest) {
   try {
     const funnel = b?.funnel === 'gravity' ? 'gravity' : 'quantum'
     const meta = funnel === 'gravity' ? readBrowserMeta(b?.meta) : null
-    const capi = meta && !meta.gpc ? { ...requestContext(req), fbp: meta.fbp, fbc: meta.fbc, url: meta.url } : undefined
+    // The browser's Schedule event fires on the thank-you page, so the server reports that page too.
+    let url: string | undefined
+    try { url = meta?.url ? new URL('/gravity/thank-you', meta.url).toString() : undefined } catch { url = undefined }
+    const capi = meta && !meta.gpc ? { ...requestContext(req), fbp: meta.fbp, fbc: meta.fbc, url } : undefined
     const r = await handleQuantumUid(uid, { appliedAs: isValidEmail(email) ? email : undefined, answersText: sanitizeText(b?.answers, 5000), funnel, capi })
     return NextResponse.json({ ok: r.ok }, { status: r.ok ? 200 : 202 })
   } catch (e) {

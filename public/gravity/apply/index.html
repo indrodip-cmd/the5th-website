@@ -146,7 +146,8 @@ footer{padding:0 20px 22px;font-size:14px;color:var(--mut)}footer a{display:inli
 var CAL='https://cal.com/indrodip-ghosh-ut1vxh/1-1-consultation',$=function(x){return document.getElementById(x)},steps=[].slice.call(document.querySelectorAll('.step')),order=steps.map(function(s){return s.getAttribute('data-step')}),i=0,from=0,A={},busy=false,okMail='',asked='',sent=false,saved=false,resume=-1;
 // These answers lead to /gravity/not-yet and never to the calendar. The reason for each is written on that page.
 var STOP={income:['No income','Less than $2,000'],urgent:['1','2','3','4'],ready:['No, not yet'],invest:['No, I will not invest right now']};
-function hit(n,k,id){if(window.gravity)gravity.event(n,k,id?{id:id}:undefined)}
+var MP={content_name:'Gravity application',content_category:'free audit'};
+function hit(n,k,id){if(window.gravity)gravity.event(n,k,id?{id:id,params:MP}:undefined)}
 // Meta event IDs for this application, shared with the server so each event counts once.
 var IDS={};function ids(){if(!IDS.lead&&window.gravity){IDS.lead=gravity.id('lead');IDS.reg=gravity.id('reg')}return IDS}
 function ev(n,p){try{if(window.gtag)gtag('event',n,p||{})}catch(_){}}

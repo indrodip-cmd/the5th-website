@@ -1,34 +1,63 @@
 # Meta tracking for /gravity (Gravity pixel + Conversions API)
 
-Pixel: `1232038699341968` (portfolio 1041352725688081, USD ad account 2363214161125658).
-Only the four /gravity pages use this pixel. The India funnel keeps its own pixel (`lib/meta-pixel.ts`).
+## IDs
+
+| ID | Value | Where it is used |
+|---|---|---|
+| Gravity pixel | `1232038699341968` | `public/gravity/track-gravity.js` (PIXEL), `lib/meta-capi.ts` (GRAVITY_PIXEL_ID). Fixed in code, no setting can change it. |
+| Portfolio | `1041352725688081` | Not used in code. Domain verification and the token are made there. |
+| USD ad account | `2363214161125658` | Not used in code. Ads only. |
+| Page | `1485873251278836` | Not used in code. Ads only. |
+| Domain | `the5thglobal.consulting` | /api/meta/event only accepts events whose page is on the same host as the request. |
+| Old India pixel | `1588284333057366` | Only `lib/meta-pixel.ts` (India Next.js pages) and `public/10k-roadmap/india2/index.html`. Not loaded on any /gravity page. |
+
+The four Gravity pages (/gravity, /gravity/apply, /gravity/thank-you, /gravity/not-yet) load only Google tag G-T45WJY6Q2W, /track.js (first-party analytics, no Meta) and /gravity/track-gravity.js. All Meta calls use `trackSingle` with the Gravity pixel, so they reach only that pixel even if another pixel were ever loaded on the page.
+Not checked from the code: whether the Cal.com event type has its own Meta Pixel app installed. If it does, the booking page inside the calendar fires that pixel too.
+
+## Environment variables (server only)
+
+| Name | Where | What happens without it |
+|---|---|---|
+| `META_CAPI_TOKEN` | Vercel, Production and Preview, marked Sensitive | Every server send is skipped. The browser pixel still works. |
+| `META_TEST_EVENT_CODE` | Vercel, Preview only | Read only when `VERCEL_ENV` is `preview`; never in production. |
+
+Never prefix either with `NEXT_PUBLIC_`. The token is sent to Meta in the request body, never in a URL, and is never logged.
 
 ## Events
 
-| Event | Real trigger | Browser | Server (CAPI) | Event ID |
-|---|---|---|---|---|
-| PageView | any /gravity page loads | track-gravity.js | /api/meta/event | `pv.<uuid>` |
-| ViewContent | /gravity/apply opens (once per visit) | track-gravity.js | /api/meta/event | `view.<uuid>` |
-| CompleteRegistration | application finished, any answers | apply page | /api/leads/capture | `reg.<uuid>` |
-| Lead | application finished and qualified | apply page | /api/leads/capture | `lead.<uuid>` |
-| Schedule | Cal.com booking made | thank-you page | /api/quantum/booked (booking read back from Cal.com) | `sched.<booking uid>` |
-| Contact | click on a mailto, tel or WhatsApp link | track-gravity.js | /api/meta/event | `cont.<uuid>` |
-| Purchase | Whop payment.succeeded by a contact tagged gravity-apply | none | lib/whop-fulfillment.ts | `purchase.<receipt id>` |
+| Event | Page and step | Browser | Server | Shared event_id | Parameters |
+|---|---|---|---|---|---|
+| PageView | every Gravity page | yes | /api/meta/event | `pv.<uuid>` | none |
+| ViewContent | /gravity/apply opens, once per visit | yes | /api/meta/event | `view.<uuid>` | content_name, content_category |
+| CompleteRegistration | apply form finished, qualified or turned away | yes, after the save succeeds | /api/leads/capture | `reg.<uuid>` | content_name, content_category, status (server) |
+| Lead | apply form finished and qualified | yes, after the save succeeds | /api/leads/capture, only if the server's own check of the answers agrees | `lead.<uuid>` | content_name, content_category |
+| Schedule | Cal.com booking on the apply page | thank-you page | /api/quantum/booked, booking read back from Cal.com | `sched.<booking uid>` | content_name |
+| Purchase | Whop payment.succeeded by a contact tagged gravity-apply | no | lib/whop-fulfillment.ts, live webhook only | `purchase.<Whop receipt id>` | value, currency, content_name |
+| Contact | **not implemented**: no Gravity page has an email, phone or chat link | no | no | none | none |
 
-Contact has no trigger today, because no Gravity page has such a link. Purchase only covers payments made through Whop.
+Optimise ads on Lead (or Schedule once bookings build up). CompleteRegistration also counts people the form turns away, so it is for reporting only.
+If someone qualifies but closes the page on the last question, the server still sends CompleteRegistration and Lead (the browser cannot), and Meta has nothing to deduplicate them against.
 
-Matching: the server sends email, phone, first and last name, country and the visitor id as SHA-256 hashes, plus IP, user agent, `_fbp` and `_fbc` (or one built from `fbclid`). The browser pixel gets none of these.
-A browser that sends Global Privacy Control gets no Meta tracking from the browser or the server.
+Matching: browser and server events share event_name and event_id, action_source `website`, the page URL, `_fbp` and `_fbc` (or one built from `fbclid`). The server adds client IP, user agent and, where the form collected them, SHA-256 hashes of email, phone, first and last name, country and the site's visitor id. The browser pixel gets none of the personal fields. Global Privacy Control turns off Meta tracking in the browser and on the server.
 
-## Environment variables (Vercel project settings)
+## Purchase (Whop)
 
-- `META_CAPI_TOKEN`: the Conversions API access token from Events Manager (pixel 1232038699341968 > Settings > Conversions API > Generate access token). Production and Preview. Server-only: never prefix it with `NEXT_PUBLIC_`. Without it, all server sends are skipped and the site works as before.
-- `META_TEST_EVENT_CODE`: the code from Events Manager > Test events. Preview only. The code ignores it in production.
-- Optional: `META_GRAVITY_PIXEL_ID` (defaults to the pixel above), `META_GRAPH_VERSION` (defaults to v24.0).
+- Signature: checked by app/api/integrations/whop/webhook before anything runs. The admin replay route never reports a Purchase.
+- Repeats: Whop's webhook id dedupe, plus the event_id `purchase.<receipt id>` on Meta's side.
+- Value and currency: Whop `usd_total` (USD), else `total` and its currency.
+- Who counts: only buyers whose email matches a CRM contact tagged gravity-apply. A buyer who pays with a different email is missed.
+- Refunds: not sent. Meta cannot take a Purchase back.
+- Every successful payment counts, including subscription renewals.
 
-## Testing on a preview
+## Test events checklist (after the token and test code are added to Preview)
 
-1. Set both variables for Preview, then redeploy the preview.
-2. Open Events Manager > Test events and the preview's /gravity URL.
-3. Expect PageView twice (Browser and Server, marked deduplicated), then ViewContent on /gravity/apply.
-4. CompleteRegistration, Lead and Schedule need a real form submission and booking, which also writes to the CRM, emails the owner and schedules texts. Use a test email and phone you own, and cancel the Cal.com booking afterwards.
+1. Redeploy the branch preview so it picks up the variables.
+2. Events Manager > pixel 1232038699341968 > Test events. Keep it open.
+3. Open the preview's /gravity. Expect PageView from Browser and Server, shown as deduplicated.
+4. Open /gravity/apply. Expect PageView and ViewContent, both deduplicated.
+5. Real form tests (they write to the CRM, email the owner and schedule texts, so they need Indrodip's yes first):
+   a. Finish the form with answers that qualify: CompleteRegistration and Lead, both deduplicated.
+   b. Book a Cal.com time: Schedule on /gravity/thank-you, deduplicated with server event `sched.<uid>`. Cancel the booking afterwards.
+   c. Finish the form with "No income": CompleteRegistration only, no Lead.
+6. In each server event, check that event_source_url, fbp and fbc are present and that Event match quality shows email and phone.
+7. Purchase cannot be tested this way. It needs a real Whop payment by a Gravity applicant.

@@ -146,7 +146,9 @@ footer{padding:0 20px 22px;font-size:14px;color:var(--mut)}footer a{display:inli
 var CAL='https://cal.com/indrodip-ghosh-ut1vxh/1-1-consultation',$=function(x){return document.getElementById(x)},steps=[].slice.call(document.querySelectorAll('.step')),order=steps.map(function(s){return s.getAttribute('data-step')}),i=0,from=0,A={},busy=false,okMail='',asked='',sent=false,saved=false,resume=-1;
 // These answers lead to /gravity/not-yet and never to the calendar. The reason for each is written on that page.
 var STOP={income:['No income','Less than $2,000'],urgent:['1','2','3','4'],ready:['No, not yet'],invest:['No, I will not invest right now']};
-function hit(n,k){if(window.gravity)gravity.event(n,k)}
+function hit(n,k,id){if(window.gravity)gravity.event(n,k,id?{id:id}:undefined)}
+// Meta event IDs for this application, shared with the server so each event counts once.
+var IDS={};function ids(){if(!IDS.lead&&window.gravity){IDS.lead=gravity.id('lead');IDS.reg=gravity.id('reg')}return IDS}
 function ev(n,p){try{if(window.gtag)gtag('event',n,p||{})}catch(_){}}
 function skip(k){return k==='failed'&&(A.tried||[]).join()==='Nothing yet'}
 function show(n){i=n;render()}
@@ -164,7 +166,7 @@ function forward(){var k=order[i],v=A[k];if(!v||!v.length)return err(steps[i].qu
 function go(d){if(busy||$('nav').hidden)return;if(d<0){if(i>0)move(-1)}else if(order[i]==='note')finish();else if(steps[i].querySelector('input.t'))next();else forward()}
 // Saves the application, then opens the page that asks them to take the quiz. The reason stays in this browser and is never put in the link.
 function turnAway(k){from=i;ev('gravity_not_qualified',{reason:k});try{sessionStorage.setItem('gravity_form',JSON.stringify({A:A,at:k}));history.replaceState(null,'',location.pathname+location.search+'#change')}catch(_){}
- var saved=$('hp').value?Promise.resolve():capture(['gravity-not-yet'],'sent to the quiz ('+k+')').catch(function(){});show(order.indexOf('free'));
+ var saved=$('hp').value?Promise.resolve():capture(['gravity-not-yet'],'sent to the quiz ('+k+')').then(function(r){if(r&&r.status===200)hit('CompleteRegistration','reg',ids().reg)}).catch(function(){});show(order.indexOf('free'));
  Promise.race([saved,new Promise(function(ok){setTimeout(ok,2500)})]).then(function(){location.href='/gravity/not-yet'})}
 $('f').addEventListener('click',function(e){var t=e.target.closest('[role=radio],[role=checkbox],[data-next]');if(!t||busy)return;t.hasAttribute('data-next')?go(1):choose(t)});
 $('up').addEventListener('click',function(){go(-1)});$('down').addEventListener('click',function(){go(1)});
@@ -218,10 +220,10 @@ function next(){err('');var k=order[i];if(k==='name'){A.name=$('fn').value.trim(
 // If the server refused the email at the end, fixing it goes straight back to the last step.
 function after(){if(resume>0){var n=resume;resume=-1;show(n)}else move(1)}
 function capture(tags,result){var vid='',tz='';try{vid=window.__a5vid||'';tz=Intl.DateTimeFormat().resolvedOptions().timeZone}catch(_){}
- return post('/api/leads/capture',{email:A.email,name:A.name,source:'gravity-apply',tags:tags,message:lines()+' | Result: '+result,visitor_id:vid,ad:(window.gravity&&gravity.ad)||{},sms:/^qualified/.test(result)?{agreed:true,phone:A.phone,text:$('smst').textContent,timezone:tz}:undefined},9000)}
+ return post('/api/leads/capture',{email:A.email,name:A.name,source:'gravity-apply',tags:tags,message:lines()+' | Result: '+result,visitor_id:vid,ad:(window.gravity&&gravity.ad)||{},meta:window.gravity?gravity.meta({lead:ids().lead,reg:ids().reg}):undefined,sms:/^qualified/.test(result)?{agreed:true,phone:A.phone,text:$('smst').textContent,timezone:tz}:undefined},9000)}
 $('f').addEventListener('submit',function(e){e.preventDefault();if(!busy&&order[i]==='note')finish()});
 function finish(){note();if($('hp').value){cal();return}wait('sub',true);saved=true;
- capture(['gravity-qualified'],'qualified for a call').then(function(r){return r.status}).catch(function(){return 0}).then(function(s){wait('sub',false,'Choose my call time');if(s===422){okMail='';saved=false;resume=i;show(order.indexOf('email'));bad({reason:'fake'});return}if(s===200)hit('Lead','lead');cal()})}
+ capture(['gravity-qualified'],'qualified for a call').then(function(r){return r.status}).catch(function(){return 0}).then(function(s){wait('sub',false,'Choose my call time');if(s===422){okMail='';saved=false;resume=i;show(order.indexOf('email'));bad({reason:'fake'});return}if(s===200){hit('CompleteRegistration','reg',ids().reg);hit('Lead','lead',ids().lead)}cal()})}
 // Name, email and phone only: long links are blocked by Cal.com's firewall.
 function cal(){$('go').href=CAL+'?name='+encodeURIComponent(A.name)+'&email='+encodeURIComponent(A.email)+'&smsReminderNumber='+encodeURIComponent(A.phone);i=order.indexOf('calendar');render();try{embed()}catch(_){location.href=$('go').href}}
 function embed(){var w=window,d=document;w.Cal=w.Cal||function(){var c=w.Cal,ar=arguments;if(!c.loaded){c.ns={};c.q=c.q||[];d.head.appendChild(d.createElement('script')).src='https://app.cal.com/embed/embed.js';c.loaded=true}
@@ -234,7 +236,7 @@ function embed(){var w=window,d=document;w.Cal=w.Cal||function(){var c=w.Cal,ar=
 function booked(e){if(sent)return;sent=true;var x=(e&&e.detail&&e.detail.data)||{},b=x.booking||x,uid=String(b.uid||x.uid||'');
  try{sessionStorage.setItem('gravity_booking',JSON.stringify({uid:uid,name:A.first,start:b.startTime||x.date||'',end:b.endTime||'',meetingUrl:b.videoCallUrl||x.videoCallUrl||'',email:A.email,answers:lines()}))}catch(_){}
  // Saves the booking to the CRM and emails the team. The thank-you page repeats it in case this one is cut off.
- if(uid)try{post('/api/quantum/booked',{uid:uid,email:A.email,answers:lines(),funnel:'gravity'},9000).catch(function(){})}catch(_){}
+ if(uid)try{post('/api/quantum/booked',{uid:uid,email:A.email,answers:lines(),funnel:'gravity',meta:window.gravity?gravity.meta():undefined},9000).catch(function(){})}catch(_){}
  location.href='/gravity/thank-you'+(uid?'?uid='+encodeURIComponent(uid):'')}
 // "Change my answer" and the browser's Back button bring them to the question they were on, with their answers kept.
 try{if(location.hash==='#change'){var o=JSON.parse(sessionStorage.getItem('gravity_form')||'null');history.replaceState(null,'',location.pathname+location.search);if(o&&o.A&&o.A.email&&STOP[o.at]){A=o.A;okMail=A.email;$('fn').value=A.name;$('em').value=A.email;$('ph').value=A.phone||'';$('ph').dispatchEvent(new Event('input'));picked=true;i=order.indexOf(o.at);steps.forEach(function(s){[].forEach.call(s.querySelectorAll('[role=radio],[role=checkbox]'),function(b){var v=A[s.getAttribute('data-step')],w=b.getAttribute('data-v');b.setAttribute('aria-checked',v&&v.join?v.indexOf(w)>-1:v===w)})})}}}catch(_){}

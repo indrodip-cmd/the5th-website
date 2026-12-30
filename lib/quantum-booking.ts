@@ -10,6 +10,7 @@ import { upsertMeeting } from '@/lib/meetings'
 import { notify } from '@/lib/notifications'
 import { getSupabaseAdmin } from '@/lib/supabase'
 import { scheduleCallTexts, sendDueTexts } from '@/lib/gravity-texts'
+import { sendCapi, splitName, type CapiUser } from '@/lib/meta-capi'
 
 export const FROM = 'The5th Global Consulting <indrodip@10kroadmap.org>'
 export const OWNER_TZ = 'Asia/Kolkata'
@@ -141,9 +142,15 @@ async function alreadyDone(uid: string): Promise<boolean> {
 
 /* appliedAs / answersText come from the visitor's browser. They only matter when
    Cal.com was given a different email or the form's own save did not get through. */
-export async function handleQuantumBooking(b: CalBooking, opts: { appliedAs?: string; answersText?: string; funnel?: Funnel } = {}): Promise<{ ok: boolean; status: string }> {
+export async function handleQuantumBooking(b: CalBooking, opts: { appliedAs?: string; answersText?: string; funnel?: Funnel; capi?: CapiUser & { url?: string } } = {}): Promise<{ ok: boolean; status: string }> {
   if (!b.uid || !b.email) return { ok: false, status: 'incomplete_booking' }
   if (b.status === 'cancelled' || b.status === 'rejected' || +new Date(b.start) < Date.now()) return { ok: false, status: 'not_upcoming' }
+  // Meta Conversions API (Gravity pixel): only when a browser on the Gravity pages reported the
+  // booking, never from the daily sweep. The event ID matches the thank-you page's pixel event.
+  if (opts.capi && opts.funnel === 'gravity') {
+    const { url, ...ctx } = opts.capi
+    await sendCapi([{ name: 'Schedule', id: `sched.${b.uid}`, url, user: { ...ctx, ...splitName(b.name), email: b.email }, custom: { content_name: 'Gravity call' } }])
+  }
   if (await alreadyDone(b.uid)) return { ok: true, status: 'already_sent' }
 
   let stored = await latestApplication(b.email)
@@ -189,7 +196,7 @@ export async function handleQuantumBooking(b: CalBooking, opts: { appliedAs?: st
   return { ok: true, status: 'sent' }
 }
 
-export async function handleQuantumUid(uid: string, opts: { appliedAs?: string; answersText?: string; funnel?: Funnel } = {}) {
+export async function handleQuantumUid(uid: string, opts: { appliedAs?: string; answersText?: string; funnel?: Funnel; capi?: CapiUser & { url?: string } } = {}) {
   let b: CalBooking | null = null
   // A new booking can take a moment to be readable.
   for (let n = 0; n < 4 && !b; n++) { if (n) await new Promise((r) => setTimeout(r, 1500)); b = await getBookingByUid(uid) }

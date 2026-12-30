@@ -7,6 +7,7 @@ import { identify } from '@/lib/identity'
 import { checkEmailQuality } from '@/lib/email-quality'
 import { recordGravityLead } from '@/lib/gravity-texts'
 import { notifyRejection, saveApplication } from '@/lib/gravity-leads'
+import { sendCapi, readBrowserMeta, requestContext, splitName, type CapiEvent } from '@/lib/meta-capi'
 
 export const dynamic = 'force-dynamic'
 
@@ -45,6 +46,20 @@ export async function POST(req: NextRequest) {
   if (source === 'gravity-apply' && b?.sms && typeof b.sms === 'object') {
     try { await recordGravityLead({ email, name: name || '', phone: String(b.sms.phone || ''), agreed: b.sms.agreed === true, text: sanitizeText(b.sms.text, 800), timezone: sanitizeText(b.sms.timezone, 60), userAgent: sanitizeText(req.headers.get('user-agent') || '', 300) }) }
     catch (e) { console.error('gravity consent failed', e) }
+  }
+  // Meta Conversions API (Gravity pixel). Same event IDs as the browser pixel, so each counts once.
+  // CompleteRegistration: the form was finished, whatever the answers. Lead: finished and qualified for a call.
+  if (source === 'gravity-apply') {
+    const meta = readBrowserMeta(b?.meta)
+    const qualified = finalTags.includes('gravity-qualified')
+    if (meta && !meta.gpc && (qualified || finalTags.includes('gravity-not-yet'))) {
+      const phone = String(b?.sms?.phone || (message || '').match(/Mobile: (\+\d{8,15})/)?.[1] || '')
+      const user = { ...requestContext(req), ...splitName(name), email, phone, externalId: b?.visitor_id ? String(b.visitor_id).slice(0, 100) : undefined, fbp: meta.fbp, fbc: meta.fbc }
+      const events: CapiEvent[] = []
+      if (meta.ids?.reg) events.push({ name: 'CompleteRegistration', id: meta.ids.reg, url: meta.url, user, custom: { content_name: 'Gravity application', status: qualified ? 'qualified' : 'not_yet' } })
+      if (qualified && meta.ids?.lead) events.push({ name: 'Lead', id: meta.ids.lead, url: meta.url, user, custom: { content_name: 'Gravity application' } })
+      if (events.length) await sendCapi(events)
+    }
   }
   emitEvent('lead_captured', { email, name, source, interest })
   if (b?.visitor_id) identify({ visitorId: String(b.visitor_id), email, name: name || undefined, source }).catch(() => {})

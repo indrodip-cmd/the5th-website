@@ -2,7 +2,7 @@
    Every message is a row in text_jobs. A database timer calls /api/cron/gravity-texts
    when one is due, and the booking is read again from Cal.com right before sending,
    so nobody is reminded about a call that was moved or cancelled.
-   Nothing is sent unless the person ticked the box on the form, has not replied STOP,
+   Nothing is sent unless the person gave their number under the notice on the form, has not replied STOP,
    and TWILIO_ACCOUNT_SID, TWILIO_AUTH_TOKEN and TWILIO_FROM_NUMBER are set. */
 import { getBookingByUid, getBookingsOverview, type CalBooking } from '@/lib/calcom'
 import { getProvider } from '@/lib/comm/providers'

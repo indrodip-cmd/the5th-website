@@ -30,7 +30,7 @@ export async function POST(req: NextRequest) {
     if (!verdict.ok && verdict.reason !== 'check') return NextResponse.json({ error: 'Please use a real email address.', reason: verdict.reason }, { status: 422 })
   }
   const interest = sanitizeText(b?.interest, 200) || null
-  const message = sanitizeText(b?.message, 2000)
+  const message = sanitizeText(b?.message, source === 'gravity-apply' ? 5000 : 2000)
   const tags = Array.isArray(b?.tags) ? b.tags.slice(0, 10).map((t: unknown) => sanitizeText(t, 40)).filter(Boolean) : []
   const finalTags = Array.from(new Set([source, ...tags])).filter(Boolean)
 

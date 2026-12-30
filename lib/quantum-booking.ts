@@ -45,6 +45,16 @@ const QUESTIONS: Record<string, string> = {
   'Readiness (1-10)': 'From 1 to 10, how ready are you to change how your business runs?',
   'Heard via': 'Where did you first hear about us?',
   // Gravity form
+  'What they do': 'What do you do?',
+  'Main problem': 'What is the biggest problem in your business right now?',
+  'What it hurts': 'What is this problem hurting?',
+  'How long': 'How long have you had this problem?',
+  'Already tried': 'What have you already tried to fix it?',
+  'Why it did not work': 'Why do you think it did not work?',
+  'What would change': 'If this problem was gone, what would change first?',
+  'Importance (1-10)': 'How important is it to fix this in the next 30 to 90 days? (1 to 10)',
+  'Their note': 'Is there anything I should know before our call?',
+  // Gravity form, earlier versions
   'Offer': 'What is your offer?',
   'Has clients': 'Do you have paying clients?',
   'Income range': 'How much does your business make each month right now?',
@@ -173,7 +183,7 @@ export async function handleQuantumBooking(b: CalBooking, opts: { appliedAs?: st
     provider: 'calcom', external_id: b.uid, contactEmail: b.email, contactName: b.name, title: b.title, starts_at: b.start, ends_at: b.end,
     status: 'upcoming', timezone: b.timeZone, join_url: b.meetingUrl, attendees: [{ name: b.name, email: b.email }], source: funnel, advanceStageKey: 'discovery_scheduled',
   }))
-  // Texts go out only to people who ticked the box on the Gravity form.
+  // Texts go out only to people who gave their number on the Gravity form, which says what it is used for.
   if (funnel === 'gravity') await step('texts', async () => { if (await scheduleCallTexts(b, [b.email, opts.appliedAs || ''])) await sendDueTexts(5) })
   await notify('booking', `New appointment Booked: ${b.name || b.email}`, when(b.start, OWNER_TZ))
   return { ok: true, status: 'sent' }

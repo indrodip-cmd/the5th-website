@@ -18,7 +18,7 @@ export async function POST(req: NextRequest) {
   if (!/^[A-Za-z0-9_-]{6,64}$/.test(uid)) return NextResponse.json({ ok: false }, { status: 400 })
   const email = typeof b?.email === 'string' ? b.email.trim().toLowerCase() : ''
   try {
-    const r = await handleQuantumUid(uid, { appliedAs: isValidEmail(email) ? email : undefined, answersText: sanitizeText(b?.answers, 2000), funnel: b?.funnel === 'gravity' ? 'gravity' : 'quantum' })
+    const r = await handleQuantumUid(uid, { appliedAs: isValidEmail(email) ? email : undefined, answersText: sanitizeText(b?.answers, 5000), funnel: b?.funnel === 'gravity' ? 'gravity' : 'quantum' })
     return NextResponse.json({ ok: r.ok }, { status: r.ok ? 200 : 202 })
   } catch (e) {
     console.error('quantum booked failed', e)

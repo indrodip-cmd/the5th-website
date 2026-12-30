@@ -12,6 +12,7 @@ const DAY = 86400000
 const WHY: Record<string, string> = {
   income: 'Not enough income (business, job and household)',
   invest: 'Will not invest in their growth',
+  urgent: 'Fixing this is not important to them right now',
   offer: 'No offer yet',
   clients: 'No paying clients yet',
   ready: 'Not ready to start in the next 30 days',
@@ -49,12 +50,12 @@ async function send(mail: { subject: string; html: string; text: string }, key: 
 }
 
 export function rejectionEmail(x: { email: string; name: string; message: string; at: string }) {
-  const { answers } = parseAnswers(x.message), reason = why(parseOutcome(x.message)?.reason || '')
+  const { phone, answers } = parseAnswers(x.message), reason = why(parseOutcome(x.message)?.reason || '')
   return {
     subject: `Application Rejected: ${x.name || x.email} (${reason})`,
     ...ownerEmail({
       title: 'Application Rejected',
-      top: [['Why', reason], ['Date and time', when(x.at, OWNER_TZ)], ['Name', x.name || '-'], ['Email', x.email], ['What happened', 'They were sent to the page that asks them to take the free quiz. They did not see your calendar.']],
+      top: [['Why', reason], ['Date and time', when(x.at, OWNER_TZ)], ['Name', x.name || '-'], ['Email', x.email], ['Phone', phone || '-'], ['What happened', 'They were sent to the page that asks them to take the free quiz. They did not see your calendar.']],
       buttons: [['Open in CRM', `${SITE}/admin/crm?q=${encodeURIComponent(x.email)}`, '#EAF6B5']],
       listTitle: 'Their answers', list: answers, none: 'No answers were saved.',
     }),

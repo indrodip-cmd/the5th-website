@@ -182,23 +182,23 @@ export const GENERATED_KB: GenEntry[] = [
   "src": "public/index.html"
  },
  {
-  "q": "Is the call really free?",
-  "a": "Yes. The call is free and the 16-page plan is free. You don’t need a card.",
+  "q": "Is the audit really free?",
+  "a": "Yes. The call is free and the 16-page audit is free. You don’t need a card, and there is no bill later.",
   "src": "public/gravity/index.html"
  },
  {
   "q": "Will you try to sell me something?",
-  "a": "If I think I can help you, I will tell you how, and what it costs. You can say no. The plan is still yours to keep.",
+  "a": "The call is about your audit. If you want more help after it, you can ask me. If you don’t, that is fine. The audit is still yours.",
   "src": "public/gravity/index.html"
  },
  {
-  "q": "What happens on the call?",
-  "a": "You tell me about your business. We find what is holding it back. Then I write your plan from what I heard.",
+  "q": "How do I get my audit?",
+  "a": "You answer a few questions and choose a time. We talk one to one, on video. Then I write your audit from what you told me.",
   "src": "public/gravity/index.html"
  },
  {
   "q": "Why do I have to answer questions first?",
-  "a": "So I don’t waste your time. If a call is not right for you today, I will tell you, and give you free tools instead.",
+  "a": "I write every audit for one person, so I can only do it for women it will really help. If it is not right for you today, I will tell you and give you free tools instead.",
   "src": "public/gravity/index.html"
  },
  {

@@ -107,7 +107,7 @@ export function wording(j: Pick<Job, 'kind' | 'name' | 'booking_uid' | 'timezone
     h1: `${h}your call with Indrodip starts in 1 hour. Your join link: ${change}`,
     noshow: `${h}we missed you on your call. No problem. You can pick a new time here: ${apply}`,
     abandon1: `${h}you qualify for the free call with Indrodip, but you have not picked a time yet. Pick one here: ${apply}`,
-    abandon2: `${h}your free call and 16-page plan are still open to you. Pick a time here: ${apply} This is our last text about it.`,
+    abandon2: `${h}your free call and 16-page audit are still open to you. Pick a time here: ${apply} This is our last text about it.`,
   }
   return `The5th Global: ${s[j.kind]} Reply STOP to stop.`
 }

@@ -87,7 +87,7 @@ footer{padding:22px;text-align:center;font-size:14px;color:var(--mut)}footer a{d
 <ol class="next">
 <li><i>1</i><div><b>Have your numbers near you</b><span>What you charge, how many clients you have, and what last month brought in. Rough is fine.</span></div></li>
 <li><i>2</i><div><b>Pick one thing you want fixed</b><span>We start there. What&rsquo;s really behind it is often something else.</span></div></li>
-<li><i>3</i><div><b>Find a quiet place and join from a laptop if you can</b><span>I listen first. Then your 16-page plan is written around what I hear.</span></div></li>
+<li><i>3</i><div><b>Find a quiet place and join from a laptop if you can</b><span>I listen first. Then your free 16-page audit is written around what I hear.</span></div></li>
 </ol>
 <p class="move" id="move" hidden>Can&rsquo;t make it? <a id="re" target="_blank" rel="noopener noreferrer">Change or cancel your time</a>, so someone else can have it.</p>
 </main>
@@ -109,7 +109,7 @@ function show(b){var st=new Date(b.start),en=ok(b.end)?new Date(b.end):new Date(
  $('when').textContent=st.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'})+' at '+st.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'});
  var tz='';try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone.replace(/_/g,' ')}catch(_){}
  $('tz').textContent='Shown in your local time'+(tz?' ('+tz+')':'');$('tz').hidden=false;
- var title='Your call with Indrodip',body='Your one-to-one call about your 16-page plan.'+(url?'\nJoin: '+url:''),loc=url||'Online',e=encodeURIComponent;
+ var title='Your call with Indrodip',body='Your one-to-one call for your free 16-page audit.'+(url?'\nJoin: '+url:''),loc=url||'Online',e=encodeURIComponent;
  $('g').href='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+e(title)+'&dates='+z(st)+'/'+z(en)+'&details='+e(body)+'&location='+e(loc);
  var ms='/calendar/0/deeplink/compose?path=%2Fcalendar%2Faction%2Fcompose&rru=addevent&subject='+e(title)+'&startdt='+e(st.toISOString())+'&enddt='+e(en.toISOString())+'&body='+e(body)+'&location='+e(loc);
  $('o').href='https://outlook.live.com'+ms;$('w').href='https://outlook.office.com'+ms;

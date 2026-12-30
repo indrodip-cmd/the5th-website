@@ -63,7 +63,7 @@ footer{padding:22px;text-align:center;font-size:14px;color:var(--mut)}footer a{d
 <button class="btn" type="button" data-next><span>Continue</span> <svg width="30" height="22" viewBox="0 0 30 22" aria-hidden="true"><path d="M2 11h25M19 3l8 8-8 8"/></svg></button>
 </section>
 <section class="step" data-step="email" hidden>
-<h2><label for="em">Nice to meet you, <span data-name></span>. What is your email?</label></h2><p class="sub">Your call details or your free tools go here.</p>
+<h2><label for="em">Nice to meet you, <span data-name></span>. What is your email?</label></h2><p class="sub">We send your call details here.</p>
 <div class="box"><input class="t" type="email" id="em" autocomplete="email" inputmode="email" maxlength="200" autocapitalize="none" spellcheck="false" placeholder="Your best email"></div><p class="err" role="alert" hidden></p><button type="button" class="fix" id="fix" hidden></button>
 <button class="btn" type="button" data-next id="emb"><span>Continue</span> <svg width="30" height="22" viewBox="0 0 30 22" aria-hidden="true"><path d="M2 11h25M19 3l8 8-8 8"/></svg></button>
 <p class="fine">By continuing you agree to our <a href="/terms">Terms</a> and <a href="/privacy">Privacy Policy</a>, and that we may email you about your application.</p>
@@ -116,23 +116,16 @@ footer{padding:22px;text-align:center;font-size:14px;color:var(--mut)}footer a{d
 <p class="fine">Calendar not showing? <a id="go" href="https://cal.com/indrodip-ghosh-ut1vxh/1-1-consultation">Open it in a new page</a></p>
 </section>
 <section class="step" data-step="free" hidden>
-<h2>Thank you for being honest, <span data-name></span>. A call is not right for you today.</h2>
-<p class="sub" id="why"></p>
-<ul class="tools"><li><b>The Effort Map</b>See where your time really goes</li><li><b>The Four Locks</b>Find what is stuck first</li><li><b>The Exact Words</b>What to say, without pushing</li><li><b>The 30-Day Planner</b>One small step each day</li></ul>
-<a class="btn" href="/free-gift"><span>Open my free tools</span> <svg width="30" height="22" viewBox="0 0 30 22" aria-hidden="true"><path d="M2 11h25M19 3l8 8-8 8"/></svg></a>
-<button type="button" class="plain" id="change">Change my answer</button>
+<h2>One moment&hellip;</h2>
+<p class="sub"><a href="/gravity/not-yet">Go to the next page</a></p>
 </section>
 </form></main>
 <footer><a href="/terms">Terms</a><a href="/privacy">Privacy</a><a href="/disclaimer">Disclaimer</a></footer>
 <script>
 (function(){
 var CAL='https://cal.com/indrodip-ghosh-ut1vxh/1-1-consultation',$=function(x){return document.getElementById(x)},steps=[].slice.call(document.querySelectorAll('.step')),order=steps.map(function(s){return s.getAttribute('data-step')}),i=0,from=0,A={},busy=false,okMail='',asked='',sent=false;
-// These answers lead to the free tools and never to the calendar.
-var STOP={offer:['I have no offer yet','Before coaching, you need one clear thing to sell. These free tools will help you find it.'],
- clients:['No, not yet','This call is for coaches who already have paying clients. These free tools will help you get your first ones.'],
- income:[['No income','Less than $2,000'],'This call is for coaches with at least $2,000 a month coming in. These free tools will help you get there first.'],
- invest:['No, I will not invest right now','The call is for coaches who are ready to invest in their growth. These four tools are free, and you can start today.'],
- ready:['No, not yet','There is no rush. These four tools are free. Come back when the time is right.']};
+// These answers lead to /gravity/not-yet and never to the calendar. The reason for each is written on that page.
+var STOP={offer:['I have no offer yet'],clients:['No, not yet'],income:['No income','Less than $2,000'],invest:['No, I will not invest right now'],ready:['No, not yet']};
 function hit(n,k){if(window.gravity)gravity.event(n,k)}
 function ev(n,p){try{if(window.gtag)gtag('event',n,p||{})}catch(_){}}
 function render(first){var k=order[i],n=k==='free'?0:Math.min(i+1,9);
@@ -141,10 +134,14 @@ function render(first){var k=order[i],n=k==='free'?0:Math.min(i+1,9);
  [].forEach.call(document.querySelectorAll('[data-name]'),function(e){e.textContent=A.first||''});window.scrollTo(0,0);busy=false;
  if(!first){var h=steps[i].querySelector('input.t')||steps[i].querySelector('h1,h2');if(!h.matches('input'))h.tabIndex=-1;try{h.focus({preventScroll:true})}catch(_){}ev('gravity_step',{step:k})}}
 function choose(t){var k=order[i];[].forEach.call(t.parentNode.children,function(o){o.setAttribute('aria-checked',o===t)});A[k]=t.getAttribute('data-v');busy=true;
- setTimeout(function(){if(STOP[k]&&[].concat(STOP[k][0]).indexOf(A[k])>-1){from=i;$('why').textContent=STOP[k][1];i=order.indexOf('free');if(!$('hp').value)capture(['gravity-free-tools'],'sent to the free tools ('+k+')').catch(function(){});ev('gravity_not_qualified',{reason:k})}else{i++;if(order[i]==='phone')hit('Qualified','q')}render()},220)}
+ setTimeout(function(){if(STOP[k]&&STOP[k].indexOf(A[k])>-1){turnAway(k);return}else{i++;if(order[i]==='phone')hit('Qualified','q')}render()},220)}
+// Saves the application, then opens the page that asks them to take the quiz. The reason stays in this browser and is never put in the link.
+function turnAway(k){from=i;ev('gravity_not_qualified',{reason:k});try{sessionStorage.setItem('gravity_form',JSON.stringify({A:A,at:k}));history.replaceState(null,'',location.pathname+location.search+'#change')}catch(_){}
+ var saved=$('hp').value?Promise.resolve():capture(['gravity-not-yet'],'sent to the quiz ('+k+')').catch(function(){});i=order.indexOf('free');render();
+ Promise.race([saved,new Promise(function(ok){setTimeout(ok,2500)})]).then(function(){location.href='/gravity/not-yet'})}
 $('f').addEventListener('click',function(e){var t=e.target.closest('[role=radio],[data-next]');if(!t||busy)return;t.hasAttribute('data-next')?next():choose(t)});
 $('f').addEventListener('keydown',function(e){if(e.key==='Enter'&&/^(fn|em)$/.test(e.target.id)){e.preventDefault();if(!busy)next();return}if(e.target.getAttribute('role')==='radio'&&/^Arrow/.test(e.key)){e.preventDefault();var o=[].slice.call(e.target.parentNode.children),d=/Right|Down/.test(e.key)?1:-1;o[(o.indexOf(e.target)+d+o.length)%o.length].focus()}});
-$('back').addEventListener('click',function(){if(i>0&&!busy){i--;render()}});$('change').addEventListener('click',function(){A.phone='';i=from;render()});
+$('back').addEventListener('click',function(){if(i>0&&!busy){i--;render()}});window.addEventListener('pageshow',function(e){if(e.persisted&&order[i]==='free'){A.phone='';i=from;render()}});
 document.addEventListener('input',function(){err('')});
 function err(m,f){var e=steps[i].querySelector('.err');if(e){e.textContent=m;e.hidden=!m}$('fix').hidden=true;if(m&&f)$(f).focus()}
 // Country picker. The first choice comes from the visitor's IP address and never replaces a choice they made.
@@ -194,6 +191,8 @@ function booked(e){if(sent)return;sent=true;var x=(e&&e.detail&&e.detail.data)||
  // Saves the booking to the CRM and emails the team. The thank-you page repeats it in case this one is cut off.
  if(uid)try{post('/api/quantum/booked',{uid:uid,email:A.email,answers:lines(),funnel:'gravity'},9000).catch(function(){})}catch(_){}
  location.href='/gravity/thank-you'+(uid?'?uid='+encodeURIComponent(uid):'')}
+// "Change my answer" and the browser's Back button bring them to the question they were on, with their answers kept.
+try{if(location.hash==='#change'){var o=JSON.parse(sessionStorage.getItem('gravity_form')||'null');history.replaceState(null,'',location.pathname+location.search);if(o&&o.A&&o.A.email&&STOP[o.at]){A=o.A;okMail=A.email;$('fn').value=A.name;$('em').value=A.email;i=order.indexOf(o.at);steps.forEach(function(s){[].forEach.call(s.querySelectorAll('[role=radio]'),function(b){b.setAttribute('aria-checked',A[s.getAttribute('data-step')]===b.getAttribute('data-v'))})})}}}catch(_){}
 render(true);
 })();
 </script>

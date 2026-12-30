@@ -32,7 +32,7 @@ export function rejectionEmail(x: { email: string; name: string; message: string
     subject: `Application Rejected: ${x.name || x.email} (${reason})`,
     ...ownerEmail({
       title: 'Application Rejected',
-      top: [['Why', reason], ['Date and time', when(x.at, OWNER_TZ)], ['Name', x.name || '-'], ['Email', x.email], ['What happened', 'They were sent to the free tools. They did not see your calendar.']],
+      top: [['Why', reason], ['Date and time', when(x.at, OWNER_TZ)], ['Name', x.name || '-'], ['Email', x.email], ['What happened', 'They were sent to the page that asks them to take the free quiz. They did not see your calendar.']],
       buttons: [['Open in CRM', `${SITE}/admin/crm?q=${encodeURIComponent(x.email)}`, '#EAF6B5']],
       listTitle: 'Their answers', list: answers, none: 'No answers were saved.',
     }),

@@ -3,7 +3,7 @@
    The switch is vanguard_config, key gravity_report: "off", "daily" or "weekly". */
 import { createHash } from 'crypto'
 import { Resend } from 'resend'
-import { logActivity } from '@/lib/crm'
+import { addNote, logActivity, normPhone, resolveContact, resolveOrCreateContact, updateContact } from '@/lib/crm'
 import { getSupabaseAdmin } from '@/lib/supabase'
 import { DONE, FROM, GRAVITY_TITLE, OWNER_TZ, SITE, ownerEmail, parseAnswers, parseOutcome, recipients, when } from '@/lib/quantum-booking'
 
@@ -17,6 +17,28 @@ const WHY: Record<string, string> = {
   ready: 'Not ready to start in the next 30 days',
 }
 const why = (reason: string) => WHY[reason] || reason || 'Unknown'
+
+/* Marks a person in the CRM as accepted or rejected, with the reason, the phone number and
+   every answer. The latest result replaces the earlier one. Their other tags stay. */
+export async function saveApplication(x: { email: string; name: string; message: string; utm?: Record<string, string> }): Promise<void> {
+  const out = parseOutcome(x.message), { phone, answers } = parseAnswers(x.message)
+  const before = await resolveContact({ email: x.email })
+  const kept = ((before?.tags as string[]) || []).filter((t) => !/^(gravity|rejected)-/.test(t))
+  const tags = ['gravity-apply', ...(out ? [`gravity-${out.status}`] : []), ...(out?.status === 'rejected' ? [`rejected-${out.reason}`] : [])]
+  const contact = await resolveOrCreateContact({ email: x.email, name: x.name || undefined, ...x.utm, tags: [...tags, ...kept] }, { source: 'gravity-apply' })
+  const id = contact?.id as string | undefined
+  if (!id) throw new Error('contact not saved')
+  // Never move a number that already belongs to another contact, and never lower a stage someone has reached.
+  const patch: Record<string, unknown> = {}, p = normPhone(phone)
+  if (p && !contact?.phone) {
+    const { data: taken } = await getSupabaseAdmin().from('crm_contacts').select('id').eq('phone', p).limit(1)
+    if (!taken?.length) patch.phone = p
+  }
+  if (out?.status === 'accepted' && (!contact?.pipeline_stage || contact.pipeline_stage === 'new')) patch.pipeline_stage = 'qualified'
+  if (Object.keys(patch).length) await updateContact(id, patch, 'system')
+  const head = out?.status === 'rejected' ? `Gravity form: REJECTED\nWhy: ${why(out.reason)}` : `Gravity form: ${out ? 'ACCEPTED' : 'saved'}`
+  await addNote(id, [head, when(new Date().toISOString(), OWNER_TZ), phone ? `Phone: ${phone}` : '', '', ...answers.map(([q, a]) => `${q}\n${a}\n`)].join('\n').trim(), { author: 'system' })
+}
 
 async function send(mail: { subject: string; html: string; text: string }, key: string, replyTo?: string): Promise<void> {
   const api = process.env.RESEND_API_KEY

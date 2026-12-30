@@ -95,6 +95,12 @@ export default function CrmContactsPage() {
             <option value="">All stages</option>
             {PIPELINE.map((s) => <option key={s} value={s}>{s.replace(/_/g, ' ')}</option>)}
           </Select>
+          <Select aria-label="Gravity form result" value={tag.startsWith('gravity-') ? tag : ''} onChange={(e) => { setTag(e.target.value); setPage(1) }} style={{ width: 170 }}>
+            <option value="">Gravity form: any</option>
+            <option value="gravity-apply">Everyone who applied</option>
+            <option value="gravity-accepted">Accepted</option>
+            <option value="gravity-rejected">Rejected</option>
+          </Select>
           <Input placeholder="Tag" value={tag} onChange={(e) => { setTag(e.target.value); setPage(1) }} style={{ width: 120 }} />
           <label style={{ display: 'flex', alignItems: 'center', gap: 7, fontSize: 13, color: T.sub, cursor: 'pointer' }}>
             <input type="checkbox" checked={bookedOnly} onChange={(e) => { setBookedOnly(e.target.checked); setPage(1) }} /> Booked a call
@@ -141,7 +147,13 @@ export default function CrmContactsPage() {
                       </div>
                     </div>
                   </td>
-                  <td>{stagePill(c.pipeline_stage)}</td>
+                  <td>
+                    <div style={{ display: 'flex', gap: 5, flexWrap: 'wrap' }}>
+                      {stagePill(c.pipeline_stage)}
+                      {c.tags?.includes('gravity-accepted') && <TagPill label="Accepted" />}
+                      {c.tags?.includes('gravity-rejected') && <TagPill label="Rejected" color="#b91c1c" />}
+                    </div>
+                  </td>
                   <td style={{ fontWeight: 600, color: c.lead_score >= 50 ? T.green : T.sub }}>{c.lead_score}</td>
                   <td>
                     <div style={{ display: 'flex', gap: 5, flexWrap: 'wrap', maxWidth: 220 }}>

@@ -332,7 +332,7 @@ export default function ReportView({ r, name, email, auditHref }: { r: Result; n
               <a href={auditHref} className="qz-btn qz-btn--gold qz-btn--xl" onClick={() => auditClick('buy-card')}>{free ? 'Check if I qualify' : 'Book my 60-minute call'} <i>→</i></a>
               <ul className="qz-audit__trust">
                 <li><Ic name="shield" size={18} />{free ? 'No obligation to buy' : '7-day money-back guarantee'}</li>
-                <li><Ic name="lock" size={18} />{free ? 'No card needed' : 'Secure checkout, powered by Whop'}</li>
+                <li><Ic name="lock" size={18} />{free ? 'No credit card needed' : 'Secure checkout, powered by Whop'}</li>
                 <li><Ic name="clock" size={18} />{free ? 'Answer a few questions, then pick your time' : 'Pick your time right after booking'}</li>
               </ul>
               <p className="qz-fine">Your profile is linked to your booking by email, so we arrive prepared. Have your last 90 days of revenue and your current offer and price ready.</p>
@@ -343,7 +343,7 @@ export default function ReportView({ r, name, email, auditHref }: { r: Result; n
             <div>
               <p><b>Because the block is personal.</b> Two people with the same score can need different next steps. The {free ? 'call' : 'audit'} is where your numbers, your offer and your profile come together.</p>
               {free
-                ? <p><b>Because it costs you nothing.</b> The call is free and the plan is free. You do not need a card.</p>
+                ? <p><b>Because it costs you nothing.</b> The call is free and the plan is free. You do not need a credit card.</p>
                 : <p><b>Because it costs less than one coffee a week.</b> It is a {cur.audit.label} decision with a 7-day guarantee, so the risk is small and the clarity is immediate.</p>}
               {free
                 ? <p><b>Because you keep the plan either way.</b> If Indrodip can help you further, he will tell you how and what it costs. You can say no.</p>

@@ -7,7 +7,7 @@ import { CASES } from '@/lib/quiz/real'
 import Ic from './Icons'
 
 const FAQ: [string, string][] = [
-  ['Is it really free?', 'Yes. The assessment, your profile, the interactive report and the PDF are free, with no card needed. A 60-minute call with both founders is optional, and it comes with a 7-day money-back guarantee.'],
+  ['Is it really free?', 'Yes. The assessment, your profile, the interactive report and the PDF are free, with no credit card needed. A 60-minute call with both founders is optional, and it comes with a 7-day money-back guarantee.'],
   ['How long does it take?', 'About 4 minutes. There are 19 short screens, one question at a time, and your answers are saved on your device if you stop halfway.'],
   ['Is this scientific or clinical?', 'It is an educational diagnostic, not a clinical or medical test. It scores your answers against six income blockers and four mindset scales using fixed rules, so the same answers always give the same result. It is not therapy and not financial advice.'],
   ['What happens to my answers and email?', 'Your answers are used to build your report. We email you the report and a few follow-ups, and you can unsubscribe in one click. We never sell your data.'],

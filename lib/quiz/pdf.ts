@@ -333,7 +333,7 @@ export async function buildReportPdf({ name, result: r, date = new Date(), bookU
   doc.roundedRect(M, by, W - M * 2, 146, 12).lineWidth(1).strokeColor(C.gold).stroke()
   text(FREE ? 'FREE ONE-TO-ONE CALL AND PLAN' : 'PRIVATE BUSINESS AUDIT CALL', M + 26, by + 22, { font: 'semi', size: 8, color: C.gold, spacing: 2 })
   text(PRICE, M + 26, by + 40, { font: 'serifb', size: 40, color: C.white, lineGap: 0 })
-  text(FREE ? 'One-to-one with Indrodip.\nNo card. No obligation to buy. You keep the plan either way.' : '60 minutes with both founders.\n7-day money-back guarantee. You keep the written audit either way.', M + 26, by + 92, { size: 9, color: '#BDB1CB', width: 270, lineGap: 4 })
+  text(FREE ? 'One-to-one with Indrodip.\nNo credit card. No obligation to buy. You keep the plan either way.' : '60 minutes with both founders.\n7-day money-back guarantee. You keep the written audit either way.', M + 26, by + 92, { size: 9, color: '#BDB1CB', width: 270, lineGap: 4 })
   // button
   const bx = W - M - 232, bY = by + 40, bw = 206, bh = 48
   doc.roundedRect(bx, bY, bw, bh, 24).fill(C.gold)

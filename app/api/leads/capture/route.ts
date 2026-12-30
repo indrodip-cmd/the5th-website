@@ -6,7 +6,7 @@ import { emitEvent } from '@/lib/events'
 import { identify } from '@/lib/identity'
 import { checkEmailQuality } from '@/lib/email-quality'
 import { recordGravityLead } from '@/lib/gravity-texts'
-import { notifyRejection } from '@/lib/gravity-leads'
+import { notifyRejection, saveApplication } from '@/lib/gravity-leads'
 
 export const dynamic = 'force-dynamic'
 
@@ -36,7 +36,8 @@ export async function POST(req: NextRequest) {
 
   const ad = (source === 'gravity-apply' && b?.ad && typeof b.ad === 'object' ? b.ad : {}) as Record<string, unknown>
   const utm = Object.fromEntries((['utm_source', 'utm_medium', 'utm_campaign'] as const).map((k) => [k, sanitizeText(ad[k], 150)]).filter(([, v]) => v))
-  await upsertContact(email, { name, source, interest, tags: finalTags, ...utm })
+  if (source === 'gravity-apply') await saveApplication({ email, name: name || '', message, utm }).catch((e) => console.error('gravity contact failed', e))
+  else await upsertContact(email, { name, source, interest, tags: finalTags })
   await logActivity(email, 'lead', `New lead — ${source}`, message || interest || undefined)
   // The owner is told about everyone the Gravity form turns away. A miss is picked up again by the timer.
   if (source === 'gravity-apply') await notifyRejection({ email, name: name || '', message }).catch((e) => console.error('gravity rejection email failed', e))

@@ -183,7 +183,7 @@ export const GENERATED_KB: GenEntry[] = [
  },
  {
   "q": "Is the audit really free?",
-  "a": "Yes. The call is free and the 16-page audit is free. You don’t need a card, and there is no bill later.",
+  "a": "Yes. The call is free and the 16-page audit is free. You don’t need a credit card, and there is no bill later.",
   "src": "public/gravity/index.html"
  },
  {

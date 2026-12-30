@@ -1,0 +1,128 @@
+/* Emails to the owner about the /gravity form: one for every person it turns away,
+   and a daily or weekly count that stays off until it is switched on.
+   The switch is vanguard_config, key gravity_report: "off", "daily" or "weekly". */
+import { createHash } from 'crypto'
+import { Resend } from 'resend'
+import { logActivity } from '@/lib/crm'
+import { getSupabaseAdmin } from '@/lib/supabase'
+import { DONE, FROM, GRAVITY_TITLE, OWNER_TZ, SITE, ownerEmail, parseAnswers, parseOutcome, recipients, when } from '@/lib/quantum-booking'
+
+const REJECTED = 'gravity_rejection_notified'
+const DAY = 86400000
+const WHY: Record<string, string> = {
+  income: 'Not enough income (business, job and household)',
+  invest: 'Will not invest in their growth',
+  offer: 'No offer yet',
+  clients: 'No paying clients yet',
+  ready: 'Not ready to start in the next 30 days',
+}
+const why = (reason: string) => WHY[reason] || reason || 'Unknown'
+
+async function send(mail: { subject: string; html: string; text: string }, key: string, replyTo?: string): Promise<void> {
+  const api = process.env.RESEND_API_KEY
+  if (!api) throw new Error('RESEND_API_KEY missing')
+  const { error } = await new Resend(api).emails.send({ from: FROM, to: await recipients(), ...(replyTo ? { replyTo } : {}), ...mail }, { idempotencyKey: key })
+  // A repeat of an email that was already accepted is not a failure.
+  if (error && !/idempoten/i.test(`${error.name} ${error.message}`)) throw new Error(error.message)
+}
+
+export function rejectionEmail(x: { email: string; name: string; message: string; at: string }) {
+  const { answers } = parseAnswers(x.message), reason = why(parseOutcome(x.message)?.reason || '')
+  return {
+    subject: `Application Rejected: ${x.name || x.email} (${reason})`,
+    ...ownerEmail({
+      title: 'Application Rejected',
+      top: [['Why', reason], ['Date and time', when(x.at, OWNER_TZ)], ['Name', x.name || '-'], ['Email', x.email], ['What happened', 'They were sent to the free tools. They did not see your calendar.']],
+      buttons: [['Open in CRM', `${SITE}/admin/crm?q=${encodeURIComponent(x.email)}`, '#EAF6B5']],
+      listTitle: 'Their answers', list: answers, none: 'No answers were saved.',
+    }),
+  }
+}
+
+/* Does nothing for people who qualified. One email per person, reason and day. */
+export async function notifyRejection(x: { email: string; name: string; message: string; at?: string }): Promise<boolean> {
+  const out = parseOutcome(x.message)
+  if (out?.status !== 'rejected') return false
+  const at = x.at || new Date().toISOString()
+  const id = createHash('sha256').update(`${x.email}|${out.reason}|${at.slice(0, 10)}`).digest('hex').slice(0, 40)
+  await send(rejectionEmail({ ...x, at }), `gravity-rejected/${id}`, x.email)
+  await logActivity(x.email, REJECTED, 'Rejection email sent', out.reason)
+  return true
+}
+
+type Act = { contact_email: string; type: string; title: string | null; detail: string | null; data: Record<string, unknown> | null; created_at: string }
+async function activities(col: 'title' | 'type', value: string, from: string, to?: string): Promise<Act[]> {
+  const all: Act[] = []
+  for (let n = 0; n < 50; n++) {
+    let q = getSupabaseAdmin().from('crm_activities').select('contact_email,type,title,detail,data,created_at').eq(col, value).gte('created_at', from)
+    if (to) q = q.lt('created_at', to)
+    const { data, error } = await q.order('created_at', { ascending: true }).range(n * 500, n * 500 + 499)
+    if (error) throw new Error(error.message)
+    all.push(...((data || []) as Act[]))
+    if ((data || []).length < 500) break
+  }
+  return all
+}
+
+/* Safety net: rejections from the last three days whose email did not go out. */
+export async function sweepRejections(): Promise<{ sent: number }> {
+  const from = new Date(Date.now() - 3 * DAY).toISOString()
+  const [leads, told] = await Promise.all([activities('title', GRAVITY_TITLE, from), activities('type', REJECTED, from)])
+  let sent = 0
+  for (const l of leads) {
+    const out = parseOutcome(l.detail || '')
+    if (out?.status !== 'rejected' || told.some((t) => t.contact_email === l.contact_email && t.detail === out.reason)) continue
+    const { data: c } = await getSupabaseAdmin().from('crm_contacts').select('name').eq('email', l.contact_email).limit(1).maybeSingle()
+    if (await notifyRejection({ email: l.contact_email, name: String(c?.name || ''), message: l.detail || '', at: l.created_at })) { sent++; told.push({ ...l, type: REJECTED, detail: out.reason }) }
+  }
+  return { sent }
+}
+
+/* Each person counts once, by the last result the form gave them. */
+export function countLeads(leads: Pick<Act, 'contact_email' | 'detail'>[], booked: Pick<Act, 'contact_email' | 'data'>[]) {
+  const last = new Map<string, NonNullable<ReturnType<typeof parseOutcome>>>()
+  for (const l of leads) { const o = parseOutcome(l.detail || ''); if (o) last.set(l.contact_email, o) }
+  const calls = booked.filter((b) => b.data?.funnel === 'gravity')
+  const who = new Set(calls.flatMap((b) => [b.contact_email, String(b.data?.applied_as || '')]))
+  const reasons: Record<string, number> = {}
+  let accepted = 0, rejected = 0, waiting = 0
+  for (const [email, o] of last) {
+    if (o.status === 'accepted') { accepted++; if (!who.has(email)) waiting++ }
+    else { rejected++; reasons[o.reason] = (reasons[o.reason] || 0) + 1 }
+  }
+  return { total: accepted + rejected, accepted, rejected, booked: calls.length, waiting, reasons }
+}
+
+export function reportEmail(mode: 'daily' | 'weekly', period: string, c: ReturnType<typeof countLeads>) {
+  const title = mode === 'weekly' ? 'Your weekly leads' : 'Your daily leads'
+  return {
+    subject: `${title}: ${c.total} total, ${c.accepted} accepted, ${c.rejected} rejected`,
+    ...ownerEmail({
+      title,
+      top: [['Dates', period], ['Total leads', String(c.total)], ['Accepted', String(c.accepted)], ['Rejected', String(c.rejected)], ['Calls booked', String(c.booked)], ['Accepted, but no call booked yet', String(c.waiting)]],
+      buttons: [['Open in CRM', `${SITE}/admin/crm`, '#EAF6B5']],
+      listTitle: 'Why people were rejected', list: Object.entries(c.reasons).sort((a, b) => b[1] - a[1]).map(([k, n]) => [why(k), String(n)]), none: 'Nobody was rejected.',
+    }),
+  }
+}
+
+/* Whole days in India. Weekly goes out on Monday and covers Monday to Sunday. */
+export function reportWindow(mode: 'daily' | 'weekly', now = new Date()): { from: Date; to: Date; period: string } | null {
+  const IST = 5.5 * 3600000, local = new Date(now.getTime() + IST)
+  if (mode === 'weekly' && local.getUTCDay() !== 1) return null
+  const to = new Date(Math.floor(local.getTime() / DAY) * DAY - IST), from = new Date(to.getTime() - (mode === 'weekly' ? 7 : 1) * DAY)
+  const d = (x: Date) => x.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric', timeZone: OWNER_TZ })
+  return { from, to, period: mode === 'weekly' ? `${d(from)} to ${d(new Date(to.getTime() - 1))}` : d(from) }
+}
+
+/* Called once a day. Sends nothing unless the report has been switched on. */
+export async function sendLeadReport(): Promise<{ report: string }> {
+  const { data } = await getSupabaseAdmin().from('vanguard_config').select('value').eq('key', 'gravity_report').maybeSingle()
+  const mode = data?.value
+  if (mode !== 'daily' && mode !== 'weekly') return { report: 'off' }
+  const w = reportWindow(mode)
+  if (!w) return { report: 'not today' }
+  const [leads, booked] = await Promise.all([activities('title', GRAVITY_TITLE, w.from.toISOString(), w.to.toISOString()), activities('type', DONE, w.from.toISOString(), w.to.toISOString())])
+  await send(reportEmail(mode, w.period, countLeads(leads, booked)), `gravity-report/${mode}/${w.from.toISOString().slice(0, 10)}`)
+  return { report: `${mode} sent` }
+}

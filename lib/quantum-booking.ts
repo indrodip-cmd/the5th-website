@@ -11,18 +11,18 @@ import { notify } from '@/lib/notifications'
 import { getSupabaseAdmin } from '@/lib/supabase'
 import { scheduleCallTexts, sendDueTexts } from '@/lib/gravity-texts'
 
-const FROM = 'The5th Global Consulting <indrodip@10kroadmap.org>'
-const OWNER_TZ = 'Asia/Kolkata'
-const SITE = 'https://the5thglobal.consulting'
-const DONE = 'quantum_booking_notified'
+export const FROM = 'The5th Global Consulting <indrodip@10kroadmap.org>'
+export const OWNER_TZ = 'Asia/Kolkata'
+export const SITE = 'https://the5thglobal.consulting'
+export const DONE = 'quantum_booking_notified'
 export type Funnel = 'quantum' | 'gravity'
 export const LEAD_TITLE = 'New lead — quantum-apply'
-const GRAVITY_TITLE = 'New lead — gravity-apply'
+export const GRAVITY_TITLE = 'New lead — gravity-apply'
 const LEAD_TITLES = [LEAD_TITLE, GRAVITY_TITLE]
 
 /* This repository is public, so the recipient list lives in the database: vanguard_config,
    key booking_notify_emails, comma separated. (platform_settings is readable by anyone.) */
-async function recipients(): Promise<string[]> {
+export async function recipients(): Promise<string[]> {
   const { data } = await getSupabaseAdmin().from('vanguard_config').select('value').eq('key', 'booking_notify_emails').maybeSingle()
   const raw = (typeof data?.value === 'string' && data.value) || process.env.ADMIN_EMAIL || 'indrodip@10kroadmap.org'
   return Array.from(new Set(raw.split(',').map((x) => x.trim().toLowerCase()).filter((x) => x.includes('@'))))
@@ -48,8 +48,9 @@ const QUESTIONS: Record<string, string> = {
   'Offer': 'What is your offer?',
   'Has clients': 'Do you have paying clients?',
   'Income range': 'How much does your business make each month right now?',
+  'Monthly income (business, job, household)': 'How much money do you have coming in each month? (business, job and household income)',
   'Offer price': 'What does one client pay you?',
-  'Invest': 'Can you invest without borrowing money or missing bills?',
+  'Invest': 'If it is the right fit for you, will you invest in your growth?',
   'Ready': 'Are you ready to start in the next 30 days?',
   'Texts': 'Can we text them?',
   'Came from': 'Which ad or link did they come from?',
@@ -69,27 +70,53 @@ export function parseAnswers(message: string): { phone: string; answers: [string
   return { phone, answers }
 }
 
-function when(iso: string, timeZone: string): string {
+/* How the Gravity form ended, read from the saved application. */
+export type Outcome = { status: 'accepted' | 'rejected'; reason: string } | null
+export function parseOutcome(message: string): Outcome {
+  const m = message.match(/\| Result: (?:(qualified for a call)|sent to the free tools \((\w+)\))\s*$/)
+  return m ? { status: m[1] ? 'accepted' : 'rejected', reason: m[2] || '' } : null
+}
+
+export function when(iso: string, timeZone: string): string {
   const opts: Intl.DateTimeFormatOptions = { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric', hour: 'numeric', minute: '2-digit', timeZoneName: 'short' }
   try { return new Date(iso).toLocaleString('en-US', { ...opts, timeZone }) } catch { return new Date(iso).toLocaleString('en-US', { ...opts, timeZone: 'UTC' }) }
 }
 const esc = (t: string) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
 
-export function bookingEmail(b: CalBooking, phone: string, answers: [string, string][], crmUrl: string) {
+/* One simple layout for every email to the owner: facts, buttons, then a second list. */
+export function ownerEmail(o: { title: string; top: [string, string][]; buttons?: [string, string, string][]; listTitle: string; list: [string, string][]; none: string }) {
+  const row = ([k, v]: [string, string]) => `<tr><td style="padding:12px 0;border-bottom:1px solid #E6E3DF"><div style="font-size:14px;color:#4F4B47">${esc(k)}</div><div style="font-size:17px;font-weight:600;color:#0A0A0A">${esc(v)}</div></td></tr>`
+  const table = (rows: [string, string][]) => `<table role="presentation" width="100%" cellpadding="0" cellspacing="0">${rows.map(row).join('')}</table>`
+  const btn = ([label, href, bg]: [string, string, string]) => `<a href="${esc(href)}" style="display:inline-block;margin:0 8px 10px 0;padding:14px 22px;border-radius:8px;background:${bg};color:#0A0A0A;font-weight:700;text-decoration:none">${label}</a>`
+  const buttons = o.buttons || []
+  const html = `<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head><body style="margin:0;background:#F8F7F5;font-family:Arial,Helvetica,sans-serif;line-height:1.45"><table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td align="center" style="padding:24px 14px"><table role="presentation" width="600" cellpadding="0" cellspacing="0" style="width:100%;max-width:600px;background:#fff;border-radius:12px"><tr><td style="padding:28px 26px">
+<h1 style="margin:0 0 14px;font-size:28px;line-height:1.2;color:#0A0A0A">${esc(o.title)}</h1>${table(o.top)}
+<div style="margin:22px 0 14px">${buttons.map(btn).join('')}</div>
+<h2 style="margin:18px 0 4px;font-size:21px;color:#0A0A0A">${esc(o.listTitle)}</h2>${o.list.length ? table(o.list) : `<p>${esc(o.none)}</p>`}
+</td></tr></table></td></tr></table></body></html>`
+  const text = [o.title, '', ...o.top.map(([k, v]) => `${k}: ${v}`), ...buttons.map(([l, h]) => `${l}: ${h}`), '', o.listTitle, '', ...(o.list.length ? o.list.map(([q, a]) => `${q}\n${a}\n`) : [o.none])].join('\n')
+  return { html, text }
+}
+
+export function bookingEmail(b: CalBooking, phone: string, answers: [string, string][], crmUrl: string, funnel: Funnel = 'quantum', result = '') {
   const mine = when(b.start, OWNER_TZ), theirs = when(b.start, b.timeZone)
   const join = b.meetingUrl && /^https:\/\//.test(b.meetingUrl) ? b.meetingUrl : ''
   const top: [string, string][] = [['Your time', mine], [`Their time (${b.timeZone.replace(/_/g, ' ')})`, theirs], ['Name', b.name || '-'], ['Email', b.email || '-'], ['Phone', phone || '-']]
-  const row = ([k, v]: [string, string]) => `<tr><td style="padding:12px 0;border-bottom:1px solid #E6E3DF"><div style="font-size:14px;color:#4F4B47">${esc(k)}</div><div style="font-size:17px;font-weight:600;color:#0A0A0A">${esc(v)}</div></td></tr>`
-  const table = (rows: [string, string][]) => `<table role="presentation" width="100%" cellpadding="0" cellspacing="0">${rows.map(row).join('')}</table>`
-  const btn = (href: string, label: string, bg: string) => `<a href="${esc(href)}" style="display:inline-block;margin:0 8px 10px 0;padding:14px 22px;border-radius:8px;background:${bg};color:#0A0A0A;font-weight:700;text-decoration:none">${label}</a>`
-  const none = 'No application answers were found for this person.'
-  const html = `<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head><body style="margin:0;background:#F8F7F5;font-family:Arial,Helvetica,sans-serif;line-height:1.45"><table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td align="center" style="padding:24px 14px"><table role="presentation" width="600" cellpadding="0" cellspacing="0" style="width:100%;max-width:600px;background:#fff;border-radius:12px"><tr><td style="padding:28px 26px">
-<h1 style="margin:0 0 14px;font-size:28px;line-height:1.2;color:#0A0A0A">New appointment Booked</h1>${table(top)}
-<div style="margin:22px 0 14px">${join ? btn(join, 'Join the call', '#FD7D52') : ''}${btn(crmUrl, 'Open in CRM', '#EAF6B5')}</div>
-<h2 style="margin:18px 0 4px;font-size:21px;color:#0A0A0A">Their answers</h2>${answers.length ? table(answers) : `<p>${none}</p>`}
-</td></tr></table></td></tr></table></body></html>`
-  const text = ['New appointment Booked', '', ...top.map(([k, v]) => `${k}: ${v}`), ...(join ? [`Join: ${join}`] : []), `CRM: ${crmUrl}`, '', 'Their answers', '', ...(answers.length ? answers.map(([q, a]) => `${q}\n${a}\n`) : [none])].join('\n')
-  return { subject: 'New appointment Booked', html, text }
+  if (result) top.push(['Form result', result])
+  // Gravity adds the name and time to the subject, so each booking is its own email in the inbox.
+  const subject = funnel === 'gravity' ? `New appointment Booked: ${b.name || b.email}, ${mine}` : 'New appointment Booked'
+  return { subject, ...ownerEmail({ title: 'New appointment Booked', top, buttons: [...(join ? [['Join the call', join, '#FD7D52'] as [string, string, string]] : []), ['Open in CRM', crmUrl, '#EAF6B5']], listTitle: 'Their answers', list: answers, none: 'No application answers were found for this person.' }) }
+}
+
+/* What the Gravity form said about this person, including an earlier rejection they then changed. */
+async function formResult(emails: string[]): Promise<string> {
+  const { data } = await getSupabaseAdmin().from('crm_activities').select('detail').in('contact_email', emails.filter(Boolean)).eq('title', GRAVITY_TITLE)
+    .gte('created_at', new Date(Date.now() - 30 * 86400000).toISOString()).order('created_at', { ascending: false }).limit(20)
+  const all = (data || []).map((x) => parseOutcome(String(x.detail || ''))).filter((x) => !!x)
+  if (!all.length) return ''
+  if (all[0].status === 'rejected') return `Rejected by the form (${all[0].reason}), but booked with a direct calendar link`
+  const before = all.find((x) => x.status === 'rejected')
+  return before ? `Accepted, but only after changing an answer. First rejected for: ${before.reason}` : 'Accepted'
 }
 
 async function latestApplication(email: string): Promise<{ text: string; funnel?: Funnel }> {
@@ -120,7 +147,7 @@ export async function handleQuantumBooking(b: CalBooking, opts: { appliedAs?: st
   // a repeat with the same key, which covers two calls arriving together.
   const key = process.env.RESEND_API_KEY
   if (!key) { console.error('quantum booking: RESEND_API_KEY missing'); return { ok: false, status: 'email_not_configured' } }
-  const mail = bookingEmail(b, phone, answers, contactId ? `${SITE}/admin/crm/${contactId}` : `${SITE}/admin/crm?q=${encodeURIComponent(b.email)}`)
+  const mail = bookingEmail(b, phone, answers, contactId ? `${SITE}/admin/crm/${contactId}` : `${SITE}/admin/crm?q=${encodeURIComponent(b.email)}`, funnel, funnel === 'gravity' ? await formResult([b.email, opts.appliedAs || '']).catch(() => '') : '')
   const { error } = await new Resend(key).emails.send({ from: FROM, to: await recipients(), replyTo: b.email, ...mail }, { idempotencyKey: `quantum-booked/${b.uid}` })
   if (error) {
     // Same key, already handled by a parallel call: that call also writes the CRM records.
@@ -128,7 +155,7 @@ export async function handleQuantumBooking(b: CalBooking, opts: { appliedAs?: st
     console.error('quantum booking email failed', error); return { ok: false, status: 'email_failed' }
   }
   if (await alreadyDone(b.uid)) return { ok: true, status: 'already_sent' }
-  await logActivity(b.email, DONE, 'Booking email sent', b.uid, { answers: Object.fromEntries(answers), start: b.start })
+  await logActivity(b.email, DONE, 'Booking email sent', b.uid, { answers: Object.fromEntries(answers), start: b.start, funnel, applied_as: opts.appliedAs || b.email })
 
   // Independent steps: one failing must not lose the others. Answers first.
   const step = async (name: string, run: () => Promise<unknown>) => { try { await run() } catch (e) { console.error(`quantum booking: ${name} failed`, e) } }

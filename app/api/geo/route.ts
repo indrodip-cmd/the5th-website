@@ -8,5 +8,5 @@ const EU = new Set(['AT', 'BE', 'BG', 'HR', 'CY', 'CZ', 'DK', 'EE', 'FI', 'FR', 
 export async function GET(req: NextRequest) {
   const c = (req.headers.get('x-vercel-ip-country') || '').toUpperCase()
   const region = c === 'US' ? 'us' : c === 'IN' ? 'in' : c === 'AU' ? 'au' : c === 'NZ' ? 'nz' : EU.has(c) ? 'eu' : c ? 'gl' : null
-  return NextResponse.json({ region }, { headers: { 'Cache-Control': 'private, no-store' } })
+  return NextResponse.json({ region, country: /^[A-Z]{2}$/.test(c) && c !== 'XX' ? c : null }, { headers: { 'Cache-Control': 'private, no-store' } })
 }

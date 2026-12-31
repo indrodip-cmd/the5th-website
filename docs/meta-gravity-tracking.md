@@ -69,6 +69,6 @@ Business settings > portfolio 1041352725688081 > Brand safety and suitability > 
 5. Real form tests (they write to the CRM, email the owner and schedule texts, so they need Indrodip's yes first):
    a. Finish the form with answers that qualify: CompleteRegistration and Lead, both deduplicated.
    b. Book a Cal.com time: Schedule on /gravity/thank-you, deduplicated with server event `sched.<uid>`. Cancel the booking afterwards.
-   c. Finish the form with "No, not at that level right now" on the investment question: CompleteRegistration only, no Lead.
+   c. Finish the form with "No, not right now" on the investment question: CompleteRegistration only, no Lead.
 6. In each server event, check that event_source_url, fbp and fbc are present and that Event match quality shows email and phone.
 7. Purchase cannot be tested this way. It needs a real Whop payment by a Gravity applicant.

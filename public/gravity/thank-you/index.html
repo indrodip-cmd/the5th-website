@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>You are booked | The5th Global Consulting</title>
-<meta name="description" content="Your free audit with Indrodip is confirmed.">
+<meta name="description" content="Your free call with Indrodip is confirmed.">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#FFFFFF">
 <link rel="icon" href="/favicon.ico" sizes="any">
@@ -61,13 +61,13 @@ footer{padding:22px;text-align:center;font-size:14px;color:var(--mut)}footer a{d
 <header class="top"><a href="/gravity" aria-label="The5th Global Consulting"><img src="/free-gift/the5th-global-consulting-logo-primary.svg" alt="The5th Global Consulting" width="100" height="49"></a></header>
 <main>
 <h1 id="h">You are booked. Take a breath.</h1>
-<p class="sub top1">Your free audit with Indrodip is confirmed. A calendar invite and Zoom link are on the way to your email. Times in the invite are shown in your time zone.</p>
+<p class="sub top1">Your free call with Indrodip is confirmed. A calendar invite and Zoom link are on the way to your email. Times in the invite are shown in your time zone.</p>
 <p class="when" id="when" role="status">Getting your call time&hellip;</p>
 <p class="tz" id="tz" hidden></p>
 
 <div id="call" hidden>
 <section class="count" aria-label="Time left until your call">
-<p id="lab">Your free audit starts in</p>
+<p id="lab">Your free call starts in</p>
 <div class="nums" id="nums" role="timer"><div><b id="d">0</b><span>days</span></div><div><b id="hr">00</b><span>hours</span></div><div><b id="m">00</b><span>minutes</span></div><div><b id="s">00</b><span>seconds</span></div></div>
 <div class="live" id="live" hidden></div>
 </section>
@@ -87,18 +87,18 @@ footer{padding:22px;text-align:center;font-size:14px;color:var(--mut)}footer a{d
 <h2>What happens next</h2>
 <ol class="next">
 <li><i>1</i><div>Check your email now. If you do not see the invite in 10 minutes, check spam and promotions, then <a href="mailto:indrodip@10kroadmap.org">email us</a>.</div></li>
-<li><i>2</i><div>Add it to your calendar. Protect the hour like a client session, because it is one.</div></li>
-<li><i>3</i><div>Before the call, think about one recent silent reader, one price conversation that froze, and one program you already paid for. Bring those three stories. They tell us where the link breaks.</div></li>
-<li><i>4</i><div>Meet Indrodip on Zoom. Camera optional. You do most of the talking.</div></li>
-<li><i>5</i><div>After the call, your personalized written 16-page plan arrives by email.</div></li>
+<li><i>2</i><div>Add it to your calendar. Use your personal calendar, not your work one.</div></li>
+<li><i>3</i><div>Before the call, think of three things: what people already ask you for help with, something hard you came through, and one kind of person you would love to help. Your offer is usually hiding there.</div></li>
+<li><i>4</i><div>Meet Indrodip on Zoom from a private place, on your own phone or laptop. Camera optional. Tell him everything, also the messy parts.</div></li>
+<li><i>5</i><div>After the call, your written 16-page plan arrives by email: your niche, your offer, your price and your first 30 days.</div></li>
 </ol>
 <h2>Small prep, 5 minutes, optional</h2>
-<ul class="next dot"><li>Link to your main profile, page or group, where silent readers watch you.</li><li>Your current offer in one sentence, messy is fine.</li><li>Your current price, and what you usually say right after it.</li></ul>
+<ul class="next dot"><li>Your ideas, all of them, on one page. Do not choose yet. We choose together.</li><li>What you already paid for, and what was missing.</li><li>The hours you really have on a normal week.</li></ul>
 <p class="sub aft">Reply to the confirmation email with these if you like. No homework shame if you do not.</p>
 <h2>What this call is not</h2>
-<ul class="next dot"><li>Not a pitch ambush. If you do not want to hear about The Collective, say so at the start.</li><li>Not a tech lecture. Bring your real business, not your funnel graveyard.</li><li>Not a judgment. You have done the work. We are finding the missing link.</li></ul>
-<p class="move">Life happens. Use the reschedule link in your email if you must move it. Please do not simply not show up. Another coach could use the hour, and Indrodip prepares for you personally.<span id="move" hidden> <a id="re" target="_blank" rel="noopener noreferrer">Reschedule</a></span></p>
-<p class="last">You are not behind. You are one clear sequence away from steadier months. See you soon.</p>
+<ul class="next dot"><li>Not a pitch ambush. If you do not want to hear about The Collective, say so at the start.</li><li>Not a push to quit your job. Your salary stays where it is.</li><li>Not a judgment. Nobody here thinks it is late, or silly, or too small.</li></ul>
+<p class="move">Life happens. Use the reschedule link in your email if you must move it. Please do not simply not show up. Someone else could use the hour, and Indrodip prepares for you personally.<span id="move" hidden> <a id="re" target="_blank" rel="noopener noreferrer">Reschedule</a></span></p>
+<p class="last">You have carried this idea alone for long enough. See you soon.</p>
 </main>
 <footer><a href="/terms">Terms</a><a href="/privacy">Privacy</a><a href="/disclaimer">Disclaimer</a></footer>
 <script>
@@ -117,7 +117,7 @@ function show(b){var st=new Date(b.start),en=ok(b.end)?new Date(b.end):new Date(
  $('when').textContent=st.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'})+' at '+st.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'});
  var tz='';try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone.replace(/_/g,' ')}catch(_){}
  $('tz').textContent='Shown in your local time'+(tz?' ('+tz+')':'');$('tz').hidden=false;
- var title='Free audit with Indrodip',body='Your free 1:1 audit. Your written 16-page plan follows after the call.'+(url?'\nJoin: '+url:''),loc=url||'Online',e=encodeURIComponent;
+ var title='Call with Indrodip',body='Your free 1:1 call. Your written 16-page plan follows after the call.'+(url?'\nJoin: '+url:''),loc=url||'Online',e=encodeURIComponent;
  $('g').href='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+e(title)+'&dates='+z(st)+'/'+z(en)+'&details='+e(body)+'&location='+e(loc);
  var ms='/calendar/0/deeplink/compose?path=%2Fcalendar%2Faction%2Fcompose&rru=addevent&subject='+e(title)+'&startdt='+e(st.toISOString())+'&enddt='+e(en.toISOString())+'&body='+e(body)+'&location='+e(loc);
  $('o').href='https://outlook.live.com'+ms;$('w').href='https://outlook.office.com'+ms;

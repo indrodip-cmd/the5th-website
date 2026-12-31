@@ -47,7 +47,7 @@ export async function POST(req: NextRequest) {
   if (source === 'gravity-apply') await notifyRejection({ email, name: name || '', message }).catch((e) => console.error('gravity rejection email failed', e))
   // Accepted but not booked yet: starts the "finish your booking" reminders. A booking stops them.
   if (source === 'gravity-apply' && parseOutcome(message || '')?.status === 'accepted' && gravityQualifies(message || '')) {
-    const income = (message || '').match(/(?:Business income each month|Coaching income): ([^|]+)/)?.[1].trim()
+    const income = (message || '').match(/Business income each month: ([^|]+)/)?.[1].trim()
     await startIncomplete({ email, name: name || '', phone: parseAnswers(message || '').phone, answers: message || '', qualification: `Qualified${income ? `, ${income} a month` : ''}`, source: ['gravity', utm.utm_source, utm.utm_campaign].filter(Boolean).join(' / '), newsletter: sanitizeText(b?.newsletter, 300) || '' })
   }
   // Someone who asked for the newsletter but does not get a call joins it here. Accepted people join through the reminders above.

@@ -163,7 +163,7 @@ export async function sendCapi(events: CapiEvent[], opts: { timeoutMs?: number }
 }
 
 /* Lead is the event the ads optimise on, so the server checks the answers itself before sending it.
-   GRAVITY_STOP is for applications from the form before the $5K version. The new form has its own
+   GRAVITY_STOP is for applications from the earlier form. The new form has its own
    rules in lib/gravity-qualify.ts. */
 const GRAVITY_STOP: Record<string, string[]> = {
   'Paying clients': ['No, nobody has paid me yet'],
@@ -178,6 +178,6 @@ export function gravityQualifies(message: string): boolean {
     const at = part.indexOf(': ')
     if (at > 0) got[part.slice(0, at).trim()] = part.slice(at + 2).trim()
   }
-  if (got['Stage']) return gravityVerdict(got).result === 'qualified'
+  if (got['Coaching stage']) return gravityVerdict(got).result === 'qualified'
   return Object.entries(GRAVITY_STOP).every(([q, stop]) => Boolean(got[q]) && !stop.includes(got[q]))
 }

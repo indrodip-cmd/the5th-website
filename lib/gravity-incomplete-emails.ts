@@ -25,7 +25,7 @@ const STEPS: { subject: string; preview: string; body: string[]; button: string;
     subject: 'Before you buy another course',
     preview: 'One hour about your niche, your offer and your price.',
     body: ['If you already paid for programs and still ask, "But what do I sell?", another course is rarely the answer.', 'Give it one free hour with a person who looks at your skills, your week and your idea. You keep the written plan, whatever you decide.'],
-    button: 'Get My Free Plan',
+    button: 'Get My Free 30-Day Plan',
   },
   {
     subject: 'Should I close your application?',

@@ -3,6 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<script>
+// A reminder email link: #finish=... is kept for the form and taken out of the address before any tracking loads.
+(function(){var m=/^#finish=([\w.-]{20,200})$/.exec(location.hash);if(m){window.__finish=m[1];history.replaceState(null,'',location.pathname+location.search)}})();
+</script>
 <title>Get your free business audit | The5th Global Consulting</title>
 <meta name="description" content="Answer a few quick questions to see if a free one-to-one call with Indrodip is right for you.">
 <meta name="robots" content="noindex, follow">
@@ -82,7 +86,7 @@ footer{padding:0 20px 22px;font-size:14px;color:var(--mut)}footer a{display:inli
 <section class="step" data-step="email" hidden>
 <h2><span class="n" aria-hidden="true"></span><label for="em">Nice to meet you, <span data-name></span>. What is your email?</label></h2><p class="sub" data-fit>We send your call details here.</p>
 <input class="t" type="email" id="em" autocomplete="email" inputmode="email" maxlength="200" autocapitalize="none" spellcheck="false" placeholder="name@example.com"><p class="err" role="alert" hidden></p><button type="button" class="fix" id="fix" hidden></button><div class="go"><button class="btn" type="button" data-next id="emb"><span>Continue</span><svg width="18" height="18" viewBox="0 0 24 24" stroke-width="3" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg></button><span class="hint">press <b>Enter</b></span></div>
-<p class="fine">By continuing you agree to our <a href="/terms">Terms</a> and <a href="/privacy">Privacy Policy</a>, and that we may email you about your application.</p>
+<p class="fine">By continuing you agree to our <a href="/terms">Terms</a> and <a href="/privacy">Privacy Policy</a>, and that we may email you about your application. <span id="nl" data-fit>You also get my free newsletter. Unsubscribe any time.</span></p>
 </section>
 <section class="step" data-step="work" data-q="What they do" hidden>
 <h2><span class="n" aria-hidden="true"></span>What do you do?</h2><p class="sub">Pick the one that is most true for you.</p>
@@ -201,7 +205,7 @@ function next(){err('');var k=order[i];if(k==='name'){A.name=$('fn').value.trim(
 // If the server refused the email at the end, fixing it goes straight back to the last step.
 function after(){if(no){turnAway(no);return}if(resume>0){var n=resume;resume=-1;show(n)}else move(1)}
 function capture(tags,result){var vid='',tz='';try{vid=window.__a5vid||'';tz=Intl.DateTimeFormat().resolvedOptions().timeZone}catch(_){}
- return post('/api/leads/capture',{email:A.email,name:A.name,source:'gravity-apply',tags:tags,message:lines()+' | Result: '+result,visitor_id:vid,ad:(window.gravity&&gravity.ad)||{},meta:window.gravity?gravity.meta({lead:ids().lead,reg:ids().reg}):undefined,sms:/^qualified/.test(result)?{agreed:true,phone:A.phone,text:$('smst').textContent,timezone:tz}:undefined},9000)}
+ return post('/api/leads/capture',{email:A.email,name:A.name,source:'gravity-apply',tags:tags,newsletter:/^qualified/.test(result)?$('nl').textContent:undefined,message:lines()+' | Result: '+result,visitor_id:vid,ad:(window.gravity&&gravity.ad)||{},meta:window.gravity?gravity.meta({lead:ids().lead,reg:ids().reg}):undefined,sms:/^qualified/.test(result)?{agreed:true,phone:A.phone,text:$('smst').textContent,timezone:tz}:undefined},9000)}
 $('f').addEventListener('submit',function(e){e.preventDefault();if(!busy&&order[i]==='note')finish()});
 function finish(){note();if($('hp').value){cal();return}wait('sub',true);saved=true;
  capture(['gravity-qualified'],'qualified for a call').then(function(r){return r.status}).catch(function(){return 0}).then(function(s){wait('sub',false,'Choose my call time');if(s===422){okMail='';saved=false;resume=i;show(order.indexOf('email'));bad({reason:'fake'});return}if(s===200){hit('CompleteRegistration','reg',ids().reg);hit('Lead','lead',ids().lead)}cal()})}
@@ -222,6 +226,10 @@ function booked(e){if(sent)return;sent=true;var x=(e&&e.detail&&e.detail.data)||
 // "Change my answer" and the browser's Back button bring them to the question they were on, with their answers kept.
 try{if(location.hash==='#change'){var o=JSON.parse(sessionStorage.getItem('gravity_form')||'null');history.replaceState(null,'',location.pathname+location.search);if(o&&o.A&&o.A.email&&STOP[o.at]){no=o.at;A=o.A;okMail=A.email;var fill=function(){$('fn').value=A.name;$('em').value=A.email;$('ph').value=A.phone||'';$('ph').dispatchEvent(new Event('input'))};fill();picked=true;window.addEventListener('pageshow',function(){setTimeout(fill,0)});i=order.indexOf(o.at);steps.forEach(function(s){[].forEach.call(s.querySelectorAll('[role=radio],[role=checkbox]'),function(b){var v=A[s.getAttribute('data-step')],w=b.getAttribute('data-v');b.setAttribute('aria-checked',v&&v.join?v.indexOf(w)>-1:v===w)})})}}}catch(_){}
 render(true);
+// From a reminder email: straight to the calendar with their details filled in.
+if(window.__finish)post('/api/gravity/resume',{t:window.__finish},9000).then(function(r){return r.json()}).then(function(d){if(!d||!d.ok||i!==0)return;
+ if(d.booked){i=order.indexOf('calendar');render();steps[i].querySelector('h2').textContent='You already have a call booked.';steps[i].querySelector('.sub').textContent='Your call details are in your email. You do not need to do anything else.';$('wait').hidden=true;$('go').parentNode.hidden=true;return}
+ A.name=d.name;A.first=d.name.split(' ')[0];A.email=d.email;A.phone=d.phone;okMail=d.email;cal()}).catch(function(){});
 })();
 </script>
 </body>

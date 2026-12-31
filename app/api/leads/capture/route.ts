@@ -6,6 +6,8 @@ import { emitEvent } from '@/lib/events'
 import { identify } from '@/lib/identity'
 import { checkEmailQuality } from '@/lib/email-quality'
 import { recordGravityLead } from '@/lib/gravity-texts'
+import { startIncomplete } from '@/lib/gravity-incomplete'
+import { parseAnswers, parseOutcome } from '@/lib/quantum-booking'
 import { notifyRejection, saveApplication } from '@/lib/gravity-leads'
 import { sendCapi, readBrowserMeta, requestContext, splitName, gravityQualifies, type CapiEvent } from '@/lib/meta-capi'
 
@@ -42,6 +44,11 @@ export async function POST(req: NextRequest) {
   await logActivity(email, 'lead', `New lead — ${source}`, message || interest || undefined)
   // The owner is told about everyone the Gravity form turns away. A miss is picked up again by the timer.
   if (source === 'gravity-apply') await notifyRejection({ email, name: name || '', message }).catch((e) => console.error('gravity rejection email failed', e))
+  // Accepted but not booked yet: starts the "finish your booking" reminders. A booking stops them.
+  if (source === 'gravity-apply' && parseOutcome(message || '')?.status === 'accepted' && gravityQualifies(message || '')) {
+    const income = (message || '').match(/Business income each month: ([^|]+)/)?.[1].trim()
+    await startIncomplete({ email, name: name || '', phone: parseAnswers(message || '').phone, answers: message || '', qualification: `Qualified${income ? `, ${income} a month` : ''}`, source: ['gravity', utm.utm_source, utm.utm_campaign].filter(Boolean).join(' / '), newsletter: sanitizeText(b?.newsletter, 300) || '' })
+  }
   // Permission to text (or its absence) is stored with the exact words shown on the form.
   if (source === 'gravity-apply' && b?.sms && typeof b.sms === 'object') {
     try { await recordGravityLead({ email, name: name || '', phone: String(b.sms.phone || ''), agreed: b.sms.agreed === true, text: sanitizeText(b.sms.text, 800), timezone: sanitizeText(b.sms.timezone, 60), userAgent: sanitizeText(req.headers.get('user-agent') || '', 300) }) }

@@ -9,6 +9,7 @@ import { addNote, logActivity, normPhone, resolveOrCreateContact, updateContact 
 import { upsertMeeting } from '@/lib/meetings'
 import { notify } from '@/lib/notifications'
 import { getSupabaseAdmin } from '@/lib/supabase'
+import { stopIncomplete } from '@/lib/gravity-incomplete'
 import { scheduleCallTexts, sendDueTexts } from '@/lib/gravity-texts'
 import { sendCapi, splitName, type CapiUser } from '@/lib/meta-capi'
 
@@ -145,7 +146,10 @@ async function alreadyDone(uid: string): Promise<boolean> {
    Cal.com was given a different email or the form's own save did not get through. */
 export async function handleQuantumBooking(b: CalBooking, opts: { appliedAs?: string; answersText?: string; funnel?: Funnel; capi?: CapiUser & { url?: string } } = {}): Promise<{ ok: boolean; status: string }> {
   if (!b.uid || !b.email) return { ok: false, status: 'incomplete_booking' }
-  if (b.status === 'cancelled' || b.status === 'rejected' || +new Date(b.start) < Date.now()) return { ok: false, status: 'not_upcoming' }
+  // First of all, the "finish your booking" emails stop.
+  const off = b.status === 'cancelled' || b.status === 'rejected'
+  await stopIncomplete([b.email, opts.appliedAs], off ? 'cancelled' : 'booked', b.uid)
+  if (off || +new Date(b.start) < Date.now()) return { ok: false, status: 'not_upcoming' }
   // Meta Conversions API (Gravity pixel): only when a browser on the Gravity pages reported the
   // booking, never from the daily sweep. The event ID matches the thank-you page's pixel event.
   if (opts.capi && opts.funnel === 'gravity') {

@@ -3,6 +3,7 @@
    identify the recipient. The engine checks the suppression list before sending. */
 import crypto from 'crypto'
 import { getSupabaseAdmin } from '@/lib/supabase'
+import { stopIncomplete } from '@/lib/gravity-incomplete'
 import { subscribeToBeehiiv, unsubscribeFromBeehiiv } from '@/lib/beehiiv'
 
 const SECRET = process.env.SESSION_SECRET || process.env.CRON_SECRET || 'the5th-unsub-secret'
@@ -31,8 +32,16 @@ export async function isUnsubscribed(email: string): Promise<boolean> {
   const { data } = await getSupabaseAdmin().from('email_unsubscribes').select('email').eq('email', email.trim().toLowerCase()).maybeSingle()
   return !!data
 }
+/* Same question, but it throws when the list cannot be read instead of answering "no". */
+export async function isUnsubscribedStrict(email: string): Promise<boolean> {
+  const { data, error } = await getSupabaseAdmin().from('email_unsubscribes').select('email').eq('email', email.trim().toLowerCase()).limit(1)
+  if (error) throw new Error(error.message)
+  return !!data?.length
+}
 export async function unsubscribe(email: string, reason = 'link', source = 'link'): Promise<void> {
   await getSupabaseAdmin().from('email_unsubscribes').upsert({ email: email.trim().toLowerCase(), reason, source }, { onConflict: 'email' })
+  // Ends the "finish your booking" emails for this person.
+  await stopIncomplete([email], 'unsubscribed')
   // Also remove them from the Beehiiv newsletter so no channel keeps emailing them.
   await unsubscribeFromBeehiiv(email)
 }

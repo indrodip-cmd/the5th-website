@@ -192,6 +192,37 @@ export async function getBookingByUid(uid: string): Promise<CalBooking | null> {
   }
 }
 
+/* Bookings that matter for someone who applied at `since`: any that are still ahead, and any made
+   after they applied, cancelled ones too. Unlike the helpers above it throws when Cal.com cannot
+   answer, so nobody is treated as "not booked" by mistake. */
+export async function calBookingsSince(email: string, since: string): Promise<(CalBooking & { phone: string })[]> {
+  const key = calKey()
+  if (!key) throw new Error('Cal.com key missing')
+  const from = +new Date(since) - 5 * 60000
+  const read = async (q: Record<string, string>) => {
+    const url = new URL(`${CAL_BASE}/bookings`)
+    for (const [k, v] of Object.entries({ ...q, take: '100' })) url.searchParams.set(k, v)
+    const r = await fetch(url.toString(), { headers: headers(BOOKINGS_API_VERSION, key), cache: 'no-store', signal: AbortSignal.timeout(12000) })
+    if (!r.ok) throw new Error(`Cal.com ${r.status}`)
+    const j = await r.json()
+    const rows: unknown = Array.isArray(j?.data) ? j.data : j?.data?.bookings
+    if (!Array.isArray(rows)) throw new Error('Cal.com sent no list')
+    return rows as Record<string, unknown>[]
+  }
+  // The second read finds people who typed another email in the calendar, by their phone number.
+  const rows = (await Promise.all([read({ attendeeEmail: email }), read({ afterCreatedAt: new Date(from).toISOString() })])).flat()
+  const out = new Map<string, CalBooking & { phone: string }>()
+  for (const r of rows) {
+    const b = normalizeBooking(r)
+    if (!b) continue
+    const off = b.status === 'cancelled' || b.status === 'rejected'
+    if (!(+new Date(String(r.createdAt || 0)) >= from || (!off && +new Date(b.end) > Date.now()))) continue
+    const f = (r.bookingFieldsResponses || {}) as Record<string, unknown>, a = ((r.attendees as Record<string, unknown>[]) || [])[0] || {}
+    out.set(b.uid, { ...b, phone: String(f.smsReminderNumber || f.attendeePhoneNumber || a.phoneNumber || '') })
+  }
+  return [...out.values()]
+}
+
 export interface BookingsOverview {
   configured: boolean
   totalBooked: number

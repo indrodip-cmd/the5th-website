@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import crypto from 'crypto'
 import { stopSelling, resumeSelling } from '@/lib/quiz/audit-mail'
+import { stopIncomplete } from '@/lib/gravity-incomplete'
 import { cancelReminders, scheduleReminders } from '@/lib/wa-reminders'
 
 export const dynamic = 'force-dynamic'
@@ -24,6 +25,9 @@ export async function POST(req: NextRequest) {
     const j = JSON.parse(raw)
     const ev = String(j?.triggerEvent || '')
     const emails: string[] = [...(j?.payload?.attendees || []).map((a: { email?: string }) => a?.email), j?.payload?.responses?.email?.value].filter((x: unknown): x is string => typeof x === 'string' && x.includes('@'))
+    const uid = j?.payload?.uid ? String(j.payload.uid) : null
+    if (/^BOOKING_(CREATED|RESCHEDULED|PAID|REQUESTED)$/.test(ev)) await stopIncomplete(emails, 'booked', uid)
+    else if (ev === 'BOOKING_CANCELLED' || ev === 'BOOKING_REJECTED') await stopIncomplete(emails, 'cancelled', uid)
     for (const e of emails) {
       if (ev === 'BOOKING_CREATED' || ev === 'BOOKING_RESCHEDULED' || ev === 'BOOKING_PAID') await stopSelling(e, 'cal_booking')
       else if (ev === 'BOOKING_CANCELLED' || ev === 'BOOKING_REJECTED') await resumeSelling(e, 'cal_booking')

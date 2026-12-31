@@ -57,3 +57,20 @@ export async function unsubscribeFromBeehiiv(email: string): Promise<void> {
     console.error('beehiiv unsubscribe failed', e2)
   }
 }
+
+/* Someone from the /gravity form who saw the newsletter line. Never brings back a person who left
+   the newsletter. Beehiiv sends its welcome email to new subscribers only, so people who booked
+   join with it, and everyone else joins quietly an hour after the form.
+   BEEHIIV_BOOKED_AUTOMATION_ID is optional: the audit prep automation (needs a paid Beehiiv plan
+   and the "Add by API" trigger). It also reaches people who were already subscribed. */
+export async function addGravityReader(email: string, booked: boolean): Promise<{ ok: boolean; error?: string }> {
+  if (!KEY || !PUB) return { ok: false, error: 'Beehiiv keys missing' }
+  const post = (path: string, body: unknown) => fetch(`${BASE}/publications/${PUB}${path}`, { method: 'POST', signal: AbortSignal.timeout(12000), headers: { Authorization: `Bearer ${KEY}`, 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
+  try {
+    const r = await post('/subscriptions', { email, reactivate_existing: false, send_welcome_email: booked, utm_source: 'gravity', utm_medium: 'form', utm_campaign: booked ? 'booked' : 'started-not-booked' })
+    if (!r.ok) return { ok: false, error: `Beehiiv ${r.status}` }
+    const flow = process.env.BEEHIIV_BOOKED_AUTOMATION_ID
+    if (booked && flow) { const a = await post(`/automations/${flow}/journeys`, { email }); if (!a.ok) return { ok: false, error: `Beehiiv automation ${a.status}` } }
+    return { ok: true }
+  } catch (e) { return { ok: false, error: `no answer from Beehiiv (${(e as Error).name})` } }
+}

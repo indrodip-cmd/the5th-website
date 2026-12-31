@@ -19,7 +19,6 @@ export function gravityVerdict(a: Record<string, string>): Verdict {
   if (has('Decision', 'Someone else')) return review('decision')
   if (has('Investment', 'Possibly, I would need to talk') && has('Decision', 'Me and my partner')) return review('partner')
   if (has('Timeline', 'Later')) return review('later')
-  if (/\bguarante/i.test(a['What would change'] || '')) return review('guarantee')
   const complete = ['Coaching stage', 'Hours each week', 'Timeline', 'Investment', 'Decision'].every((k) => a[k])
   return complete ? { result: 'qualified', reason: '' } : review('incomplete')
 }

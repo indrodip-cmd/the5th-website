@@ -55,6 +55,7 @@ const QUESTIONS: Record<string, string> = {
   'What would change': 'If this problem was gone, what would change first?',
   'Importance (1-10)': 'How important is it to fix this in the next 30 to 90 days? (1 to 10)',
   'Their note': 'Is there anything I should know before our call?',
+  'Business income each month': 'How much does your coaching business earn each month?',
   // Gravity form, earlier versions
   'Offer': 'What is your offer?',
   'Has clients': 'Do you have paying clients?',
@@ -84,7 +85,7 @@ export function parseAnswers(message: string): { phone: string; answers: [string
 /* How the Gravity form ended, read from the saved application. */
 export type Outcome = { status: 'accepted' | 'rejected'; reason: string } | null
 export function parseOutcome(message: string): Outcome {
-  const m = message.match(/\| Result: (?:(qualified for a call)|sent to the quiz \((\w+)\))\s*$/)
+  const m = message.match(/\| Result: (?:(qualified for a call)|sent to the (?:quiz|free tools) \((\w+)\))\s*$/)
   return m ? { status: m[1] ? 'accepted' : 'rejected', reason: m[2] || '' } : null
 }
 

@@ -26,7 +26,9 @@ function server(n,eid){if(off)return;try{var b=meta();b.name=n;b.id=eid;var s=JS
 // The pixel sets _fbp a moment after it loads; wait for it (up to 3 seconds) so the server copy can be matched.
 function soon(f){var t=0;(function look(){if(ck('_fbp')||++t>10)f();else setTimeout(look,300)})()}
 if(!off){!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(w,d,'script','https://connect.facebook.net/en_US/fbevents.js');
-fbq('init',PIXEL);var pv=id('pv');fbq('trackSingle',PIXEL,'PageView',{},{eventID:pv});soon(function(){server('PageView',pv)})}
+// Off: Meta's automatic click tracking. It would send the text of every answer people tap, their income included.
+// disablePushState: one PageView for each page, not a second one when the form changes its own address.
+fbq.disablePushState=true;fbq('set','autoConfig',false,PIXEL);fbq('init',PIXEL);var pv=id('pv');fbq('trackSingle',PIXEL,'PageView',{},{eventID:pv});soon(function(){server('PageView',pv)})}
 var STD={PageView:1,ViewContent:1,Lead:1,CompleteRegistration:1,Schedule:1},GA={VideoPlay:'gravity_video_play',Qualified:'gravity_qualified',Lead:'gravity_lead',Schedule:'gravity_booked',ViewContent:'gravity_form_open',CompleteRegistration:'gravity_form_done'};
 w.gravity={ad:ad,id:id,meta:meta,
  // once: a key, so the same person is not counted twice in one visit.

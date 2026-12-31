@@ -42,7 +42,7 @@ Do not put emails, phone numbers or the messages themselves in this file: the re
 
 | What | Note |
 |---|---|
-| 17 screenshots (`public/gravity/img/shots`) | Private chats and comments. Seven are hidden for cold ads: 02b, 03, 04, 05 (money results or income goals, one swear word), 19 (our price), 21 and 22 (payments) |
+| 24 screenshots (`public/gravity/img/shots`) | Private chats and comments. All are shown again at the owner's request. Risky in cold ads: 02b, 03, 04, 05 (money results or income goals, one swear word), 19 (a price), 21 and 22 (payments) |
 | 25 written quotes | Five women are at the top with a name and niche: Ansu, Milesa Arjoon Greene, Gur Preet, Kate Winchester, Angela. Kate's post is not linked because it shows an amount |
 | "72 people worked with us in the last year" | Stated by the owner on 31 December 2026. Whop alone does not show it. The list will follow |
 

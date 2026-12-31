@@ -8,7 +8,7 @@
    replaying is always safe. Admin notifications can be muted for bulk recovery.
    ========================================================================== */
 import { getSupabaseAdmin } from '@/lib/supabase'
-import { normalizeWhopEvent, whopSyncBalances, whopRefreshMember } from '@/lib/connectors/whop'
+import { normalizeWhopEvent, whopSyncBalances, whopRefreshMember, whopEmail } from '@/lib/connectors/whop'
 import { recordRevenueEvent } from '@/lib/revenue'
 import { notify } from '@/lib/notifications'
 import { emitEvent } from '@/lib/events'
@@ -37,7 +37,7 @@ const buyerOf = (body: Obj) => {
   const d = (body.data as Obj) || {}
   const user = (d.user as Obj) || {}
   return {
-    email: String(user.email || d.email || '').toLowerCase(),
+    email: whopEmail(d),
     name: String(user.name || user.username || d.name || '') || null,
     receiptId: String(d.id || d.receipt_id || d.payment_id || ''),
   }
@@ -54,7 +54,7 @@ export async function dispatchWhopEvent(body: Record<string, unknown>, raw: stri
 
   // Revenue + churn/renewal signals.
   if (action === 'payment.failed') {
-    if (adminNotify) await notify('payment_failure', 'Payment failed', String((data.user as Obj)?.email || data.email || ''))
+    if (adminNotify) await notify('payment_failure', 'Payment failed', whopEmail(data))
   } else if (action === 'membership.cancel_at_period_end_changed') {
     if (adminNotify && data.cancel_at_period_end) await notify('renewal_risk', 'Renewal at risk', `Membership set to cancel at period end${data.email ? ` · ${data.email}` : ''}`)
   } else {
@@ -106,8 +106,9 @@ export async function dispatchWhopEvent(body: Record<string, unknown>, raw: stri
     // Server-only, so there is no browser event to match; the receipt id keeps a resent webhook from counting twice.
     // Only from the live webhook, after its signature check: the admin replay (adminNotify false) can include
     // payloads that failed that check, so it never reports a sale to Meta. Refunds are not sent: Meta has no way
-    // to take back a Purchase.
-    if (adminNotify && email && receiptId) {
+    // to take back a Purchase. Subscription renewals (billing_reason subscription_cycle) are not new sales, so
+    // they are not sent either; the first payment of a plan is.
+    if (adminNotify && email && receiptId && data.billing_reason !== 'subscription_cycle') {
       try {
         const c = await resolveContact({ email })
         const tags = (c?.tags as string[] | undefined) || []

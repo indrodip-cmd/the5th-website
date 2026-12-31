@@ -30,6 +30,28 @@ async function whopApi(path: string): Promise<Record<string, unknown> | null> {
 
 function num(v: unknown): number { const n = Number(v); return Number.isFinite(n) ? n : 0 }
 
+/* Whop's v1 webhooks send money as an object ({ amount: "50.00", currency: "usd" }); older
+   payloads and the REST API send a plain number. This reads both. */
+export function whopMoney(v: unknown): { amount: number; currency?: string } {
+  if (v && typeof v === 'object') {
+    const o = v as Record<string, unknown>
+    return { amount: num(o.amount), currency: typeof o.currency === 'string' ? o.currency.toUpperCase() : undefined }
+  }
+  return { amount: num(v) }
+}
+
+/* The buyer's email: v1 webhooks put it in customer_email; older ones in user.email or email. */
+export function whopEmail(d: Record<string, unknown>): string {
+  const user = (d.user as Record<string, unknown>) || {}
+  return String(user.email || d.customer_email || d.email || '').trim().toLowerCase()
+}
+
+/* The product's title: older payloads have product.title, v1 has line_items[].product_title. */
+function whopProductTitle(d: Record<string, unknown>): string {
+  const li = Array.isArray(d.line_items) ? (d.line_items[0] as Record<string, unknown> | undefined) : undefined
+  return String((d.product as Record<string, unknown>)?.title || li?.product_title || (typeof d.product === 'string' ? d.product : '') || 'Whop')
+}
+
 /* Balances — GET /api/v1/ledger_accounts/{business_id} → one snapshot per currency. */
 export async function whopSyncBalances(): Promise<{ records: number; log: string[] }> {
   if (!whopConfigured()) return { records: 0, log: ['whop not configured'] }
@@ -202,17 +224,18 @@ function paymentToRevenue(p: Record<string, unknown>): RevenueEvent | null {
   const status = String(p.status || '').toLowerCase()
   if (NON_SALE_STATUS.includes(status)) return null
   const user = (p.user as Record<string, unknown>) || {}
-  const usd = num(p.usd_total)
-  const amount = usd || num(p.total)
+  const usd = whopMoney(p.usd_total).amount
+  const total = whopMoney(p.total)
+  const amount = usd || total.amount
   if (amount <= 0) return null
   return {
     provider: 'whop',
     external_id: String(p.id || ''),
     type: 'sale',
-    email: String(user.email || '') || undefined,
-    product: String((p.product as Record<string, unknown>)?.title || 'Whop purchase'),
+    email: whopEmail(p) || undefined,
+    product: whopProductTitle(p) === 'Whop' ? 'Whop purchase' : whopProductTitle(p),
     amount,
-    currency: usd ? 'USD' : String(p.currency || 'usd').toUpperCase(),
+    currency: usd ? 'USD' : (total.currency || String(p.currency || 'usd').toUpperCase()),
     occurred_at: whopDate(p.paid_at || p.created_at),
     meta: { plan: (p.plan as Record<string, unknown>)?.id, membership: (p.membership as Record<string, unknown>)?.id, name: user.name },
   }
@@ -307,17 +330,18 @@ export function normalizeWhopEvent(body: Record<string, unknown>): RevenueEvent 
   if (!type) return null
   const d = (body.data as Record<string, unknown>) || {}
   const user = (d.user as Record<string, unknown>) || {}
-  const usd = num(d.usd_total)
-  const amount = usd || num(d.total)
+  const usd = whopMoney(d.usd_total).amount
+  const total = whopMoney(d.total)
+  const amount = usd || total.amount
   return {
     provider: 'whop',
     external_id: String(d.id || (d.membership as Record<string, unknown>)?.id || d.membership_id || ''),
     type,
-    email: String(user.email || d.email || '') || undefined,
-    product: String((d.product as Record<string, unknown>)?.title || d.product || 'Whop'),
+    email: whopEmail(d) || undefined,
+    product: whopProductTitle(d),
     amount,
-    currency: usd ? 'USD' : String(d.currency || 'usd').toUpperCase(),
+    currency: usd ? 'USD' : (total.currency || String(d.currency || 'usd').toUpperCase()),
     occurred_at: whopDate(d.paid_at || d.created_at),
-    meta: { action, name: user.name, plan_id: String((d.plan as Record<string, unknown>)?.id || d.plan_id || '') || undefined, checkout_meta: (d.metadata && typeof d.metadata === 'object') ? d.metadata : undefined },
+    meta: { action, name: user.name, billing_reason: typeof d.billing_reason === 'string' ? d.billing_reason : undefined, plan_id: String((d.plan as Record<string, unknown>)?.id || d.plan_id || '') || undefined, checkout_meta: (d.metadata && typeof d.metadata === 'object') ? d.metadata : undefined },
   }
 }

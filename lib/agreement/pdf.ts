@@ -3,7 +3,7 @@ import PDFDocument from 'pdfkit'
 import fs from 'node:fs'
 import path from 'node:path'
 import { fmtMoney } from './money'
-import { clausesFor, ticksFor, termsHash, PROGRAMS, type ProgramId, TITLE, COMPANY, VERSION } from './terms'
+import { clausesFor, ticksFor, termsHash, PROGRAMS, type ProgramId, TITLE, COMPANY, signedVersion } from './terms'
 
 const ROOT = process.cwd()
 const FONT_DIR = path.join(ROOT, 'lib', 'quiz', 'fonts')
@@ -13,6 +13,7 @@ const W = 612, H = 792, M = 60
 
 export interface SignedAgreement {
   program?: ProgramId
+  version?: string | null // the wording version saved with the signature
   id: string; name: string; email: string; signedAt: Date; ticks: string[]
   signatureType: 'typed' | 'drawn'; signatureText: string; signaturePng?: string | null; ip?: string | null; region?: string | null
   income?: { current?: number | string | null; target?: number | string | null; coach?: number | string | null; currency?: string | null }
@@ -38,7 +39,8 @@ export async function buildAgreementPdf(a: SignedAgreement): Promise<Buffer> {
   const logoPlum = img('the5th-global-logo-plum.png')
 
   const program: ProgramId = a.program || 'collective'
-  const CLAUSES = clausesFor(program), TICKS = ticksFor(program), TERMS_HASH = termsHash(program)
+  const VERSION = signedVersion(program, a.version)
+  const CLAUSES = clausesFor(program, VERSION), TICKS = ticksFor(program, VERSION), TERMS_HASH = termsHash(program, VERSION)
   const dateStr = a.signedAt.toLocaleDateString('en-GB', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' })
   const timeStr = a.signedAt.toISOString().replace('T', ' ').slice(0, 19) + ' UTC'
   let y = 0, pageNo = 0

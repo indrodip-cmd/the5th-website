@@ -5,7 +5,7 @@ import { CURRENCIES } from '@/lib/agreement/report'
 
 type Row = { month: string; amount: number | string; currency: string; new_clients: number; status: string; admin_note: string | null }
 
-export default function ReportForm({ id, t, name, months, history, x, defaultCurrency }: { id: string; t: string; name: string; months: { value: string; label: string }[]; history: Row[]; x: number; defaultCurrency: string }) {
+export default function ReportForm({ id, t, name, months, history, x, defaultCurrency }: { id: string; t: string; name: string; months: { value: string; label: string }[]; history: Row[]; x: number | null; defaultCurrency: string }) {
   const router = useRouter()
   const [month, setMonth] = useState(months[months.length - 1]?.value || '')
   const [amount, setAmount] = useState('')
@@ -36,7 +36,7 @@ export default function ReportForm({ id, t, name, months, history, x, defaultCur
       </header>
       <main className="ag-wrap" id="main">
         <h1>Monthly revenue report</h1>
-        <p className="ag-lead">{name.split(' ')[0]}, report each month here. Only revenue with evidence counts toward the {x}X guarantee. You can send a month again to correct it until we verify it.</p>
+        <p className="ag-lead">{name.split(' ')[0]}, report each month here. {x ? `Only revenue with evidence counts toward the ${x}X guarantee.` : 'Add evidence for the revenue you report.'} You can send a month again to correct it until we verify it.</p>
 
         <form className="ag-sign" onSubmit={submit}>
           <h2>Report a month</h2>

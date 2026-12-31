@@ -6,7 +6,7 @@ import { upsertContact, logActivity } from '@/lib/crm'
 import { getSupabaseAdmin } from '@/lib/supabase'
 import { FROM, REPLY_TO } from '@/lib/event-campaign'
 import { CURRENCIES } from '@/lib/agreement/report'
-import { COUNTRIES, INSTALMENT_OPTIONS, PROGRAMS, REGIONS, TICK_IDS, VERSION, termsHash, TITLE, isProgram } from '@/lib/agreement/terms'
+import { COUNTRIES, INSTALMENT_OPTIONS, PROGRAMS, REGIONS, termsHash, ticksFor, versionFor, TITLE, isProgram } from '@/lib/agreement/terms'
 import { guideline, fmtMoney } from '@/lib/agreement/money'
 import { buildAgreementPdf } from '@/lib/agreement/pdf'
 import { pdfUrl, reportUrl } from '@/lib/agreement/token'
@@ -30,6 +30,7 @@ export async function POST(req: NextRequest) {
     const prog: unknown = b?.program
     if (!isProgram(prog)) return NextResponse.json({ error: 'Please choose your programme first.' }, { status: 400 })
     const program = prog
+    const VERSION = versionFor(program)
     const addr = {
       address_line1: sanitizeText(b?.address?.line1, 120), address_line2: sanitizeText(b?.address?.line2, 120),
       city: sanitizeText(b?.address?.city, 80), state: sanitizeText(b?.address?.state, 80),
@@ -53,7 +54,7 @@ export async function POST(req: NextRequest) {
     if (!COUNTRIES[region].includes(addr.country)) return NextResponse.json({ error: 'Please choose your country from the list.' }, { status: 400 })
     if (b?.version !== VERSION) return NextResponse.json({ error: 'This agreement was updated. Please reload the page and read it again.' }, { status: 409 })
     const ticks: string[] = Array.isArray(b?.ticks) ? b.ticks.filter((t: unknown) => typeof t === 'string') : []
-    if (!TICK_IDS.every((t) => ticks.includes(t))) return NextResponse.json({ error: 'Please tick every box.' }, { status: 400 })
+    if (!ticksFor(program).every((t) => ticks.includes(t.id))) return NextResponse.json({ error: 'Please tick every box.' }, { status: 400 })
 
     const type = b?.signatureType === 'drawn' ? 'drawn' : 'typed'
     const typed = sanitizeName(b?.signatureText)
@@ -78,7 +79,7 @@ export async function POST(req: NextRequest) {
       try {
         if (!process.env.RESEND_API_KEY) return
         const first = name.split(' ')[0]
-        const pdf = await buildAgreementPdf({ id, program, name, email, region, address: addr, fee: { amount: feeAmount, currency: feeCurrency, status: feeStatus, days: feeDays, instalments }, signedAt, ticks, signatureType: type, signatureText: typed, signaturePng: png, ip, income: { current: incCur, target: incTarget, coach: incCoach || null, currency: feeCurrency } })
+        const pdf = await buildAgreementPdf({ id, program, version: VERSION, name, email, region, address: addr, fee: { amount: feeAmount, currency: feeCurrency, status: feeStatus, days: feeDays, instalments }, signedAt, ticks, signatureType: type, signatureText: typed, signaturePng: png, ip, income: { current: incCur, target: incTarget, coach: incCoach || null, currency: feeCurrency } })
         const base = (process.env.NEXT_PUBLIC_SITE_URL || 'https://the5thglobal.consulting').replace(/\/$/, '')
         const link = `${base}${pdfUrl(id)}`, rlink = `${base}${reportUrl(id)}`
         const st = 'margin:0 0 14px;font-size:16px;line-height:1.6;color:#222'

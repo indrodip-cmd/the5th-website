@@ -3,12 +3,12 @@ import { useEffect, useRef, useState } from 'react'
 import { CURRENCIES } from '@/lib/agreement/report'
 import { formatInput, rawNumber, guideline, fmtMoney, fmtNum, GOAL_LOW_X, GOAL_HIGH_X, GOAL_MONTHS } from '@/lib/agreement/money'
 import { geoIso, stateLabel, zipLabel, type Geo } from '@/lib/agreement/geo'
-import { clausesFor, ticksFor, PROGRAMS, type ProgramId, COUNTRIES, INSTALMENT_OPTIONS, REGIONS, REGION_CURRENCY, type Region, TITLE, VERSION, MIN_ATTENDANCE } from '@/lib/agreement/terms'
+import { clausesFor, ticksFor, PROGRAMS, type ProgramId, COUNTRIES, INSTALMENT_OPTIONS, REGIONS, REGION_CURRENCY, type Region, TITLE, versionFor, MIN_ATTENDANCE } from '@/lib/agreement/terms'
 
 type Mode = 'typed' | 'drawn'
 
 export default function Agreement({ program, initialName, initialEmail }: { program: ProgramId; initialName: string; initialEmail: string }) {
-  const CLAUSES = clausesFor(program), TICKS = ticksFor(program)
+  const CLAUSES = clausesFor(program), TICKS = ticksFor(program), VERSION = versionFor(program)
   const [seen, setSeen] = useState<Set<string>>(new Set())
   const [name, setName] = useState(initialName)
   const [email, setEmail] = useState(initialEmail)

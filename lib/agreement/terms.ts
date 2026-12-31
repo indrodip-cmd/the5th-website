@@ -1,9 +1,12 @@
 /* Programme Participation Agreement: the single source for the page, the PDF and the audit hash.
-   Change the wording here only. Bump VERSION whenever any clause changes so every signed copy
-   records exactly which wording it agreed to. */
+   Change the wording here only. Bump that programme's version whenever any clause changes, and keep the
+   old wording, so every signed copy keeps showing the wording it agreed to. */
 import crypto from 'node:crypto'
 
-export const VERSION = '1.7'
+/* 1.7: refund window and 3X guarantee, both programmes.
+   1.8: The Collective only. No refunds, and support continues until a $10,000 month. */
+const V_REFUNDS = '1.7'
+const V_NO_REFUNDS = '1.8'
 export const COMPANY = 'The5th Global Consulting'
 export const TITLE = 'Programme Participation Agreement'
 export const MIN_ATTENDANCE = 80
@@ -51,12 +54,17 @@ export const PROGRAMS: Record<ProgramId, { name: string; kind: string; blurb: st
     covers: 'The Collective group programme: live community calls, tasks, coaching, materials and the member community',
   },
 }
+/* The wording a new signature agrees to. */
+export const versionFor = (program: ProgramId): string => (program === 'collective' ? V_NO_REFUNDS : V_REFUNDS)
+/* The wording to show for a saved signature. Anything signed before 1.8 keeps the refund wording. */
+export const signedVersion = (program: ProgramId, saved?: string | null): string => (program === 'collective' && saved === V_NO_REFUNDS ? V_NO_REFUNDS : V_REFUNDS)
+export const hasGuarantee = (version: string) => version !== V_NO_REFUNDS
 export const isProgram = (v: unknown): v is ProgramId => v === 'fast-forward' || v === 'collective'
 
 export interface Clause { id: string; title: string; body: string[] }
 
 /* Every body line is shown as a bullet point. Keep each one short. */
-export const clausesFor = (program: ProgramId): Clause[] => { const P = PROGRAMS[program]; return [
+const refundClauses = (program: ProgramId): Clause[] => { const P = PROGRAMS[program]; return [
   { id: 'parties', title: 'Who this is between',
     body: [
       `This agreement is between ${COMPANY} ("we", "The5th") and the person who signs it ("you").`,
@@ -232,8 +240,49 @@ export const clausesFor = (program: ProgramId): Clause[] => { const P = PROGRAMS
     ] },
 ] }
 
+/* The Collective from 1.8: the same agreement with the refund, results and guarantee parts replaced.
+   The support wording follows the terms shown on /quantum. */
+const DROPPED = ['conditions', 'revenue', 'extension', 'claim', 'misuse']
+const noRefundClauses = (): Clause[] => {
+  const swap: Record<string, (c: Clause) => Clause> = {
+    payment: (c) => ({ ...c, body: [
+      ...c.body.filter((l) => !l.includes('guarantee')),
+      'Late payment or a missed instalment can pause your access.',
+    ] }),
+    goal: (c) => ({ ...c, body: [
+      ...c.body.filter((l) => !l.startsWith('The only guarantee')),
+      'What we do if you have not reached a $10,000 month is in the section \u201cWe work with you until you get there\u201d.',
+    ] }),
+    refund: () => ({ id: 'refund', title: 'No refunds', body: [
+      'The Collective does not offer refunds.',
+      'That includes changing your mind, not attending, not taking part, or deciding it is not right for you.',
+      'The one exception we give is the serious-misconduct rule below.',
+      'Please ask us everything before you sign.',
+      'Nothing here limits consumer rights the law gives you that cannot be waived.',
+    ] }),
+    serious: (c) => ({ ...c, body: c.body.map((l) => l.replace('cancels all your refund rights', 'cancels this right')) }),
+    results: (c) => ({ ...c, title: 'Results: no income guarantee', body: ['We promise no income, clients or revenue.', ...c.body.slice(1)] }),
+    guarantee: () => ({ id: 'support', title: 'We work with you until you get there', body: [
+      'You come to the live calls, and you do the work we agree on. The attendance and tasks sections above explain both.',
+      'If you have not had a $10,000 month within 180 days, we keep working with you until you do.',
+      'A $10,000 month means $10,000 in sales from your coaching or consulting in one month.',
+      'If your year ends first, you stay in The Collective at no extra cost until you get there.',
+      'You report your revenue every month with evidence, so we both know where you are.',
+      'This is continued support. It is not a refund, and it is not a promise of income.',
+    ] }),
+    ending: (c) => ({ ...c, body: [
+      ...c.body.slice(0, 2),
+      'If you stop, or we end it for breach, the continued support ends and no refund is due.',
+      'The rules on confidentiality and our materials continue after it ends.',
+    ] }),
+  }
+  return refundClauses('collective').filter((c) => !DROPPED.includes(c.id)).map((c) => (swap[c.id] ? swap[c.id](c) : c))
+}
+
+export const clausesFor = (program: ProgramId, version = versionFor(program)): Clause[] => (hasGuarantee(version) ? refundClauses(program) : noRefundClauses())
+
 /* The acknowledgements the Participant must tick, one per promise that matters most. */
-export const ticksFor = (program: ProgramId): { id: string; label: string }[] => { const P = PROGRAMS[program]; return [
+const refundTicks = (program: ProgramId): { id: string; label: string }[] => { const P = PROGRAMS[program]; return [
   { id: 'read', label: 'I have read this entire agreement and I understand it.' },
   { id: 'attend', label: `I will attend at least ${MIN_ATTENDANCE}% of the ${P.calls}.` },
   { id: 'tasks', label: 'I will complete the tasks I am given, by the deadlines I am given.' },
@@ -250,7 +299,16 @@ export const ticksFor = (program: ProgramId): { id: string; label: string }[] =>
   { id: 'esign', label: 'I agree that my typed or drawn signature is legally binding.' },
 ] }
 
-export const TICK_IDS = ticksFor('collective').map((t) => t.id)
+const noRefundTicks = (): { id: string; label: string }[] => {
+  const label: Record<string, string> = {
+    results: 'I understand that The5th does not guarantee any income, clients or revenue.',
+    refund: 'I understand that The Collective does not offer refunds, except under the serious-misconduct rule or where the law gives me a right that cannot be waived.',
+    extension: 'I understand that if I come to the live calls and do the agreed work but have not had a $10,000 month within 180 days, The5th keeps working with me until I do. This is support, not a refund.',
+    evidence: 'I will report my revenue every month with evidence.',
+  }
+  return refundTicks('collective').filter((t) => t.id !== 'claim').map((t) => ({ ...t, label: label[t.id] || t.label }))
+}
+export const ticksFor = (program: ProgramId, version = versionFor(program)) => (hasGuarantee(version) ? refundTicks(program) : noRefundTicks())
 
 /* Fingerprint of the exact wording, stored with every signature. */
-export const termsHash = (program: ProgramId) => crypto.createHash('sha256').update(JSON.stringify({ VERSION, program, c: clausesFor(program), t: ticksFor(program) })).digest('hex')
+export const termsHash = (program: ProgramId, version = versionFor(program)) => crypto.createHash('sha256').update(JSON.stringify({ VERSION: version, program, c: clausesFor(program, version), t: ticksFor(program, version) })).digest('hex')

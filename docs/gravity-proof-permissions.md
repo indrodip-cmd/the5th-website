@@ -1,6 +1,6 @@
 # Gravity proof: written permission
 
-On 31 December 2026 the owner, Indrodip, confirmed having written permission from all the clients shown on the Gravity page: 23 videos, 24 screenshots and 24 quotes.
+On 31 December 2026 the owner, Indrodip, confirmed having written permission from all the clients shown on the Gravity page: 23 videos, 24 screenshots and 24 quotes. Seven of those screenshots are now off the page (see below).
 This file records that statement. The permissions themselves were not checked and are not kept here.
 Do not put emails, phone numbers or the messages themselves in this file: the repo is public.
 
@@ -41,14 +41,14 @@ Do not put emails, phone numbers or the messages themselves in this file: the re
 
 | What | Note |
 |---|---|
-| 24 screenshots (`public/gravity/img/shots`) | Private chats and comments. Some show names, payments and income |
-| 24 written quotes | Five are at the top with a name and niche: Kate Winchester, Ansu, Milesa Arjoon Greene, Max, Abbas Jamie |
+| 17 screenshots (`public/gravity/img/shots`) | Private chats and comments. Seven are hidden for cold ads: 02b, 03, 04, 05 (money results or income goals, one swear word), 19 (our price), 21 and 22 (payments) |
+| 25 written quotes | Five women are at the top with a name and niche: Ansu, Milesa Arjoon Greene, Gur Preet, Kate Winchester, Angela. Kate's post is not linked because it shows an amount |
+| "72 people worked with us in the last year" | Stated by the owner on 31 December 2026. Whop alone does not show it. The list will follow |
 
 ## Still off the page
 
 | What | Why | What is needed |
 |---|---|---|
-| "72 clients" | No record found. Other pages say 79, and Whop shows fewer paying people | A client list that shows the count |
 | Press logos | The logo files exist, but there is no article link | A link to each real article |
 | 15 result cards with dollar amounts | Amounts not verified, and risky in Meta ads | Proof of each amount |
 | Pop-ups with client quotes | The quotes are on the page already | A decision to bring them back |

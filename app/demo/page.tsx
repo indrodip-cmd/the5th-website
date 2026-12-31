@@ -21,7 +21,6 @@ const PROJECTS = [
 const PLANS = [
   { key: 'trial', badge: 'Best place to start', title: '$1 Starter', price: '$1', cadence: 'today', sub: 'The Expertise To Income ebook (free) + 7 days of The5th AI. Becomes $47/mo on day 7 unless you cancel.', id: process.env.NEXT_PUBLIC_WHOP_TRIAL_PLAN_ID || 'plan_falzVWtF41bQS', type: 'trial' },
   { key: 'ai', title: 'The5th AI', price: '$47', cadence: '/mo', sub: 'The5th AI + Vega + My Journey — your AI strategist, always on.', id: process.env.NEXT_PUBLIC_WHOP_AI_MONTHLY_PLAN_ID || 'plan_3j4lU1rGraSsI', type: 'ai' },
-  { key: 'collective', title: 'The Collective', price: '$197', cadence: '/mo', sub: 'Everything — weekly live calls, AI, Vega, courses & community.', id: process.env.NEXT_PUBLIC_WHOP_COLLECTIVE_MONTHLY_PLAN_ID || 'plan_8iKDrh6vc0Anu', type: 'collective' },
 ]
 
 function greetingFor(h: number) {

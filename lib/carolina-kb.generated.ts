@@ -38,12 +38,12 @@ export const GENERATED_KB: GenEntry[] = [
  },
  {
   "q": "How is The Collective different from Fast Forward?",
-  "a": "The Collective is the ongoing membership: weekly group coaching, AI and the full system at an accessible yearly price. Fast Forward is the 1:1 intensive for people who want hands-on, personal work through the blocks and the build. Not sure which fits? Take the free quiz.",
+  "a": "The Collective is the ongoing membership: weekly group coaching, AI and the full system at a lower price. Fast Forward is the 1:1 intensive for people who want hands-on, personal work through the blocks and the build. Not sure which fits? Take the free quiz.",
   "src": "public/collective/index.html"
  },
  {
-  "q": "Is it really one payment of $1,997 for the year?",
-  "a": "Yes. $1,997 once for a full year of weekly live coaching, The5th AI, the curriculum and the community. Compare that with $15,000 and up for private coaching.",
+  "q": "How much is The Collective?",
+  "a": "You choose how long you want to stay: $1,197 for 3 months, $1,597 for 6 months or $1,997 for 12 months. The minimum is 3 months. Each one is a single payment for the whole period, and everything is included.",
   "src": "public/collective/index.html"
  },
  {
@@ -63,7 +63,7 @@ export const GENERATED_KB: GenEntry[] = [
  },
  {
   "q": "What if it does not work for me?",
-  "a": "Come to the live coaching and do the work. If you have not reached a $10,000 month, we keep working with you until you do, at no extra cost. The Collective does not offer refunds.",
+  "a": "Results depend on your work, your market and your business, so nobody can promise them. The Collective does not offer refunds. Please ask us your questions before you join.",
   "src": "public/collective/index.html"
  },
  {
@@ -83,7 +83,7 @@ export const GENERATED_KB: GenEntry[] = [
  },
  {
   "q": "Is my information safe when I apply?",
-  "a": "Yes. We never sell or share your details and we will never spam you. Your application is used only to prepare for your call. Income documents, if you join, are used only to set your baseline and verify the guarantee, and are kept confidential. Read our privacy policy.",
+  "a": "Yes. We never sell or share your details and we will never spam you. Your application is used only to prepare for your call. Income documents, if you join, are used only for your program, and are kept confidential. Read our privacy policy.",
   "src": "public/fast-forward/index.html"
  },
  {
@@ -93,7 +93,7 @@ export const GENERATED_KB: GenEntry[] = [
  },
  {
   "q": "Why do I need a call before I can join?",
-  "a": "Because the program and the guarantee are built around you. Your documented income, your income target, your measurement date and your participation standards are agreed one by one, and we also want to be sure the program is right for you before you commit. If it is not, we will tell you honestly on the call.",
+  "a": "Because the program is built around you. Your goals and the work are agreed one by one, and we also want to be sure the program is right for you before you commit. If it is not, we will tell you honestly on the call.",
   "src": "public/fast-forward/index.html"
  },
  {
@@ -103,7 +103,7 @@ export const GENERATED_KB: GenEntry[] = [
  },
  {
   "q": "Do I need to buy any tools or software?",
-  "a": "No. The Program Fee is the complete cost and no additional software, technology or tool purchase is required. We use free tools wherever possible. Anything optional you choose to spend is your own decision and is never a condition of the guarantee.",
+  "a": "No. The Program Fee is the complete cost and no additional software, technology or tool purchase is required. We use free tools wherever possible. Anything optional you choose to spend is your own decision.",
   "src": "public/fast-forward/index.html"
  },
  {
@@ -122,18 +122,13 @@ export const GENERATED_KB: GenEntry[] = [
   "src": "public/fast-forward/index.html"
  },
  {
-  "q": "Is the guarantee unconditional?",
-  "a": "No, and we will not pretend it is. It depends on you meeting the participation requirements written into the agreement, and on the information you gave us being accurate. Those standards are measurable, set at a level compatible with your job, and agreed by both of us before you sign. A shortfall caused by us, such as a cancelled session or delayed feedback, is never held against you.",
-  "src": "public/fast-forward/index.html"
- },
- {
   "q": "Will I need to hire marketers or more coaches afterwards?",
   "a": "That is the aim of the program: that you do not need to. By the end you have an offer, a landing page, copy, automation, a content and outreach routine, a documented sales process and a delivery system built for your business, and you have worked through the sessions that taught you to run them. You can still choose to hire help, but you will not depend on it to keep the business moving.",
   "src": "public/fast-forward/index.html"
  },
  {
-  "q": "How does the money-back guarantee work?",
-  "a": "Before you start, we record your documented employment income, agree an income target and a measurement date between 6 and 12 months from your start, and agree measurable participation standards. If you meet those standards and the target is not reached by the measurement date, you submit a written claim with income evidence and receive 100% of your Program Fee. Everything is in the agreement you sign.",
+  "q": "What are the refund terms?",
+  "a": "Refund terms are written in the agreement, which you read and sign before you pay. If anything is not clear, ask us on the call.",
   "src": "public/fast-forward/index.html"
  },
  {
@@ -147,64 +142,59 @@ export const GENERATED_KB: GenEntry[] = [
   "src": "public/fast-forward/index.html"
  },
  {
-  "q": "How do I get started?",
-  "a": "Take the free 2-minute quiz to see your fastest path, or book a free strategy call. Either way there is no pressure and no obligation, and we never sell or share your data. Read our privacy policy.",
-  "src": "public/index.html"
+  "q": "What exactly am I paying $29 for?",
+  "a": "A private 60-minute business audit, personally conducted by Indrodip and Manisha, plus your personalized audit PDF, your 100-day roadmap and an AI implementation toolkit. That’s the entire product.",
+  "src": "app/10k-roadmap/config.ts"
  },
  {
-  "q": "Which is right for me: Fast Forward, The Collective or The5th AI?",
-  "a": "Fast Forward is the intensive private program where we build your offer and assets with you. The Collective is the ongoing membership with weekly live coaching and community. The5th AI is your coaching copilot between sessions. The free two-minute quiz recommends the best fit.",
-  "src": "public/index.html"
+  "q": "Who conducts the session?",
+  "a": "Indrodip Ghosh, founder, and Manisha Satpute, director of The5th Global Consulting, together on every call. Not a sales rep, not a junior coach.",
+  "src": "app/10k-roadmap/config.ts"
  },
  {
-  "q": "Is there a guarantee?",
-  "a": "Our private 1:1 program, Fast Forward, comes with a signed agreement and a 100% money-back guarantee. It applies if you complete the agreed participation requirements and the agreed income target is not reached by the agreed date. The full terms are on the Fast Forward page and in the agreement you sign.",
-  "src": "public/index.html"
+  "q": "Will I receive the recording?",
+  "a": "Yes, if you consent to being recorded. We ask explicitly before the session starts. If you’d rather not be recorded, the session still runs, you just won’t get a video back.",
+  "src": "app/10k-roadmap/config.ts"
  },
  {
-  "q": "How quickly do people see results?",
-  "a": "It varies. On average our clients land their first paying client in about 90 days, once their offer is live. Individual results vary and depend on your implementation and circumstances.",
-  "src": "public/index.html"
+  "q": "When will I receive my PDF?",
+  "a": "Your personalized business audit PDF and 100-day roadmap land in your inbox within 48 hours of the session.",
+  "src": "app/10k-roadmap/config.ts"
  },
  {
-  "q": "Do I need a big social media following?",
-  "a": "No. Our clients find premium clients through their existing networks, with no ads, no funnels and no posting three times a day. We focus on clients, not followers.",
-  "src": "public/index.html"
+  "q": "Is this a sales call?",
+  "a": "No. It’s a working session, not a pitch. If it becomes clear that working together further would genuinely help, I’ll say so directly, there’s no surprise pitch and no pressure either way.",
+  "src": "app/10k-roadmap/config.ts"
  },
  {
-  "q": "Who is this for?",
-  "a": "Coaches, consultants, service providers, experts and creators, typically 40+, with real professional or life experience they want to package into premium coaching or consulting income, without complicated tech, paid ads or pushy sales tactics.",
-  "src": "public/index.html"
+  "q": "What if I’ve already spent thousands on coaching?",
+  "a": "That’s exactly who this is built for. The audit isn’t another program to buy into, it’s a second, honest set of eyes on what you’ve already built, from someone with no stake in repeating advice you’ve already paid for.",
+  "src": "app/10k-roadmap/config.ts"
  },
  {
-  "q": "What exactly is The5th?",
-  "a": "The5th helps professionals turn a lifetime of expertise into a business that creates freedom. We combine a proven system (the Client-To-Cash Method™), live coaching with founder Indrodip Ghosh, and AI trained on our exact frameworks, so you never have to figure it out alone.",
-  "src": "public/index.html"
+  "q": "What if the session isn’t worth $29 to me?",
+  "a": "Tell me within 7 days and I’ll refund you in full. You keep the written plan regardless. If you book a program with us within 14 days, the $29 is credited toward it.",
+  "src": "app/10k-roadmap/config.ts"
  },
  {
-  "q": "Is the audit really free?",
-  "a": "Yes. The call is free and the 16-page audit is free. You don’t need a credit card, and there is no bill later.",
-  "src": "public/gravity/index.html"
+  "q": "Can you guarantee $10K/month?",
+  "a": "No, and anyone who promises that is selling you something other than an honest audit. We’ll show you documented results from real clients, your own results depend on your effort, your offer and your market.",
+  "src": "app/10k-roadmap/config.ts"
  },
  {
-  "q": "Will you try to sell me something?",
-  "a": "The call is about your audit. If you want more help after it, you can ask me. If you don’t, that is fine. The audit is still yours.",
-  "src": "public/gravity/index.html"
+  "q": "What happens after the session?",
+  "a": "You leave with a specific bottleneck identified, a written plan within 48 hours, and a few AI prompts for the next 30 days. For some people, that’s enough to execute alone. For others, we’ll talk about what working together further could look like.",
+  "src": "app/10k-roadmap/config.ts"
  },
  {
-  "q": "How do I get my audit?",
-  "a": "You answer a few questions and choose a time. We talk one to one, on video. Then I write your audit from what you told me.",
-  "src": "public/gravity/index.html"
+  "q": "Do I need to turn my camera on?",
+  "a": "No. Audio-only is completely fine. If you’d rather not get on a call at all, tell us and we’ll run it as a written-only audit instead, for the same price.",
+  "src": "app/10k-roadmap/config.ts"
  },
  {
-  "q": "Why do I have to answer questions first?",
-  "a": "I write every audit for one person, so I can only do it for people it will really help. If it is not right for you today, I will tell you and give you free tools instead.",
-  "src": "public/gravity/index.html"
- },
- {
-  "q": "What if I already paid for coaching and it didn’t work?",
-  "a": "Then start here, before you pay anyone again. First find out what is really wrong. Then decide.",
-  "src": "public/gravity/index.html"
+  "q": "Where are you based?",
+  "a": "Kolkata, India. I work with coaches and consultants across the US, UK, Canada and Australia, on your time zone.",
+  "src": "app/10k-roadmap/config.ts"
  },
  {
   "q": "What exactly happens during the ₹199 business audit?",

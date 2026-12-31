@@ -1,12 +1,18 @@
 import CheckoutView, { CheckoutConfig } from '../checkout/CheckoutView'
 
-// The5th Collective: single $1,997/year membership → platform tier member_yearly: full platform — weekly calls, The5th AI, Vega, courses,
+// The5th Collective: one membership, three lengths, minimum 3 months. Platform tier member_yearly: full platform, weekly calls, The5th AI, Vega, courses,
 // community, tracker, and custom 30/60/90-day action plans.
 export const metadata = { title: 'Join The5th Collective — Checkout | The5th' }
 
-// Create a $1,997 / 1-year plan in Whop and set NEXT_PUBLIC_WHOP_COLLECTIVE_YEARLY_PLAN_ID.
-// There is deliberately no fallback: the old fallback plan charged $1,970.
-const PLAN_ID = process.env.NEXT_PUBLIC_WHOP_COLLECTIVE_YEARLY_PLAN_ID || ''
+// Each length needs its own one-payment plan in Whop. A length without a plan id is not sold here; the page asks people to email instead.
+// There is deliberately no fallback plan id: the old one charged a different price.
+const TERMS = [
+  { key: '3m', label: '3 months', price: '$1,197', cadence: ' once', note: 'One payment · 3 months of access', planId: process.env.NEXT_PUBLIC_WHOP_COLLECTIVE_3M_PLAN_ID || '' },
+  { key: '6m', label: '6 months', price: '$1,597', cadence: ' once', note: 'One payment · 6 months of access', planId: process.env.NEXT_PUBLIC_WHOP_COLLECTIVE_6M_PLAN_ID || '' },
+  { key: 'yearly', label: '12 months', price: '$1,997', cadence: ' once', note: 'One payment · 12 months of access', planId: process.env.NEXT_PUBLIC_WHOP_COLLECTIVE_YEARLY_PLAN_ID || '' },
+]
+const plans = TERMS.filter((t) => t.planId)
+const missing = TERMS.filter((t) => !t.planId).map((t) => `${t.label} (${t.price})`)
 
 const config: CheckoutConfig = {
   eyebrow: 'The5th Collective',
@@ -19,20 +25,18 @@ const config: CheckoutConfig = {
     'Vega — your full creative engine',
     'Custom 30 / 60 / 90-day action plans',
     'Every course + the member community & tracker',
-    'Instant platform access · cancel anytime',
+    'Instant platform access',
   ],
-  plans: [
-    { key: 'yearly', label: 'One-year membership', price: '$1,997', cadence: '/year', note: 'One payment · 365 days of access', planId: PLAN_ID },
-  ],
+  plans,
   returnUrl: 'https://the5thglobal.consulting/checkout/complete?type=collective',
-  guarantee: 'We work with you until you get there: come to the live coaching, do the work, and we keep working with you until you reach a $10,000 month. The Collective does not offer refunds.',
+  guarantee: 'The Collective does not offer refunds, and nobody can promise you a result. Minimum 3 months.' + (missing.length ? ` For ${missing.join(' or ')}, email support@10kroadmap.org.` : ''),
   refundNote: 'No refunds',
   backHref: '/collective',
   backLabel: 'Back to The Collective',
 }
 
 export default function CollectiveCheckout() {
-  if (!PLAN_ID) {
+  if (!plans.length) {
     return (
       <main style={{ minHeight: '70vh', display: 'grid', placeItems: 'center', padding: 24, textAlign: 'center', fontFamily: 'Instrument Sans, sans-serif' }}>
         <div style={{ maxWidth: 460 }}>

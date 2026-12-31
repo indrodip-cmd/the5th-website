@@ -52,7 +52,7 @@ const SEEDS: Seed[] = [
   { intent: 'seed_demo', re: /live demo|try the5th ai|open the live demo/i, cards: [{ type: 'program', program: 'ai' }],
     reply: 'The5th AI is our AI marketing chief: it writes offers, outreach and content and checks in on you. It has a 3-day free trial, then $47 a month or $470 a year. The card below has the details and the trial.' },
   { intent: 'seed_ff', re: /fast forward.*(guarantee|case studies|strategy call)/i, cards: [{ type: 'program', program: 'fastforward' }],
-    reply: 'Fast Forward is a 6-month personal 1:1 program, by application. A written agreement is signed before day one, and the guarantee terms and conditions are set out in it and on the program page. You apply first and then have a call with the team. The card below has the details.' },
+    reply: 'Fast Forward is a 6-month personal 1:1 program, by application. A written agreement is signed before day one, and refund terms are set out in it. You apply first and then have a call with the team. The card below has the details.' },
   { intent: 'seed_kb', re: /knowledge base|what can i learn/i,
     reply: 'You can read our free independent research on AI, consumer psychology and how people buy at the5thglobal.consulting/research, and take the free Income Blocker Quiz at the5thglobal.consulting/quiz.' },
   { intent: 'seed_compare', re: /compare programs|side by side|compare/i, cards: [{ type: 'compare' }],
@@ -117,7 +117,7 @@ export function fallbackReply(raw: string, opts: { path?: string; saved?: boolea
   if (has(t, /\b(price|prices|pricing|cost|costs|how much|fee|fees|rupee|inr|plans?)\b/)) {
     return {
       intent: 'pricing', cards: [{ type: 'compare' }], actions: [],
-      reply: `Here is the short version. The free quiz costs nothing. ${india ? 'The 60-minute Business Audit is ₹199.' : 'The call with Indrodip and the 16-page plan are free.'} The Expertise to Income ebook is $4.99, The5th AI is $47 a month with a 3-day free trial, The Collective is ${india ? '₹59,000' : '$1,997'} a year, and Fast Forward 1:1 is by application at ${india ? '₹2,00,000' : '$5,500'}. The cards below show how they compare.`,
+      reply: `Here is the short version. The free quiz costs nothing. ${india ? 'The 60-minute Business Audit is ₹199.' : 'The call with Indrodip and the 16-page plan are free.'} The Expertise to Income ebook is $4.99, The5th AI is $47 a month with a 3-day free trial, The Collective is ${india ? '₹59,000 a year' : 'from $1,197 for 3 months'}, and Fast Forward 1:1 is by application at ${india ? '₹2,00,000' : '$5,500'}. The cards below show how they compare.`,
     }
   }
   if (has(t, /\b(audit|book|booking|appointment|schedule|call|consult|session)\b/)) {
@@ -127,7 +127,7 @@ export function fallbackReply(raw: string, opts: { path?: string; saved?: boolea
     return { intent: 'fast_forward', cards: [{ type: 'program', program: 'fastforward' }], actions: [], reply: 'Fast Forward is a 6-month personal 1:1 program, by application. It works on your money blocks, your offer and your client engine. The card below has the details and the application.' }
   }
   if (has(t, /\b(collective|membership|community|weekly)\b/)) {
-    return { intent: 'collective', cards: [{ type: 'program', program: 'collective' }], actions: [], reply: `The Collective is an annual membership at ${india ? '₹59,000' : '$1,997'} a year: 52 live coaching sessions, The5th AI, the full Client-To-Cash method and a private community. The card below has the details.` }
+    return { intent: 'collective', cards: [{ type: 'program', program: 'collective' }], actions: [], reply: `The Collective is a membership at ${india ? '₹59,000 for 12 months' : '$1,197 for 3 months, $1,597 for 6 months or $1,997 for 12 months'}: a live coaching session every week, The5th AI, the full Client-To-Cash method and a private community. The card below has the details.` }
   }
   if (has(t, /\b(ai|the5th ai|cmo|assistant|chatbot|claude|chatgpt)\b/)) {
     return { intent: 'ai', cards: [{ type: 'program', program: 'ai' }], actions: [], reply: 'The5th AI is your personal marketing chief: it writes offers, outreach and content, and checks in on you. It is $47 a month, or $470 a year, with a 3-day free trial. The card below has the details.' }

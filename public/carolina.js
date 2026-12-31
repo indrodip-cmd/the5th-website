@@ -1316,7 +1316,7 @@
       id: 'fastforward', type: 'hero', emoji: '🚀', badge: '🔥', category: 'Featured Program',
       cover: 'linear-gradient(158deg,#0A0A0A 0%,#0A0A0A 48%,#0A0A0A 100%)', coverImage: null, accent: '#C9FF48',
       title: 'Fast Forward', sub: 'Backed by a 100% Money-Back Guarantee',
-      desc: "Build a scalable coaching or service business using proven systems, AI-powered workflows, modern marketing strategies, and direct implementation support. If you meet the guarantee requirements and don't achieve the agreed outcome, we'll refund your investment according to our policy.",
+      desc: "Build a scalable coaching or service business using proven systems, AI-powered workflows, modern marketing strategies, and direct implementation support.",
       features: ['Weekly Coaching', 'AI Tools', 'Sales Systems', 'Marketing Strategy', 'Funnel Templates', 'Lifetime Community'],
       info: [{ k: 'Guarantee', v: '100% Money-Back' }, { k: 'Format', v: '1:1 + Group' }],
       url: '/fast-forward',
@@ -2454,7 +2454,7 @@
       { k: 'Format', v: ['1:1 + group coaching', 'Self-serve AI platform', 'Group coaching + community'] },
       { k: 'You get', v: ['Coaching, sales systems, funnels, AI tools', 'The5th AI + Vega + My Journey', 'Weekly calls, AI, Vega, courses, community'] },
       { k: 'Pace', v: ['Guided, step-by-step', 'As fast as you want', 'Steady, with the room'] },
-      { k: 'Guarantee', v: ['100% money-back', '3-day free trial', 'Cancel anytime'] }
+      { k: 'Terms', v: ['In a signed agreement', '3-day free trial', '3, 6 or 12 months. No refunds'] }
     ];
     var cards = COLS.map(function (c, ci) {
       var rows = ROWS.map(function (r) {
@@ -2854,8 +2854,8 @@
   // Contextual follow-up chips — change based on what the AI just said.
   function suggestFor(reply) {
     var t = (reply || '').toLowerCase();
-    if (/price|pricing|cost|invest|\$/.test(t)) return ['Compare programs', 'Is there a guarantee?', 'Book a call', 'Payment options'];
-    if (/fast\s?forward/.test(t)) return ["What's included?", 'Money-back guarantee', 'Compare with The5th AI', 'Book a call'];
+    if (/price|pricing|cost|invest|\$/.test(t)) return ['Compare programs', 'What are the refund terms?', 'Book a call', 'Payment options'];
+    if (/fast\s?forward/.test(t)) return ["What's included?", 'How do I apply?', 'Compare with The5th AI', 'Book a call'];
     if (/the5th ai|\bai\b|funnel|landing page|email|content/.test(t)) return ['Try The5th AI', 'Compare programs', 'See pricing on a call', 'Book a call'];
     if (/collective|community/.test(t)) return ['Who is it for?', 'Compare programs', 'Book a call'];
     if (/quiz|assessment|score/.test(t)) return ['Take the assessment', 'What will I get?', 'Book a call'];
@@ -2981,8 +2981,8 @@
       msgs: ['Thank you so much for booking 🙏 While you wait for your call, come see the real client stories closest to your situation — I’ll take you there.'] },
     blog: { agent: 'marcus', cta: 'Ask a question', seed: 'I have a question about this article.',
       msgs: ['Have a question about this article? Ask me anything.', 'Want me to recommend the next read based on what you’re looking at?'] },
-    fastforward: { agent: 'carolina', cta: 'Tell me more', seed: 'Tell me about Fast Forward — the guarantee, case studies, and how a strategy call works.',
-      msgs: ['Questions about Fast Forward? I can share the guarantee, real case studies, or book you a strategy call.'] },
+    fastforward: { agent: 'carolina', cta: 'Tell me more', seed: 'Tell me about Fast Forward: what is included and how a call works.',
+      msgs: ['Questions about Fast Forward? I can explain what is included, or book you a call.'] },
     ai: { agent: 'carolina', cta: 'Try the live demo', seed: 'Open the live demo of The5th AI so I can try it right now.',
       msgs: ['Want to try The5th AI live, right now? I can open the demo for you — no signup needed.', 'Curious what The5th AI actually feels like? Let me open the live demo for you.'] },
     collective: { agent: 'carolina', cta: 'Explore The Collective', seed: "Tell me about The Collective — what's inside and who it's for.",

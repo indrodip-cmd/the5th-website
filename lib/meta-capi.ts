@@ -165,6 +165,7 @@ export async function sendCapi(events: CapiEvent[], opts: { timeoutMs?: number }
    These are the same answers that send someone to /gravity/not-yet on the form
    (STOP in public/gravity/apply/index.html); keep the two lists the same. */
 const GRAVITY_STOP: Record<string, string[]> = {
+  'Paying clients': ['No, nobody has paid me yet'],
   'Business income each month': ['Nothing yet', 'Less than $1,000', '$1,000 to $1,999'],
   'Importance (1-10)': ['1', '2', '3', '4'],
   Ready: ['No, not yet'],

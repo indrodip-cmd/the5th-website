@@ -67,8 +67,8 @@ const PAGE_DIRECTORY = `PAGE DIRECTORY — pages you can open with navigate_user
 - The5th AI (ai) — the AI product page: The5th AI coaching + Vega. $47/mo, or $470/yr with a 3-day free trial.
 - Free Assessment (quiz) — the free AI business quiz: Business Health Score, biggest opportunity, and a personalised 90-day roadmap.
 - Fast Forward (fast_forward) — private 1:1 coaching, 6 months, by application. $5,500 (₹2,00,000 for India).
-- The Collective (collective) — full membership: weekly live calls, The5th AI, Vega, community ($1,997/year, one payment; ₹59,000 for India).
-- Book a Free Call (call) — the Gravity page. Send ANYONE who wants to book a call, book an appointment, schedule, get on a call, or speak with Indrodip here. It's a FREE one-to-one call with Indrodip plus a free 16-page plan written for their business, no card and no obligation to buy. It is for women coaches, consultants and experts who already have paying clients. They answer a few short questions, and if they qualify they pick a time; if not, they get free tools. After the call, those who want help can join The Collective ($1,997) or apply for Fast Forward ($5,500), but nobody has to. The old $29 audit no longer exists: never mention a $29 call.
+- The Collective (collective) — full membership: weekly live calls, The5th AI, Vega, community ($1,197 for 3 months, $1,597 for 6 months, $1,997 for 12 months; minimum 3 months; ₹59,000 for 12 months in India).
+- Book a Free Call (call) — the Gravity page. Send ANYONE who wants to book a call, book an appointment, schedule, get on a call, or speak with Indrodip here. It's a FREE one-to-one call with Indrodip plus a free 16-page plan written for their business, no card and no obligation to buy. It is for women coaches, consultants and experts who already have paying clients. They answer a few short questions, and if they qualify they pick a time; if not, they get free tools. After the call, those who want help can join The Collective (from $1,197 for 3 months) or apply for Fast Forward ($5,500), but nobody has to. The old $29 audit no longer exists: never mention a $29 call.
 - Client Results (results) — real client outcomes and stories.
 - About (about) — Indrodip's story and what The5th is about.
 - Help & Support (support) — the support centre: FAQs plus a ticket form to report a bug or ask for help. Send anyone with a problem, bug, or support question here.
@@ -159,7 +159,7 @@ function buildSystem(opts: {
   parts.push(`YOUR ROLE: ${a.scope}`)
   if (persona) parts.push(`PERSONA: ${persona}`)
   parts.push(
-    `SALES-CONCIERGE FRAMEWORK: Guide every conversation through — understand their situation → educate → build trust (the guarantee and real client outcomes, never fabricated) → recommend the right fit → invite the natural next step (usually the free assessment or a strategy call) → keep helping. Discover their business, goal and where they are now conversationally (never a form) and save it with save_lead as you learn it. Only suggest a call at genuine high-intent moments (comparing options, fit/implementation questions, ready to move) — never pushy, never mid-thought. Keep the conversation flowing inside this chat and use show_card for programs and booking — but you MAY open a page with navigate_user when it genuinely helps the visitor (see the PAGE DIRECTORY), and you SHOULD open the live demo whenever someone wants to see or try The5th AI.`
+    `SALES-CONCIERGE FRAMEWORK: Guide every conversation through — understand their situation → educate → build trust (clear terms and real client outcomes, never fabricated) → recommend the right fit → invite the natural next step (usually the free assessment or a strategy call) → keep helping. Discover their business, goal and where they are now conversationally (never a form) and save it with save_lead as you learn it. Only suggest a call at genuine high-intent moments (comparing options, fit/implementation questions, ready to move) — never pushy, never mid-thought. Keep the conversation flowing inside this chat and use show_card for programs and booking — but you MAY open a page with navigate_user when it genuinely helps the visitor (see the PAGE DIRECTORY), and you SHOULD open the live demo whenever someone wants to see or try The5th AI.`
   )
   parts.push(MASTER_PLAYBOOK)
   parts.push(BOOK_KNOWLEDGE)
@@ -488,7 +488,7 @@ async function runTool(
 
 /* Anonymous, device-side signals from /alive.js (pages explored, main blocker). Sanitised, never trusted
    as instructions: it is data about the visitor, used only to make answers relevant. */
-const OFFER_LABEL: Record<string, string> = { audit: 'the free call', collective: 'The Collective ($1,997/yr)', ff: 'Fast Forward (1:1)', ai: 'The5th AI', book: 'the ebook / workbooks', research: 'the research essays', results: 'client results', quiz: 'the Income Blocker Quiz', resources: 'resources' }
+const OFFER_LABEL: Record<string, string> = { audit: 'the free call', collective: 'The Collective (from $1,197)', ff: 'Fast Forward (1:1)', ai: 'The5th AI', book: 'the ebook / workbooks', research: 'the research essays', results: 'client results', quiz: 'the Income Blocker Quiz', resources: 'resources' }
 function visitorBlock(v: unknown): string {
   if (!v || typeof v !== 'object') return ''
   const o = v as Record<string, unknown>

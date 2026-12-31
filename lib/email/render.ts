@@ -34,7 +34,7 @@ export const BLOCK_DEFS: Array<{ type: string; label: string; icon: string; grou
   { type: 'badge', label: 'Badge', icon: '●', group: 'Premium', defaults: { text: 'New', align: 'center' } },
   { type: 'progress', label: 'Progress bar', icon: '▰', group: 'Premium', defaults: { label: 'Your progress', percent: 60 } },
   { type: 'countdown', label: 'Deadline', icon: '⏰', group: 'Premium', defaults: { label: 'Offer ends', date: 'Friday at midnight' } },
-  { type: 'faq', label: 'FAQ', icon: '?', group: 'Premium', defaults: { items: 'How long is the program?|Five months of coaching + implementation.\nIs there a guarantee?|Yes — 100% money-back if requirements are met.' } },
+  { type: 'faq', label: 'FAQ', icon: '?', group: 'Premium', defaults: { items: 'How long is the program?|Five months of coaching + implementation.\nWhat are the refund terms?|They are written in your agreement.' } },
   { type: 'appointment', label: 'Appointment card', icon: '📅', group: 'Premium', defaults: { title: 'Your strategy call', date: '{{meeting_date}}', time: '{{meeting_time}}', buttonText: 'Add to calendar', buttonUrl: '{{booking_link}}' } },
   { type: 'ai_recommendation', label: 'AI recommendation', icon: '✦', group: 'Premium', defaults: { title: 'Recommended for you', text: 'Based on your goals, {{recommended_product}} is your best next step.', buttonText: 'See why', buttonUrl: 'https://the5th.co' } },
   { type: 'html', label: 'Custom HTML', icon: '</>', group: 'Advanced', defaults: { code: '<p>Custom HTML…</p>' } },

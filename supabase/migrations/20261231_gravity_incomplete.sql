@@ -1,5 +1,5 @@
 -- People who finished the /gravity form but have not booked a call yet.
--- NOT APPLIED YET. Apply this first; it creates tables and functions only and sends nothing.
+-- Applied to production 2026-12-31. It creates tables and functions only and sends nothing.
 -- The timer is in 20261231_gravity_incomplete_timer.sql.
 
 create table if not exists public.gravity_applications (

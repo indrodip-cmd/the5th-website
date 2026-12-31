@@ -1,6 +1,6 @@
 # Gravity: started but not booked
 
-Status: preview only. Nothing is applied to the live database and nothing sends.
+Status: in production, TEST mode only. Only addresses in `booking_notify_emails` are recorded or emailed.
 
 ## Flow
 1. A person passes the /gravity form and presses "Choose my call time". Name, email, phone and answers are saved before the calendar opens.

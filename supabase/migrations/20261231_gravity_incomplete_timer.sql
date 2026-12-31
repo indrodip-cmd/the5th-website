@@ -1,4 +1,4 @@
--- NOT APPLIED YET. Apply only after the code is live on the main website.
+-- Applied to production 2026-12-31, after the code was live.
 -- Every five minutes, and only when something is due, it asks the site to send
 -- reminders and update Brevo and Beehiiv. Uses the same private key as gravity-texts.
 select cron.schedule('gravity-incomplete', '*/5 * * * *', $job$

@@ -1,7 +1,7 @@
 /* Gravity funnel tracking: Meta pixel (Gravity pixel), Meta Conversions API, Google Analytics and the ad source (UTM) of the visit.
    Meta standard events: PageView (every Gravity page), ViewContent (opened the application), CompleteRegistration (finished
    the application), Lead (finished it and qualified), Schedule (booked the call). Purchase is sent by the server from the Whop
-   webhook. Contact is not used: no Gravity page has an email, phone or chat link. Custom: VideoPlay, ProofPlay, Qualified, QuizClick.
+   webhook. Contact is not used: the email links on the Gravity pages are not tracked. Custom: VideoPlay, ProofPlay, Qualified, QuizClick.
    Events go only to the Gravity pixel (trackSingle), even if another pixel is ever loaded on the same page.
    Every browser event has an event ID, and the server sends the same event with the same ID, so Meta counts it once.
    The browser pixel never gets names, emails, phones or answers. The server sends email, phone and name to Meta only as

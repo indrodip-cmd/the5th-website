@@ -2,6 +2,7 @@
 
 On 31 December 2026 the owner, Indrodip, confirmed having written permission from all the clients shown on the Gravity page: 23 videos, 24 screenshots and 24 quotes. Seven of those screenshots are now off the page (see below).
 This file records that statement. The permissions themselves were not checked and are not kept here.
+The $5K version of the page shows five women only: Ansu (with her video), Milesa Arjoon Greene, Gur Preet, Kate Winchester and Angela. Everything else listed below is off that page; the files are kept.
 Do not put emails, phone numbers or the messages themselves in this file: the repo is public.
 
 ## Videos on the page, first group (5)

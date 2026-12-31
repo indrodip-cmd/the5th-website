@@ -100,6 +100,7 @@ export default function CrmContactsPage() {
             <option value="gravity-apply">Everyone who applied</option>
             <option value="gravity-accepted">Accepted</option>
             <option value="gravity-rejected">Rejected</option>
+            <option value="gravity-review">Needs review</option>
           </Select>
           <Input placeholder="Tag" value={tag} onChange={(e) => { setTag(e.target.value); setPage(1) }} style={{ width: 120 }} />
           <label style={{ display: 'flex', alignItems: 'center', gap: 7, fontSize: 13, color: T.sub, cursor: 'pointer' }}>
@@ -151,6 +152,7 @@ export default function CrmContactsPage() {
                     <div style={{ display: 'flex', gap: 5, flexWrap: 'wrap' }}>
                       {stagePill(c.pipeline_stage)}
                       {c.tags?.includes('gravity-accepted') && <TagPill label="Accepted" />}
+                      {c.tags?.includes('gravity-review') && <TagPill label="Needs review" color="#b45309" />}
                       {c.tags?.includes('gravity-rejected') && <TagPill label="Rejected" color="#b91c1c" />}
                     </div>
                   </td>

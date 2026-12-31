@@ -1,4 +1,5 @@
-/* Emails to the owner about the /gravity form: one for every person it turns away,
+/* Emails to the owner about the /gravity form: one for every person it turns away or
+   leaves for a manual review,
    and a daily or weekly count that stays off until it is switched on.
    The switch is vanguard_config, key gravity_report: "off", "daily" or "weekly". */
 import { createHash } from 'crypto'
@@ -17,6 +18,21 @@ const WHY: Record<string, string> = {
   price: 'No offer yet',
   clients: 'No paying clients yet',
   ready: 'Not ready to start in the next 30 days',
+  // The $5K form (lib/gravity-qualify.ts)
+  start: 'No offer and no paying clients yet',
+  budget: 'Cannot invest at the price of The Collective right now',
+  curious: 'Just curious, no plan yet',
+  no_clients: 'No paying clients in the last 12 months, but not a beginner',
+  no_offer: 'Says they are still building their first offer, but has had clients',
+  licensed: 'Therapist, healer or licensed professional moving into coaching',
+  low_income: '3 to 5 clients, but under $500 a month',
+  smaller_step: 'Would need a smaller first step',
+  decision: 'Someone else is part of the decision',
+  partner: 'Needs to talk with their partner first, and they decide together',
+  later: 'Wants to fix this later this year',
+  goal: 'Wants clarity first, income second',
+  guarantee: 'Wrote about a guarantee in their own words',
+  incomplete: 'An answer is missing',
 }
 const why = (reason: string) => WHY[reason] || reason || 'Unknown'
 
@@ -38,7 +54,7 @@ export async function saveApplication(x: { email: string; name: string; message:
   }
   if (out?.status === 'accepted' && (!contact?.pipeline_stage || contact.pipeline_stage === 'new')) patch.pipeline_stage = 'qualified'
   if (Object.keys(patch).length) await updateContact(id, patch, 'system')
-  const head = out?.status === 'rejected' ? `Gravity form: REJECTED\nWhy: ${why(out.reason)}` : `Gravity form: ${out ? 'ACCEPTED' : 'saved'}`
+  const head = out?.status === 'rejected' ? `Gravity form: REJECTED\nWhy: ${why(out.reason)}` : out?.status === 'review' ? `Gravity form: MANUAL REVIEW\nWhy: ${why(out.reason)}` : `Gravity form: ${out ? 'ACCEPTED' : 'saved'}`
   await addNote(id, [head, when(new Date().toISOString(), OWNER_TZ), phone ? `Phone: ${phone}` : '', '', ...answers.map(([q, a]) => `${q}\n${a}\n`)].join('\n').trim(), { author: 'system' })
 }
 
@@ -51,12 +67,13 @@ async function send(mail: { subject: string; html: string; text: string }, key: 
 }
 
 export function rejectionEmail(x: { email: string; name: string; message: string; at: string }) {
-  const { phone, answers } = parseAnswers(x.message), reason = why(parseOutcome(x.message)?.reason || '')
+  const { phone, answers } = parseAnswers(x.message), out = parseOutcome(x.message), reason = why(out?.reason || ''), review = out?.status === 'review'
+  const title = review ? 'Please review this application' : 'Application Rejected'
   return {
-    subject: `Application Rejected: ${x.name || x.email} (${reason})`,
+    subject: `${title}: ${x.name || x.email} (${reason})`,
     ...ownerEmail({
-      title: 'Application Rejected',
-      top: [['Why', reason], ['Date and time', when(x.at, OWNER_TZ)], ['Name', x.name || '-'], ['Email', x.email], ['Phone', phone || '-'], ['What happened', 'They were sent to the free tools page. They did not see your calendar.']],
+      title,
+      top: [['Why', reason], ['Date and time', when(x.at, OWNER_TZ)], ['Name', x.name || '-'], ['Email', x.email], ['Phone', phone || '-'], ['What happened', review ? 'They were told that you will read their application and email them. They did not see your calendar. Reply to this email to write to them.' : 'They were sent to the "not yet" page. They did not see your calendar.']],
       buttons: [['Open in CRM', `${SITE}/admin/crm?q=${encodeURIComponent(x.email)}`, '#EAF6B5']],
       listTitle: 'Their answers', list: answers, none: 'No answers were saved.',
     }),
@@ -66,7 +83,7 @@ export function rejectionEmail(x: { email: string; name: string; message: string
 /* Does nothing for people who qualified. One email per person, reason and day. */
 export async function notifyRejection(x: { email: string; name: string; message: string; at?: string }): Promise<boolean> {
   const out = parseOutcome(x.message)
-  if (out?.status !== 'rejected') return false
+  if (out?.status !== 'rejected' && out?.status !== 'review') return false
   const at = x.at || new Date().toISOString()
   const id = createHash('sha256').update(`${x.email}|${out.reason}|${at.slice(0, 10)}`).digest('hex').slice(0, 40)
   await send(rejectionEmail({ ...x, at }), `gravity-rejected/${id}`, x.email)
@@ -95,7 +112,7 @@ export async function sweepRejections(): Promise<{ sent: number }> {
   let sent = 0
   for (const l of leads) {
     const out = parseOutcome(l.detail || '')
-    if (out?.status !== 'rejected' || told.some((t) => t.contact_email === l.contact_email && t.detail === out.reason)) continue
+    if ((out?.status !== 'rejected' && out?.status !== 'review') || told.some((t) => t.contact_email === l.contact_email && t.detail === out.reason)) continue
     const { data: c } = await getSupabaseAdmin().from('crm_contacts').select('name').eq('email', l.contact_email).limit(1).maybeSingle()
     if (await notifyRejection({ email: l.contact_email, name: String(c?.name || ''), message: l.detail || '', at: l.created_at })) { sent++; told.push({ ...l, type: REJECTED, detail: out.reason }) }
   }
@@ -109,12 +126,13 @@ export function countLeads(leads: Pick<Act, 'contact_email' | 'detail'>[], booke
   const calls = booked.filter((b) => b.data?.funnel === 'gravity')
   const who = new Set(calls.flatMap((b) => [b.contact_email, String(b.data?.applied_as || '')]))
   const reasons: Record<string, number> = {}
-  let accepted = 0, rejected = 0, waiting = 0
+  let accepted = 0, rejected = 0, review = 0, waiting = 0
   for (const [email, o] of last) {
     if (o.status === 'accepted') { accepted++; if (!who.has(email)) waiting++ }
+    else if (o.status === 'review') review++
     else { rejected++; reasons[o.reason] = (reasons[o.reason] || 0) + 1 }
   }
-  return { total: accepted + rejected, accepted, rejected, booked: calls.length, waiting, reasons }
+  return { total: accepted + rejected + review, accepted, rejected, review, booked: calls.length, waiting, reasons }
 }
 
 export function reportEmail(mode: 'daily' | 'weekly', period: string, c: ReturnType<typeof countLeads>) {
@@ -123,7 +141,7 @@ export function reportEmail(mode: 'daily' | 'weekly', period: string, c: ReturnT
     subject: `${title}: ${c.total} total, ${c.accepted} accepted, ${c.rejected} rejected`,
     ...ownerEmail({
       title,
-      top: [['Dates', period], ['Total leads', String(c.total)], ['Accepted', String(c.accepted)], ['Rejected', String(c.rejected)], ['Calls booked', String(c.booked)], ['Accepted, but no call booked yet', String(c.waiting)]],
+      top: [['Dates', period], ['Total leads', String(c.total)], ['Accepted', String(c.accepted)], ['Rejected', String(c.rejected)], ['Waiting for your review', String(c.review)], ['Calls booked', String(c.booked)], ['Accepted, but no call booked yet', String(c.waiting)]],
       buttons: [['Open in CRM', `${SITE}/admin/crm`, '#EAF6B5']],
       listTitle: 'Why people were rejected', list: Object.entries(c.reasons).sort((a, b) => b[1] - a[1]).map(([k, n]) => [why(k), String(n)]), none: 'Nobody was rejected.',
     }),

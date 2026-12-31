@@ -46,14 +46,29 @@ const QUESTIONS: Record<string, string> = {
   'Start': 'Are you ready to start in January or February?',
   'Readiness (1-10)': 'From 1 to 10, how ready are you to change how your business runs?',
   'Heard via': 'Where did you first hear about us?',
-  // Gravity form
+  // Gravity form, the 14 questions in order
+  'Stage': 'What best describes you right now?',
+  'In their words, stage': 'In their own words',
+  'Clients in 12 months': 'How many paying coaching clients have you had in the last 12 months?',
+  'Coaching income': 'In a typical recent month, what does coaching bring in?',
+  'Offer in their words': 'What do you help people with, and who is it for?',
+  'How people find them': 'Where do people find you now, and what happens?',
+  'Paid for help before': 'Have you paid for coaching, programs or done-for-you help before?',
+  'What was missing': 'What did you try, and what was missing?',
+  'Biggest block': 'What feels like the biggest block right now?',
+  'Next 6 months': 'What would a good next 6 months look like for you?',
+  'What would change': 'In your words, what changes if this works?',
+  'Timeline': 'When do you want to fix this?',
+  'Investment': 'The Collective is $1,197 for 3 months, $1,597 for 6 or $1,997 for 12. Could you invest at that level without stressing your household?',
+  'Decision': 'Who else is part of this decision?',
+  'Newsletter': 'Did they ask for the newsletter?',
+  // Gravity form, the version before that
   'What they do': 'What do you do?',
   'Main problem': 'What is the biggest problem in your business right now?',
   'What it hurts': 'What is this problem hurting?',
   'How long': 'How long have you had this problem?',
   'Already tried': 'What have you already tried to fix it?',
   'Why it did not work': 'Why do you think it did not work?',
-  'What would change': 'If this problem was gone, what would change first?',
   'Importance (1-10)': 'How important is it to fix this in the next 30 to 90 days? (1 to 10)',
   'Their note': 'Is there anything I should know before our call?',
   'Business income each month': 'How much does your coaching business earn each month?',
@@ -84,10 +99,10 @@ export function parseAnswers(message: string): { phone: string; answers: [string
 }
 
 /* How the Gravity form ended, read from the saved application. */
-export type Outcome = { status: 'accepted' | 'rejected'; reason: string } | null
+export type Outcome = { status: 'accepted' | 'rejected' | 'review'; reason: string } | null
 export function parseOutcome(message: string): Outcome {
-  const m = message.match(/\| Result: (?:(qualified for a call)|sent to the (?:quiz|free tools) \((\w+)\))\s*$/)
-  return m ? { status: m[1] ? 'accepted' : 'rejected', reason: m[2] || '' } : null
+  const m = message.match(/\| Result: (?:(qualified for a call)|sent to the (?:quiz|free tools) \((\w+)\)|manual review \((\w+)\))\s*$/)
+  return m ? { status: m[1] ? 'accepted' : m[3] ? 'review' : 'rejected', reason: m[2] || m[3] || '' } : null
 }
 
 export function when(iso: string, timeZone: string): string {
@@ -128,6 +143,7 @@ async function formResult(emails: string[]): Promise<string> {
   const all = (data || []).map((x) => parseOutcome(String(x.detail || ''))).filter((x) => !!x)
   if (!all.length) return ''
   if (all[0].status === 'rejected') return `Rejected by the form (${all[0].reason}), but booked with a direct calendar link`
+  if (all[0].status === 'review') return `Manual review (${all[0].reason}), booked with a calendar link`
   const before = all.find((x) => x.status === 'rejected')
   return before ? `Accepted, but only after changing an answer. First rejected for: ${before.reason}` : 'Accepted'
 }

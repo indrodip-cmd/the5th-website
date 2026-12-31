@@ -29,14 +29,14 @@ Never prefix either with `NEXT_PUBLIC_`. The token is sent to Meta in the reques
 |---|---|---|---|---|---|
 | PageView | every Gravity page | yes | /api/meta/event | `pv.<uuid>` | none |
 | ViewContent | /gravity/apply opens, once per visit | yes | /api/meta/event | `view.<uuid>` | content_name, content_category |
-| CompleteRegistration | apply form finished, qualified or turned away | yes, after the save succeeds | /api/leads/capture | `reg.<uuid>` | content_name, content_category, status (server) |
+| CompleteRegistration | apply form sent: qualified, manual review or turned away | yes, after the save succeeds | /api/leads/capture | `reg.<uuid>` | content_name, content_category, status (server) |
 | Lead | apply form finished and qualified | yes, after the save succeeds | /api/leads/capture, only if the server's own check of the answers agrees | `lead.<uuid>` | content_name, content_category |
 | Schedule | Cal.com booking on the apply page | thank-you page | /api/quantum/booked, booking read back from Cal.com | `sched.<booking uid>` | content_name |
 | Purchase | Whop payment.succeeded by a contact tagged gravity-apply | no | lib/whop-fulfillment.ts, live webhook only | `purchase.<Whop receipt id>` | value, currency, content_name |
-| Contact | **not implemented**: no Gravity page has an email, phone or chat link | no | no | none | none |
+| Contact | **not implemented**: the email links on the Gravity pages are not tracked | no | no | none | none |
 
 Optimise ads on Lead (or Schedule once bookings build up). CompleteRegistration also counts people the form turns away, so it is for reporting only.
-If someone qualifies but closes the page on the last question, the server still sends CompleteRegistration and Lead (the browser cannot), and Meta has nothing to deduplicate them against.
+Who qualifies is decided by lib/gravity-qualify.ts on the server and the same rules in the apply page. Manual review and "not yet" applications never send a Lead. Someone who closes the page before pressing See If I Qualify is saved in the CRM as unfinished and sends nothing to Meta.
 
 Matching: browser and server events share event_name and event_id, action_source `website`, the page URL, `_fbp` and `_fbc` (or one built from `fbclid`). The server adds client IP, user agent and, where the form collected them, SHA-256 hashes of email, phone, first and last name, country and the site's visitor id. The browser pixel gets none of the personal fields. Global Privacy Control, or a saved Marketing opt-out in the site's cookie settings (localStorage the5th_cookie_consent_v1), turns off Meta tracking in the browser and on the server. The Privacy Policy (section 6), Data & Cookies Policy and California notice describe this.
 
@@ -69,6 +69,6 @@ Business settings > portfolio 1041352725688081 > Brand safety and suitability > 
 5. Real form tests (they write to the CRM, email the owner and schedule texts, so they need Indrodip's yes first):
    a. Finish the form with answers that qualify: CompleteRegistration and Lead, both deduplicated.
    b. Book a Cal.com time: Schedule on /gravity/thank-you, deduplicated with server event `sched.<uid>`. Cancel the booking afterwards.
-   c. Finish the form with "No income": CompleteRegistration only, no Lead.
+   c. Finish the form with "No, not at that level right now" on the investment question: CompleteRegistration only, no Lead.
 6. In each server event, check that event_source_url, fbp and fbc are present and that Event match quality shows email and phone.
 7. Purchase cannot be tested this way. It needs a real Whop payment by a Gravity applicant.

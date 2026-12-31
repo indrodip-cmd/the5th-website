@@ -14,7 +14,8 @@ import { notify } from '@/lib/notifications'
 import { emitEvent } from '@/lib/events'
 import { enrollBuyer } from '@/lib/event-enroll'
 import { enrollWorkbookBuyer } from '@/lib/workbook-campaign'
-import { resolveOrCreateContact, logActivity, addTag } from '@/lib/crm'
+import { resolveOrCreateContact, resolveContact, logActivity, addTag } from '@/lib/crm'
+import { sendCapi, splitName } from '@/lib/meta-capi'
 import { recordPurchase } from '@/lib/purchases'
 import { markAuditPaid, AUDIT_PLAN_ID, AUDIT_PLAN_ID_INDIA } from '@/lib/roadmap-audit'
 import { Resend } from 'resend'
@@ -100,6 +101,26 @@ export async function dispatchWhopEvent(body: Record<string, unknown>, raw: stri
     // distinctly in revenue/CRM. No-ops until WHOP_AUDIT_PLAN_ID_INDIA is set.
     if (email && AUDIT_PLAN_ID_INDIA && raw.includes(AUDIT_PLAN_ID_INDIA)) {
       try { await markAuditPaid(email, name, receiptId) } catch (e) { emitEvent('audit_grant_failed', { provider: 'whop', error: String(e) }) }
+    }
+    // Meta Conversions API (Gravity pixel): a payment by someone who applied on /gravity.
+    // Server-only, so there is no browser event to match; the receipt id keeps a resent webhook from counting twice.
+    // Only from the live webhook, after its signature check: the admin replay (adminNotify false) can include
+    // payloads that failed that check, so it never reports a sale to Meta. Refunds are not sent: Meta has no way
+    // to take back a Purchase.
+    if (adminNotify && email && receiptId) {
+      try {
+        const c = await resolveContact({ email })
+        const tags = (c?.tags as string[] | undefined) || []
+        const norm = normalizeWhopEvent(body)
+        if (tags.includes('gravity-apply') && norm?.type === 'sale' && norm.amount > 0) {
+          const paidAt = Date.parse(norm.occurred_at || '')
+          await sendCapi([{
+            name: 'Purchase', id: `purchase.${receiptId}`, source: 'system_generated', time: Number.isFinite(paidAt) ? paidAt / 1000 : undefined,
+            user: { email, ...splitName(name), phone: typeof c?.phone === 'string' ? c.phone : undefined },
+            custom: { value: norm.amount, currency: norm.currency, content_name: norm.product },
+          }])
+        }
+      } catch (e) { emitEvent('meta_capi_failed', { provider: 'whop', error: String(e) }) }
     }
   }
 

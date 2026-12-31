@@ -21,9 +21,10 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/gravity/fonts/sans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/gravity/fonts/serif.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/gravity/img/video-poster-lg.webp" as="image" fetchpriority="high">
+<link rel="preload" href="/gravity/img/hero-stage.webp" as="image" fetchpriority="high">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-T45WJY6Q2W"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-T45WJY6Q2W');</script>
+<script type="speculationrules">{"prefetch":[{"where":{"href_matches":"/gravity/apply"},"eagerness":"moderate"}]}</script>
 <script defer src="/track.js"></script>
 <script defer src="/gravity/track-gravity.js"></script>
 <style>
@@ -40,7 +41,7 @@ img{display:block;max-width:100%;height:auto}a{color:inherit}p{margin:0}ul{list-
 h1,h2{font-family:var(--serif);font-weight:400;letter-spacing:-.015em;text-wrap:balance;margin:0}
 h2{font-size:clamp(36px,4.6vw,54px);line-height:1.06}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:62px;padding:16px 44px;border-radius:999px;background:var(--org);color:var(--ink);font:700 19px/1.2 var(--sans);text-decoration:none;box-shadow:0 8px 22px rgba(253,125,82,.32);transition:background .15s,transform .15s}
-.btn:hover{background:var(--org-h);transform:translateY(-1px)}
+@media(hover:hover){.btn:hover{background:var(--org-h);transform:translateY(-1px)}}
 .hero{text-align:center;padding:14px 0 64px}
 .eye{display:inline-block;background:var(--lime);border-radius:999px;padding:7px 18px;font-weight:600;font-size:16px;line-height:1.3;margin-bottom:18px}
 h1{font-size:clamp(34px,3.700vw,50px);line-height:1.08;max-width:21em;margin:0 auto 26px}
@@ -153,6 +154,15 @@ h1 mark{color:inherit;background:linear-gradient(transparent 62%,#DDF08A 62%,#DD
 @media(max-width:979px){.split .subh{margin-top:0;font-weight:400;color:var(--mut)}.split .hv{margin-top:34px}}
 @media(max-width:599px){.fac{gap:12px;text-align:left;font-size:15px}.fac img{width:38px;height:38px;margin-left:-14px}.split .hv{width:100%;max-width:420px;margin-top:26px;padding-bottom:64px}.hv .p1{right:14px;width:41%}.hv .p2{right:-8px;width:41%}.hv p{font-size:15px;left:10px;bottom:74px;padding:9px 13px;max-width:11em}.hero .micro{margin-bottom:12px}}
 @media(max-width:359px){.hv p{max-width:8.6em;font-size:14px;padding:8px 10px;left:8px}}
+/*motion*/:root{--e:cubic-bezier(.22,.8,.24,1)}
+.btn{position:relative;isolation:isolate;overflow:hidden;touch-action:manipulation;-webkit-tap-highlight-color:transparent;transition:background .2s,transform .32s var(--e)}.btn:active{transform:scale(.975);transition-duration:.08s}
+.btn::after{content:"";position:absolute;inset:0;z-index:-1;background:var(--org-h);transform:scaleX(0);transform-origin:0 50%}.btn.go::after{transform:scaleX(.94);transition:transform 2.4s cubic-bezier(.1,.7,.2,1)}
+.stick{transition:transform .22s ease-in,visibility .22s}.stick.on{transition:transform .42s var(--e),visibility 0s}
+.faq summary{-webkit-tap-highlight-color:transparent}.faq summary::after,.faq details[open] summary::after{content:"";width:18px;height:18px;background:linear-gradient(currentColor,currentColor) 50%/18px 2px no-repeat,linear-gradient(currentColor,currentColor) 50%/2px 18px no-repeat;transition:transform .32s var(--e),background-size .32s var(--e)}.faq details[open]:not(.shut) summary::after{transform:rotate(180deg);background-size:18px 2px,2px 0}
+.th img,.lib img{transition:opacity .35s}.wait>img{opacity:0}.lib button{position:relative;border-radius:14px}.lib .wait{background:#E4E1DD}.wait{overflow:hidden}.wait::before{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.38) 50%,transparent 70%);transform:translateX(-100%);animation:sk 1.5s ease-in-out infinite}@keyframes sk{to{transform:translateX(100%)}}
+.pl .bx{position:relative}.pl .bx>*{position:relative}.pl .wait::before{background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.12) 50%,transparent 70%)}.pl .wait>iframe{opacity:0}.pl iframe,.pl .bx img{transition:opacity .25s}
+.pl[open]{animation:pop .3s var(--e)}.pl[open]::backdrop{animation:dim .25s}@keyframes pop{from{opacity:0;transform:scale(.94)}}@keyframes dim{from{opacity:0}}
+.pl .tb{display:flex;align-items:center;gap:8px;margin-bottom:10px}.pl .tb .cl{margin:0 0 0 auto}.pl .tb .mv{display:none;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:#fff;color:var(--ink);cursor:pointer;touch-action:manipulation;transition:transform .2s var(--e)}.pl .tb .mv:active{transform:scale(.92)}.pl .tb .mv:disabled{opacity:.35}.pl.n .tb .mv{display:grid}.pl.n .bx{display:grid;align-items:safe center;height:72dvh;max-height:none;background:none;overscroll-behavior:contain;touch-action:pan-y}.pl.n .bx img{border-radius:12px}
 </style>
 </head>
 <body>
@@ -217,7 +227,7 @@ h1 mark{color:inherit;background:linear-gradient(transparent 62%,#DDF08A 62%,#DD
 </div></section>
 </main>
 <footer><p>We do not promise income. Results depend on your offer, your market and your work. Testimonials show individual experiences. This site is not part of Facebook, Meta, YouTube or Google.</p><nav aria-label="Legal"><a href="/privacy">Privacy Policy</a><a href="/terms">Terms</a><a href="/refund">Refund Policy</a><a href="mailto:indrodip@10kroadmap.org">Contact</a></nav></footer>
-<dialog class="pl" id="pl" aria-label="Client proof"><button type="button" class="cl">Close</button><div class="bx"></div><p class="ct"><a class="btn" href="/gravity/apply">Get My Free 30-Day Plan</a></p></dialog>
+<dialog class="pl" id="pl" aria-label="Client proof"><div class="tb"><button type="button" class="mv" data-d="-1" aria-label="Previous message"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2"/></svg></button><button type="button" class="mv" data-d="1" aria-label="Next message"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2"/></svg></button><button type="button" class="cl">Close</button></div><div class="bx"></div><p class="ct"><a class="btn" href="/gravity/apply">Get My Free 30-Day Plan</a></p></dialog>
 <div class="stick" id="stick"><a class="btn" href="/gravity/apply">Get My Free 30-Day Plan</a></div>
 <script>
 (function(){
@@ -234,16 +244,35 @@ function player(u){var m;
 $('play').addEventListener('click',function(){var p=player(raw);if(!p){$('soon').hidden=false;return}$('vid').innerHTML='';$('vid').appendChild(p);if(window.gravity)gravity.event('VideoPlay','vp')});
 // Client videos and real posts open in one box, and stop when the box closes.
 var pl=$('pl'),bx=pl.querySelector('.bx');
-document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('[data-v],[data-i]'),v,n;if(!t)return;
- v=t.dataset.v;pl.className='pl'+(v==='635711518831315'||v==='1837980330329319'?' p':'')+(v?'':' i');bx.innerHTML='';pl.showModal();
- if(!v){n=new Image();n.src=t.dataset.i;v=t.querySelector('img');n.alt=v?v.alt:t.getAttribute('aria-label')||'The real post from our private group';bx.appendChild(n);return}
+var shots=[].slice.call(document.querySelectorAll('#lb [data-i]')),at=-1,calm=matchMedia('(prefers-reduced-motion:reduce)'),EASE='cubic-bezier(.22,.8,.24,1)';
+// Shows a soft loading tone until the picture or player is ready.
+function hold(box,el){box.classList.add('wait');el.onload=el.onerror=function(){box.classList.remove('wait')};if(el.complete&&el.naturalWidth)el.onload()}
+function shot(b,d){var n=new Image(),v=b.querySelector('img');n.alt=v?v.alt:b.getAttribute('aria-label')||'The real post from our private group';n.src=b.dataset.i;bx.innerHTML='';bx.scrollTop=0;bx.appendChild(n);hold(bx,n);
+ if(d&&!calm.matches&&n.animate)n.animate([{transform:'translateX('+d*56+'px)'},{transform:'none'}],{duration:320,easing:EASE});
+ if(at<0)return;[].forEach.call(pl.querySelectorAll('.mv'),function(m){m.disabled=!shots[at+ +m.dataset.d]});var x=shots[at+(d||1)];if(x)new Image().src=x.dataset.i}
+function move(d){if(at<0||!shots[at+d])return;at+=d;shot(shots[at],d)}
+document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('[data-v],[data-i]'),v,n,r,o;if(!t)return;
+ v=t.dataset.v;at=v?-1:shots.indexOf(t);pl.className='pl'+(v==='635711518831315'||v==='1837980330329319'?' p':'')+(v?'':' i')+(at<0?'':' n');bx.innerHTML='';bx.classList.remove('wait');pl.showModal();
+ // The box grows out of the thing that was tapped.
+ o=t.getBoundingClientRect();r=pl.getBoundingClientRect();pl.style.transformOrigin=(o.left+o.width/2-r.left)+'px '+(o.top+o.height/2-r.top)+'px';
+ if(!v){shot(t,0);return}
  n=document.createElement('iframe');n.title='Client video';n.allow='autoplay; fullscreen; picture-in-picture; encrypted-media';n.allowFullscreen=true;
  n.src=/^\d+$/.test(v)?'https://www.facebook.com/plugins/video.php?href='+encodeURIComponent('https://www.facebook.com/thinkwithindrodip/videos/'+v+'/')+'&show_text=false&autoplay=true&width='+bx.clientWidth+'&height='+bx.clientHeight:'https://fast.wistia.net/embed/iframe/'+v+'?autoPlay=true&videoFoam=false';
- bx.appendChild(n);if(window.gravity)gravity.event('ProofPlay','pp')});
-pl.addEventListener('close',function(){bx.innerHTML=''});
-pl.addEventListener('click',function(e){if(e.target===pl||e.target.className==='cl')pl.close()});
+ hold(bx,n);bx.appendChild(n);if(window.gravity)gravity.event('ProofPlay','pp')});
+pl.addEventListener('close',function(){bx.innerHTML='';at=-1});
+pl.addEventListener('click',function(e){var m=e.target.closest('.mv');if(m)move(+m.dataset.d);else if(e.target===pl||e.target.className==='cl')pl.close()});
+pl.addEventListener('keydown',function(e){if(e.key==='ArrowRight')move(1);if(e.key==='ArrowLeft')move(-1)});
+var sx,sy;bx.addEventListener('touchstart',function(e){sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
+bx.addEventListener('touchend',function(e){var x=e.changedTouches[0].clientX-sx,y=e.changedTouches[0].clientY-sy;if(Math.abs(x)>44&&Math.abs(x)>Math.abs(y)*1.4)move(x<0?1:-1)},{passive:true});
+// The main button fills while the form page opens. The page change itself never waits for it.
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('a.btn');if(b&&!e.defaultPrevented&&!e.button&&!e.metaKey&&!e.ctrlKey&&!e.shiftKey&&!e.altKey)b.classList.add('go')});
+addEventListener('pageshow',function(){[].forEach.call(document.querySelectorAll('.btn.go'),function(b){b.classList.remove('go')})});
+// Answers glide open and closed. Without this script they still open normally.
+[].forEach.call(document.querySelectorAll('.faq details'),function(d){var s=d.firstElementChild,an;s.addEventListener('click',function(e){if(calm.matches||!d.animate)return;e.preventDefault();
+ var from=d.offsetHeight,open=!d.open||d.classList.contains('shut');if(an)an.cancel();d.open=true;d.classList.toggle('shut',!open);var to=open?d.offsetHeight:s.offsetHeight+d.offsetHeight-d.clientHeight;d.style.overflow='hidden';
+ an=d.animate([{height:from+'px'},{height:to+'px'}],{duration:open?320:240,easing:EASE});an.onfinish=function(){an=null;d.style.overflow='';if(!open)d.open=false;d.classList.remove('shut')}})});
 // Proof pictures load only when they are close to the screen.
-(function(){var L=document.querySelectorAll('img[data-src]'),go=function(x){if(!x.dataset.src)return;x.src=x.dataset.src;x.removeAttribute('data-src')};if(!('IntersectionObserver' in window)){[].forEach.call(L,go);return}
+(function(){var L=document.querySelectorAll('img[data-src]'),go=function(x){if(!x.dataset.src)return;var b=x.parentNode;if(b.matches('.th,.lib button'))hold(b,x);x.src=x.dataset.src;x.removeAttribute('data-src')};if(!('IntersectionObserver' in window)){[].forEach.call(L,go);return}
  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){io.unobserve(e.target);go(e.target)}})},{rootMargin:'300px'});[].forEach.call(L,function(x){io.observe(x)});})();
 // The moving PDF: the real pages of the sample plan in a fast loop. PAGE is milliseconds for each page.
 // It measures as it goes, so late images cannot stop it. With Reduce Motion on, pages change without sliding.

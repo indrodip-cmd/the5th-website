@@ -167,7 +167,6 @@ export async function sendCapi(events: CapiEvent[], opts: { timeoutMs?: number }
 const GRAVITY_STOP: Record<string, string[]> = {
   'Paying clients': ['No, nobody has paid me yet'],
   'Business income each month': ['Nothing yet', 'Less than $1,000', '$1,000 to $1,999'],
-  'Importance (1-10)': ['1', '2', '3', '4'],
   Ready: ['No, not yet'],
   Invest: ['No, I will not invest right now'],
 }

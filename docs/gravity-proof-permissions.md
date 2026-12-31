@@ -1,9 +1,10 @@
 # Gravity proof: written permission
 
+The owner decided to show the proof again (all 23 videos, 24 screenshots and 24 quotes). That is not the same as the client's own permission.
 No written permission is on file in this repo for any item. "Unknown" means nobody has shown a record yet.
 Change a line only when you hold the person's written yes. Do not put emails, phone numbers or the messages themselves in this file: the repo is public.
 
-## Videos on the page (5). Permission needed before ads
+## Videos on the page, first group (5). Permission needed before ads
 
 | Name | Video | Permission |
 |---|---|---|
@@ -13,9 +14,7 @@ Change a line only when you hold the person's written yes. Do not put emails, ph
 | Jane | 5yh07cwlui | Unknown |
 | Michaela | oni4jy3cuf | Unknown |
 
-## Videos kept off the page (18)
-
-To show one: get the permission, write it here, then set `ok:1` for it in `public/gravity/index.html`.
+## Videos on the page, second group (18). Permission needed before ads
 
 | Name | Video | Permission |
 |---|---|---|
@@ -38,14 +37,18 @@ To show one: get the permission, write it here, then set `ok:1` for it in `publi
 | Brenda | yz9coq1jwd | Unknown |
 | Ansu | tcqebjpgyk | Unknown |
 
-## Also taken off the Gravity page
+## Messages and quotes on the page. Permission needed before ads
+
+| What | Note |
+|---|---|
+| 24 screenshots (`public/gravity/img/shots`) | Private chats and comments. Some show names, payments and income |
+| 24 written quotes | Five are at the top with a name and niche: Kate Winchester, Ansu, Milesa Arjoon Greene, Max, Abbas Jamie |
+
+## Still off the page
 
 | What | Why | What is needed |
 |---|---|---|
-| 24 screenshots of messages and comments (`public/gravity/img/shots`) | Private chats, names, payments and income claims | Written permission from each person |
-| 24 written quotes and the small pop-ups made from them | Permission unknown | Written permission from each person |
-| 15 result cards with dollar amounts | Not verified, and risky in Meta ads | Proof of each amount, and written permission |
-| "72 clients" | Not verified | A client list or payment records that show the count |
-| Press logos | No article links | A link to each real article |
-
-The files are still in the repo. Nothing was deleted.
+| "72 clients" | No record found. Other pages say 79, and Whop shows fewer paying people | A client list that shows the count |
+| Press logos | The logo files exist, but there is no article link | A link to each real article |
+| 15 result cards with dollar amounts | Amounts not verified, and risky in Meta ads | Proof of each amount, and written permission |
+| Pop-ups with client quotes | The quotes are on the page already | A decision to bring them back |

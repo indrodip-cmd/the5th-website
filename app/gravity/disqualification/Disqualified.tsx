@@ -7,12 +7,14 @@ import './disqualification.css'
 
 const QUIZ = '/quiz?from=book'
 
-/* Only what is really in the book. */
-const BENEFITS = [
-  ['Find what people will pay you for.', 'Turn your experience into product ideas.'],
-  ['Choose who you help.', 'Describe one real person in 10 details.'],
-  ['Build and price your first product.', 'And write an offer that is easy to say yes to.'],
-  ['Launch in 7 days.', 'A day-by-day plan, even if you are not good with tech.'],
+/* Only what is really in the book (chapters 2, 4, 5, 6 and 7 to 8). It is one PDF for everyone: the plan becomes
+   personal because the reader fills in the worksheets, so never say that the book itself is custom-made. */
+const STEPS = [
+  ['Find what you can sell.', 'List your skills, your results and the lessons life taught you. Then turn them into product ideas.'],
+  ['Choose one person to help.', 'Describe them in 10 details, so you know what they need and what to say.'],
+  ['Create your product.', 'Pick the fastest format for you: an ebook, a mini course or a template. Then set your price.'],
+  ['Write your offer.', 'Put it on one page, in simple words, so people understand why they should buy.'],
+  ['Launch it in 7 days.', 'Follow the plan day by day. You get posts, messages to send and simple tech steps.'],
 ]
 const INCLUDED = ['Every worksheet', '30-day content map', 'Message scripts for your first sales', '7-day launch plan']
 
@@ -44,13 +46,19 @@ export default function Disqualified() {
       </a></header>
       <main>
         <section className="sorry">
-          <h1>We Are Sorry{who.first ? `, ${who.first}` : ''}. We Could Not Accept Your Application.</h1>
-          <p className="sub">It takes courage to apply, and we know this is hard to read. This is about timing. It is not about you, your skills or your dream.</p>
+          <h1>I Am Sorry{who.first ? `, ${who.first}` : ''}. <span>I Could Not Accept Your Application.</span></h1>
+          <p className="sub">It takes courage to apply, and I know this is hard to read. This is about timing. It is not about you, your skills or your dream.</p>
           <div className="why">
-            <h2>Why we said no</h2>
-            <p>{who.first ? 'You told us that you cannot invest in The Collective right now. Thank you for being honest.' : 'We offer the free call only to people who can invest in The Collective if it is a fit.'} We do not want to take an hour of your time, or make you feel pushed to buy something you cannot join today. If things change, you are welcome to apply again.</p>
+            <h2>Why I said no</h2>
+            <p>{who.first ? 'You told me that you cannot invest in The Collective right now. Thank you for being honest.' : 'I offer the free call only to people who can invest in The Collective if it is a fit.'} I do not want to take an hour of your time, or make you feel pushed to buy something you cannot join today. If things change, you are welcome to apply again.</p>
           </div>
-          <p className="next">You can still start today, on your own, with our book.</p>
+          <div className="start">
+            <h2>You Can Still Start Today</h2>
+            <p>You do not need a coaching program to begin. You can create your own digital product from what you already know, like an ebook or a mini course, and sell that first.</p>
+            <p>I put what I learned in 5 years of working with coaches into a step-by-step workbook. It shows you what to do first, what to do next, and how to do it.</p>
+            <p><b>You fill in every worksheet with your own skills, story and experience. So the plan you finish with is built around you.</b></p>
+            <p className="by">Indrodip Ghosh<span>I wrote this book with Christinee Mathison</span></p>
+          </div>
         </section>
         <div className="grid">
           <section className="left">
@@ -58,7 +66,7 @@ export default function Disqualified() {
             <div className="book">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src="/images/book/book-3d.webp" alt={`The book ${BOOK_TITLE} by Indrodip Ghosh and Christinee Mathison`} width={794} height={986} />
-              <ul>{BENEFITS.map(([t, d]) => <li key={t}><Tick /><span><b>{t}</b> {d}</span></li>)}</ul>
+              <ol>{STEPS.map(([t, d], i) => <li key={t}><i aria-hidden="true">{i + 1}</i><span><b>{t}</b> {d}</span></li>)}</ol>
             </div>
           </section>
           <section className="pay" aria-label="Get the book">
@@ -73,7 +81,7 @@ export default function Disqualified() {
             </div>
             <h2>Included in your {BOOK_PRICE.label}</h2>
             <ul className="inc">{INCLUDED.map((t) => <li key={t}><Tick />{t}</li>)}</ul>
-            <p className="fine">We believe this book can change your life if you learn from it and apply it. Results depend on your work, and income is not guaranteed.</p>
+            <p className="fine">I believe this book can change your life if you learn from it and apply it. Results depend on your work, and income is not guaranteed.</p>
           </section>
         </div>
       </main>

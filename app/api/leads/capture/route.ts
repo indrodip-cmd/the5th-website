@@ -40,11 +40,11 @@ export async function POST(req: NextRequest) {
 
   const ad = (source === 'gravity-apply' && b?.ad && typeof b.ad === 'object' ? b.ad : {}) as Record<string, unknown>
   const utm = Object.fromEntries((['utm_source', 'utm_medium', 'utm_campaign'] as const).map((k) => [k, sanitizeText(ad[k], 150)]).filter(([, v]) => v))
-  if (source === 'gravity-apply') await saveApplication({ email, name: name || '', message, utm }).catch((e) => console.error('gravity contact failed', e))
+  if (source === 'gravity-apply' || source === 'quantum-apply') await saveApplication({ email, name: name || '', message, utm, funnel: source === 'quantum-apply' ? 'quantum' : 'gravity' }).catch((e) => console.error('application contact failed', e))
   else await upsertContact(email, { name, source, interest, tags: finalTags })
   await logActivity(email, 'lead', `New lead — ${source}`, message || interest || undefined)
-  // The owner is told about everyone the Gravity form turns away. A miss is picked up again by the timer.
-  if (source === 'gravity-apply') await notifyRejection({ email, name: name || '', message }).catch((e) => console.error('gravity rejection email failed', e))
+  // The owner is told about everyone the Gravity or Quantum form turns away. A missed Gravity email is picked up again by the timer.
+  if (source === 'gravity-apply' || source === 'quantum-apply') await notifyRejection({ email, name: name || '', message }).catch((e) => console.error('rejection email failed', e))
   // Accepted but not booked yet: starts the "finish your booking" reminders. A booking stops them.
   if (source === 'gravity-apply' && parseOutcome(message || '')?.status === 'accepted' && gravityQualifies(message || '')) {
     const income = (message || '').match(/Business income each month: ([^|]+)/)?.[1].trim()

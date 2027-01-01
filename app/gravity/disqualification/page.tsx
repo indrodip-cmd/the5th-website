@@ -1,6 +1,6 @@
 import Disqualified from './Disqualified'
 
-/* Where the /gravity form sends everyone it turns away: the $4.99 book with its checkout on the page.
+/* Where the /gravity and /quantum forms send everyone they turn away: the $4.99 book with its checkout on the page.
 
    NO META HERE, ON PURPOSE. This page must never load a Meta pixel or send an event to Meta, so the ads do not
    learn from people who did not qualify. Do not add /gravity/track-gravity.js. The rest of the rule lives in:

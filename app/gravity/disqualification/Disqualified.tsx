@@ -19,7 +19,7 @@ const STEPS = [
 const INCLUDED = ['Every worksheet', '30-day content map', 'Message scripts for your first sales', '7-day launch plan']
 
 export default function Disqualified() {
-  const [who, setWho] = useState({ first: '', ready: false })
+  const [who, setWho] = useState({ first: '', home: '/gravity', ready: false })
   const [failed, setFailed] = useState(false)
 
   useEffect(() => {
@@ -30,17 +30,18 @@ export default function Disqualified() {
       location.replace(QUIZ + (status === 'processing' ? '&pay=processing' : ''))
       return
     }
-    let first = ''
+    let first = '', home = '/gravity'
     try {
       const s = JSON.parse(sessionStorage.getItem('gravity_form') || '{}') || {}
       first = String(s.first || '').slice(0, 40)
+      if (s.from === 'quantum') home = '/quantum'
     } catch { /* no details: the page works without them */ }
-    Promise.resolve().then(() => { setWho({ first, ready: true }); setFailed(status === 'failed' || status === 'canceled') })
+    Promise.resolve().then(() => { setWho({ first, home, ready: true }); setFailed(status === 'failed' || status === 'canceled') })
   }, [])
 
   return (
     <div className="dq">
-      <header><a href="/gravity" aria-label="The5th Global Consulting">
+      <header><a href={who.home} aria-label="The5th Global Consulting">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src="/free-gift/the5th-global-consulting-logo-primary.svg" alt="The5th Global Consulting" width={100} height={49} />
       </a></header>

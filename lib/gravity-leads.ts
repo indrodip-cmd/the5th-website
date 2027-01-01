@@ -1,4 +1,4 @@
-/* Emails to the owner about the /gravity form: one for every person it turns away or
+/* Emails to the owner about the /gravity and /quantum forms: one for every person it turns away or
    leaves for a manual review,
    and a daily or weekly count that stays off until it is switched on.
    The switch is vanguard_config, key gravity_report: "off", "daily" or "weekly". */
@@ -36,12 +36,13 @@ const why = (reason: string) => WHY[reason] || reason || 'Unknown'
 
 /* Marks a person in the CRM as accepted or rejected, with the reason, the phone number and
    every answer. The latest result replaces the earlier one. Their other tags stay. */
-export async function saveApplication(x: { email: string; name: string; message: string; utm?: Record<string, string> }): Promise<void> {
+export async function saveApplication(x: { email: string; name: string; message: string; utm?: Record<string, string>; funnel?: 'gravity' | 'quantum' }): Promise<void> {
+  const f = x.funnel || 'gravity', F = f === 'quantum' ? 'Quantum' : 'Gravity'
   const out = parseOutcome(x.message), { phone, answers } = parseAnswers(x.message)
   const before = await resolveContact({ email: x.email })
-  const kept = ((before?.tags as string[]) || []).filter((t) => !/^(gravity|rejected)-/.test(t))
-  const tags = ['gravity-apply', ...(out ? [`gravity-${out.status}`] : []), ...(out?.status === 'rejected' ? [`rejected-${out.reason}`] : [])]
-  const contact = await resolveOrCreateContact({ email: x.email, name: x.name || undefined, ...x.utm, tags: [...tags, ...kept] }, { source: 'gravity-apply' })
+  const kept = ((before?.tags as string[]) || []).filter((t) => !t.startsWith(`${f}-`) && !t.startsWith('rejected-'))
+  const tags = [`${f}-apply`, ...(out ? [`${f}-${out.status}`] : []), ...(out?.status === 'rejected' ? [`rejected-${out.reason}`] : [])]
+  const contact = await resolveOrCreateContact({ email: x.email, name: x.name || undefined, ...x.utm, tags: [...tags, ...kept] }, { source: `${f}-apply` })
   const id = contact?.id as string | undefined
   if (!id) throw new Error('contact not saved')
   // Never move a number that already belongs to another contact, and never lower a stage someone has reached.
@@ -52,7 +53,7 @@ export async function saveApplication(x: { email: string; name: string; message:
   }
   if (out?.status === 'accepted' && (!contact?.pipeline_stage || contact.pipeline_stage === 'new')) patch.pipeline_stage = 'qualified'
   if (Object.keys(patch).length) await updateContact(id, patch, 'system')
-  const head = out?.status === 'rejected' ? `Gravity form: REJECTED\nWhy: ${why(out.reason)}` : out?.status === 'review' ? `Gravity form: MANUAL REVIEW\nWhy: ${why(out.reason)}` : `Gravity form: ${out ? 'ACCEPTED' : 'saved'}`
+  const head = out?.status === 'rejected' ? `${F} form: REJECTED\nWhy: ${why(out.reason)}` : out?.status === 'review' ? `${F} form: MANUAL REVIEW\nWhy: ${why(out.reason)}` : `${F} form: ${out ? 'ACCEPTED' : 'saved'}`
   await addNote(id, [head, when(new Date().toISOString(), OWNER_TZ), phone ? `Phone: ${phone}` : '', '', ...answers.map(([q, a]) => `${q}\n${a}\n`)].join('\n').trim(), { author: 'system' })
 }
 

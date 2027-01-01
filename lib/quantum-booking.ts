@@ -46,7 +46,7 @@ const QUESTIONS: Record<string, string> = {
   'Start': 'Are you ready to start in January or February?',
   'Readiness (1-10)': 'From 1 to 10, how ready are you to change how your business runs?',
   'Heard via': 'Where did you first hear about us?',
-  // Gravity form, the 14 questions in order
+  // Gravity and Quantum forms
   'Work now': 'What is your work situation right now?',
   'Coaching stage': 'Where are you with coaching today?',
   'Offer in their words': 'Who would you love to help, and with what?',
@@ -58,7 +58,7 @@ const QUESTIONS: Record<string, string> = {
   'What was missing': 'What was missing?',
   'Hours each week': 'How many hours a week can you really give this?',
   'Timeline': 'When do you want to start?',
-  'Investment': 'The Collective is $1,197 for 3 months, $1,597 for 6 or $1,997 for 12. Could you pay for that from your salary or savings, without new debt or stress at home?',
+  'Investment': 'The Collective is $1,197 for 3 months, $1,597 for 6 months, or $1,997 for 12 months. Could you invest in it if it is right for you?',
   'Decision': 'Who else is part of this decision?',
   'Newsletter': 'Did they ask for the newsletter?',
   // Gravity form, the version before that

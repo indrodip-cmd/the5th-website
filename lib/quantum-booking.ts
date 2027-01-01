@@ -100,7 +100,7 @@ export function parseAnswers(message: string): { phone: string; answers: [string
 /* How the Gravity form ended, read from the saved application. */
 export type Outcome = { status: 'accepted' | 'rejected' | 'review'; reason: string } | null
 export function parseOutcome(message: string): Outcome {
-  const m = message.match(/\| Result: (?:(qualified for a call)|sent to the (?:quiz|free tools) \((\w+)\)|manual review \((\w+)\))\s*$/)
+  const m = message.match(/\| Result: (?:(qualified for a call)|sent to the (?:quiz|free tools|ebook page) \((\w+)\)|manual review \((\w+)\))\s*$/)
   return m ? { status: m[1] ? 'accepted' : m[3] ? 'review' : 'rejected', reason: m[2] || m[3] || '' } : null
 }
 

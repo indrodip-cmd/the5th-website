@@ -42,6 +42,7 @@
 @keyframes qzPulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.35);opacity:.6}}
 .qz-pulse{transform-box:fill-box;transform-origin:center;animation:qzPulse 2.2s ease-in-out infinite}
 /* intro */
+.qz .qz-bought{margin:0 0 28px;padding:16px 20px;border:1.5px solid rgba(10,10,10,.28);border-radius:14px;background:#fff;color:#0A0A0A;font-size:1.05rem;line-height:1.5}.qz .qz-bought b{display:block;font-size:1.15rem}
 .qz-intro{display:grid;gap:34px;align-items:center}
 .qz-intro h1,.qz-q h2,.qz-gate h2,.qz-build h2{font-family:'Instrument Serif',Georgia,serif;font-weight:400;letter-spacing:-.025em;line-height:1.02}
 .qz-intro h1{font-size:clamp(2.5rem,10vw,4.6rem);margin-top:18px}

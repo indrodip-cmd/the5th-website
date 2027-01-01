@@ -71,7 +71,7 @@ export function rejectionEmail(x: { email: string; name: string; message: string
     subject: `${title}: ${x.name || x.email} (${reason})`,
     ...ownerEmail({
       title,
-      top: [['Why', reason], ['Date and time', when(x.at, OWNER_TZ)], ['Name', x.name || '-'], ['Email', x.email], ['Phone', phone || '-'], ['What happened', review ? 'They were told that you will read their application and email them. They did not see your calendar. Reply to this email to write to them.' : 'They were sent to your ebook page. They did not see your calendar.']],
+      top: [['Why', reason], ['Date and time', when(x.at, OWNER_TZ)], ['Name', x.name || '-'], ['Email', x.email], ['Phone', phone || '-'], ['What happened', review ? 'They were told that you will read their application and email them. They did not see your calendar. Reply to this email to write to them.' : 'They were sent to the book checkout (/gravity/disqualification). They did not see your calendar.']],
       buttons: [['Open in CRM', `${SITE}/admin/crm?q=${encodeURIComponent(x.email)}`, '#EAF6B5']],
       listTitle: 'Their answers', list: answers, none: 'No answers were saved.',
     }),

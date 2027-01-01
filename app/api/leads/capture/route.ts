@@ -58,17 +58,17 @@ export async function POST(req: NextRequest) {
     catch (e) { console.error('gravity consent failed', e) }
   }
   // Meta Conversions API (Gravity pixel). Same event IDs as the browser pixel, so each counts once.
-  // CompleteRegistration: the form was finished, whatever the answers. Lead: finished and qualified for a call,
+  // CompleteRegistration and Lead: the form was finished and the person qualified for a call. Nothing at all is sent for people who did not,
   // checked again here from the answers, so nothing but a real qualified application reaches the optimisation event.
   if (source === 'gravity-apply') {
     const meta = readBrowserMeta(b?.meta)
     const qualified = finalTags.includes('gravity-qualified') && gravityQualifies(message || '')
-    if (meta && !meta.gpc && (finalTags.includes('gravity-qualified') || finalTags.includes('gravity-not-yet') || finalTags.includes('gravity-review'))) {
+    if (meta && !meta.gpc && qualified) {
       const phone = String(b?.sms?.phone || (message || '').match(/Mobile: (\+\d{8,15})/)?.[1] || '')
       const user = { ...requestContext(req), ...splitName(name), email, phone, externalId: b?.visitor_id ? String(b.visitor_id).slice(0, 100) : undefined, fbp: meta.fbp, fbc: meta.fbc }
       const events: CapiEvent[] = []
-      if (meta.ids?.reg) events.push({ name: 'CompleteRegistration', id: meta.ids.reg, url: meta.url, user, custom: { content_name: 'Gravity application', content_category: 'free audit', status: qualified ? 'qualified' : 'not_yet' } })
-      if (qualified && meta.ids?.lead) events.push({ name: 'Lead', id: meta.ids.lead, url: meta.url, user, custom: { content_name: 'Gravity application', content_category: 'free audit' } })
+      if (meta.ids?.reg) events.push({ name: 'CompleteRegistration', id: meta.ids.reg, url: meta.url, user, custom: { content_name: 'Gravity application', content_category: 'free audit', status: 'qualified' } })
+      if (meta.ids?.lead) events.push({ name: 'Lead', id: meta.ids.lead, url: meta.url, user, custom: { content_name: 'Gravity application', content_category: 'free audit' } })
       if (events.length) await sendCapi(events)
     }
   }

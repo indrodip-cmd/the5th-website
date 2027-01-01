@@ -32,7 +32,7 @@ svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-lin
 .top{display:flex;justify-content:center;padding:24px 20px 0}.top img{width:88px;height:auto;display:block}
 main{flex:1;display:flex;align-items:center;width:100%;max-width:1120px;margin:0 auto;padding:28px 24px 96px}form{width:100%}
 .step{width:100%;max-width:720px;margin:0 auto;animation:up .45s cubic-bezier(.2,.7,.2,1)}.rev .step{animation-name:dn}@keyframes up{from{opacity:0;transform:translateY(70px)}}@keyframes dn{from{opacity:0;transform:translateY(-70px)}}
-.sub.more{margin-top:16px}.sub b{color:var(--ink)}.bk{margin:28px 0 14px}.bk a{text-decoration:none}.step[data-step=calendar]{max-width:1040px;text-align:center}.step[data-step=calendar] h2,.step[data-step=free]{text-align:center;margin-inline:auto}
+.step[data-step=calendar]{max-width:1040px;text-align:center}.step[data-step=calendar] h2,.step[data-step=free]{text-align:center;margin-inline:auto}
 h1,h2{position:relative;font:600 clamp(25px,3.2vw,34px)/1.25 var(--sans);letter-spacing:-.012em;margin:0;text-wrap:pretty}
 .n{position:absolute;right:calc(100% + 14px);top:.42em;display:flex;align-items:center;gap:4px;font:600 17px/1.2 var(--sans);letter-spacing:0;color:#B8431A;white-space:nowrap}
 [data-name]{overflow-wrap:anywhere}
@@ -103,12 +103,7 @@ footer{padding:0 20px 22px;font-size:14px;color:var(--mut)}footer a{display:inli
 <p class="fine">Calendar not showing? <a id="go" href="https://cal.com/indrodip-ghosh-ut1vxh/1-1-consultation">Open it in a new page</a></p>
 </section>
 <section class="step" data-step="free" hidden>
-<h2>We are sorry, <span data-name></span>. We cannot help you on a call right now.</h2>
-<p class="sub">We know this is not the answer you hoped for. Thank you for being so honest with us. This is about timing, not about you or your dream.</p>
-<p class="sub more">You can still start today. We believe our book, Expertise to Income, can change your life if you learn from it and apply it.</p>
-<p class="sub more"><b>It comes with a 9-month money-back guarantee.</b> Take your time. Learn and apply. If it does not work out for you, ask for a refund.</p>
-<p class="bk"><a class="btn" href="/book">See The Book</a></p>
-<p class="fine" id="soon">We will take you to the book page in a few seconds.</p>
+<h2>One moment&hellip;</h2><p class="sub"><a href="/gravity/disqualification">Go to your next step</a></p>
 </section>
 </form></main>
 <nav class="nav" id="nav" aria-label="Move between questions"><button type="button" id="up" aria-label="Previous question"><svg width="24" height="24" viewBox="0 0 24 24" stroke-width="2.6" aria-hidden="true"><path d="M5 15l7-7 7 7"/></svg></button><button type="button" id="down" aria-label="Next question"><svg width="24" height="24" viewBox="0 0 24 24" stroke-width="2.6" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></button></nav>
@@ -117,7 +112,7 @@ footer{padding:0 20px 22px;font-size:14px;color:var(--mut)}footer a{display:inli
 (function(){
 var CAL='https://cal.com/indrodip-ghosh-ut1vxh/1-1-consultation',$=function(x){return document.getElementById(x)},steps=[].slice.call(document.querySelectorAll('.step')),order=steps.map(function(s){return s.getAttribute('data-step')}),i=0,from=0,A={},busy=false,okMail='',asked='',sent=false,saved=false,resume=-1,LAST=order.indexOf('decide');
 // Who gets the calendar. The same rules run on the server (lib/gravity-qualify.ts); keep the two the same.
-// Two results only: qualified people see the calendar, everyone else goes to the ebook page, /book.
+// Two results only: qualified people see the calendar, everyone else goes to /gravity/disqualification.
 function verdict(){var is=function(k,s){return String(A[k]||'').indexOf(s)===0},no=function(w){return{result:'nurture',reason:w}};
  if(is('stage','I just want extra income'))return no('not_coaching');if(is('invest','No, not right now'))return no('budget');if(is('invest','Possibly, I would need a smaller'))return no('smaller_step');
  if(is('when','Just curious'))return no('curious');if(is('when','Later'))return no('later');if(is('hours','Less than 2'))return no('time');
@@ -140,10 +135,11 @@ function choose(t){var k=order[i],all=[].slice.call(t.parentNode.children),v=t.g
 // Leaves a tap question, once it has an answer. An answer that does not fit ends the form right there.
 function forward(){if(!A[order[i]])return err('Please pick an answer.');if(i===LAST||verdict().result==='nurture')finish();else move(1)}
 function go(d){if(busy||$('nav').hidden)return;if(d<0){if(i>0)move(-1);else location.href='/gravity'+location.search}else if(steps[i].querySelector('[role=radio]'))forward();else next()}
-// Saves the application, then opens the ebook page. The reason stays in this browser and is never put in the link.
-function turnAway(why){ev('gravity_not_qualified',{reason:why});try{sessionStorage.setItem('gravity_form',JSON.stringify({email:A.email}))}catch(_){}
- var done=capture(['gravity-not-yet'],'sent to the ebook page ('+why+')').then(function(r){if(r&&r.status===200)hit('CompleteRegistration','reg',ids().reg)}).catch(function(){});show(order.indexOf('free'));
- var t=function(n){return new Promise(function(ok){setTimeout(ok,n)})};Promise.all([t(16000),Promise.race([done,t(8000)])]).then(function(){location.href='/book'})}
+// Saves the application, then opens the page for people who did not qualify. Nothing is sent to Meta here, and that page has
+// no pixel, so the ads never count them. The reason stays in this browser and is never put in the link.
+function turnAway(why){ev('gravity_not_qualified',{reason:why});try{sessionStorage.setItem('gravity_form',JSON.stringify({email:A.email,first:A.first}))}catch(_){}
+ var done=capture(['gravity-not-yet'],'sent to the ebook page ('+why+')').catch(function(){});show(order.indexOf('free'));
+ Promise.race([done,new Promise(function(ok){setTimeout(ok,2500)})]).then(function(){location.replace('/gravity/disqualification')})}
 $('f').addEventListener('click',function(e){var t=e.target.closest('[role=radio],[data-next]');if(!t||busy)return;t.hasAttribute('data-next')?go(1):choose(t)});
 $('up').addEventListener('click',function(){go(-1)});$('back').addEventListener('click',function(){go(-1)});$('down').addEventListener('click',function(){go(1)});
 // Keys: Enter goes on, a letter or a number picks that answer, the arrow keys move between answers.
@@ -159,7 +155,6 @@ function slide(d){if(busy||(d>0&&(i===LAST||!edge.end))||(d<0&&(i===0||!edge.top
 window.addEventListener('wheel',function(e){var now=Date.now();if(now-wl>180){edge=edges();wd=0;moved=e.ctrlKey||!!e.target.closest('textarea')}wl=now;wd+=e.deltaY;if(!moved&&Math.abs(wd)>45){moved=true;slide(wd>0?1:-1)}},{passive:true});
 var ty=null,tx=0;window.addEventListener('touchstart',function(e){ty=e.touches.length===1&&!e.target.closest('input,textarea,select')?e.touches[0].clientY:null;tx=e.touches[0].clientX;edge=edges()},{passive:true});
 window.addEventListener('touchend',function(e){if(ty===null)return;var y=ty-e.changedTouches[0].clientY,x=tx-e.changedTouches[0].clientX;ty=null;if(Math.abs(y)>70&&Math.abs(y)>Math.abs(x)*1.5)slide(y>0?1:-1)},{passive:true});
-window.addEventListener('pageshow',function(e){if(e.persisted&&order[i]==='free')$('soon').hidden=true});
 // Someone who gave their details but closes the page before sending is kept in the CRM, with no result: no reminders, no Lead.
 window.addEventListener('pagehide',function(){if(i>order.indexOf('contact')&&i<=LAST&&!saved&&okMail&&!$('hp').value){saved=true;capture(['gravity-unfinished'],'stopped before sending').catch(function(){})}});
 document.addEventListener('input',function(){err('')});

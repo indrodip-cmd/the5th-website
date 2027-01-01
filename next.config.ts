@@ -83,6 +83,8 @@ const nextConfig: NextConfig = {
       { source: '/10k-roadmap/india/qualify', destination: 'https://rzp.io/rzp/the5thglobal', permanent: false },
       { source: '/10k-roadmap/india/pay', destination: 'https://rzp.io/rzp/the5thglobal', permanent: false },
       { source: '/10k-coaching', destination: '/fast-forward', permanent: true },
+      // The old page for people the Gravity form turned away.
+      { source: '/gravity/not-yet', destination: '/gravity/disqualification', permanent: false },
       { source: '/help', destination: '/support', permanent: true },
       { source: '/code-of-ethics', destination: '/ethics', permanent: true },
       { source: '/community', destination: '/collective', permanent: true },

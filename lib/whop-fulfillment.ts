@@ -104,11 +104,13 @@ export async function dispatchWhopEvent(body: Record<string, unknown>, raw: stri
     }
     // Meta Conversions API (Gravity pixel): a payment by someone who applied on /gravity.
     // Server-only, so there is no browser event to match; the receipt id keeps a resent webhook from counting twice.
+    // A book sale is never sent: the book is sold to people the Gravity form turned away (/gravity/disqualification),
+    // and the ads must not learn from them.
     // Only from the live webhook, after its signature check: the admin replay (adminNotify false) can include
     // payloads that failed that check, so it never reports a sale to Meta. Refunds are not sent: Meta has no way
     // to take back a Purchase. Subscription renewals (billing_reason subscription_cycle) are not new sales, so
     // they are not sent either; the first payment of a plan is.
-    if (adminNotify && email && receiptId && data.billing_reason !== 'subscription_cycle') {
+    if (adminNotify && email && receiptId && !bookPlans.some((id) => raw.includes(id)) && data.billing_reason !== 'subscription_cycle') {
       try {
         const c = await resolveContact({ email })
         const tags = (c?.tags as string[] | undefined) || []

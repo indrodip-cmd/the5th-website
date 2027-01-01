@@ -1,5 +1,5 @@
 /* Who gets the calendar on the /gravity form. There are two results only: qualified people see the
-   calendar at once, everyone else is sent to the ebook page, /book.
+   calendar at once, everyone else is sent to the book checkout, /gravity/disqualification.
    The form page runs the same rules in the browser (verdict() in public/gravity/apply/index.html);
    keep the two the same. The server decides again here, so nothing but a real qualified
    application starts reminders or reaches Meta as a Lead.

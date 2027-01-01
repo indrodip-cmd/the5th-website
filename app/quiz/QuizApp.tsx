@@ -45,12 +45,15 @@ export default function QuizApp() {
   const [saved, setSaved] = useState<{ code: string; name: string; email: string } | null>(null)
   const [pop, setPop] = useState(0)
   const [prefilled, setPrefilled] = useState(false)
+  const [bought, setBought] = useState<'' | 'paid' | 'processing'>('')
   const lock = useRef(false)
   const started = useRef(false)
 
   useEffect(() => {
     try {
       const sp = new URLSearchParams(window.location.search)
+      // Straight from buying the book (/gravity/disqualification).
+      if (sp.get('from') === 'book') Promise.resolve().then(() => setBought(sp.get('pay') === 'processing' ? 'processing' : 'paid'))
       const pe = sp.get('email'), pn = (sp.get('name') || '').trim().slice(0, 80)
       if (pe && /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(pe)) {
         Promise.resolve().then(() => {
@@ -203,6 +206,9 @@ export default function QuizApp() {
       </header>
 
       <main className="qz-main">
+        {phase === 'intro' && bought && (
+          <p className="qz-bought" role="status"><b>{bought === 'paid' ? 'Thank you. Your book is on its way to your email.' : 'Thank you. Your bank is still confirming the payment. We will email your book as soon as it clears.'}</b> If you do not see it in a few minutes, check your spam folder. Your next step is below: find out what is stopping you, free, in about 4 minutes.</p>
+        )}
         <AnimatePresence mode="wait" initial={false}>
           {phase === 'intro' && (
             <motion.section key="intro" className="qz-intro" initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -12 }} transition={{ duration: 0.4 }}>

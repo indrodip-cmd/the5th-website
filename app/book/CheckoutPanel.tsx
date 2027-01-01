@@ -19,7 +19,10 @@ const PAYMENT_LOGOS = [
   { name: 'Cash App', src: '/images/payment/cashapp.png', h: 18 },
 ]
 
-export default function CheckoutPanel({ viewEvent = 'visible' }: { viewEvent?: 'visible' | 'mount' }) {
+/* Where the buyer goes next. returnPath: back from an off-site bank step, with ?status=...; donePath: paid inline. */
+interface Next { returnPath?: string; donePath?: string }
+
+export default function CheckoutPanel({ viewEvent = 'visible', returnPath = '/book/thank-you', donePath }: { viewEvent?: 'visible' | 'mount' } & Next) {
   const planId = bookPlanId()
   const b = bump()
   const [withBump, setWithBump] = useState(false)
@@ -52,7 +55,7 @@ export default function CheckoutPanel({ viewEvent = 'visible' }: { viewEvent?: '
           </span>
         </label>
       )}
-      <WhopEmbed key={activePlan} planId={activePlan} total={total} />
+      <WhopEmbed key={activePlan} planId={activePlan} total={total} returnPath={returnPath} donePath={donePath} />
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 16, flexWrap: 'wrap', marginTop: 18, paddingTop: 16, borderTop: `1px solid ${T.line}` }}>
         {PAYMENT_LOGOS.map((l) => (
           // eslint-disable-next-line @next/next/no-img-element
@@ -88,7 +91,7 @@ function Fallback({ planId, why }: { planId: string; why: string }) {
   )
 }
 
-function WhopEmbed({ planId, total }: { planId: string; total: number }) {
+function WhopEmbed({ planId, total, returnPath, donePath }: { planId: string; total: number } & Next) {
   const host = useRef<HTMLDivElement | null>(null)
   const [near, setNear] = useState(false)
   const [elements, setElements] = useState<ReturnType<typeof loadWhop> | null>(null)
@@ -125,7 +128,7 @@ function WhopEmbed({ planId, total }: { planId: string; total: number }) {
     // Inline card payments finish inside the element with no redirect, so take
     // the buyer to the confirmation page ourselves (returnUrl covers 3D Secure
     // and other off-site steps).
-    window.location.assign(`/book/thank-you?status=succeeded${completion.paymentId ? `&payment=${encodeURIComponent(completion.paymentId)}` : ''}`)
+    window.location.assign(donePath || `/book/thank-you?status=succeeded${completion.paymentId ? `&payment=${encodeURIComponent(completion.paymentId)}` : ''}`)
   }
 
   return (
@@ -135,7 +138,7 @@ function WhopEmbed({ planId, total }: { planId: string; total: number }) {
         : (
           <Boundary fallback={<Fallback planId={planId} why="The secure payment form could not load." />}>
             <WhopElements elements={elements}>
-              <Checkout plan={planId} returnUrl={`${origin}/book/thank-you`} metadata={{ product: 'expertise-to-income', exp: getExp(), vid }} onComplete={onComplete}>
+              <Checkout plan={planId} returnUrl={`${origin}${returnPath}`} metadata={{ product: 'expertise-to-income', exp: getExp(), vid }} onComplete={onComplete}>
                 <CheckoutElement />
               </Checkout>
             </WhopElements>

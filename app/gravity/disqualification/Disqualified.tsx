@@ -2,7 +2,7 @@
 import { useEffect, useState } from 'react'
 import CheckoutPanel from '../../book/CheckoutPanel'
 import { ftrackOnce } from '../../book/funnel'
-import { BOOK_PAGES, BOOK_PRICE, BOOK_TITLE } from '../../book/config'
+import { BOOK_GUARANTEE_DAYS, BOOK_PAGES, BOOK_PRICE, BOOK_TITLE } from '../../book/config'
 import './disqualification.css'
 
 const QUIZ = '/quiz?from=book'
@@ -57,13 +57,13 @@ export default function Disqualified() {
           </section>
           <section className="pay" aria-label="Get the book">
             {failed && <p className="bad" role="alert"><b>Your payment did not go through.</b> You have not been charged. Please try again, or use a different card.</p>}
-            <p className="what"><b>{BOOK_TITLE}</b><span>{BOOK_PAGES}-page workbook. PDF, sent to your email right after payment.</span><span className="g"><Tick />9-month money-back guarantee</span></p>
+            <p className="what"><b>{BOOK_TITLE}</b><span>{BOOK_PAGES}-page workbook. PDF, sent to your email right after payment.</span><span className="g"><Tick />{BOOK_GUARANTEE_DAYS}-day money-back guarantee</span></p>
             {who.ready ? <CheckoutPanel viewEvent="mount" returnPath="/gravity/disqualification" donePath={QUIZ} /> : <div className="hold" />}
           </section>
           <section className="more">
             <div className="safe">
               <svg width="34" height="34" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.6-3 8.3-7 10-4-1.7-7-5.4-7-10V6l7-3z" /><path d="M9 12l2.2 2.2L15.5 10" /></svg>
-              <p><b>9-month money-back guarantee</b>Take your time. Learn and apply. If it does not work out for you, ask for a refund.</p>
+              <p><b>{BOOK_GUARANTEE_DAYS}-day money-back guarantee</b>Take your time. Learn and apply. If it does not work out for you, ask for a refund.</p>
             </div>
             <h2>Included in your {BOOK_PRICE.label}</h2>
             <ul className="inc">{INCLUDED.map((t) => <li key={t}><Tick />{t}</li>)}</ul>

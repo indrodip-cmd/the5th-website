@@ -5,10 +5,13 @@ import crypto from 'node:crypto'
 
 /* 1.7: refund window and 3X guarantee, both programmes.
    1.8: The Collective only. No refunds, and support continues until a $10,000 month.
-   1.9: 1.8 plus the first paying client section, for people who join after a free call from /gravity. */
+   1.9: 1.8 plus the first paying client section, for people who join after a free call from /gravity.
+   2.0: 1.9 plus the 3X promise, for people who join after a free call from /gravity or /quantum. */
 const V_REFUNDS = '1.7'
 const V_NO_REFUNDS = '1.8'
 const V_FIRST_CLIENT = '1.9'
+const V_THREE_TIMES = '2.0'
+const NO_REFUND_VERSIONS = [V_NO_REFUNDS, V_FIRST_CLIENT, V_THREE_TIMES]
 export const COMPANY = 'The5th Global Consulting'
 export const TITLE = 'Programme Participation Agreement'
 export const MIN_ATTENDANCE = 80
@@ -57,10 +60,10 @@ export const PROGRAMS: Record<ProgramId, { name: string; kind: string; blurb: st
   },
 }
 /* The wording a new signature agrees to. */
-export const versionFor = (program: ProgramId): string => (program === 'collective' ? V_FIRST_CLIENT : V_REFUNDS)
+export const versionFor = (program: ProgramId): string => (program === 'collective' ? V_THREE_TIMES : V_REFUNDS)
 /* The wording to show for a saved signature. Anything signed before 1.8 keeps the refund wording. */
-export const signedVersion = (program: ProgramId, saved?: string | null): string => (program === 'collective' && (saved === V_NO_REFUNDS || saved === V_FIRST_CLIENT) ? saved : V_REFUNDS)
-export const hasGuarantee = (version: string) => version !== V_NO_REFUNDS && version !== V_FIRST_CLIENT
+export const signedVersion = (program: ProgramId, saved?: string | null): string => (program === 'collective' && saved && NO_REFUND_VERSIONS.includes(saved) ? saved : V_REFUNDS)
+export const hasGuarantee = (version: string) => !NO_REFUND_VERSIONS.includes(version)
 export const isProgram = (v: unknown): v is ProgramId => v === 'fast-forward' || v === 'collective'
 
 export interface Clause { id: string; title: string; body: string[] }
@@ -292,7 +295,25 @@ const FIRST_CLIENT: Clause = { id: 'first-client', title: 'Your first paying cli
 ] }
 const FIRST_CLIENT_TICK = { id: 'first-client', label: 'I understand that if I joined after a free call from the /gravity page, come to the live calls and do the agreed work but have no paying coaching client within 90 days after I join, The5th keeps coaching me until I get my first one, at no extra cost. This is support, not a refund.' }
 
-export const clausesFor = (program: ProgramId, version = versionFor(program)): Clause[] => (hasGuarantee(version) ? refundClauses(program) : version === V_FIRST_CLIENT ? noRefundClauses().flatMap((c) => (c.id === 'support' ? [c, FIRST_CLIENT] : [c])) : noRefundClauses())
+/* From 2.0. Same promise as /refund#three-times; keep the two the same. Continued support, unlike the old 3X guarantee, which was a refund. */
+const THREE_TIMES: Clause = { id: 'three-times', title: 'The 3X promise', body: [
+  'This section is for you if you joined after a free call booked through the5thglobal.consulting/gravity or the5thglobal.consulting/quantum. It covers the 3, 6 and 12 month terms.',
+  'You come to the live calls, and you do the work we agree on. The attendance and tasks sections above explain both.',
+  'If your coaching business has not brought in 3 times what you paid us by the end of your term, we keep working with you at no extra cost until it has.',
+  'We will not end your membership because your term is over before you reach 3 times.',
+  'What you paid us means the whole Programme fee for your term. For example, if you paid $1,197, 3 times is $3,591.',
+  'What your coaching business brought in means money it received from clients after you joined, minus any refunds you gave them.',
+  'You report your revenue every month with evidence, so we both know where you are.',
+  'The sections above, about a $10,000 month and your first paying client, still apply to you as they are written.',
+  'This is continued support. It is not a refund, and it is not a guarantee of clients or income.',
+] }
+const THREE_TIMES_TICK = { id: 'three-times', label: 'I understand that if I joined after a free call from the /gravity or /quantum page, come to the live calls and do the agreed work but have not made back 3 times what I paid by the end of my term, The5th keeps working with me until I do, at no extra cost. This is support, not a refund, and not a guarantee of income.' }
+
+/* The sections added to the no-refund wording, and the boxes that go with them, by version. */
+const addedClauses = (version: string): Clause[] => (version === V_THREE_TIMES ? [FIRST_CLIENT, THREE_TIMES] : version === V_FIRST_CLIENT ? [FIRST_CLIENT] : [])
+const addedTicks = (version: string) => (version === V_THREE_TIMES ? [FIRST_CLIENT_TICK, THREE_TIMES_TICK] : version === V_FIRST_CLIENT ? [FIRST_CLIENT_TICK] : [])
+
+export const clausesFor = (program: ProgramId, version = versionFor(program)): Clause[] => (hasGuarantee(version) ? refundClauses(program) : noRefundClauses().flatMap((c) => (c.id === 'support' ? [c, ...addedClauses(version)] : [c])))
 
 /* The acknowledgements the Participant must tick, one per promise that matters most. */
 const refundTicks = (program: ProgramId): { id: string; label: string }[] => { const P = PROGRAMS[program]; return [
@@ -321,7 +342,7 @@ const noRefundTicks = (): { id: string; label: string }[] => {
   }
   return refundTicks('collective').filter((t) => t.id !== 'claim').map((t) => ({ ...t, label: label[t.id] || t.label }))
 }
-export const ticksFor = (program: ProgramId, version = versionFor(program)) => (hasGuarantee(version) ? refundTicks(program) : version === V_FIRST_CLIENT ? noRefundTicks().flatMap((t) => (t.id === 'extension' ? [t, FIRST_CLIENT_TICK] : [t])) : noRefundTicks())
+export const ticksFor = (program: ProgramId, version = versionFor(program)) => (hasGuarantee(version) ? refundTicks(program) : noRefundTicks().flatMap((t) => (t.id === 'extension' ? [t, ...addedTicks(version)] : [t])))
 
 /* Fingerprint of the exact wording, stored with every signature. */
 export const termsHash = (program: ProgramId, version = versionFor(program)) => crypto.createHash('sha256').update(JSON.stringify({ VERSION: version, program, c: clausesFor(program, version), t: ticksFor(program, version) })).digest('hex')

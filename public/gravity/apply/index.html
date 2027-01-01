@@ -95,8 +95,8 @@ footer{padding:0 20px 22px;font-size:14px;color:var(--mut)}footer a{display:inli
 <h2>One last thing before you send this</h2><label class="ok"><input type="checkbox" id="ca"><span id="cat">I understand the call is free, income is not guaranteed, and Indrodip may explain The Collective only if there is a fit and I want to hear it. <em>(required)</em></span></label><label class="ok"><input type="checkbox" id="cb"><span><span id="nl">Also send me Indrodip&rsquo;s newsletter with honest notes for new coaches. Unsubscribe anytime.</span> <em>(optional)</em></span></label><p class="err" role="alert" hidden></p><div class="go"><button class="btn" type="submit" id="sub"><span>See If I Qualify</span><svg width="18" height="18" viewBox="0 0 24 24" stroke-width="3" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg></button></div><p class="fine">See our <a href="/terms" target="_blank" rel="noopener">Terms</a> and <a href="/privacy" target="_blank" rel="noopener">Privacy Policy</a>.</p>
 </section>
 <section class="step" data-step="calendar" hidden>
-<h2>Last step, <span data-name></span>. Choose your time.</h2>
-<p class="sub">60 minutes with Indrodip on Zoom. Pick a time outside your work hours. Times show in your time zone. Your Zoom link comes by email.</p>
+<h2>You qualify, <span data-name></span>. Now book your free call.</h2>
+<p class="sub">Choose a day and time below to finish. 60 minutes with Indrodip on Zoom. Pick a time outside your work hours. Times show in your time zone. Your Zoom link comes by email.</p>
 <p class="fine" id="wait" role="status">Loading the calendar&hellip;</p>
 <div id="cal"></div>
 <p class="fine">Calendar not showing? <a id="go" href="https://cal.com/indrodip-ghosh-ut1vxh/1-1-consultation">Open it in a new page</a></p>
@@ -200,9 +200,19 @@ function finish(){if(!$('ca').checked)return err('Please tick the first box to g
  capture(['gravity-qualified'],'qualified for a call').then(function(r){return r.status}).catch(function(){return 0}).then(function(s){wait('sub',false,'See If I Qualify');
   if(s===422){okMail='';saved=false;resume=i;show(order.indexOf('contact'));bad({reason:'fake'});return}
   if(s===200){hit('CompleteRegistration','reg',ids().reg);hit('Lead','lead',ids().lead)}
-  cal()})}
+  cal();confetti()})}
 // Name, email and phone only: long links are blocked by Cal.com's firewall.
 function cal(){$('go').href=CAL+'?name='+encodeURIComponent(A.name)+'&email='+encodeURIComponent(A.email)+(A.phone?'&smsReminderNumber='+encodeURIComponent(A.phone):'');i=order.indexOf('calendar');render();try{embed()}catch(_){location.href=$('go').href}}
+// Paper confetti from both sides, once, over the calendar. Clicks go through it, and it removes itself.
+// Not shown to people who asked their device for less motion, or to people who come back with a reminder link.
+function confetti(){if(!window.requestAnimationFrame||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+ var c=document.createElement('canvas'),x=c.getContext('2d');if(!x)return;var W=innerWidth,H=innerHeight,D=Math.min(devicePixelRatio||1,2),R=Math.random,P=[],last=0,age=0,col=[['#FD7D52','#D9582C'],['#F2C14E','#C9962A'],['#B9D56A','#8FAE3E'],['#5B3F73','#3E2A50'],['#FFFFFF','#DAD5CE']];
+ c.id='conf';c.setAttribute('aria-hidden','true');c.style.cssText='position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:99';c.width=W*D;c.height=H*D;document.body.appendChild(c);
+ for(var n=0,N=W<700?110:200;n<N;n++){var L=n%2===0,a=(50+R()*32)*Math.PI/180,v=(.75+R()*.75)*Math.sqrt(H*1500);P.push({x:L?-10:W+10,y:H*(.72+R()*.12),vx:Math.cos(a)*v*(L?1:-1)*Math.min(1,.45+W/1800),vy:-Math.sin(a)*v,w:6+R()*6,h:9+R()*8,r:R()*6.3,vr:(R()-.5)*7,f:R()*6.3,vf:5+R()*9,s:R()*6.3,t:R()*.28,o:n%6===0,c:col[n%5]})}
+ requestAnimationFrame(function tick(now){var d=last?Math.min((now-last)/1000,.04):0,live=0;last=now;age+=d;x.setTransform(D,0,0,D,0,0);x.clearRect(0,0,W,H);
+  P.forEach(function(p){if(age<p.t){live++;return}var k=Math.exp(-1.7*d);p.vx*=k;p.vy=p.vy*k+620*d;p.s+=3*d;p.x+=(p.vx+Math.sin(p.s)*38)*d;p.y+=p.vy*d;p.r+=p.vr*d;p.f+=p.vf*d;if(p.y>H+30)return;live++;
+   var z=Math.cos(p.f);x.save();x.globalAlpha=Math.max(0,Math.min(1,5.5-age));x.translate(p.x,p.y);x.rotate(p.r);x.scale(1,z);x.fillStyle=p.c[z>0?0:1];if(p.o){x.beginPath();x.arc(0,0,p.w/2,0,6.3);x.fill()}else x.fillRect(-p.w/2,-p.h/2,p.w,p.h);x.restore()});
+  if(live&&age<5.5)requestAnimationFrame(tick);else c.remove()})}
 function embed(){var w=window,d=document;w.Cal=w.Cal||function(){var c=w.Cal,ar=arguments;if(!c.loaded){c.ns={};c.q=c.q||[];d.head.appendChild(d.createElement('script')).src='https://app.cal.com/embed/embed.js';c.loaded=true}
  if(ar[0]==='init'){var api=function(){api.q.push(arguments)},ns=ar[1];api.q=api.q||[];if(typeof ns==='string'){c.ns[ns]=c.ns[ns]||api;c.ns[ns].q.push(ar);c.q.push(['initNamespace',ns])}else c.q.push(ar);return}c.q.push(ar)};
  Cal('init','gravity',{origin:'https://app.cal.com'});var q=Cal.ns.gravity;

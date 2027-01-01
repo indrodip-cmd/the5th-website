@@ -43,12 +43,18 @@ export default function Disqualified() {
         <img src="/free-gift/the5th-global-consulting-logo-primary.svg" alt="The5th Global Consulting" width={100} height={49} />
       </a></header>
       <main>
-        <div className="sorry">
-          <p><b>We are sorry{who.first ? `, ${who.first}` : ''}. We cannot help you on a call right now.</b> This is about timing, not about you or your dream. You can still start today, with our book.</p>
-        </div>
+        <section className="sorry">
+          <h1>We Are Sorry{who.first ? `, ${who.first}` : ''}. We Could Not Accept Your Application.</h1>
+          <p className="sub">It takes courage to apply, and we know this is hard to read. This is about timing. It is not about you, your skills or your dream.</p>
+          <div className="why">
+            <h2>Why we said no</h2>
+            <p>{who.first ? 'You told us that you cannot invest in The Collective right now. Thank you for being honest.' : 'We offer the free call only to people who can invest in The Collective if it is a fit.'} We do not want to take an hour of your time, or make you feel pushed to buy something you cannot join today. If things change, you are welcome to apply again.</p>
+          </div>
+          <p className="next">You can still start today, on your own, with our book.</p>
+        </section>
         <div className="grid">
           <section className="left">
-            <h1>Turn What You Know Into Your First Product, and Launch It in 7 Days</h1>
+            <h2 className="big">Turn What You Know Into Your First Product, and Launch It in 7 Days</h2>
             <div className="book">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src="/images/book/book-3d.webp" alt={`The book ${BOOK_TITLE} by Indrodip Ghosh and Christinee Mathison`} width={794} height={986} />

@@ -166,15 +166,23 @@ h1 mark{color:inherit;background:linear-gradient(transparent 7%,#DDF08A 7%,#DDF0
 .pl[open]{animation:pop .3s var(--e)}.pl[open]::backdrop{animation:dim .25s}@keyframes pop{from{opacity:0;transform:scale(.94)}}@keyframes dim{from{opacity:0}}
 .pl .tb{display:flex;align-items:center;gap:8px;margin-bottom:10px}.pl .tb .cl{margin:0 0 0 auto}.pl .tb .mv{display:none;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:#fff;color:var(--ink);cursor:pointer;touch-action:manipulation;transition:transform .2s var(--e)}.pl .tb .mv:active{transform:scale(.92)}.pl .tb .mv:disabled{opacity:.35}.pl.n .tb .mv{display:grid}.pl.n .bx{display:grid;align-items:safe center;height:72dvh;max-height:none;background:none;overscroll-behavior:contain;touch-action:pan-y}.pl.n .bx img{border-radius:12px}
 .split h1{line-height:1.2}
+/*again*/.again{font-size:18px;line-height:1.5;font-weight:600;max-width:34em;margin:0 auto 10px;text-wrap:pretty}.again[hidden]{display:none}.end .again{margin:18px auto 0}@media(min-width:980px){.split .again{margin:12px 0 4px}}
 </style>
 </head>
 <body>
 <header class="top"><img src="/free-gift/the5th-global-consulting-logo-primary.svg" alt="The5th Global Consulting" width="100" height="49"></header>
 <main>
 <div class="hero split" id="hero"><div class="wrap">
-<div class="ht"><p class="eye">For Working Professionals Ready to Start Coaching</p>
+<div class="ht"><p class="eye" id="eye">For Working Professionals Ready to Start Coaching</p>
 <h1>Build a Coaching Business Alongside Your 9&ndash;5 and <mark>Create a Second Income Stream in Just 30&nbsp;Days.</mark></h1>
 <p class="subh">Get a personalized 30-day action plan to turn your skills and experience into a coaching business.</p>
+<p class="again" data-again hidden>You have seen the short version. Here is the full story. Take your time.</p>
+<script>
+// People who come back from a retargeting ad (its link has "retarget" in utm_medium or utm_campaign) get a more personal welcome.
+// Everyone else, such as people from the home page or the chat, sees the normal page.
+window.again=(function(){var q=new URLSearchParams(location.search);return /retarget/i.test((q.get('utm_medium')||'')+' '+(q.get('utm_campaign')||''))})();
+if(window.again){document.getElementById('eye').textContent='You Saw My Ad. Good to See You Here.';document.querySelector('[data-again]').hidden=false}
+</script>
 <a class="btn" href="/gravity/apply" id="first">Get My Free 30-Day Plan</a>
 <p class="micro">Free call. Free written plan. No card.</p>
 <a class="fac" href="#proof"><span><img src="/gravity/img/proof/a-ansu.webp" alt="" width="48" height="48"><img src="/gravity/img/proof/a-milesa.webp" alt="" width="48" height="48"><img src="/gravity/img/gurpreet.webp" alt="" width="48" height="48"><img src="/gravity/img/proof/a-kate.webp" alt="" width="48" height="48"><img src="/gravity/img/angela.webp" alt="" width="48" height="48"></span><b>Hear from our clients</b></a></div>
@@ -240,6 +248,7 @@ h1 mark{color:inherit;background:linear-gradient(transparent 7%,#DDF08A 7%,#DDF0
 </div></section>
 <section class="end" id="end"><div class="wrap">
 <h2>Your first client starts with one clear plan.</h2>
+<p class="again" data-again hidden>Still not sure? That is okay. Come to the call and ask me anything. It is free, and you can say no.</p>
 <a class="btn" href="/gravity/apply">Get My Free 30-Day Plan</a>
 <p class="micro">Free call. Free written plan. No card.</p>
 </div></section>
@@ -249,6 +258,7 @@ h1 mark{color:inherit;background:linear-gradient(transparent 7%,#DDF08A 7%,#DDF0
 <div class="stick" id="stick"><a class="btn" href="/gravity/apply">Get My Free 30-Day Plan</a></div>
 <script>
 (function(){
+[].forEach.call(document.querySelectorAll('[data-again]'),function(x){x.hidden=!window.again});
 var $=function(x){return document.getElementById(x)},raw=(window.GRAVITY_VIDEO_URL||'').trim();
 // The form reads this, so every lead shows which landing page it came from.
 try{sessionStorage.setItem('gravity_page','gravity')}catch(_){}

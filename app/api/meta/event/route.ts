@@ -23,7 +23,7 @@ export async function POST(req: NextRequest) {
   // Only events about this site's Gravity pages.
   let path = ''
   try { const u = new URL(meta.url || ''); if (u.host === req.nextUrl.host) path = u.pathname } catch { /* bad url */ }
-  if (!/^\/gravity(\/|$)/.test(path)) return NextResponse.json({ ok: false }, { status: 400 })
+  if (!/^\/(anti-)?gravity(\/|$)/.test(path)) return NextResponse.json({ ok: false }, { status: 400 })
   const custom = name === 'ViewContent' ? { content_name: 'Gravity application', content_category: 'free audit' } : undefined
   const r = await sendCapi([{ name, id: b.id, url: meta.url, user: { ...requestContext(req), fbp: meta.fbp, fbc: meta.fbc }, custom }])
   return NextResponse.json({ ok: r.ok || Boolean(r.skipped) })

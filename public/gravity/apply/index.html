@@ -132,7 +132,7 @@ function choose(t){var k=order[i],all=[].slice.call(t.parentNode.children),v=t.g
  busy=true;t.parentNode.classList.add('pick');setTimeout(function(){t.parentNode.classList.remove('pick');busy=false;forward()},300)}
 // Leaves a tap question, once it has an answer. An answer that does not fit ends the form right there.
 function forward(){if(!A[order[i]])return err('Please pick an answer.');if(i===LAST||verdict().result==='nurture')finish();else move(1)}
-function go(d){if(busy||$('nav').hidden)return;if(d<0){if(i>0)move(-1);else location.href='/gravity'+location.search}else if(steps[i].querySelector('[role=radio]'))forward();else next()}
+function go(d){if(busy||$('nav').hidden)return;if(d<0){if(i>0)move(-1);else location.href=(landed()==='anti-gravity'?'/anti-gravity':'/gravity')+location.search}else if(steps[i].querySelector('[role=radio]'))forward();else next()}
 // Saves the application, then opens the page for people who did not qualify. Nothing is sent to Meta here, and that page has
 // no pixel, so the ads never count them. The reason stays in this browser and is never put in the link.
 function turnAway(why){ev('gravity_not_qualified',{reason:why});try{sessionStorage.setItem('gravity_form',JSON.stringify({email:A.email,first:A.first}))}catch(_){}
@@ -173,9 +173,13 @@ function phone(v){var c=cc.value,code=DIAL[c],d=v.replace(/\D/g,'');if(/^\s*\+/.
  if(['IT','VA','SM','CI','CG'].indexOf(c)<0)d=c==='HU'?d.replace(/^06/,''):code==='7'&&d.length===11?d.replace(/^8/,''):d.replace(/^0+/,'');
  return d.length>=6&&d.length+code.length>=8&&d.length+code.length<=15?'+'+code+d:''}
 // Every answer, in the order it was asked. The questions that need typing come after the booking, on /gravity/thank-you.
+// The landing page they came from: /gravity or its short test version, /anti-gravity.
+function landed(){try{return sessionStorage.getItem('gravity_page')||''}catch(_){return ''}}
+if(landed()==='anti-gravity')document.querySelector('.top a').href='/anti-gravity';
 function lines(){var o=A.phone?['Mobile: '+A.phone]:[];
  steps.forEach(function(s){var k=s.getAttribute('data-step'),q=s.getAttribute('data-q');if(q&&A[k])o.push(q+': '+A[k])});
  if($('cb').checked)o.push('Newsletter: Yes');
+ var f=landed();if(f)o.push('Landing page: '+(f==='anti-gravity'?'Anti-Gravity':'Gravity'));
  var ad=(window.gravity&&gravity.ad)||{},c=['utm_source','utm_medium','utm_campaign','utm_content'].map(function(k){return ad[k]}).filter(Boolean).join(' / ');if(c)o.push('Came from: '+c.slice(0,300));return o.join(' | ')}
 function post(u,b,ms){var c=window.AbortController?new AbortController():null,t=setTimeout(function(){if(c)c.abort()},ms);return fetch(u,{method:'POST',keepalive:true,headers:{'Content-Type':'application/json'},body:JSON.stringify(b),signal:c?c.signal:undefined}).then(function(r){clearTimeout(t);return r})}
 var MSG={typo:'This email looks mistyped. Please check it.',check:'Please check your email. If it is right, press Continue again.',disposable:'Please use your real email. Temporary email addresses do not work here.',no_mail:'This email address cannot receive mail. Please check the spelling.',fake:'Please enter your real email, so we can send your call details.'};

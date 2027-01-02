@@ -250,6 +250,8 @@ h1 mark{color:inherit;background:linear-gradient(transparent 7%,#DDF08A 7%,#DDF0
 <script>
 (function(){
 var $=function(x){return document.getElementById(x)},raw=(window.GRAVITY_VIDEO_URL||'').trim();
+// The form reads this, so every lead shows which landing page it came from.
+try{sessionStorage.setItem('gravity_page','gravity')}catch(_){}
 // Turns a normal YouTube, Vimeo, Loom or .mp4 link into a player. Nothing loads until the visitor presses play.
 function player(u){var m;
  if(!/^https:\/\//.test(u))return null;

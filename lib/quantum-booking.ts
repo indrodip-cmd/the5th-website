@@ -80,6 +80,7 @@ const QUESTIONS: Record<string, string> = {
   'Invest': 'If it is the right fit for you, will you invest in your growth?',
   'Ready': 'Are you ready to start in the next 30 days?',
   'Texts': 'Can we text them?',
+  'Landing page': 'Which landing page did they come from?',
   'Came from': 'Which ad or link did they come from?',
   'Will show up': 'If you book a call, will you show up at the time you choose?',
 }

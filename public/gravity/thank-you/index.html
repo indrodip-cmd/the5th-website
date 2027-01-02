@@ -13,7 +13,9 @@
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-T45WJY6Q2W"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-T45WJY6Q2W');</script>
 <script defer src="/track.js"></script>
-<script defer src="/gravity/track-gravity.js"></script>
+<!-- One thank-you page for Gravity, Anti-Gravity and Quantum. People from Quantum come from personal messages, not ads, so Meta is never loaded for them. -->
+<script>window.QUANTUM=(function(){var q=new URLSearchParams(location.search);if(q.get('from')==='quantum')return true;try{var s=JSON.parse(sessionStorage.getItem('quantum_booking')||'null');return !!(s&&s.uid&&s.uid===q.get('uid'))}catch(_){return false}})();
+if(!QUANTUM){var tg=document.createElement('script');tg.src='/gravity/track-gravity.js';tg.async=false;document.head.appendChild(tg)}</script>
 <link rel="preload" href="/gravity/fonts/sans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/gravity/fonts/serif.woff2" as="font" type="font/woff2" crossorigin>
 <style>
@@ -127,9 +129,10 @@ footer{padding:22px;text-align:center;font-size:14px;color:var(--mut)}footer a{d
 <footer><a href="/terms">Terms</a><a href="/privacy">Privacy</a><a href="/disclaimer">Disclaimer</a></footer>
 <script>
 (function(){
-var $=function(x){return document.getElementById(x)},uid=(new URLSearchParams(location.search).get('uid')||'').trim(),saved=null,shown=null,timer;
+var $=function(x){return document.getElementById(x)},uid=(new URLSearchParams(location.search).get('uid')||'').trim(),saved=null,shown=null,timer,Q=window.QUANTUM,STORE=Q?'quantum_booking':'gravity_booking';
+if(Q)document.querySelector('.top a').href='/quantum';
 if(!/^[A-Za-z0-9_-]{6,64}$/.test(uid))uid='';
-try{saved=JSON.parse(sessionStorage.getItem('gravity_booking')||'null')}catch(_){}
+try{saved=JSON.parse(sessionStorage.getItem(STORE)||'null')}catch(_){}
 if(saved&&uid&&saved.uid!==uid)saved=null;
 if(!uid&&saved&&/^[A-Za-z0-9_-]{6,64}$/.test(saved.uid||''))uid=saved.uid;
 function ok(t){return t&&!isNaN(Date.parse(t))}
@@ -153,10 +156,10 @@ function tick(){var now=Date.now(),t=Math.max(0,Math.ceil((shown.st-now)/1000)),
  if(wait){$('d').textContent=Math.floor(t/86400);$('hr').textContent=two(Math.floor(t%86400/3600));$('m').textContent=two(Math.floor(t%3600/60));$('s').textContent=two(t%60)}
  else{$('live').textContent=over?'This call has finished':'Your call is starting now';if(over){clearInterval(timer);$('move').hidden=$('prep').hidden=true}}}
 function none(){if(shown)return;$('when').textContent='Your call time and join link are in the email we just sent you. If you can\u2019t see it, check your spam folder.'}
-if(saved&&saved.uid)window.addEventListener('load',function(){if(window.gravity)gravity.event('Schedule','booked',{id:'sched.'+saved.uid,params:{content_name:'Gravity call'}})});
+if(!Q&&saved&&saved.uid)window.addEventListener('load',function(){if(window.gravity)gravity.event('Schedule','booked',{id:'sched.'+saved.uid,params:{content_name:'Gravity call'}})});
 if(saved&&ok(saved.start))show(saved);
 // Only for someone who just came from the form, not for a shared or reopened link.
-if(saved&&saved.uid&&saved.uid===uid&&!saved.told)setTimeout(function(){fetch('/api/quantum/booked',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({uid:uid,email:saved.email||'',answers:saved.answers||'',funnel:'gravity',meta:window.gravity?gravity.meta():undefined})}).then(function(r){if(r.status!==200)return;saved.told=1;try{sessionStorage.setItem('gravity_booking',JSON.stringify(saved))}catch(_){}}).catch(function(){})},4000);
+if(saved&&saved.uid&&saved.uid===uid&&!saved.told)setTimeout(function(){fetch('/api/quantum/booked',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({uid:uid,email:saved.email||'',answers:saved.answers||'',funnel:Q?'quantum':'gravity',meta:window.gravity?gravity.meta():undefined})}).then(function(r){if(r.status!==200)return;saved.told=1;try{sessionStorage.setItem(STORE,JSON.stringify(saved))}catch(_){}}).catch(function(){})},4000);
 // The booking can take a moment to appear, and the join link comes with it.
 var tries=0;(function look(){if(!uid){none();return}
  fetch('/api/10k-roadmap/booking-lookup?uid='+encodeURIComponent(uid),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){var b=j&&j.booking;if(b&&ok(b.start))show(b);return b&&ok(b.start)&&https(b.meetingUrl)},function(){return false})

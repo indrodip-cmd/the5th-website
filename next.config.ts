@@ -5,7 +5,7 @@ import type { NextConfig } from "next";
    references. The Next app owns /quiz, /admin, and /api. */
 const MARKETING_PAGES = [
   'about', 'fast-forward', 'collective', 'resources', 'programs', 'free-chapter', 'ai', 'start',
-  'privacy', 'terms', 'refund', 'disclaimer', 'data', 'california', 'free-gift', 'quantum', 'quantum/watch', 'quantum/apply', 'quantum/thank-you', 'anti-gravity', 'gravity', 'gravity/apply', 'gravity/not-yet', 'gravity/thank-you',
+  'privacy', 'terms', 'refund', 'disclaimer', 'data', 'california', 'free-gift', 'quantum', 'quantum/watch', 'quantum/apply', 'anti-gravity', 'gravity', 'gravity/apply', 'gravity/not-yet', 'gravity/thank-you',
 ];
 
 const nextConfig: NextConfig = {
@@ -85,6 +85,10 @@ const nextConfig: NextConfig = {
       { source: '/10k-coaching', destination: '/fast-forward', permanent: true },
       // The old page for people the Gravity form turned away.
       { source: '/gravity/not-yet', destination: '/gravity/disqualification', permanent: false },
+      // One thank-you page for Gravity, Anti-Gravity and Quantum. from=quantum keeps Meta tracking off there.
+      { source: '/quantum/thank-you', destination: '/gravity/thank-you?from=quantum', permanent: false },
+      // An old video page with an offer that no longer exists.
+      { source: '/quantum/watch', destination: '/quantum', permanent: false },
       { source: '/help', destination: '/support', permanent: true },
       { source: '/code-of-ethics', destination: '/ethics', permanent: true },
       { source: '/community', destination: '/collective', permanent: true },

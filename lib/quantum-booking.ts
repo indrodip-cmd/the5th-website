@@ -58,7 +58,7 @@ const QUESTIONS: Record<string, string> = {
   'What was missing': 'What was missing?',
   'Hours each week': 'How many hours a week can you really give this?',
   'Timeline': 'When do you want to start?',
-  'Investment': 'The Collective is $1,197 for 3 months, $1,597 for 6 months, or $1,997 for 12 months. Could you invest in it if it is right for you?',
+  'Investment': 'Could you invest in The Collective if it is right for you?',
   'Decision': 'Who else is part of this decision?',
   'Newsletter': 'Did they ask for the newsletter?',
   // Gravity form, the version before that
